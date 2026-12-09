@@ -25,6 +25,7 @@ final class Screen {
 		add_action( 'admin_post_hexathemes_version_save', array( self::class, 'handle_version_save' ) );
 		add_action( 'admin_post_hexathemes_version_download', array( self::class, 'handle_version_download' ) );
 		add_action( 'admin_post_hexathemes_version_reset', array( self::class, 'handle_version_reset' ) );
+		add_action( 'admin_post_hexathemes_trash', array( self::class, 'handle_trash' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
 
@@ -197,6 +198,18 @@ final class Screen {
 		return array( $id, $meta, $skin, $tree );
 	}
 
+	/** Delete an imported skin page: it goes to the trash (Pages > Trash can restore it). */
+	public static function handle_trash(): void {
+		$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
+		if ( ! current_user_can( self::CAP ) || ! $id || ! current_user_can( 'delete_post', $id ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexathemes' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'hexathemes_trash_' . $id );
+		$ok = self::meta( $id ) && wp_trash_post( $id );
+		wp_safe_redirect( self::url( array( 'hexathemes_msg' => $ok ? 'trashed' : 'failed' ) ) );
+		exit;
+	}
+
 	/** Save the page, as edited in the builder, as the skin's own version on this site. */
 	public static function handle_version_save(): void {
 		list( $id, $meta, $skin, $tree ) = self::version_target( 'hexathemes_version_save_' );
@@ -288,6 +301,7 @@ final class Screen {
 			'version'  => array( 'success', __( 'Saved as this skin\'s version: new imports and previews of the skin on this site now use it. Download the file to put it into the plugin package.', 'hexathemes' ) ),
 			'version_img' => array( 'warning', __( 'Saved as this skin\'s version. Note: images added by hand in the builder point to this site\'s media library; on another site they stay empty until replaced. Images chosen in the skin panel are fine.', 'hexathemes' ) ),
 			'version_old' => array( 'warning', __( 'This page was built with an older version of the skin. Click "Save and update the page" first, then make your changes in the builder and save the version again.', 'hexathemes' ) ),
+			'trashed'  => array( 'success', __( 'The page was moved to the trash. You can restore it from Pages > Trash.', 'hexathemes' ) ),
 			'reset'    => array( 'success', __( 'The skin uses the version from the plugin package again.', 'hexathemes' ) ),
 			'edited'   => array( 'warning', __( 'This page was changed in the builder after the skin generated it. Tick the confirmation box to overwrite those changes.', 'hexathemes' ) ),
 		);
@@ -412,7 +426,14 @@ final class Screen {
 			if ( $skin ) {
 				echo '<a class="button" href="' . esc_url( self::url( array( 'skin' => $p->ID ) ) ) . '">' . esc_html__( 'Customize', 'hexathemes' ) . '</a> ';
 			}
-			echo '<a class="button" href="' . esc_url( Bridge::editor_url( $p->ID ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a></td></tr>';
+			echo '<a class="button" href="' . esc_url( Bridge::editor_url( $p->ID ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a> ';
+			if ( current_user_can( 'delete_post', $p->ID ) ) {
+				$del     = wp_nonce_url( add_query_arg( array( 'action' => 'hexathemes_trash', 'post' => $p->ID ), admin_url( 'admin-post.php' ) ), 'hexathemes_trash_' . $p->ID );
+				/* translators: %s: page title */
+				$confirm = sprintf( __( 'Move the page "%s" to the trash? You can restore it from Pages > Trash.', 'hexathemes' ), get_the_title( $p ) );
+				echo '<a class="button button-link-delete" href="' . esc_url( $del ) . '" onclick="return confirm(' . esc_attr( (string) wp_json_encode( $confirm ) ) . ');">' . esc_html__( 'Delete', 'hexathemes' ) . '</a>';
+			}
+			echo '</td></tr>';
 		}
 		echo '</tbody></table>';
 	}

@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,10 @@ Every skin has its own font pair, bundled with the plugin and served from your o
 Google Maps, found by the address from the skin panel. To protect your visitors' privacy (GDPR), the map loads only after the visitor clicks "Show map"; until then nothing is sent to Google. The "Open in Google Maps" link works without loading the map.
 
 == Changelog ==
+
+= 0.10.1 =
+* Imported skins: a Delete button moves the page to the trash (it can be restored from Pages > Trash).
+* PRO: the licence page is called "HexaThemes licence" and sits right under the HexaBuilder licence.
 
 = 0.10.0 =
 * The skin studio moved out of HexaThemes into a separate private tool. HexaThemes offers the hexathemes_skin_manifest and hexathemes_skin_layout filters for it.
