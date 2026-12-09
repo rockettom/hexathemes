@@ -17,8 +17,15 @@ final class Upsell {
 	/** Freemius plan id of the PRO plan (Freemius dashboard > Plans). 0 = not set yet. */
 	public const PLAN_ID = 0;
 
+	/**
+	 * Master switch for the tile. Off until the first PRO skins are released and PLAN_ID is set:
+	 * the tile must not promise skins that do not exist yet (HexaApp rule; also a WordPress.org review risk).
+	 */
+	public const ENABLED = false;
+
 	public static function visible(): bool {
-		return ! License::allows_pro();
+		/** Filters whether the "HexaThemes PRO" tile is shown. */
+		return (bool) apply_filters( 'hexathemes_show_pro_tile', self::ENABLED && ! License::allows_pro() );
 	}
 
 	public static function url(): string {
