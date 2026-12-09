@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,7 +55,15 @@ Pages you created from skins stay as they are. Only the Skins screen disappears.
 = Where do the sample photos come from? =
 From StockSnap.io, under the CC0 licence: free for personal and commercial use, no attribution required. Each skin folder has a CREDITS.txt with the source of every photo. Replace them with your own photos whenever you like.
 
+= Which fonts do the skins use? Do they load anything from Google? =
+Every skin has its own font pair, bundled with the plugin and served from your own site (no requests to Google Fonts): ApexCraft - Manrope and Inter, Ember & Oak - Fraunces and DM Sans, Vitalis - Figtree and Nunito Sans, Velvet - Cormorant Garamond and Jost, Lumen - Space Grotesk and Inter, Ledger - Source Serif 4 and Source Sans 3, Haven - Lora and Nunito Sans, Torque - Oswald and Barlow, Evermore - Playfair Display and Lato. Only the Latin and Latin Extended characters are included, and only the fonts of the skin on the current page are loaded. All fonts are under the SIL Open Font License 1.1 (fonts/<font>/OFL.txt). To use your theme's fonts instead, choose "Theme fonts" in the skin panel.
+
 == Changelog ==
+
+= 0.6.0 =
+* Every skin now has its own font pair, bundled with the plugin (WOFF2, SIL Open Font License, no Google requests). Loaded only on skin pages, with font-display: swap and the heading font preloaded.
+* New "Fonts" option in the skin panel: the skin's fonts or the theme's fonts.
+* New field type for skins: select.
 
 = 0.5.0 =
 * Three new free skins, each with its own layout: Haven (guesthouse, B&B), Torque (car repair) and Evermore (weddings and events), with CC0 sample photos.

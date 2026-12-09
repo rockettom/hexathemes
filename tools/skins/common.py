@@ -48,7 +48,7 @@ def colours(dark, accent):
 
 GROUPS = {
     "brand": "Brand", "hero": "Hero section", "content": "Photos and links", "team": "Team",
-    "contact": "Contact details", "style": "Colours", "rooms": "Rooms",
+    "contact": "Contact details", "style": "Colours and fonts", "rooms": "Rooms",
 }
 
 CF7 = {
@@ -57,7 +57,10 @@ CF7 = {
 
 PL = {
     "Brand": "Marka", "Hero section": "Sekcja główna", "Photos and links": "Zdjęcia i linki", "Team": "Zespół",
-    "Contact details": "Dane kontaktowe", "Colours": "Kolory", "Rooms": "Pokoje",
+    "Contact details": "Dane kontaktowe", "Colours and fonts": "Kolory i czcionki", "Rooms": "Pokoje",
+    "Fonts": "Czcionki", "Theme fonts": "Czcionki motywu",
+    "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.":
+        "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
     "Logo": "Logo", "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
     "Text logo": "Logo tekstowe", "Company name": "Nazwa firmy", "Header button text": "Tekst przycisku w nagłówku",
     "Main headline": "Główny nagłówek", "Intro text": "Tekst wprowadzający", "Hero photo": "Zdjęcie w sekcji głównej",
@@ -93,7 +96,30 @@ def form_field(label="Form shortcode", default='[contact-form-7 id="1" title="Co
     return f("form_shortcode", "textarea", "contact", label, default, "Create a form in Contact Form 7 and paste its shortcode here.")
 
 
+# Font pair of every skin: ids from fonts/fonts.json (tools/fonts/build-fonts.py).
+FONT_PAIRS = {
+    "apexcraft": ("manrope", "inter"), "emberoak": ("fraunces", "dm-sans"), "vitalis": ("figtree", "nunito-sans"),
+    "velvet": ("cormorant-garamond", "jost"), "lumen": ("space-grotesk", "inter"), "ledger": ("source-serif-4", "source-sans-3"),
+    "haven": ("lora", "nunito-sans"), "torque": ("oswald", "barlow"), "evermore": ("playfair-display", "lato"),
+}
+
+
+def font_field(slug, pl):
+    import os
+    names = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "fonts", "fonts.json"), encoding="utf-8"))
+    h, b = (names[x]["name"] for x in FONT_PAIRS[slug])
+    label = "Skin fonts: %s and %s" % (h, b)
+    pl[label] = "Czcionki skórki: %s i %s" % (h, b)
+    d = f("font_mode", "select", "style", "Fonts", "skin",
+          "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.")
+    d["options"] = [{"value": "skin", "label": label}, {"value": "theme", "label": "Theme fonts"}]
+    return d
+
+
 def manifest(path, slug, name, description, fields, groups, pl, requires=None):
+    pl = dict(pl)
+    if slug in FONT_PAIRS and not any(x["key"] == "font_mode" for x in fields):
+        fields = list(fields) + [font_field(slug, pl)]
     used = {x["group"] for x in fields}
     m = {
         "slug": slug, "name": name, "version": "1.0.0", "description": description, "author": "HexaApp",
@@ -101,9 +127,11 @@ def manifest(path, slug, name, description, fields, groups, pl, requires=None):
         "groups": [{"id": g, "label": GROUPS[g]} for g in groups if g in used],
         "fields": fields,
     }
+    if slug in FONT_PAIRS:
+        m["fonts"] = {"heading": FONT_PAIRS[slug][0], "body": FONT_PAIRS[slug][1]}
     tr = dict(PL)
     tr.update(pl)
-    needed = {name, description} | {g["label"] for g in m["groups"]} | {x["label"] for x in fields} | {x["help"] for x in fields if "help" in x} | {r["reason"] for r in m["requires"]}
+    needed = {name, description} | {g["label"] for g in m["groups"]} | {x["label"] for x in fields} | {x["help"] for x in fields if "help" in x} | {r["reason"] for r in m["requires"]} | {o["label"] for x in fields for o in x.get("options", [])}
     missing = needed - set(tr)
     assert not missing, (slug, missing)
     m["translations"] = {"pl_PL": {k: tr[k] for k in sorted(needed)}}

@@ -11,6 +11,7 @@ final class Plugin {
 	public static function boot(): void {
 		if ( Bridge::available() ) {
 			Preview::init(); // also on the front end: the bar on top of a skin preview.
+			Fonts::init();   // front end: the skin's bundled font pair.
 		}
 		if ( ! is_admin() ) {
 			return;

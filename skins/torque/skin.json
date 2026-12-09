@@ -25,7 +25,7 @@
   },
   {
    "id": "style",
-   "label": "Colours"
+   "label": "Colours and fonts"
   }
  ],
  "fields": [
@@ -146,8 +146,30 @@
    "group": "style",
    "label": "Accent colour (highlights, photo frames)",
    "default": "#dc2626"
+  },
+  {
+   "key": "font_mode",
+   "type": "select",
+   "group": "style",
+   "label": "Fonts",
+   "default": "skin",
+   "help": "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.",
+   "options": [
+    {
+     "value": "skin",
+     "label": "Skin fonts: Oswald and Barlow"
+    },
+    {
+     "value": "theme",
+     "label": "Theme fonts"
+    }
+   ]
   }
  ],
+ "fonts": {
+  "heading": "oswald",
+  "body": "barlow"
+ },
  "translations": {
   "pl_PL": {
    "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
@@ -155,7 +177,7 @@
    "Address": "Adres",
    "Brand": "Marka",
    "Classic car with an open engine": "Klasyczne auto z odkrytym silnikiem",
-   "Colours": "Kolory",
+   "Colours and fonts": "Kolory i czcionki",
    "Company name": "Nazwa firmy",
    "Contact details": "Dane kontaktowe",
    "Cylinder head of an engine": "Głowica silnika",
@@ -163,6 +185,7 @@
    "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
    "Email address": "Adres e-mail",
    "Engine valves close up": "Zawory silnika z bliska",
+   "Fonts": "Czcionki",
    "Gallery photos": "Zdjęcia do galerii",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero background photo": "Zdjęcie w tle sekcji głównej",
@@ -180,9 +203,12 @@
    "Phone number": "Numer telefonu",
    "Photos and links": "Zdjęcia i linki",
    "Red car after service": "Czerwone auto po serwisie",
+   "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
+   "Skin fonts: Oswald and Barlow": "Czcionki skórki: Oswald i Barlow",
    "Socket wrench set": "Zestaw kluczy nasadowych",
    "Spanners": "Klucze płaskie",
    "Text logo": "Logo tekstowe",
+   "Theme fonts": "Czcionki motywu",
    "Torque - Car Repair & Service": "Torque - warsztat samochodowy",
    "Tyre tread": "Bieżnik opony"
   }

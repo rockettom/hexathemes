@@ -414,11 +414,18 @@ final class Screen {
 		echo '<p><button class="button button-primary" type="submit"' . ( $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Save and update the page', 'hexathemes' ) . '</button></p></form>';
 	}
 
-	/** @param array<string,string> $f Field definition. */
+	/** @param array<string,mixed> $f Field definition. */
 	private static function field( array $f, string $value ): void {
 		$name = 'hexathemes_skin[' . $f['key'] . ']';
 		$id   = 'hexathemes-f-' . $f['key'];
 		switch ( $f['type'] ) {
+			case 'select':
+				echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
+				foreach ( $f['options'] as $v => $label ) {
+					echo '<option value="' . esc_attr( (string) $v ) . '"' . selected( $value, (string) $v, false ) . '>' . esc_html( $label ) . '</option>';
+				}
+				echo '</select>';
+				break;
 			case 'textarea':
 				echo '<textarea class="large-text" rows="3" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $value ) . '</textarea>';
 				break;

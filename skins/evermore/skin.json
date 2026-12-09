@@ -33,7 +33,7 @@
   },
   {
    "id": "style",
-   "label": "Colours"
+   "label": "Colours and fonts"
   }
  ],
  "fields": [
@@ -184,8 +184,30 @@
    "group": "style",
    "label": "Accent colour (highlights, photo frames)",
    "default": "#a47551"
+  },
+  {
+   "key": "font_mode",
+   "type": "select",
+   "group": "style",
+   "label": "Fonts",
+   "default": "skin",
+   "help": "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.",
+   "options": [
+    {
+     "value": "skin",
+     "label": "Skin fonts: Playfair Display and Lato"
+    },
+    {
+     "value": "theme",
+     "label": "Theme fonts"
+    }
+   ]
   }
  ],
+ "fonts": {
+  "heading": "playfair-display",
+  "body": "lato"
+ },
  "translations": {
   "pl_PL": {
    "\"Day-of coordination\" photo": "Zdjęcie przy „Koordynacji w dniu ślubu”",
@@ -195,7 +217,7 @@
    "Brand": "Marka",
    "Bride holding flowers": "Panna młoda z kwiatami",
    "Ceremony chairs with ribbons": "Krzesła na ceremonię ze wstążkami",
-   "Colours": "Kolory",
+   "Colours and fonts": "Kolory i czcionki",
    "Company name": "Nazwa firmy",
    "Contact details": "Dane kontaktowe",
    "Couple dancing in a garden": "Para tańcząca w ogrodzie",
@@ -208,6 +230,7 @@
    "Evermore - Weddings & Events": "Evermore - wesela i eventy",
    "Exchanging rings": "Wymiana obrączek",
    "Facebook page URL": "Adres strony na Facebooku",
+   "Fonts": "Czcionki",
    "Gallery photos": "Zdjęcia do galerii",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero section": "Sekcja główna",
@@ -227,7 +250,10 @@
    "Photo on the right": "Zdjęcie po prawej",
    "Photos and links": "Zdjęcia i linki",
    "Powers the enquiry form in the Enquire section.": "Obsługuje formularz zapytania w sekcji „Zapytaj”.",
+   "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
+   "Skin fonts: Playfair Display and Lato": "Czcionki skórki: Playfair Display i Lato",
    "Text logo": "Logo tekstowe",
+   "Theme fonts": "Czcionki motywu",
    "TikTok profile URL": "Adres profilu na TikToku",
    "Wedding bouquet on a chair": "Bukiet ślubny na krześle",
    "Wedding rings": "Obrączki"

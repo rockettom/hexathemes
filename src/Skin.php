@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Skin {
 
-	public const FIELD_TYPES = array( 'text', 'textarea', 'email', 'url', 'color', 'image', 'gallery' );
+	public const FIELD_TYPES = array( 'text', 'textarea', 'email', 'url', 'color', 'image', 'gallery', 'select' );
 
 	public string $slug = '';
 	public string $dir  = '';
@@ -104,7 +104,7 @@ final class Skin {
 		return $out ? $out : array( array( 'id' => 'general', 'label' => 'General' ) );
 	}
 
-	/** @return array<string,array<string,string>> key => normalized field */
+	/** @return array<string,array<string,mixed>> key => normalized field ("options" is value => label for select fields) */
 	public function fields(): array {
 		$groups = array_column( $this->groups(), 'id' );
 		$out    = array();
@@ -119,7 +119,43 @@ final class Skin {
 				'label'   => $this->t( (string) ( $f['label'] ?? $f['key'] ) ),
 				'help'    => $this->t( (string) ( $f['help'] ?? '' ) ),
 				'default' => (string) ( $f['default'] ?? '' ),
+				'options' => 'select' === $f['type'] ? $this->options( $f ) : array(),
 			);
+			if ( 'select' === $f['type'] && ( ! $out[ $f['key'] ]['options'] || ! isset( $out[ $f['key'] ]['options'][ $out[ $f['key'] ]['default'] ] ) ) ) {
+				$out[ $f['key'] ]['default'] = (string) array_key_first( $out[ $f['key'] ]['options'] ?: array( '' => '' ) );
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Choices of a "select" field: value => translated label.
+	 *
+	 * @param array<string,mixed> $f Raw field.
+	 * @return array<string,string>
+	 */
+	private function options( array $f ): array {
+		$out = array();
+		foreach ( (array) ( $f['options'] ?? array() ) as $o ) {
+			if ( is_array( $o ) && isset( $o['value'] ) && 1 === preg_match( '/^[a-z0-9_-]{1,32}$/', (string) $o['value'] ) ) {
+				$out[ (string) $o['value'] ] = $this->t( (string) ( $o['label'] ?? $o['value'] ) );
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Font pair the skin was designed with: font ids from fonts/fonts.json, or an empty array.
+	 *
+	 * @return array{heading?:string,body?:string}
+	 */
+	public function fonts(): array {
+		$out = array();
+		foreach ( array( 'heading', 'body' ) as $role ) {
+			$id = (string) ( $this->manifest['fonts'][ $role ] ?? '' );
+			if ( '' !== $id && Fonts::exists( $id ) ) {
+				$out[ $role ] = $id;
+			}
 		}
 		return $out;
 	}
@@ -195,6 +231,9 @@ final class Skin {
 						}
 					}
 					$v = implode( ',', array_slice( $ids, 0, 30 ) );
+					break;
+				case 'select':
+					$v = isset( $f['options'][ $v ] ) ? $v : $f['default'];
 					break;
 				case 'textarea':
 					$v = trim( sanitize_textarea_field( $v ) );

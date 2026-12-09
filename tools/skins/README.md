@@ -8,3 +8,6 @@
 - `python3 tools/skins/samples.py . [<cropped-webp-folder>]` adds the sample photos (`"samples"` in skin.json) and
   writes `skins/<slug>/CREDITS.txt`; with a folder it also copies `<folder>/<slug>/<key>.webp` to `skins/<slug>/images/`.
   `skins.py` runs it at the end. Only CC0 photos (StockSnap.io); keep each file small (WebP q~70, max 960px).
+- Fonts: `python3 -I tools/fonts/build-fonts.py <folder>` copies the bundled fonts from extracted Fontsource npm packages
+  (`npm pack @fontsource-variable/<id>` / `@fontsource/<id>`, then `tar -x` into `<folder>/<package-name>/`).
+  Pairs per skin: `FONT_PAIRS` in `common.py` (adds `"fonts"` and the `font_mode` panel field to skin.json).

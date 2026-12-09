@@ -21,7 +21,7 @@
   },
   {
    "id": "style",
-   "label": "Colours"
+   "label": "Colours and fonts"
   }
  ],
  "fields": [
@@ -129,8 +129,30 @@
    "group": "style",
    "label": "Accent colour (highlights, photo frames)",
    "default": "#ca8a04"
+  },
+  {
+   "key": "font_mode",
+   "type": "select",
+   "group": "style",
+   "label": "Fonts",
+   "default": "skin",
+   "help": "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.",
+   "options": [
+    {
+     "value": "skin",
+     "label": "Skin fonts: Source Serif 4 and Source Sans 3"
+    },
+    {
+     "value": "theme",
+     "label": "Theme fonts"
+    }
+   ]
   }
  ],
+ "fonts": {
+  "heading": "source-serif-4",
+  "body": "source-sans-3"
+ },
  "translations": {
   "pl_PL": {
    "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
@@ -138,12 +160,13 @@
    "Address": "Adres",
    "Advisors in a meeting": "Doradcy podczas spotkania",
    "Brand": "Marka",
-   "Colours": "Kolory",
+   "Colours and fonts": "Kolory i czcionki",
    "Company name": "Nazwa firmy",
    "Contact details": "Dane kontaktowe",
    "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
    "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
    "Email address": "Adres e-mail",
+   "Fonts": "Czcionki",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero section": "Sekcja główna",
    "Intro text": "Tekst wprowadzający",
@@ -156,7 +179,10 @@
    "One-page website for an accounting, tax or law office: services, how you work, key numbers, FAQ, contact details and map.": "Jednostronicowa strona dla biura rachunkowego, doradcy podatkowego lub kancelarii: usługi, sposób pracy, liczby, FAQ, dane kontaktowe i mapa.",
    "Opening hours": "Godziny otwarcia",
    "Phone number": "Numer telefonu",
-   "Text logo": "Logo tekstowe"
+   "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
+   "Skin fonts: Source Serif 4 and Source Sans 3": "Czcionki skórki: Source Serif 4 i Source Sans 3",
+   "Text logo": "Logo tekstowe",
+   "Theme fonts": "Czcionki motywu"
   }
  },
  "samples": {

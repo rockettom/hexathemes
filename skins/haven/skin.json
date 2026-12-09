@@ -29,7 +29,7 @@
   },
   {
    "id": "style",
-   "label": "Colours"
+   "label": "Colours and fonts"
   }
  ],
  "fields": [
@@ -230,8 +230,30 @@
    "group": "style",
    "label": "Accent colour (highlights, photo frames)",
    "default": "#c2410c"
+  },
+  {
+   "key": "font_mode",
+   "type": "select",
+   "group": "style",
+   "label": "Fonts",
+   "default": "skin",
+   "help": "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.",
+   "options": [
+    {
+     "value": "skin",
+     "label": "Skin fonts: Lora and Nunito Sans"
+    },
+    {
+     "value": "theme",
+     "label": "Theme fonts"
+    }
+   ]
   }
  ],
+ "fonts": {
+  "heading": "lora",
+  "body": "nunito-sans"
+ },
  "translations": {
   "pl_PL": {
    "\"The house\" photo": "Zdjęcie w sekcji „Dom”",
@@ -241,7 +263,7 @@
    "Boats at a jetty": "Łodzie przy pomoście",
    "Brand": "Marka",
    "Breakfast with fruit and waffles": "Śniadanie z owocami i goframi",
-   "Colours": "Kolory",
+   "Colours and fonts": "Kolory i czcionki",
    "Company name": "Nazwa firmy",
    "Contact details": "Dane kontaktowe",
    "Cosy bedroom with wooden walls": "Przytulna sypialnia z drewnianymi ścianami",
@@ -250,6 +272,7 @@
    "Double room with a balcony": "Pokój dwuosobowy z balkonem",
    "Email address": "Adres e-mail",
    "Facebook page URL": "Adres strony na Facebooku",
+   "Fonts": "Czcionki",
    "Gallery photos": "Zdjęcia do galerii",
    "Haven - Guesthouse & B&B": "Haven - pensjonat i agroturystyka",
    "Header button text": "Tekst przycisku w nagłówku",
@@ -285,7 +308,10 @@
    "Room with a fireplace and lake view": "Pokój z kominkiem i widokiem na jezioro",
    "Room with a sofa and balcony": "Pokój z sofą i balkonem",
    "Rooms": "Pokoje",
+   "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
+   "Skin fonts: Lora and Nunito Sans": "Czcionki skórki: Lora i Nunito Sans",
    "Text logo": "Logo tekstowe",
+   "Theme fonts": "Czcionki motywu",
    "Wooden cabin in the evening": "Drewniany domek wieczorem"
   }
  },

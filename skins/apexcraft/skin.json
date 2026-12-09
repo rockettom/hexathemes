@@ -29,7 +29,7 @@
   },
   {
    "id": "style",
-   "label": "Colours"
+   "label": "Colours and fonts"
   }
  ],
  "fields": [
@@ -151,6 +151,24 @@
    "group": "style",
    "label": "Accent colour (photo frames)",
    "default": "#2563eb"
+  },
+  {
+   "key": "font_mode",
+   "type": "select",
+   "group": "style",
+   "label": "Fonts",
+   "default": "skin",
+   "help": "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.",
+   "options": [
+    {
+     "value": "skin",
+     "label": "Skin fonts: Manrope and Inter"
+    },
+    {
+     "value": "theme",
+     "label": "Theme fonts"
+    }
+   ]
   }
  ],
  "translations": {
@@ -160,7 +178,7 @@
    "Address": "Adres",
    "ApexCraft - Local Services": "ApexCraft - usługi lokalne",
    "Brand": "Marka",
-   "Colours": "Kolory",
+   "Colours and fonts": "Kolory i czcionki",
    "Company name": "Nazwa firmy",
    "Construction worker on site": "Pracownik budowlany na budowie",
    "Contact details": "Dane kontaktowe",
@@ -169,6 +187,7 @@
    "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
    "Email address": "Adres e-mail",
    "Finished kitchen interior": "Wykończone wnętrze kuchni",
+   "Fonts": "Czcionki",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero photo": "Zdjęcie w sekcji głównej",
    "Hero section": "Sekcja główna",
@@ -183,7 +202,10 @@
    "Phone number": "Numer telefonu",
    "Powers the quote request form in the Contact section.": "Obsługuje formularz zapytania ofertowego w sekcji Kontakt.",
    "Quote form shortcode": "Shortcode formularza ofertowego",
-   "Text logo": "Logo tekstowe"
+   "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
+   "Skin fonts: Manrope and Inter": "Czcionki skórki: Manrope i Inter",
+   "Text logo": "Logo tekstowe",
+   "Theme fonts": "Czcionki motywu"
   }
  },
  "samples": {
@@ -199,5 +221,9 @@
     "alt": "Finished kitchen interior"
    }
   ]
+ },
+ "fonts": {
+  "heading": "manrope",
+  "body": "inter"
  }
 }

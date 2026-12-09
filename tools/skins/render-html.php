@@ -99,6 +99,8 @@ function untrailingslashit( $s ) { return rtrim( $s, '/\\' ); }
 require dirname( __DIR__, 2 ) . '/src/Skin.php';
 require dirname( __DIR__, 2 ) . '/src/Builder.php';
 require dirname( __DIR__, 2 ) . '/src/Samples.php';
+require dirname( __DIR__, 2 ) . '/src/Fonts.php';
+if ( ! defined( 'HEXATHEMES_DIR' ) ) define( 'HEXATHEMES_DIR', dirname( __DIR__, 2 ) . '/' );
 \HexaBuilder\Widgets\Registry::init();
 
 $HB = rtrim( $argv[1], '/' ) . '/';
@@ -123,7 +125,10 @@ foreach ( glob( dirname( __DIR__, 2 ) . '/skins/*', GLOB_ONLYDIR ) as $dir ) {
 		$o = \HexaBuilder\Widgets\Registry::get( $wid ); $a = $o ? $o->assets() : array();
 		if ( ! empty( $a['css'] ) ) $links .= '<link rel="stylesheet" href="file://' . $HB . 'assets/widgets/' . $a['css'] . '">';
 	}
-	$doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' . $links . '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;color:#1f2937}h1{font-size:46px;line-height:1.15;margin:0}h2{font-size:34px;line-height:1.2;margin:0}h3{font-size:21px;margin:0}p{margin:0 0 .6em}a{color:inherit}' . \HexaBuilder\Builder\Css_Compiler::global_css( $s ) . $css . '</style></head><body class="hxb-canvas"><main class="hxb-canvas__main">' . $html . '</main></body></html>';
+	// The skin's bundled font pair, as Fonts adds it on the real page.
+	foreach ( array_unique( $skin->fonts() ) as $fid ) $links .= '<link rel="stylesheet" href="file://' . HEXATHEMES_DIR . 'fonts/' . $fid . '/font.css">';
+	$css .= \HexaThemes\Fonts::css( $skin->fonts() );
+	$doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' . $links . '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;color:#1f2937}h1{font-size:46px;line-height:1.15;margin:0}h2{font-size:34px;line-height:1.2;margin:0}h3{font-size:21px;margin:0}p{margin:0 0 .6em}a{color:inherit}' . \HexaBuilder\Builder\Css_Compiler::global_css( $s ) . $css . '</style></head><body class="hxb-canvas hxt-fonts"><main class="hxb-canvas__main">' . $html . '</main></body></html>';
 	file_put_contents( rtrim( $argv[2], '/' ) . "/{$skin->slug}.html", $doc );
 	echo "shot html {$skin->slug}\n";
 }

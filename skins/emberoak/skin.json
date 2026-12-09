@@ -25,7 +25,7 @@
   },
   {
    "id": "style",
-   "label": "Colours"
+   "label": "Colours and fonts"
   }
  ],
  "fields": [
@@ -159,8 +159,30 @@
    "group": "style",
    "label": "Accent colour (highlights, photo frames)",
    "default": "#b45309"
+  },
+  {
+   "key": "font_mode",
+   "type": "select",
+   "group": "style",
+   "label": "Fonts",
+   "default": "skin",
+   "help": "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.",
+   "options": [
+    {
+     "value": "skin",
+     "label": "Skin fonts: Fraunces and DM Sans"
+    },
+    {
+     "value": "theme",
+     "label": "Theme fonts"
+    }
+   ]
   }
  ],
+ "fonts": {
+  "heading": "fraunces",
+  "body": "dm-sans"
+ },
  "translations": {
   "pl_PL": {
    "\"Our story\" photo": "Zdjęcie w sekcji „Nasza historia”",
@@ -171,7 +193,7 @@
    "Cafe counter in the evening": "Bar kawiarni wieczorem",
    "Cheese and charcuterie board": "Deska serów i wędlin",
    "Chef plating dishes in the kitchen": "Szef kuchni wydaje dania",
-   "Colours": "Kolory",
+   "Colours and fonts": "Kolory i czcionki",
    "Company name": "Nazwa firmy",
    "Contact details": "Dane kontaktowe",
    "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
@@ -179,6 +201,7 @@
    "Email address": "Adres e-mail",
    "Ember & Oak - Restaurant & Cafe": "Ember & Oak - restauracja i kawiarnia",
    "Facebook page URL": "Adres strony na Facebooku",
+   "Fonts": "Czcionki",
    "Fresh bread, tomatoes and olives": "Świeże pieczywo, pomidory i oliwki",
    "Gallery photos": "Zdjęcia do galerii",
    "Header button text": "Tekst przycisku w nagłówku",
@@ -199,7 +222,10 @@
    "Phone number": "Numer telefonu",
    "Photos and links": "Zdjęcia i linki",
    "Restaurant table set for dinner": "Stół w restauracji nakryty do kolacji",
+   "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
+   "Skin fonts: Fraunces and DM Sans": "Czcionki skórki: Fraunces i DM Sans",
    "Text logo": "Logo tekstowe",
+   "Theme fonts": "Czcionki motywu",
    "Wood-fired pizzas and red wine": "Pizza z pieca opalanego drewnem i czerwone wino"
   }
  },

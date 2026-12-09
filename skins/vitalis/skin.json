@@ -33,7 +33,7 @@
   },
   {
    "id": "style",
-   "label": "Colours"
+   "label": "Colours and fonts"
   }
  ],
  "fields": [
@@ -209,15 +209,37 @@
    "group": "style",
    "label": "Accent colour (highlights, photo frames)",
    "default": "#14b8a6"
+  },
+  {
+   "key": "font_mode",
+   "type": "select",
+   "group": "style",
+   "label": "Fonts",
+   "default": "skin",
+   "help": "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.",
+   "options": [
+    {
+     "value": "skin",
+     "label": "Skin fonts: Figtree and Nunito Sans"
+    },
+    {
+     "value": "theme",
+     "label": "Theme fonts"
+    }
+   ]
   }
  ],
+ "fonts": {
+  "heading": "figtree",
+  "body": "nunito-sans"
+ },
  "translations": {
   "pl_PL": {
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
    "Address": "Adres",
    "Booking form shortcode": "Shortcode formularza rezerwacji",
    "Brand": "Marka",
-   "Colours": "Kolory",
+   "Colours and fonts": "Kolory i czcionki",
    "Company name": "Nazwa firmy",
    "Contact details": "Dane kontaktowe",
    "Create a form in Contact Form 7 and paste its shortcode here.": "Utwórz formularz w Contact Form 7 i wklej tutaj jego shortcode.",
@@ -226,6 +248,7 @@
    "Doctor during a consultation": "Lekarz podczas konsultacji",
    "Doctor talking with a patient": "Lekarz rozmawia z pacjentem",
    "Email address": "Adres e-mail",
+   "Fonts": "Czcionki",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero photo": "Zdjęcie w sekcji głównej",
    "Hero section": "Sekcja główna",
@@ -241,6 +264,8 @@
    "Phone number": "Numer telefonu",
    "Powers the appointment request form in the Book section.": "Obsługuje formularz rezerwacji wizyty w sekcji „Umów wizytę”.",
    "Relaxing back massage": "Relaksujący masaż pleców",
+   "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
+   "Skin fonts: Figtree and Nunito Sans": "Czcionki skórki: Figtree i Nunito Sans",
    "Specialist 1: name": "Specjalista 1: imię i nazwisko",
    "Specialist 1: photo": "Specjalista 1: zdjęcie",
    "Specialist 1: role": "Specjalista 1: funkcja",
@@ -252,6 +277,7 @@
    "Specialist 3: role": "Specjalista 3: funkcja",
    "Team": "Zespół",
    "Text logo": "Logo tekstowe",
+   "Theme fonts": "Czcionki motywu",
    "Vitalis - Clinic & Physiotherapy": "Vitalis - klinika i fizjoterapia"
   }
  },
