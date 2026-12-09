@@ -340,6 +340,7 @@
           "direction": "column",
           "gap": "12px",
           "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
           "padding": "28px",
           "radius": "14px",
           "shadow": "sm"
@@ -386,6 +387,7 @@
           "direction": "column",
           "gap": "12px",
           "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
           "padding": "28px",
           "radius": "14px",
           "shadow": "sm"
@@ -432,6 +434,7 @@
           "direction": "column",
           "gap": "12px",
           "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
           "padding": "28px",
           "radius": "14px",
           "shadow": "sm"
@@ -836,6 +839,7 @@
           "direction": "column",
           "gap": "12px",
           "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
           "padding": "28px",
           "radius": "14px",
           "shadow": "sm"
@@ -873,6 +877,7 @@
           "direction": "column",
           "gap": "12px",
           "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
           "padding": "28px",
           "radius": "14px",
           "shadow": "sm"
@@ -910,6 +915,7 @@
           "direction": "column",
           "gap": "12px",
           "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
           "padding": "28px",
           "radius": "14px",
           "shadow": "sm"

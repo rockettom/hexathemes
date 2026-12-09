@@ -1,0 +1,214 @@
+"""Tiny DSL that writes HexaThemes skin layouts (layout.json tree, version 2)."""
+import itertools, json
+
+_ids = itertools.count(1)
+
+
+def reset():
+    global _ids
+    _ids = itertools.count(1)
+
+
+def _id(p):
+    return f"{p}_{next(_ids):03d}"
+
+
+def C(children, props=None, name=None, mobile=None, tablet=None, cond=None, unless=None):
+    n = {"id": _id("c"), "type": "container", "props": props or {}}
+    if name:
+        n["name"] = name
+    n["children"] = [c for c in children if c]
+    resp = {}
+    if tablet:
+        resp["tablet"] = tablet
+    if mobile:
+        resp["mobile"] = mobile
+    if resp:
+        n["responsive"] = resp
+    if cond:
+        n["$if"] = cond
+    if unless:
+        n["$unless"] = unless
+    return n
+
+
+def W(widget, data, props=None, cond=None, unless=None):
+    n = {"id": _id("w"), "type": "widget", "widget": "hxb/" + widget, "data": data}
+    if props:
+        n["props"] = props
+    if cond:
+        n["$if"] = cond
+    if unless:
+        n["$unless"] = unless
+    return n
+
+
+# ---- widgets -------------------------------------------------------------
+def H(text, tag="h2", align="left", **kw):
+    return W("heading", {"text": text, "tag": tag, "align": align}, **kw)
+
+
+def T(html, align="left", **kw):
+    return W("text", {"content": html, "align": align}, **kw)
+
+
+def Btn(text, url, style="primary", size="m", **kw):
+    return W("button", {"text": text, "url": url, "style": style, "size": size}, **kw)
+
+
+def Icon(icon, size="l", style="circle", color="primary", align="left", **kw):
+    return W("icon", {"icon": icon, "size": size, "style": style, "color": color, "align": align}, **kw)
+
+
+def IL(items, **kw):
+    return W("icon-list", {"same_icon": False, "icon": "check", "items": [{"text": t, "icon": i} for i, t in items]}, **kw)
+
+
+def Stats(items, columns="4", **kw):
+    return W("stats", {"columns": columns, "items": [{"number": a, "label": b} for a, b in items]}, **kw)
+
+
+def Quote(text, author, align="left", **kw):
+    return W("quote", {"text": f"<p>{text}</p>", "author": author, "align": align}, **kw)
+
+
+def Rating(value, caption, align="left", **kw):
+    return W("rating", {"value": value, "caption": caption, "size": "m", "color": "gold", "align": align}, **kw)
+
+
+def Map(title="Our location", **kw):
+    return W("map", {"provider": "osm", "address": "{{address}}", "lat": "{{map_lat}}", "lon": "{{map_lon}}", "zoom": "15", "height": "m", "title": title}, **kw)
+
+
+def Shortcode(field="form_shortcode", **kw):
+    return W("shortcode", {"code": "{{%s}}" % field}, **kw)
+
+
+def Gallery(field="gallery", columns="3", ratio="1x1", **kw):
+    return W("gallery", {"images": "{{%s}}" % field, "columns": columns, "columns_tablet": "2", "columns_mobile": "2", "gap": "s", "ratio": ratio, "size": "medium", "link": "lightbox", "captions": False}, cond=field, **kw)
+
+
+def Social(nets, style="circle", colors="mono", align="left", size="m", **kw):
+    return W("social", {"items": [{"network": n, "link": "{{%s}}" % f} for n, f in nets], "style": style, "colors": colors, "size": size, "align": align, "new_tab": True}, **kw)
+
+
+def Video(field="video_url", **kw):
+    return W("video", {"source": "youtube", "url": "{{%s}}" % field, "file": "", "poster": "", "title": "", "ratio": "16x9"}, cond=field, **kw)
+
+
+def Notice(title, text, kind="info", **kw):
+    return W("notice", {"type": kind, "title": title, "text": f"<p>{text}</p>"}, **kw)
+
+
+def Divider(**kw):
+    return W("divider", {"line": "solid", "weight": "1", "width": "full", "color": "muted", "align": "center"}, **kw)
+
+
+def Spacer(size="m"):
+    return W("spacer", {"size": size})
+
+
+def Img(field, alt, size="large", align="center", **kw):
+    return W("image", {"image": "{{%s}}" % field, "size": size, "alt": alt, "url": "", "new_tab": False, "align": align}, cond=field, **kw)
+
+
+# ---- layout helpers ------------------------------------------------------
+def stack(children, gap="16px", **props):
+    return C(children, {"display": "flex", "direction": "column", "gap": gap, **props})
+
+
+def wrap(children, gap="32px"):
+    return C(children, {"max_width": "1140px", "margin": "0 auto", "display": "flex", "direction": "column", "gap": gap})
+
+
+def section(name, children, bg, fg, html_id=None, padding="88px 20px", gap="32px", tag="section", extra=None):
+    props = {"tag": tag, "bg_color": bg, "text_color": fg, "padding": padding}
+    if html_id:
+        props["html_id"] = html_id
+    props.update(extra or {})
+    return C([wrap(children, gap)], props, name=name, mobile={"padding": "56px 18px"} if tag == "section" else None)
+
+
+def row(children, gap="48px", align="center"):
+    return C(children, {"display": "flex", "direction": "row", "wrap": True, "align": align, "gap": gap},
+             mobile={"direction": "column", "gap": "28px", "align": "stretch"})
+
+
+def col(children, basis="420px", gap="18px", **props):
+    return C(children, {"display": "flex", "direction": "column", "gap": gap, "grow": 1, "basis": basis, **props},
+             mobile={"basis": "100%", "grow": 0})
+
+
+def grid(children, columns=3, gap="24px"):
+    return C(children, {"display": "grid", "columns": columns, "gap": gap},
+             tablet={"columns": min(columns, 2)}, mobile={"columns": 1})
+
+
+def card(children, bg="#ffffff", gap="12px", padding="28px", **props):
+    return C(children, {"display": "flex", "direction": "column", "gap": gap, "bg_color": bg, "text_color": "{{color_dark}}", "padding": padding, "radius": "14px", "shadow": "sm", **props})
+
+
+def photo(field, alt, grad_from, grad_to, min_height="360px", basis="400px"):
+    """Photo panel: the chosen image, or a colour gradient while no photo is chosen."""
+    return C([Img(field, alt)], {"grow": 1, "basis": basis, "radius": "18px", "min_height": min_height,
+                                 "bg_grad_from": grad_from, "bg_grad_to": grad_to, "bg_grad_angle": 135,
+                                 "display": "flex", "direction": "column", "justify": "center"},
+             mobile={"basis": "100%", "grow": 0, "min_height": "240px"})
+
+
+def intro(kicker, title, text=None, align="left"):
+    items = [T(f"<p><strong>{kicker}</strong></p>", align, props={"text_color": "{{color_accent}}"}) if kicker else None,
+             H(title, "h2", align)]
+    if text:
+        items.append(T(f"<p>{text}</p>", align))
+    return stack(items, "10px", max_width="720px", **({"margin": "0 auto"} if align == "center" else {}))
+
+
+def header(nav, cta_url="#contact", bg="#ffffff"):
+    links = " &nbsp;·&nbsp; ".join(f'<a href="#{a}">{b}</a>' for a, b in nav)
+    return C([C([C([
+        H("{{short_name}}", "h3", unless="logo"),
+        C([W("image", {"image": "{{logo}}", "size": "medium", "alt": "{{company_name}}", "url": "", "new_tab": False, "align": "left"})], {"max_width": "200px"}, cond="logo"),
+        T(f"<p>{links}</p>", props={"hide_mobile": True}),
+        Btn("{{cta_text}}", cta_url, size="s"),
+    ], {"display": "flex", "direction": "row", "justify": "between", "align": "center", "wrap": True, "gap": "16px"})],
+        {"max_width": "1140px", "margin": "0 auto"})],
+        {"tag": "header", "bg_color": bg, "text_color": "{{color_dark}}", "padding": "18px 20px"}, name="Header")
+
+
+def footer(about, nav, extra_title, extra_html, social=None):
+    links = "<br>".join(f'<a href="#{a}">{b}</a>' for a, b in nav)
+    return C([wrap([
+        grid([
+            stack([H("{{company_name}}", "h3"), T(f"<p>{about}</p>"), social], "10px"),
+            stack([H("Quick links", "h3"), T(f"<p>{links}</p>")], "10px"),
+            stack([H(extra_title, "h3"), T(extra_html)], "10px"),
+        ], 3, "32px"),
+        Divider(),
+        T("<p>© {{year}} {{company_name}}. All rights reserved.</p>", "center"),
+    ], "28px")], {"tag": "footer", "bg_color": "{{color_dark}}", "text_color": "#ffffff", "padding": "56px 20px 28px"}, name="Footer")
+
+
+def contact_lines(show_email=True):
+    lines = ['<p><strong>Phone:</strong> <a href="{{phone_href}}">{{phone}}</a></p>']
+    if show_email:
+        lines.append('<p><strong>Email:</strong> <a href="mailto:{{email}}">{{email}}</a></p>')
+    lines.append("<p><strong>Address:</strong> {{address}}</p>")
+    lines.append("<p><strong>Opening hours:</strong> {{hours}}</p>")
+    return "".join(lines)
+
+
+def write(path, root):
+    import copy
+    root = json.loads(json.dumps(root))
+    counter = itertools.count(1)
+
+    def renum(n):
+        n["id"] = ("c_" if n["type"] == "container" else "w_") + f"{next(counter):03d}"
+        for c in n.get("children", []):
+            renum(c)
+    for n in root:
+        renum(n)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"version": 2, "root": root}, f, ensure_ascii=False, indent=1)
+        f.write("\n")

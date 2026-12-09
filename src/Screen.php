@@ -259,7 +259,17 @@ final class Screen {
 		foreach ( $skins as $skin ) {
 			$unmet   = Requirements::unmet( $skin );
 			$locked  = ! License::allows( $skin );
-			echo '<div class="hxt-card"><h3>' . esc_html( $skin->name() ) . ' <small>v' . esc_html( $skin->version() ) . '</small>' . ( 'pro' === $skin->tier() ? ' <span class="hxt-badge hxt-badge--pro">PRO</span>' : '' ) . '</h3>';
+			$preview = Preview::url( $skin );
+			$thumb   = $skin->thumbnail_url();
+			echo '<div class="hxt-card hxt-card--skin">';
+			echo '<a class="hxt-thumb" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener" title="' . esc_attr__( 'Open a full preview in a new tab', 'hexathemes' ) . '">';
+			if ( '' !== $thumb ) {
+				echo '<img src="' . esc_url( $thumb ) . '" alt="' . esc_attr( sprintf( /* translators: %s: skin name */ __( 'Preview of the skin %s', 'hexathemes' ), $skin->name() ) ) . '" loading="lazy" width="640" height="480">';
+			} else {
+				echo '<span class="hxt-thumb__empty" style="background:linear-gradient(135deg,' . esc_attr( $skin->colour( 'color_dark', '#1d2327' ) ) . ',' . esc_attr( $skin->colour( 'color_accent', '#2271b1' ) ) . ')">' . esc_html( $skin->name() ) . '</span>';
+			}
+			echo '<span class="hxt-thumb__hint">' . esc_html__( 'Preview', 'hexathemes' ) . '</span></a>';
+			echo '<h3>' . esc_html( $skin->name() ) . ' <small>v' . esc_html( $skin->version() ) . '</small>' . ( 'pro' === $skin->tier() ? ' <span class="hxt-badge hxt-badge--pro">PRO</span>' : '' ) . '</h3>';
 			echo '<p>' . esc_html( $skin->description() ) . '</p>';
 			if ( $skin->requirements() ) {
 				echo '<h4>' . esc_html__( 'Required plugins', 'hexathemes' ) . '</h4><ul class="hxt-reqs">';
@@ -271,6 +281,7 @@ final class Screen {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '">';
 			wp_nonce_field( 'hexathemes_import' );
+			echo '<a class="button" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
 			echo '<button class="button button-primary" type="submit"' . ( $unmet || $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button>';
 			if ( $locked ) {
 				echo ' <span class="description">' . esc_html__( 'Needs an active HexaThemes PRO licence.', 'hexathemes' ) . '</span>';

@@ -57,6 +57,33 @@ final class Skin {
 		return (string) ( $this->manifest['version'] ?? '1.0.0' );
 	}
 
+	/** URL of the skin's thumbnail (thumbnail.webp / .jpg / .png in the skin folder), or an empty string. */
+	public function thumbnail_url(): string {
+		foreach ( array( 'webp', 'jpg', 'png' ) as $ext ) {
+			$file = $this->dir . '/thumbnail.' . $ext;
+			if ( ! is_readable( $file ) ) {
+				continue;
+			}
+			$file  = wp_normalize_path( $file );
+			$bases = array(
+				wp_normalize_path( HEXATHEMES_DIR ) => HEXATHEMES_URL,
+				trailingslashit( wp_normalize_path( WP_CONTENT_DIR ) ) => trailingslashit( content_url() ),
+			);
+			foreach ( $bases as $base => $url ) {
+				if ( 0 === strpos( $file, $base ) ) {
+					return $url . str_replace( '%2F', '/', rawurlencode( substr( $file, strlen( $base ) ) ) );
+				}
+			}
+		}
+		return '';
+	}
+
+	/** Default value of a colour field (used for the placeholder when a skin has no thumbnail). */
+	public function colour( string $key, string $fallback ): string {
+		$v = $this->defaults()[ $key ] ?? '';
+		return 1 === preg_match( '/^#[0-9a-f]{6}$/i', $v ) ? $v : $fallback;
+	}
+
 	/** 'pro' for skins that need an active HexaThemes PRO licence. */
 	public function tier(): string {
 		return 'pro' === ( $this->manifest['tier'] ?? '' ) ? 'pro' : 'free';

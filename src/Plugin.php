@@ -4,11 +4,14 @@ namespace HexaThemes;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Boot: admin screens only, and only while HexaBuilder is available.
+ * Boot: admin screens (and the skin preview), only while HexaBuilder is available.
  */
 final class Plugin {
 
 	public static function boot(): void {
+		if ( Bridge::available() ) {
+			Preview::init(); // also on the front end: the bar on top of a skin preview.
+		}
 		if ( ! is_admin() ) {
 			return;
 		}
