@@ -1,0 +1,59 @@
+# Checks the skins and the plugin on every push and pull request to main:
+#   1. tools/validate-skins.py: JSON, fields, tokens, sample photos, fonts, and (against the public
+#      HexaBuilder Free from github.com/rockettom/hexabuilder) that every widget and icon exists
+#   2. the generated skins match the generator (tools/skins/skins.py), so nobody edits the JSON by hand
+#   3. PHP syntax of every file (PHP 8.3, the minimum of all HexaApp plugins)
+#   4. tools/build-zip.py builds the Free ZIP (version check and no PRO files in Free)
+name: Skin checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: HexaBuilder Free (public repository, for the widget and icon lists)
+        uses: actions/checkout@v5
+        with:
+          repository: rockettom/hexabuilder
+          ref: main
+          path: _hexabuilder
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+
+      - name: Validate skins
+        run: python3 -I tools/validate-skins.py . --builder _hexabuilder
+
+      - name: Generated skins are up to date
+        run: |
+          python3 tools/skins/skins.py . > /dev/null
+          if ! git diff --quiet -- skins skins-pro; then
+            echo "::error::skins/ differs from what tools/skins/skins.py generates. Run it and commit the result (or move hand edits to tools/skins/overrides/)."
+            git diff --stat -- skins skins-pro
+            exit 1
+          fi
+
+      - name: PHP syntax
+        run: |
+          find . -name '*.php' -not -path './_hexabuilder/*' -not -path './freemius/*' -print0 \
+            | xargs -0 -n1 -P4 php -l > /dev/null
+
+      - name: Build the ZIP (with package checks)
+        run: |
+          rm -rf _hexabuilder
+          mkdir -p "$RUNNER_TEMP/dist"
+          python3 tools/build-zip.py "$RUNNER_TEMP/dist"
