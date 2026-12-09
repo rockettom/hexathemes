@@ -1658,7 +1658,7 @@
           "align": "center"
          },
          "props": {
-          "text_color": "{{color_accent}}"
+          "text_color": "{{color_accent_light}}"
          }
         },
         {

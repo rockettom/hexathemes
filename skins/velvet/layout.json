@@ -406,6 +406,9 @@
           "label": "Cruelty-free products"
          }
         ]
+       },
+       "props": {
+        "css_class": "hxt-on-dark"
        }
       }
      ]

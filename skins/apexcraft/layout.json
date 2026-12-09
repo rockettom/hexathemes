@@ -317,6 +317,10 @@
               "url": "{{phone_href}}",
               "style": "outline",
               "size": "l"
+             },
+             "props": {
+              "text_color": "{{color_accent_light}}",
+              "border_color": "{{color_accent_light}}"
              }
             }
            ]

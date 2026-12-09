@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
  * Tokens: {{key}} is replaced by the field value. Escaping depends on where the token sits: inside a string that
  * contains HTML the value is HTML-escaped; a string that is only the token gets the raw value (image ids, colours).
  * Built-in tokens: {{year}}, {{phone_href}}, {{home_url}}, {{logo_href}} (logo link, or the home page),
- * {{address_q}} (the address, URL-encoded, for map links) and {{<image field>_url}} (full-size image URL, for backgrounds).
+ * {{address_q}} (the address, URL-encoded, for map links), {{color_accent_light}} (the accent, lightened to read on the dark colour) and {{<image field>_url}} (full-size image URL, for backgrounds).
  * Nodes may carry "$if": "key" / "$unless": "key" to appear only when that value is not empty / empty.
  */
 final class Builder {
@@ -29,6 +29,8 @@ final class Builder {
 		$values['home_url']   = home_url( '/' );
 		$values['logo_href']  = '' !== trim( (string) ( $values['logo_link'] ?? '' ) ) ? (string) $values['logo_link'] : $values['home_url'];
 		$values['address_q']  = rawurlencode( (string) ( $values['address'] ?? '' ) );
+		// Accent for text on dark sections: lightened until it reads on the dark colour (WCAG AA).
+		$values['color_accent_light'] = self::on_dark( (string) ( $values['color_accent'] ?? '' ), (string) ( $values['color_dark'] ?? '' ) );
 		// {{<image field>_url}}: full-size URL of a chosen image, for container backgrounds (e.g. a full-width hero).
 		foreach ( $skin->fields() as $key => $f ) {
 			if ( 'image' === $f['type'] ) {
@@ -44,6 +46,96 @@ final class Builder {
 			}
 		}
 		return array( 'version' => 2, 'root' => $root );
+	}
+
+	/**
+	 * Lighten an accent colour until its contrast with the dark colour reaches 4.6:1 (WCAG AA for text).
+	 *
+	 * @param string $accent Accent (#rrggbb).
+	 * @param string $dark   Dark background (#rrggbb).
+	 */
+	public static function on_dark( string $accent, string $dark ): string {
+		if ( 1 !== preg_match( '/^#[0-9a-f]{6}$/i', $accent ) ) {
+			return '#ffffff';
+		}
+		if ( 1 !== preg_match( '/^#[0-9a-f]{6}$/i', $dark ) ) {
+			$dark = '#111111';
+		}
+		$rgb = array_map( static fn( $h ) => hexdec( $h ) / 255, str_split( substr( $accent, 1 ), 2 ) );
+		$hsl = self::to_hsl( ...$rgb );
+		$out = $accent;
+		for ( $l = $hsl[2]; $l <= 1.0; $l += 0.01 ) {
+			$out = self::from_hsl( $hsl[0], $hsl[1], $l );
+			if ( self::contrast( $out, $dark ) >= 4.6 ) {
+				return $out;
+			}
+		}
+		return '#ffffff';
+	}
+
+	/** WCAG contrast ratio of two #rrggbb colours. */
+	public static function contrast( string $a, string $b ): float {
+		$la = self::luminance( $a );
+		$lb = self::luminance( $b );
+		return ( max( $la, $lb ) + 0.05 ) / ( min( $la, $lb ) + 0.05 );
+	}
+
+	private static function luminance( string $hex ): float {
+		$c = array_map(
+			static function ( $h ) {
+				$v = hexdec( $h ) / 255;
+				return $v <= 0.03928 ? $v / 12.92 : ( ( $v + 0.055 ) / 1.055 ) ** 2.4;
+			},
+			str_split( substr( $hex, 1 ), 2 )
+		);
+		return 0.2126 * $c[0] + 0.7152 * $c[1] + 0.0722 * $c[2];
+	}
+
+	/** @return float[] Hue, saturation, lightness (0-1). */
+	private static function to_hsl( float $r, float $g, float $b ): array {
+		$max = max( $r, $g, $b );
+		$min = min( $r, $g, $b );
+		$l   = ( $max + $min ) / 2;
+		if ( $max === $min ) {
+			return array( 0.0, 0.0, $l );
+		}
+		$d = $max - $min;
+		$s = $l > 0.5 ? $d / ( 2 - $max - $min ) : $d / ( $max + $min );
+		if ( $max === $r ) {
+			$h = ( $g - $b ) / $d + ( $g < $b ? 6 : 0 );
+		} elseif ( $max === $g ) {
+			$h = ( $b - $r ) / $d + 2;
+		} else {
+			$h = ( $r - $g ) / $d + 4;
+		}
+		return array( $h / 6, $s, $l );
+	}
+
+	private static function from_hsl( float $h, float $s, float $l ): string {
+		$l = min( 1.0, $l );
+		if ( 0.0 === $s ) {
+			$r = $g = $b = $l;
+		} else {
+			$q   = $l < 0.5 ? $l * ( 1 + $s ) : $l + $s - $l * $s;
+			$p   = 2 * $l - $q;
+			$hue = static function ( $t ) use ( $p, $q ) {
+				$t = $t < 0 ? $t + 1 : ( $t > 1 ? $t - 1 : $t );
+				if ( $t < 1 / 6 ) {
+					return $p + ( $q - $p ) * 6 * $t;
+				}
+				if ( $t < 1 / 2 ) {
+					return $q;
+				}
+				if ( $t < 2 / 3 ) {
+					return $p + ( $q - $p ) * ( 2 / 3 - $t ) * 6;
+				}
+				return $p;
+			};
+			$r   = $hue( $h + 1 / 3 );
+			$g   = $hue( $h );
+			$b   = $hue( $h - 1 / 3 );
+		}
+		return sprintf( '#%02x%02x%02x', (int) round( $r * 255 ), (int) round( $g * 255 ), (int) round( $b * 255 ) );
 	}
 
 	/**

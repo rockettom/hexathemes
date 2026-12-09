@@ -38,7 +38,7 @@ def haven(out, all_groups):
         ], padding="16px 16px 24px", gap="14px")
 
     def feature(icon, title, text):
-        return stack([Icon(icon, "m", "circle", "primary", "center"), H(title, "h3", "center"), T(f"<p>{text}</p>", "center")], "8px")
+        return stack([Icon(icon, "m", "circle", "primary", "center"), H(title, "h2", "center", props={"font_size": "1.375rem"}), T(f"<p>{text}</p>", "center")], "8px")
 
     def place(title, dist, text):
         return card([T(f"<p><strong>{dist}</strong></p>", props={"text_color": "{{color_accent}}"}), H(title, "h3"), T(f"<p>{text}</p>")], gap="6px")
@@ -238,7 +238,7 @@ def torque(out, all_groups):
               + [f("about_image", "image", "hero", "\"Why us\" photo"), gallery_field(), video_field()]
               + social_fields("facebook", "instagram")
               + contact("(555) 880-2040", "service@torque.example", "18 Industrial Road, Your City", "Mon-Fri 7:30-18:00, Sat 8:00-13:00")
-              + colours("#111827", "#dc2626"))
+              + colours("#111827", "#d52222"))
     manifest(os.path.join(d, "skin.json"), slug, "Torque - Car Repair & Service",
              "One-page website for a car repair shop or tyre service: price list, how it works, workshop photos, reviews, contact cards and map.",
              fields, all_groups, {
@@ -355,7 +355,7 @@ def evermore(out, all_groups):
               + social_fields("instagram", "facebook", "tiktok")
               + (contact("(555) 260-1414", "hello@evermore.example", "12 Garden Row, Your City", "Mon-Fri 10:00-18:00"))
               + [form_field("Enquiry form shortcode", '[contact-form-7 id="1" title="Wedding enquiry"]')]
-              + colours("#3b2f2f", "#a47551"))
+              + colours("#3b2f2f", "#906647"))
     manifest(os.path.join(d, "skin.json"), slug, "Evermore - Weddings & Events",
              "One-page website for a wedding planner or event agency: services, packages, how you work, gallery, love notes and an enquiry form.",
              fields, all_groups, {

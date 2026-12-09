@@ -245,7 +245,7 @@
    "type": "color",
    "group": "style",
    "label": "Accent colour (highlights, photo frames)",
-   "default": "#14b8a6"
+   "default": "#0e7e72"
   },
   {
    "key": "font_mode",

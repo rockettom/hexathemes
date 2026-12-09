@@ -236,6 +236,41 @@ def write(path, root):
             renum(c)
     for n in root:
         renum(n)
+    on_dark(root)
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"version": 2, "root": root}, f, ensure_ascii=False, indent=1)
         f.write("\n")
+
+
+def _is_dark(props):
+    """Does this container paint a dark background (its own colour, or an image/gradient with white text)?"""
+    bg = props.get("bg_color", "")
+    if bg == "{{color_dark}}":
+        return True
+    if isinstance(bg, str) and len(bg) == 7 and bg.startswith("#"):
+        r, g, b = (int(bg[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4  # noqa: E731
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) < 0.18
+    if bg:
+        return False
+    if (props.get("bg_image") or props.get("bg_grad_from")) and props.get("text_color") == "#ffffff":
+        return True
+    return None
+
+
+def on_dark(nodes, dark=False):
+    """Accent text and outline buttons on dark sections use {{color_accent_light}}, so they keep AA contrast."""
+    for n in nodes:
+        p = n.get("props", {})
+        if n["type"] == "container":
+            d = _is_dark(p)
+            on_dark(n.get("children", []), dark if d is None else d)
+            continue
+        if not dark:
+            continue
+        if p.get("text_color") == "{{color_accent}}":
+            p["text_color"] = "{{color_accent_light}}"
+        if n.get("widget") == "hxb/button" and n.get("data", {}).get("style") == "outline" and "text_color" not in p:
+            n["props"] = dict(p, text_color="{{color_accent_light}}", border_color="{{color_accent_light}}")
+        if n.get("widget") == "hxb/stats":  # numbers take the builder's primary colour: Fonts::type_css lightens them here
+            n["props"] = dict(p, css_class=(p.get("css_class", "") + " hxt-on-dark").strip())

@@ -102,6 +102,7 @@ final class Fonts {
 		}
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ), 30 ); // after HexaBuilder's page CSS (20).
 		add_filter( 'body_class', array( self::class, 'body_class' ) );
+		Hero::hook(); // the hero photo loads first (LCP).
 	}
 
 	public static function url( string $id, string $file ): string {
@@ -162,7 +163,12 @@ final class Fonts {
 				$css .= '--hxt-' . $var . ':' . $v . ';';
 			}
 		}
-		return '' !== $css ? 'body.hxt-skin{' . $css . '}' : '';
+		if ( '' === $css ) {
+			return '';
+		}
+		// Accent on dark sections (stats numbers there): lightened to keep AA contrast.
+		$light = Builder::on_dark( (string) ( $values['color_accent'] ?? '' ), (string) ( $values['color_dark'] ?? '' ) );
+		return 'body.hxt-skin{' . $css . '--hxt-accent-light:' . $light . '}body.hxt-skin .hxb-stats.hxt-on-dark .hxb-stats__num{color:var(--hxt-accent-light)}';
 	}
 
 	/**

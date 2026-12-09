@@ -135,6 +135,10 @@
             "url": "#contact",
             "style": "outline",
             "size": "s"
+           },
+           "props": {
+            "text_color": "{{color_accent_light}}",
+            "border_color": "{{color_accent_light}}"
            }
           }
          ]
@@ -224,7 +228,7 @@
             "align": "left"
            },
            "props": {
-            "text_color": "{{color_accent}}"
+            "text_color": "{{color_accent_light}}"
            }
           },
           {
@@ -277,6 +281,10 @@
               "url": "#contact",
               "style": "outline",
               "size": "m"
+             },
+             "props": {
+              "text_color": "{{color_accent_light}}",
+              "border_color": "{{color_accent_light}}"
              }
             }
            ]

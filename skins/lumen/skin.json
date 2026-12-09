@@ -207,7 +207,7 @@
    "type": "color",
    "group": "style",
    "label": "Accent colour (highlights, photo frames)",
-   "default": "#f59e0b"
+   "default": "#9e6506"
   },
   {
    "key": "font_mode",

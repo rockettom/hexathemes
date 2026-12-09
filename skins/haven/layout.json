@@ -470,8 +470,11 @@
            "widget": "hxb/heading",
            "data": {
             "text": "200 m to the lake",
-            "tag": "h3",
+            "tag": "h2",
             "align": "center"
+           },
+           "props": {
+            "font_size": "1.375rem"
            }
           },
           {
@@ -512,8 +515,11 @@
            "widget": "hxb/heading",
            "data": {
             "text": "Breakfast included",
-            "tag": "h3",
+            "tag": "h2",
             "align": "center"
+           },
+           "props": {
+            "font_size": "1.375rem"
            }
           },
           {
@@ -554,8 +560,11 @@
            "widget": "hxb/heading",
            "data": {
             "text": "Free parking",
-            "tag": "h3",
+            "tag": "h2",
             "align": "center"
+           },
+           "props": {
+            "font_size": "1.375rem"
            }
           },
           {
@@ -596,8 +605,11 @@
            "widget": "hxb/heading",
            "data": {
             "text": "Pets welcome",
-            "tag": "h3",
+            "tag": "h2",
             "align": "center"
+           },
+           "props": {
+            "font_size": "1.375rem"
            }
           },
           {
@@ -892,7 +904,7 @@
           "align": "center"
          },
          "props": {
-          "text_color": "{{color_accent}}"
+          "text_color": "{{color_accent_light}}"
          }
         },
         {

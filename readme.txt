@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.7.3
+Stable tag: 0.7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,13 @@ Every skin has its own font pair, bundled with the plugin and served from your o
 Google Maps, found by the address from the skin panel. To protect your visitors' privacy (GDPR), the map loads only after the visitor clicks "Show map"; until then nothing is sent to Google. The "Open in Google Maps" link works without loading the map.
 
 == Changelog ==
+
+= 0.7.4 =
+* Accessible contrast in every skin: slightly darker default accent colours (Vitalis, Velvet, Lumen, Ledger, Torque, Evermore) so text and buttons pass WCAG AA.
+* Accent text, outline buttons and stats numbers on dark sections use a lighter accent, computed from the skin's colours (new token {{color_accent_light}}).
+* Correct heading order in Ledger and Haven.
+* The hero photo of a skin page loads at once with high priority (no lazy loading), for a faster Largest Contentful Paint.
+* Refreshed thumbnails.
 
 = 0.7.3 =
 * No layout shift when the skin fonts load: every font has a metric-matched local fallback (size-adjust and ascent/descent overrides).

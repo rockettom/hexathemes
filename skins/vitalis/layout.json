@@ -407,6 +407,9 @@
           "label": "Specialists"
          }
         ]
+       },
+       "props": {
+        "css_class": "hxt-on-dark"
        }
       }
      ]

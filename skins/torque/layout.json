@@ -249,7 +249,7 @@
           "align": "left"
          },
          "props": {
-          "text_color": "{{color_accent}}"
+          "text_color": "{{color_accent_light}}"
          }
         },
         {
@@ -301,6 +301,10 @@
             "url": "{{phone_href}}",
             "style": "outline",
             "size": "m"
+           },
+           "props": {
+            "text_color": "{{color_accent_light}}",
+            "border_color": "{{color_accent_light}}"
            }
           }
          ]
@@ -386,7 +390,7 @@
           "align": "left"
          },
          "props": {
-          "text_color": "{{color_accent}}"
+          "text_color": "{{color_accent_light}}"
          }
         },
         {
@@ -438,6 +442,10 @@
             "url": "{{phone_href}}",
             "style": "outline",
             "size": "m"
+           },
+           "props": {
+            "text_color": "{{color_accent_light}}",
+            "border_color": "{{color_accent_light}}"
            }
           }
          ]
@@ -524,6 +532,9 @@
           "label": "Customer rating"
          }
         ]
+       },
+       "props": {
+        "css_class": "hxt-on-dark"
        }
       }
      ]
@@ -1991,7 +2002,7 @@
           "align": "center"
          },
          "props": {
-          "text_color": "{{color_accent}}"
+          "text_color": "{{color_accent_light}}"
          }
         },
         {

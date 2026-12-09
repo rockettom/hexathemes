@@ -296,6 +296,10 @@
               "url": "{{phone_href}}",
               "style": "outline",
               "size": "m"
+             },
+             "props": {
+              "text_color": "{{color_accent_light}}",
+              "border_color": "{{color_accent_light}}"
              }
             }
            ]
@@ -339,8 +343,11 @@
              "widget": "hxb/heading",
              "data": {
               "text": "First consultation free",
-              "tag": "h3",
+              "tag": "h2",
               "align": "left"
+             },
+             "props": {
+              "font_size": "1.375rem"
              }
             },
             {

@@ -195,7 +195,7 @@ def vitalis():
               + [gallery_field(), video_field()] + social_fields("facebook", "instagram")
               + contact("(555) 300-1200", "contact@vitalis.example", "12 Health Avenue, Your City", "Mon-Fri, 8:00-20:00, Sat 9:00-14:00")
               + [form_field("Booking form shortcode", '[contact-form-7 id="1" title="Appointment request"]')]
-              + colours("#0b3b4a", "#14b8a6"))
+              + colours("#0b3b4a", "#0e7e72"))
     pl = {
         "Vitalis - Clinic & Physiotherapy": "Vitalis - klinika i fizjoterapia",
         "One-page website for a clinic, physiotherapy or dental practice: services, team, visit steps, patient reviews and a booking form.": "Jednostronicowa strona dla przychodni, gabinetu fizjoterapii lub stomatologii: usługi, zespół, przebieg wizyty, opinie pacjentów i formularz rezerwacji.",
@@ -287,7 +287,7 @@ def velvet():
               + [f("booking_url", "url", "content", "Online booking link", help_="Link to your booking system (e.g. Booksy). Leave empty to show a phone button instead."), gallery_field(), video_field()]
               + social_fields("instagram", "facebook", "tiktok")
               + contact("(555) 720-4455", "hello@velvet.example", "7 Rose Street, Your City", "Mon-Fri 9:00-20:00, Sat 9:00-16:00")
-              + colours("#2d1b2e", "#db2777"))
+              + colours("#2d1b2e", "#d02370"))
     manifest(os.path.join(d, "skin.json"), slug, "Velvet - Beauty Salon",
              "One-page website for a beauty or hair salon: price list, gallery of your work, reviews, online booking link, social media and map.",
              fields, ALL_GROUPS, {
@@ -369,7 +369,7 @@ def lumen():
               + [f("phone", "text", "contact", "Phone number", "(555) 880-1020"), f("email", "email", "contact", "Email address", "studio@lumen.example"),
                  f("address", "text", "contact", "Location", "Your City, working worldwide"), f("hours", "text", "contact", "Availability", "Booking projects from next month"),
                  form_field()]
-              + colours("#111827", "#f59e0b"))
+              + colours("#111827", "#9e6506"))
     manifest(os.path.join(d, "skin.json"), slug, "Lumen - Creative Portfolio",
              "One-page portfolio for a photographer, designer or other freelancer: gallery, showreel video, about, services, testimonials and a contact form.",
              fields, ALL_GROUPS, {
@@ -410,7 +410,7 @@ def ledger():
                 C([Btn("Book a free consultation", "#contact"), Btn("Call {{phone}}", "{{phone_href}}", "outline")], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
             ], "520px", "22px"),
             col([card([
-                H("First consultation free", "h3"),
+                H("First consultation free", "h2", props={"font_size": "1.375rem"}),
                 T("<p>30 minutes with an advisor, in the office or online. No obligation.</p>"),
                 IL([("check", "Transparent monthly fees"), ("shield", "Professional liability insurance"), ("clock", "Answers within one working day")]),
             ], "#ffffff", padding="32px")], "340px"),
@@ -483,7 +483,7 @@ def ledger():
               + [f("about_image", "image", "hero", "\"Why us\" photo"), gallery_field(), video_field()]
               + social_fields("linkedin", "facebook")
               + contact("(555) 600-7788", "office@ledger.example", "200 Commerce Street, Suite 4, Your City", "Mon-Fri, 8:00-17:00")
-              + colours("#172554", "#ca8a04"))
+              + colours("#172554", "#986803"))
     fields = [x for x in fields if x["key"] != "hero_image"]
     manifest(os.path.join(d, "skin.json"), slug, "Ledger - Accounting & Law Office",
              "One-page website for an accounting, tax or law office: services, how you work, key numbers, FAQ, contact details and map.",
