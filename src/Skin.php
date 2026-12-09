@@ -71,7 +71,8 @@ final class Skin {
 			);
 			foreach ( $bases as $base => $url ) {
 				if ( 0 === strpos( $file, $base ) ) {
-					return $url . str_replace( '%2F', '/', rawurlencode( substr( $file, strlen( $base ) ) ) );
+					// ?ver= changes with the file, so browsers and page caches pick up a new thumbnail after an update.
+					return $url . str_replace( '%2F', '/', rawurlencode( substr( $file, strlen( $base ) ) ) ) . '?ver=' . ( (int) @filemtime( $file ) ?: HEXATHEMES_VERSION );
 				}
 			}
 		}
