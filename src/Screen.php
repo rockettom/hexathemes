@@ -306,7 +306,12 @@ final class Screen {
 		);
 		echo '<li class="hxt-req hxt-req--' . esc_attr( $status ) . '"><strong>' . esc_html( (string) $req['name'] ) . '</strong> ';
 		echo '<span class="hxt-badge">' . esc_html( $labels[ $status ] ) . '</span> ';
-		echo esc_html( $req['required'] ? __( '(required)', 'hexathemes' ) : __( '(recommended)', 'hexathemes' ) );
+		$levels = array(
+			'required'    => __( '(required)', 'hexathemes' ),
+			'recommended' => __( '(recommended)', 'hexathemes' ),
+			'optional'    => __( '(optional)', 'hexathemes' ),
+		);
+		echo esc_html( $levels[ $req['level'] ?? ( $req['required'] ? 'required' : 'recommended' ) ] ?? '' );
 		if ( '' !== $req['reason'] ) {
 			echo '<br><span class="description">' . esc_html( (string) $req['reason'] ) . '</span>';
 		}

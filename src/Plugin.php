@@ -20,6 +20,7 @@ final class Plugin {
 		add_action( 'admin_notices', array( self::class, 'dependency_notice' ) );
 		if ( Bridge::available() ) {
 			Screen::init();
+			Studio::init(); // skin authors only: HEXATHEMES_STUDIO or a .studio file.
 		}
 	}
 

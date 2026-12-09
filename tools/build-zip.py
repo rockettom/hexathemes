@@ -15,7 +15,7 @@ import os, re, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(ROOT)
 SKIP_DIRS = {'tests', 'tools', 'node_modules', '.git', '.github'}
-SKIP_FILES = {'.gitignore', '.gitattributes', 'README.md', '.DS_Store'}
+SKIP_FILES = {'.gitignore', '.gitattributes', 'README.md', '.DS_Store', '.studio'}
 PRO_ONLY = re.compile(r'(^|/)(freemius/|skins-pro/|src/Licensing/)')
 
 header = open(os.path.join(ROOT, 'hexathemes.php'), encoding='utf-8').read()
@@ -26,6 +26,16 @@ if not (version == const == stable):
     sys.exit(f'Version mismatch: header {version}, HEXATHEMES_VERSION {const}, readme Stable tag {stable}')
 
 pro = os.path.isdir(os.path.join(ROOT, 'freemius'))
+import json  # noqa: E402
+
+
+def pro_skin(path):
+    """A skin folder whose skin.json says "tier": "pro" (set in the skin studio) is a PRO file too."""
+    try:
+        with open(os.path.join(path, 'skin.json'), encoding='utf-8') as f:
+            return json.load(f).get('tier') == 'pro'
+    except (OSError, ValueError):
+        return False
 top = 'hexathemes-pro' if pro else 'hexathemes'
 target = os.path.join(OUT, f'{top}-{version}.zip')
 if os.path.exists(target):
@@ -34,7 +44,8 @@ if os.path.exists(target):
 with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
     for d, dirs, files in os.walk(ROOT):
         rel = os.path.relpath(d, ROOT)
-        dirs[:] = sorted(x for x in dirs if not (rel == '.' and x in SKIP_DIRS) and not (rel == '.' and x == 'languages' and not pro) and not x.startswith('.git'))
+        dirs[:] = sorted(x for x in dirs if not (rel == '.' and x in SKIP_DIRS) and not (rel == '.' and x == 'languages' and not pro) and not x.startswith('.git')
+                         and not (rel in ('skins', 'skins-pro') and not pro and pro_skin(os.path.join(d, x))))
         for f in sorted(files):
             if (f in SKIP_FILES or f.startswith('.git')) and rel == '.':
                 continue
@@ -46,6 +57,7 @@ problems = []
 if not pro:
     problems += [n for n in names if PRO_ONLY.search(n)]
     problems += [n for n in names if re.search(r'\.(po|mo|pot)$', n)]
+    problems += [n for n in names if n.endswith('/skin.json') and json.loads(zipfile.ZipFile(target).read(n)).get('tier') == 'pro']
 else:
     if not any(n.startswith(top + '/freemius/') for n in names):
         problems.append('freemius SDK missing')

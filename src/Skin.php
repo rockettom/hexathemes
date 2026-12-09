@@ -14,8 +14,14 @@ final class Skin {
 	public string $dir  = '';
 	/** @var array<string,mixed> */
 	public array $manifest = array();
+	/** @var array<string,mixed>|null This site's skin studio settings. */
+	public ?array $patch = null;
 
-	public static function from_dir( string $dir ): ?Skin {
+	/**
+	 * @param string $dir     Skin folder.
+	 * @param bool   $patched Apply this site's skin studio settings (Studio::patch()).
+	 */
+	public static function from_dir( string $dir, bool $patched = true ): ?Skin {
 		$dir  = untrailingslashit( $dir );
 		$file = $dir . '/skin.json';
 		if ( ! is_readable( $file ) || ! is_readable( $dir . '/layout.json' ) ) {
@@ -30,6 +36,10 @@ final class Skin {
 		$skin->slug     = (string) $data['slug'];
 		$skin->dir      = $dir;
 		$skin->manifest = $data;
+		$skin->patch    = $patched ? Studio::patch( $skin->slug ) : null;
+		if ( $skin->patch ) {
+			$skin->manifest = Studio::apply( $data, $skin->patch );
+		}
 		return $skin;
 	}
 
@@ -201,7 +211,8 @@ final class Skin {
 				'slug'     => $slug,
 				'file'     => (string) $r['file'],
 				'reason'   => $this->t( (string) ( $r['reason'] ?? '' ) ),
-				'required' => ! isset( $r['required'] ) || (bool) $r['required'],
+				'required' => isset( $r['level'] ) ? 'required' === $r['level'] : ( ! isset( $r['required'] ) || (bool) $r['required'] ),
+				'level'    => in_array( $r['level'] ?? '', array( 'required', 'recommended', 'optional' ), true ) ? (string) $r['level'] : ( ! isset( $r['required'] ) || $r['required'] ? 'required' : 'recommended' ),
 			);
 		}
 		return $out;
@@ -213,7 +224,15 @@ final class Skin {
 		$file = $this->has_own_layout() ? self::own_layout_file( $this->slug ) : $this->dir . '/layout.json';
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
 		$data = json_decode( (string) file_get_contents( $file ), true );
+		if ( is_array( $data ) && $this->patch ) {
+			$data = Studio::apply_layout( $data, $this->patch );
+		}
 		return is_array( $data ) ? $data : null;
+	}
+
+	/** One page with sections and a menu linking to them (the only kind for now). */
+	public function page_type(): string {
+		return 'onepage';
 	}
 
 	/** Where the site keeps its own version of a skin's layout (uploads/hexathemes/layouts/<slug>.json). */

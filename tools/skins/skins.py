@@ -508,3 +508,7 @@ for fn in (apexcraft.apexcraft, skins_more.haven, skins_more.torque, skins_more.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import samples  # noqa: E402
 samples.main(sys.argv[1] if len(sys.argv) > 1 else ".")
+
+# Skin studio settings from WordPress (tools/skins/overrides/<slug>.studio.json): last, over everything.
+import studio  # noqa: E402
+studio.apply(sys.argv[1] if len(sys.argv) > 1 else ".")
