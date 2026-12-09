@@ -44,6 +44,7 @@ Pages you created from skins stay as they are. Only the Skins screen disappears.
 
 = 0.1.1 =
 * Requires PHP 8.3 or newer (shows a notice and stays inactive on older PHP).
+* Free and PRO copies can no longer run at the same time; the Free copy is switched off when PRO is active.
 * Fix: the Skins screen now loads its stylesheet and script (wrong file paths in 0.1.0).
 
 = 0.1.0 =
