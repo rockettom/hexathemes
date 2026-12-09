@@ -36,7 +36,7 @@ with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
         rel = os.path.relpath(d, ROOT)
         dirs[:] = sorted(x for x in dirs if not (rel == '.' and x in SKIP_DIRS) and not (rel == '.' and x == 'languages' and not pro) and not x.startswith('.git'))
         for f in sorted(files):
-            if f in SKIP_FILES and rel == '.':
+            if (f in SKIP_FILES or f.startswith('.git')) and rel == '.':
                 continue
             p = os.path.join(d, f)
             z.write(p, os.path.join(top, os.path.relpath(p, ROOT)))
