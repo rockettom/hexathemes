@@ -142,11 +142,37 @@
        ]
       }
      ]
+    },
+    {
+     "id": "c_011",
+     "type": "container",
+     "props": {
+      "bg_color": "{{color_dark}}",
+      "text_color": "#ffffff",
+      "padding": "0 18px 14px",
+      "hide_desktop": true,
+      "hide_tablet": true
+     },
+     "children": [
+      {
+       "id": "w_012",
+       "type": "widget",
+       "widget": "hxb/text",
+       "data": {
+        "content": "<details class=\"hxt-burger\"><summary>Menu</summary><nav><a href=\"#work\">Work</a><a href=\"#about\">About</a><a href=\"#services\">Services</a><a href=\"#contact\">Contact</a></nav></details>",
+        "align": "left"
+       },
+       "props": {
+        "hide_desktop": true,
+        "hide_tablet": true
+       }
+      }
+     ]
     }
    ]
   },
   {
-   "id": "c_011",
+   "id": "c_013",
    "type": "container",
    "props": {
     "tag": "section",
@@ -157,7 +183,7 @@
    "name": "Hero",
    "children": [
     {
-     "id": "c_012",
+     "id": "c_014",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -168,7 +194,7 @@
      },
      "children": [
       {
-       "id": "c_013",
+       "id": "c_015",
        "type": "container",
        "props": {
         "display": "flex",
@@ -179,7 +205,7 @@
        },
        "children": [
         {
-         "id": "c_014",
+         "id": "c_016",
          "type": "container",
          "props": {
           "display": "flex",
@@ -190,7 +216,7 @@
          },
          "children": [
           {
-           "id": "w_015",
+           "id": "w_017",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -202,7 +228,7 @@
            }
           },
           {
-           "id": "w_016",
+           "id": "w_018",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -212,7 +238,7 @@
            }
           },
           {
-           "id": "w_017",
+           "id": "w_019",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -221,7 +247,7 @@
            }
           },
           {
-           "id": "c_018",
+           "id": "c_020",
            "type": "container",
            "props": {
             "display": "flex",
@@ -231,7 +257,7 @@
            },
            "children": [
             {
-             "id": "w_019",
+             "id": "w_021",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -243,7 +269,7 @@
              "$if": "gallery"
             },
             {
-             "id": "w_020",
+             "id": "w_022",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -256,7 +282,7 @@
            ]
           },
           {
-           "id": "w_021",
+           "id": "w_023",
            "type": "widget",
            "widget": "hxb/social",
            "data": {
@@ -290,7 +316,7 @@
          }
         },
         {
-         "id": "c_022",
+         "id": "c_024",
          "type": "container",
          "props": {
           "grow": 1,
@@ -301,7 +327,7 @@
          },
          "children": [
           {
-           "id": "w_023",
+           "id": "w_025",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -324,7 +350,7 @@
          "$if": "hero_image"
         },
         {
-         "id": "c_024",
+         "id": "c_026",
          "type": "container",
          "props": {
           "grow": 1,
@@ -367,7 +393,7 @@
    }
   },
   {
-   "id": "c_025",
+   "id": "c_027",
    "type": "container",
    "props": {
     "tag": "section",
@@ -379,7 +405,7 @@
    "name": "Work",
    "children": [
     {
-     "id": "c_026",
+     "id": "c_028",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -390,7 +416,7 @@
      },
      "children": [
       {
-       "id": "c_027",
+       "id": "c_029",
        "type": "container",
        "props": {
         "display": "flex",
@@ -401,7 +427,7 @@
        },
        "children": [
         {
-         "id": "w_028",
+         "id": "w_030",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -413,7 +439,7 @@
          }
         },
         {
-         "id": "w_029",
+         "id": "w_031",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -423,7 +449,7 @@
          }
         },
         {
-         "id": "w_030",
+         "id": "w_032",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -434,7 +460,7 @@
        ]
       },
       {
-       "id": "w_031",
+       "id": "w_033",
        "type": "widget",
        "widget": "hxb/gallery",
        "data": {
@@ -461,7 +487,7 @@
    "$if": "gallery"
   },
   {
-   "id": "c_032",
+   "id": "c_034",
    "type": "container",
    "props": {
     "tag": "section",
@@ -473,7 +499,7 @@
    "name": "Showreel",
    "children": [
     {
-     "id": "c_033",
+     "id": "c_035",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -484,7 +510,7 @@
      },
      "children": [
       {
-       "id": "c_034",
+       "id": "c_036",
        "type": "container",
        "props": {
         "display": "flex",
@@ -495,7 +521,7 @@
        },
        "children": [
         {
-         "id": "w_035",
+         "id": "w_037",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -507,7 +533,7 @@
          }
         },
         {
-         "id": "w_036",
+         "id": "w_038",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -519,7 +545,7 @@
        ]
       },
       {
-       "id": "c_037",
+       "id": "c_039",
        "type": "container",
        "props": {
         "max_width": "900px",
@@ -527,7 +553,7 @@
        },
        "children": [
         {
-         "id": "w_038",
+         "id": "w_040",
          "type": "widget",
          "widget": "hxb/video",
          "data": {
@@ -553,7 +579,7 @@
    "$if": "video_url"
   },
   {
-   "id": "c_039",
+   "id": "c_041",
    "type": "container",
    "props": {
     "tag": "section",
@@ -565,7 +591,7 @@
    "name": "About",
    "children": [
     {
-     "id": "c_040",
+     "id": "c_042",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -576,7 +602,7 @@
      },
      "children": [
       {
-       "id": "c_041",
+       "id": "c_043",
        "type": "container",
        "props": {
         "display": "flex",
@@ -587,7 +613,7 @@
        },
        "children": [
         {
-         "id": "c_042",
+         "id": "c_044",
          "type": "container",
          "props": {
           "grow": 1,
@@ -598,7 +624,7 @@
          },
          "children": [
           {
-           "id": "w_043",
+           "id": "w_045",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -621,7 +647,7 @@
          "$if": "about_image"
         },
         {
-         "id": "c_044",
+         "id": "c_046",
          "type": "container",
          "props": {
           "grow": 1,
@@ -646,7 +672,7 @@
          "$unless": "about_image"
         },
         {
-         "id": "c_045",
+         "id": "c_047",
          "type": "container",
          "props": {
           "display": "flex",
@@ -657,7 +683,7 @@
          },
          "children": [
           {
-           "id": "c_046",
+           "id": "c_048",
            "type": "container",
            "props": {
             "display": "flex",
@@ -667,7 +693,7 @@
            },
            "children": [
             {
-             "id": "w_047",
+             "id": "w_049",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -679,7 +705,7 @@
              }
             },
             {
-             "id": "w_048",
+             "id": "w_050",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -691,7 +717,7 @@
            ]
           },
           {
-           "id": "w_049",
+           "id": "w_051",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -700,7 +726,7 @@
            }
           },
           {
-           "id": "w_050",
+           "id": "w_052",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -723,7 +749,7 @@
            }
           },
           {
-           "id": "w_051",
+           "id": "w_053",
            "type": "widget",
            "widget": "hxb/stats",
            "data": {
@@ -771,7 +797,7 @@
    }
   },
   {
-   "id": "c_052",
+   "id": "c_054",
    "type": "container",
    "props": {
     "tag": "section",
@@ -783,7 +809,7 @@
    "name": "Services",
    "children": [
     {
-     "id": "c_053",
+     "id": "c_055",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -794,7 +820,7 @@
      },
      "children": [
       {
-       "id": "c_054",
+       "id": "c_056",
        "type": "container",
        "props": {
         "display": "flex",
@@ -805,7 +831,7 @@
        },
        "children": [
         {
-         "id": "w_055",
+         "id": "w_057",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -817,7 +843,7 @@
          }
         },
         {
-         "id": "w_056",
+         "id": "w_058",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -829,7 +855,7 @@
        ]
       },
       {
-       "id": "c_057",
+       "id": "c_059",
        "type": "container",
        "props": {
         "display": "grid",
@@ -838,7 +864,7 @@
        },
        "children": [
         {
-         "id": "c_058",
+         "id": "c_060",
          "type": "container",
          "props": {
           "display": "flex",
@@ -852,7 +878,7 @@
          },
          "children": [
           {
-           "id": "w_059",
+           "id": "w_061",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -864,7 +890,7 @@
            }
           },
           {
-           "id": "w_060",
+           "id": "w_062",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -874,7 +900,7 @@
            }
           },
           {
-           "id": "w_061",
+           "id": "w_063",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -885,7 +911,7 @@
          ]
         },
         {
-         "id": "c_062",
+         "id": "c_064",
          "type": "container",
          "props": {
           "display": "flex",
@@ -899,7 +925,7 @@
          },
          "children": [
           {
-           "id": "w_063",
+           "id": "w_065",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -911,7 +937,7 @@
            }
           },
           {
-           "id": "w_064",
+           "id": "w_066",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -921,7 +947,7 @@
            }
           },
           {
-           "id": "w_065",
+           "id": "w_067",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -932,7 +958,7 @@
          ]
         },
         {
-         "id": "c_066",
+         "id": "c_068",
          "type": "container",
          "props": {
           "display": "flex",
@@ -946,7 +972,7 @@
          },
          "children": [
           {
-           "id": "w_067",
+           "id": "w_069",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -958,7 +984,7 @@
            }
           },
           {
-           "id": "w_068",
+           "id": "w_070",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -968,7 +994,7 @@
            }
           },
           {
-           "id": "w_069",
+           "id": "w_071",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -989,7 +1015,7 @@
        }
       },
       {
-       "id": "c_070",
+       "id": "c_072",
        "type": "container",
        "props": {
         "display": "grid",
@@ -998,7 +1024,7 @@
        },
        "children": [
         {
-         "id": "c_071",
+         "id": "c_073",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1012,7 +1038,7 @@
          },
          "children": [
           {
-           "id": "w_072",
+           "id": "w_074",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1024,7 +1050,7 @@
            }
           },
           {
-           "id": "w_073",
+           "id": "w_075",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1036,7 +1062,7 @@
          ]
         },
         {
-         "id": "c_074",
+         "id": "c_076",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1050,7 +1076,7 @@
          },
          "children": [
           {
-           "id": "w_075",
+           "id": "w_077",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1062,7 +1088,7 @@
            }
           },
           {
-           "id": "w_076",
+           "id": "w_078",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1093,7 +1119,7 @@
    }
   },
   {
-   "id": "c_077",
+   "id": "c_079",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1105,7 +1131,7 @@
    "name": "Contact",
    "children": [
     {
-     "id": "c_078",
+     "id": "c_080",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1116,7 +1142,7 @@
      },
      "children": [
       {
-       "id": "c_079",
+       "id": "c_081",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1127,7 +1153,7 @@
        },
        "children": [
         {
-         "id": "c_080",
+         "id": "c_082",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1138,7 +1164,7 @@
          },
          "children": [
           {
-           "id": "c_081",
+           "id": "c_083",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1148,7 +1174,7 @@
            },
            "children": [
             {
-             "id": "w_082",
+             "id": "w_084",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1160,7 +1186,7 @@
              }
             },
             {
-             "id": "w_083",
+             "id": "w_085",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1170,7 +1196,7 @@
              }
             },
             {
-             "id": "w_084",
+             "id": "w_086",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1181,7 +1207,7 @@
            ]
           },
           {
-           "id": "w_085",
+           "id": "w_087",
            "type": "widget",
            "widget": "hxb/shortcode",
            "data": {
@@ -1197,7 +1223,7 @@
          }
         },
         {
-         "id": "c_086",
+         "id": "c_088",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1208,7 +1234,7 @@
          },
          "children": [
           {
-           "id": "c_087",
+           "id": "c_089",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1222,7 +1248,7 @@
            },
            "children": [
             {
-             "id": "w_088",
+             "id": "w_090",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1232,7 +1258,7 @@
              }
             },
             {
-             "id": "w_089",
+             "id": "w_091",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1241,7 +1267,7 @@
              }
             },
             {
-             "id": "w_090",
+             "id": "w_092",
              "type": "widget",
              "widget": "hxb/social",
              "data": {
@@ -1269,7 +1295,7 @@
            ]
           },
           {
-           "id": "w_091",
+           "id": "w_093",
            "type": "widget",
            "widget": "hxb/notice",
            "data": {
@@ -1279,7 +1305,7 @@
            }
           },
           {
-           "id": "w_092",
+           "id": "w_094",
            "type": "widget",
            "widget": "hxb/map",
            "data": {
@@ -1319,7 +1345,7 @@
    }
   },
   {
-   "id": "c_093",
+   "id": "c_095",
    "type": "container",
    "props": {
     "tag": "footer",
@@ -1330,7 +1356,7 @@
    "name": "Footer",
    "children": [
     {
-     "id": "c_094",
+     "id": "c_096",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1341,7 +1367,7 @@
      },
      "children": [
       {
-       "id": "c_095",
+       "id": "c_097",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1352,7 +1378,7 @@
        },
        "children": [
         {
-         "id": "w_096",
+         "id": "w_098",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1362,7 +1388,7 @@
          }
         },
         {
-         "id": "c_097",
+         "id": "c_099",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1374,7 +1400,7 @@
          },
          "children": [
           {
-           "id": "w_098",
+           "id": "w_100",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -1385,7 +1411,7 @@
            }
           },
           {
-           "id": "w_099",
+           "id": "w_101",
            "type": "widget",
            "widget": "hxb/social",
            "data": {
@@ -1415,7 +1441,7 @@
        ]
       },
       {
-       "id": "w_100",
+       "id": "w_102",
        "type": "widget",
        "widget": "hxb/divider",
        "data": {
@@ -1431,7 +1457,7 @@
        }
       },
       {
-       "id": "c_101",
+       "id": "c_103",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1443,7 +1469,7 @@
        },
        "children": [
         {
-         "id": "w_102",
+         "id": "w_104",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1455,7 +1481,7 @@
          }
         },
         {
-         "id": "w_103",
+         "id": "w_105",
          "type": "widget",
          "widget": "hxb/text",
          "data": {

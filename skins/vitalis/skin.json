@@ -271,6 +271,9 @@
   "body": "nunito-sans"
  },
  "type": {
+  "form_radius": "12px",
+  "form_fill": "#f0fdfa",
+  "form_border": "#99f6e4",
   "h1": "clamp(2.4rem, 1.6rem + 2.8vw, 3.75rem)",
   "heading_weight": "700",
   "heading_tracking": "-0.02em",

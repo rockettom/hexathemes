@@ -233,6 +233,9 @@
   "body": "inter"
  },
  "type": {
+  "form_radius": "2px",
+  "form_fill": "#f9fafb",
+  "form_border": "#e5e7eb",
   "h1": "clamp(2.7rem, 1.6rem + 3.8vw, 4.75rem)",
   "heading_weight": "700",
   "heading_tracking": "-0.035em",

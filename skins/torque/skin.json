@@ -197,6 +197,8 @@
   "body": "barlow"
  },
  "type": {
+  "form_radius": "4px",
+  "button_case": "uppercase",
   "h1": "clamp(2.9rem, 1.6rem + 4.4vw, 5.25rem)",
   "h2": "clamp(2.2rem, 1.6rem + 2.2vw, 3.25rem)",
   "h3": "clamp(1.3rem, 1.2rem + .5vw, 1.6rem)",

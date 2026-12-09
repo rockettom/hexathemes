@@ -197,6 +197,7 @@
   "body": "dm-sans"
  },
  "type": {
+  "form_radius": "6px",
   "h1": "clamp(2.6rem, 1.6rem + 3.4vw, 4.4rem)",
   "h2": "clamp(2rem, 1.5rem + 2vw, 3rem)",
   "heading_weight": "600",

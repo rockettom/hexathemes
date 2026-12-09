@@ -238,6 +238,10 @@
   "body": "lato"
  },
  "type": {
+  "form_radius": "0px",
+  "form_fill": "#faf6f1",
+  "form_border": "#e7dccf",
+  "button_case": "uppercase",
   "h1": "clamp(2.8rem, 1.7rem + 3.8vw, 4.75rem)",
   "h2": "clamp(2.2rem, 1.6rem + 2vw, 3.25rem)",
   "heading_weight": "500",

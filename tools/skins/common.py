@@ -96,17 +96,17 @@ def video_field(label="Video (YouTube or Vimeo link)", help_="Leave empty to hid
 
 # Type scale per skin (Fonts::TYPE in PHP holds the defaults): heading sizes, body, menu, buttons, logo, heading style.
 TYPE = {
-    "apexcraft": {"h1": "clamp(2.5rem, 1.5rem + 3.2vw, 4.1rem)", "heading_weight": "800", "heading_tracking": "-0.02em", "logo": "1.6rem"},
-    "emberoak": {"h1": "clamp(2.6rem, 1.6rem + 3.4vw, 4.4rem)", "h2": "clamp(2rem, 1.5rem + 2vw, 3rem)", "heading_weight": "600", "heading_tracking": "-0.015em", "logo": "1.9rem"},
-    "vitalis": {"h1": "clamp(2.4rem, 1.6rem + 2.8vw, 3.75rem)", "heading_weight": "700", "heading_tracking": "-0.02em", "button": "1.0625rem"},
-    "velvet": {"h1": "clamp(3rem, 1.8rem + 4vw, 5rem)", "h2": "clamp(2.4rem, 1.7rem + 2.4vw, 3.5rem)", "h3": "clamp(1.5rem, 1.3rem + .6vw, 1.85rem)",
+    "apexcraft": {"form_radius": "8px", "form_fill": "#ffffff", "form_border": "#cbd5e1", "h1": "clamp(2.5rem, 1.5rem + 3.2vw, 4.1rem)", "heading_weight": "800", "heading_tracking": "-0.02em", "logo": "1.6rem"},
+    "emberoak": {"form_radius": "6px", "h1": "clamp(2.6rem, 1.6rem + 3.4vw, 4.4rem)", "h2": "clamp(2rem, 1.5rem + 2vw, 3rem)", "heading_weight": "600", "heading_tracking": "-0.015em", "logo": "1.9rem"},
+    "vitalis": {"form_radius": "12px", "form_fill": "#f0fdfa", "form_border": "#99f6e4", "h1": "clamp(2.4rem, 1.6rem + 2.8vw, 3.75rem)", "heading_weight": "700", "heading_tracking": "-0.02em", "button": "1.0625rem"},
+    "velvet": {"form_radius": "24px", "h1": "clamp(3rem, 1.8rem + 4vw, 5rem)", "h2": "clamp(2.4rem, 1.7rem + 2.4vw, 3.5rem)", "h3": "clamp(1.5rem, 1.3rem + .6vw, 1.85rem)",
                "heading_weight": "500", "heading_tracking": "0", "logo": "2.3rem", "nav": ".875rem"},
-    "lumen": {"h1": "clamp(2.7rem, 1.6rem + 3.8vw, 4.75rem)", "heading_weight": "700", "heading_tracking": "-0.035em", "logo": "1.6rem"},
-    "ledger": {"h1": "clamp(2.4rem, 1.6rem + 2.8vw, 3.75rem)", "h2": "clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem)", "heading_weight": "600", "heading_tracking": "-0.01em", "logo": "1.7rem"},
-    "haven": {"h1": "clamp(2.5rem, 1.6rem + 3vw, 4rem)", "heading_weight": "600", "heading_tracking": "-0.01em", "logo": "1.9rem"},
-    "torque": {"h1": "clamp(2.9rem, 1.6rem + 4.4vw, 5.25rem)", "h2": "clamp(2.2rem, 1.6rem + 2.2vw, 3.25rem)", "h3": "clamp(1.3rem, 1.2rem + .5vw, 1.6rem)",
+    "lumen": {"form_radius": "2px", "form_fill": "#f9fafb", "form_border": "#e5e7eb", "h1": "clamp(2.7rem, 1.6rem + 3.8vw, 4.75rem)", "heading_weight": "700", "heading_tracking": "-0.035em", "logo": "1.6rem"},
+    "ledger": {"form_radius": "4px", "h1": "clamp(2.4rem, 1.6rem + 2.8vw, 3.75rem)", "h2": "clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem)", "heading_weight": "600", "heading_tracking": "-0.01em", "logo": "1.7rem"},
+    "haven": {"form_radius": "10px", "h1": "clamp(2.5rem, 1.6rem + 3vw, 4rem)", "heading_weight": "600", "heading_tracking": "-0.01em", "logo": "1.9rem"},
+    "torque": {"form_radius": "4px", "button_case": "uppercase", "h1": "clamp(2.9rem, 1.6rem + 4.4vw, 5.25rem)", "h2": "clamp(2.2rem, 1.6rem + 2.2vw, 3.25rem)", "h3": "clamp(1.3rem, 1.2rem + .5vw, 1.6rem)",
                "heading_weight": "600", "heading_case": "uppercase", "heading_tracking": "0.01em", "logo": "1.9rem", "button": "1.0625rem"},
-    "evermore": {"h1": "clamp(2.8rem, 1.7rem + 3.8vw, 4.75rem)", "h2": "clamp(2.2rem, 1.6rem + 2vw, 3.25rem)", "heading_weight": "500", "heading_tracking": "0", "logo": "2.1rem"},
+    "evermore": {"form_radius": "0px", "form_fill": "#faf6f1", "form_border": "#e7dccf", "button_case": "uppercase", "h1": "clamp(2.8rem, 1.7rem + 3.8vw, 4.75rem)", "h2": "clamp(2.2rem, 1.6rem + 2vw, 3.25rem)", "heading_weight": "500", "heading_tracking": "0", "logo": "2.1rem"},
 }
 
 

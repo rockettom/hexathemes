@@ -24,7 +24,7 @@ final class Fonts {
 	private static ?Skin $skin = null;
 
 	/** Keys of the type scale a skin may set in skin.json ("type"). */
-	public const TYPE_KEYS = array( 'h1', 'h2', 'h3', 'body', 'nav', 'button', 'logo', 'heading_weight', 'heading_case', 'heading_tracking' );
+	public const TYPE_KEYS = array( 'h1', 'h2', 'h3', 'body', 'nav', 'button', 'logo', 'heading_weight', 'heading_case', 'heading_tracking', 'button_case', 'form_radius', 'form_fill', 'form_border' );
 
 	/** Default type scale: large headings, compact body text and menu (the theme's own sizes are often the other way round). */
 	public const TYPE = array(
@@ -38,6 +38,10 @@ final class Fonts {
 		'heading_weight'   => '700',
 		'heading_case'     => 'none',
 		'heading_tracking' => '-0.01em',
+		'button_case'      => 'none',
+		'form_radius'      => '8px',
+		'form_fill'        => '#ffffff',
+		'form_border'      => '#d1d5db',
 	);
 
 	public static function init(): void {
@@ -121,7 +125,29 @@ final class Fonts {
 		}
 		wp_register_style( 'hexathemes-skin', false, $deps, HEXATHEMES_VERSION );
 		wp_enqueue_style( 'hexathemes-skin' );
-		wp_add_inline_style( 'hexathemes-skin', self::type_css( self::$skin ? self::$skin->type() : array() ) . self::css( self::$pair ) );
+		wp_add_inline_style( 'hexathemes-skin', self::colour_css( (int) get_queried_object_id() ) . self::type_css( self::$skin ? self::$skin->type() : array() ) . self::css( self::$pair ) );
+		// The mobile menu is a <details> element: close it after a link in it is followed.
+		wp_register_script( 'hexathemes-skin', false, array(), HEXATHEMES_VERSION, array( 'in_footer' => true ) );
+		wp_enqueue_script( 'hexathemes-skin' );
+		wp_add_inline_script( 'hexathemes-skin', "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.hxt-burger a');if(a){a.closest('details').open=false;}});" );
+	}
+
+	/** Skin colours of the page as CSS variables (--hxt-dark, --hxt-accent), used by the form and menu styles. */
+	public static function colour_css( int $post_id ): string {
+		$skin = self::$skin ? self::$skin : self::skin_of( $post_id );
+		if ( ! $skin ) {
+			return '';
+		}
+		$meta   = get_post_meta( $post_id, Screen::META, true );
+		$values = array_merge( $skin->defaults(), is_array( $meta ) && is_array( $meta['values'] ?? null ) ? $meta['values'] : array() );
+		$css    = '';
+		foreach ( array( 'dark' => 'color_dark', 'accent' => 'color_accent' ) as $var => $key ) {
+			$v = (string) ( $values[ $key ] ?? '' );
+			if ( 1 === preg_match( '/^#[0-9a-f]{6}$/i', $v ) ) {
+				$css .= '--hxt-' . $var . ':' . $v . ';';
+			}
+		}
+		return '' !== $css ? 'body.hxt-skin{' . $css . '}' : '';
 	}
 
 	/**
@@ -145,7 +171,62 @@ final class Fonts {
 			. $w . ' .hxt-logo p{margin:0}' . $w . ' .hxt-logo a{text-decoration:none;color:inherit}'
 			. $w . ' .hxb-w.hxb-btn:not(.hxb-btn--theme){font-size:' . $t['button'] . '}'
 			. $w . ' .hxb-w.hxb-btn--s:not(.hxb-btn--theme){font-size:calc(' . $t['button'] . ' * .9)}'
-			. $w . ' .hxb-w.hxb-btn--l:not(.hxb-btn--theme){font-size:calc(' . $t['button'] . ' * 1.12)}';
+			. $w . ' .hxb-w.hxb-btn--l:not(.hxb-btn--theme){font-size:calc(' . $t['button'] . ' * 1.12)}'
+			. $w . ' .hxb-w.hxb-btn:not(.hxb-btn--theme){text-transform:' . $t['button_case'] . '}'
+			// Social icons a little larger than HexaBuilder's defaults.
+			. $w . ' .hxb-social .hxb-social__link{width:46px;height:46px}' . $w . ' .hxb-social svg{width:25px;height:25px}'
+			. $w . ' .hxb-social--s .hxb-social__link{width:38px;height:38px}' . $w . ' .hxb-social--s svg{width:21px;height:21px}'
+			. $w . ' .hxb-social--l .hxb-social__link{width:58px;height:58px}' . $w . ' .hxb-social--l svg{width:31px;height:31px}'
+			. $w . ' .hxb-social--plain .hxb-social__link{width:auto;height:auto}'
+			. self::menu_css( $t ) . self::form_css( $t );
+	}
+
+	/**
+	 * Mobile menu of the skin headers (a <details> element shown only on phones, see tools/skins/dsl.py burger()).
+	 *
+	 * @param array<string,string> $t Type scale.
+	 */
+	private static function menu_css( array $t ): string {
+		$b = ':where(body.hxt-skin) .hxt-burger';
+		return $b . '{width:100%;font-size:' . $t['nav'] . '}'
+			. $b . ' summary{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;list-style:none;padding:.55em 1em;border:1px solid currentColor;border-radius:' . $t['form_radius'] . ';font-weight:600;text-transform:' . $t['button_case'] . '}'
+			. $b . ' summary::-webkit-details-marker{display:none}'
+			. $b . ' summary::before{content:"";width:18px;height:12px;background:linear-gradient(currentColor 0 0) top/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) bottom/100% 2px no-repeat}'
+			. $b . '[open] summary::before{background:linear-gradient(45deg,transparent 45%,currentColor 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,currentColor 45% 55%,transparent 55%)}'
+			. $b . ' nav{display:flex;flex-direction:column;margin-top:.75em;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}'
+			. $b . ' nav a{display:block;padding:.8em 0;text-decoration:none;color:inherit;font-weight:600;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}'
+			. $b . ' p{margin:0}';
+	}
+
+	/**
+	 * Contact Form 7 (and the preview's sample form) in the skin's style: fields, labels, button, focus and errors.
+	 *
+	 * @param array<string,string> $t Type scale.
+	 */
+	private static function form_css( array $t ): string {
+		$f      = ':where(body.hxt-skin) .hxb-shortcode';
+		$fields = $f . ' :is(input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],input[type=date],select,textarea)';
+		$submit = $f . ' :is(input[type=submit],button[type=submit],.wpcf7-submit)';
+		$r      = $t['form_radius'];
+		return $f . ' form p,' . $f . ' .hxt-sample-form p{margin:0 0 1.1em}'
+			. $f . ' label{display:block;font-weight:600;font-size:.9375rem;line-height:1.4}'
+			. $f . ' label :is(input,select,textarea){margin-top:.4em;font-weight:400}'
+			. $fields . '{display:block;width:100%;box-sizing:border-box;padding:.8em 1em;font:inherit;font-size:1rem;line-height:1.4;color:var(--hxt-dark,#1f2937);background:' . $t['form_fill'] . ';border:1px solid ' . $t['form_border'] . ';border-radius:' . $r . ';box-shadow:none;transition:border-color .15s,box-shadow .15s}'
+			. $f . ' textarea{min-height:9em;resize:vertical}'
+			. $fields . ':focus{outline:none;border-color:var(--hxt-accent,#2563eb);box-shadow:0 0 0 3px color-mix(in srgb,var(--hxt-accent,#2563eb) 22%,transparent)}'
+			. $f . ' ::placeholder{color:color-mix(in srgb,var(--hxt-dark,#1f2937) 45%,transparent)}'
+			. $f . ' :is(input[type=checkbox],input[type=radio]){accent-color:var(--hxt-accent,#2563eb);width:1.1em;height:1.1em;vertical-align:-.15em}'
+			. $f . ' .wpcf7-list-item{margin:0 1em .4em 0}'
+			. $submit . '{display:inline-block;width:auto;padding:.85em 1.9em;font:inherit;font-size:' . $t['button'] . ';font-weight:600;line-height:1.2;text-transform:' . $t['button_case'] . ';color:#fff;background:var(--hxt-accent,#2563eb);border:0;border-radius:' . $r . ';cursor:pointer;transition:filter .15s,transform .15s}'
+			. $submit . ':hover{filter:brightness(.92)}' . $submit . ':focus-visible{outline:3px solid color-mix(in srgb,var(--hxt-accent,#2563eb) 40%,transparent);outline-offset:2px}'
+			. $f . ' .wpcf7-not-valid{border-color:#dc2626!important}'
+			. $f . ' .wpcf7-not-valid-tip{color:#dc2626;font-size:.875rem;font-weight:400;margin-top:.35em}'
+			. $f . ' .wpcf7 form .wpcf7-response-output{margin:1em 0 0;padding:.8em 1em;border:0;border-left:4px solid var(--hxt-accent,#2563eb);border-radius:' . $r . ';background:color-mix(in srgb,var(--hxt-accent,#2563eb) 8%,#fff);font-size:.9375rem}'
+			. $f . ' .wpcf7 form.sent .wpcf7-response-output{border-left-color:#16a34a;background:#f0fdf4}'
+			. $f . ' .wpcf7 form:is(.invalid,.unaccepted,.payment-required) .wpcf7-response-output{border-left-color:#f59e0b;background:#fffbeb}'
+			. $f . ' .wpcf7 form:is(.failed,.aborted,.spam) .wpcf7-response-output{border-left-color:#dc2626;background:#fef2f2}'
+			. $f . ' .wpcf7-spinner{margin:0 0 0 .75em;vertical-align:middle}'
+			. $f . ' .hxt-sample-form__note{font-size:.8125rem;opacity:.7}';
 	}
 
 	/**

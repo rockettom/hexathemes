@@ -172,7 +172,7 @@ final class Skin {
 	public function type(): array {
 		$out = array();
 		foreach ( (array) ( $this->manifest['type'] ?? array() ) as $k => $v ) {
-			if ( in_array( $k, Fonts::TYPE_KEYS, true ) && is_scalar( $v ) && 1 === preg_match( '/^[a-z0-9.,+\-\s()%]{1,80}$/i', (string) $v ) ) {
+			if ( in_array( $k, Fonts::TYPE_KEYS, true ) && is_scalar( $v ) && 1 === preg_match( '/^[a-z0-9.,+\-\s()%#]{1,80}$/i', (string) $v ) ) {
 				$out[ $k ] = (string) $v;
 			}
 		}

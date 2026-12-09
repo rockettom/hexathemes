@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.7.0
+Stable tag: 0.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,11 @@ Every skin has its own font pair, bundled with the plugin and served from your o
 Google Maps, found by the address from the skin panel. To protect your visitors' privacy (GDPR), the map loads only after the visitor clicks "Show map"; until then nothing is sent to Google. The "Open in Google Maps" link works without loading the map.
 
 == Changelog ==
+
+= 0.7.1 =
+* Phone menu: every skin header has a drop-down "Menu" button on phones (the desktop menu was hidden there with no replacement).
+* Contact Form 7 forms match each skin: fields, labels, button, rounded corners, focus, errors and messages in the skin's colours. The preview's sample form looks the same.
+* Social icons are a little larger.
 
 = 0.7.0 =
 * Every skin has its own header and footer design (top info strip, centred logo, split menu, floating card, bold phone bar, call-to-action band, big statement footer and more).

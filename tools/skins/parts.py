@@ -28,8 +28,10 @@ def btns(*b, justify="start"):
     return C(list(b), {"display": "flex", "direction": "row", "wrap": True, "gap": "10px", "justify": justify, "align": "center"})
 
 
-def hdr(children, props):
-    return C(children, {"tag": "header", **props}, name="Header")
+def hdr(children, props, nav, bg, fg):
+    """Header with the phone menu row (burger) underneath, in the colours of the main bar."""
+    mobile_menu = C([burger(nav)], {"bg_color": bg, "text_color": fg, "padding": "0 18px 14px", "hide_desktop": True, "hide_tablet": True})
+    return C(children + [mobile_menu], {"tag": "header", **props}, name="Header")
 
 
 def ftr(children, props):
@@ -49,7 +51,7 @@ def header_topbar(nav, cta="#contact", social=None):
         ], gap="12px")])], {"bg_color": "{{color_dark}}", "text_color": "#ffffff", "padding": "8px 20px", "hide_mobile": True}),
         C([inner([bar([*logo(), nav_text(nav, hide_mobile=True), Btn("{{cta_text}}", cta, size="m")])])],
           {"bg_color": "#ffffff", "padding": "18px 20px", "border_width": "1px", "border_style": "solid", "border_color": "#e5e7eb"}),
-    ], {"text_color": "{{color_dark}}"})
+    ], {"text_color": "{{color_dark}}"}, nav, "#ffffff", "{{color_dark}}")
 
 
 def header_centred(nav, cta="#visit"):
@@ -59,7 +61,7 @@ def header_centred(nav, cta="#visit"):
               [Btn("{{cta_text}}", cta, size="s")]),
         Divider(props={"margin": "14px 0 10px", "opacity": 25}),
         nav_text(nav, "center", " &nbsp;&nbsp;·&nbsp;&nbsp; ", hide_mobile=True),
-    ])], {"bg_color": "{{color_dark}}", "text_color": "#ffffff", "padding": "20px 20px 12px"})
+    ])], {"bg_color": "{{color_dark}}", "text_color": "#ffffff", "padding": "20px 20px 12px"}, nav, "{{color_dark}}", "#ffffff")
 
 
 def header_two_buttons(nav, light, cta="#contact"):
@@ -68,13 +70,13 @@ def header_two_buttons(nav, light, cta="#contact"):
         *logo(),
         nav_text(nav, hide_mobile=True),
         btns(Btn("{{phone}}", "{{phone_href}}", "outline", "s", props={"hide_mobile": True}), Btn("{{cta_text}}", cta, size="s")),
-    ])])], {"bg_color": light, "text_color": "{{color_dark}}", "padding": "16px 20px"})
+    ])])], {"bg_color": light, "text_color": "{{color_dark}}", "padding": "16px 20px"}, nav, light, "{{color_dark}}")
 
 
 def header_split(nav, social, cta="#visit"):
     """Velvet: menu on the left, logo in the centre, social icons and the button on the right."""
     return hdr([inner([three([nav_text(nav, hide_mobile=True)], logo("center"), [social, Btn("{{cta_text}}", cta, size="s")])])],
-               {"bg_color": "#ffffff", "text_color": "{{color_dark}}", "padding": "22px 20px"})
+               {"bg_color": "#ffffff", "text_color": "{{color_dark}}", "padding": "22px 20px"}, nav, "#ffffff", "{{color_dark}}")
 
 
 def header_minimal(nav, social, cta="#contact"):
@@ -82,7 +84,7 @@ def header_minimal(nav, social, cta="#contact"):
     return hdr([inner([bar([
         *logo(),
         bar([nav_text(nav, hide_mobile=True), social, Btn("{{cta_text}}", cta, "outline", "s")], "end", gap="22px"),
-    ])])], {"bg_color": "{{color_dark}}", "text_color": "#ffffff", "padding": "20px 20px"})
+    ])])], {"bg_color": "{{color_dark}}", "text_color": "#ffffff", "padding": "20px 20px"}, nav, "{{color_dark}}", "#ffffff")
 
 
 def header_corporate(nav, cta="#contact"):
@@ -94,7 +96,7 @@ def header_corporate(nav, cta="#contact"):
         ], gap="12px")])], {"bg_color": "#f1f5f9", "text_color": "{{color_dark}}", "padding": "8px 20px", "hide_mobile": True}),
         C([inner([bar([*logo(), nav_text(nav, hide_mobile=True), Btn("{{cta_text}}", cta, size="s")])])],
           {"bg_color": "{{color_dark}}", "text_color": "#ffffff", "padding": "18px 20px"}),
-    ], {})
+    ], {"bg_color": "{{color_dark}}"}, nav, "{{color_dark}}", "#ffffff")
 
 
 def header_card(nav, light, cta="#book"):
@@ -103,7 +105,7 @@ def header_card(nav, light, cta="#book"):
         bar([T("<p>{{address}}</p>", props={"font_size": "14px"}), Rating("5", "Rated 9.6 by our guests", props={"hide_mobile": True})], gap="12px"),
         C([bar([*logo(), nav_text(nav, hide_mobile=True), Btn("{{cta_text}}", cta, size="s")])],
           {"bg_color": "#ffffff", "padding": "14px 24px", "radius": "14px", "shadow": "md", "margin": "10px 0 0"}),
-    ])], {"bg_color": light, "text_color": "{{color_dark}}", "padding": "12px 20px 8px"})
+    ])], {"bg_color": light, "text_color": "{{color_dark}}", "padding": "12px 20px 8px"}, nav, light, "{{color_dark}}")
 
 
 def header_bold(nav, cta="#contact"):
@@ -117,7 +119,7 @@ def header_bold(nav, cta="#contact"):
         ])])], {"bg_color": "#0b0f19", "text_color": "#ffffff", "padding": "16px 20px"}),
         C([inner([nav_text(nav, "center", " &nbsp;&nbsp;&nbsp; ", font_weight="semibold")])],
           {"bg_color": "{{color_accent}}", "text_color": "#ffffff", "padding": "10px 20px", "hide_mobile": True}),
-    ], {})
+    ], {"bg_color": "#0b0f19"}, nav, "#0b0f19", "#ffffff")
 
 
 def header_elegant(nav, social, cream, cta="#contact"):
@@ -127,7 +129,7 @@ def header_elegant(nav, social, cream, cta="#contact"):
         Divider(props={"margin": "16px 0 8px"}),
         nav_text(nav, "center", " &nbsp;&nbsp;&nbsp;&nbsp; ", hide_mobile=True),
         Divider(props={"margin": "8px 0 0", "hide_mobile": True}),
-    ])], {"bg_color": cream, "text_color": "{{color_dark}}", "padding": "22px 20px 14px"})
+    ])], {"bg_color": cream, "text_color": "{{color_dark}}", "padding": "22px 20px 14px"}, nav, cream, "{{color_dark}}")
 
 
 # ------------------------------------------------------------------ footers

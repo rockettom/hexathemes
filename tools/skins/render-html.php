@@ -58,7 +58,7 @@ function esc_url( $s ) { return preg_match( '#^(https?://|/|\#)#i', (string) $s 
 function esc_url_raw( $s ) { return preg_match( '#^https?://#i', (string) $s ) ? (string) $s : ''; }
 function sanitize_text_field( $s ) { return trim( strip_tags( (string) $s ) ); }
 function sanitize_textarea_field( $s ) { return trim( strip_tags( (string) $s ) ); }
-function wp_kses_post( $s ) { return strip_tags( (string) $s, '<p><a><strong><em><ul><ol><li><br>' ); }
+function wp_kses_post( $s ) { return strip_tags( (string) $s, '<p><a><strong><em><ul><ol><li><br><details><summary><nav>' ); }
 function wpautop( $s ) { return '<p>' . $s . '</p>'; }
 function esc_attr__( $s ) { return esc_attr( $s ); }
 function wp_strip_all_tags( $s ) { return trim( strip_tags( (string) $s ) ); }
@@ -87,7 +87,8 @@ if ( ! function_exists( 'wp_get_attachment_image_url' ) ) { function wp_get_atta
 if ( ! function_exists( 'is_ssl' ) ) { function is_ssl() { return true; } }
 if ( ! function_exists( 'wp_parse_url' ) ) { function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); } }
 if ( ! function_exists( 'add_query_arg' ) ) { function add_query_arg( $a, $u ) { return $u . '?' . http_build_query( $a ); } }
-if ( ! function_exists( 'do_shortcode' ) ) { function do_shortcode( $s ) { return '[SC:' . $s . ']'; } }
+if ( ! function_exists( 'get_shortcode_regex' ) ) { function get_shortcode_regex() { return '\[(\[?)(contact-form-7|hexathemes_sample_form)([^\]]*)\](\]?)'; } }
+if ( ! function_exists( 'do_shortcode' ) ) { function do_shortcode( $s ) { return \HexaThemes\Forms::sample(); } } // forms render as the preview's sample form.
 if ( ! function_exists( 'is_email' ) ) { function is_email( $s ) { return filter_var( $s, FILTER_VALIDATE_EMAIL ) ? $s : false; } }
 if ( ! function_exists( 'sanitize_email' ) ) { function sanitize_email( $s ) { return (string) $s; } }
 if ( ! function_exists( 'wp_unique_id' ) ) { function wp_unique_id( $p = '' ) { static $i = 0; return $p . ++$i; } }
@@ -101,6 +102,7 @@ require dirname( __DIR__, 2 ) . '/src/Skin.php';
 require dirname( __DIR__, 2 ) . '/src/Builder.php';
 require dirname( __DIR__, 2 ) . '/src/Samples.php';
 require dirname( __DIR__, 2 ) . '/src/Fonts.php';
+require dirname( __DIR__, 2 ) . '/src/Forms.php';
 if ( ! defined( 'HEXATHEMES_DIR' ) ) define( 'HEXATHEMES_DIR', dirname( __DIR__, 2 ) . '/' );
 \HexaBuilder\Widgets\Registry::init();
 
@@ -119,6 +121,8 @@ foreach ( glob( dirname( __DIR__, 2 ) . '/skins/*', GLOB_ONLYDIR ) as $dir ) {
 	$w = array();
 	$clean = \HexaBuilder\Builder\Tree::sanitize( $tree, $w );
 	$html = \HexaBuilder\Builder\Renderer::render( $clean, false );
+	// Dynamic widgets (the contact form shortcode) are rendered on the real page; show the sample form here.
+	$html = (string) preg_replace( '/<!--hxb:dyn id="[^"]*"-->/', '<div class="hxb-w hxb-shortcode">' . \HexaThemes\Forms::sample() . '</div>', $html );
 	$css  = \HexaBuilder\Builder\Css_Compiler::compile( $clean, array( 'tablet' => 1024, 'mobile' => 768 ) );
 	$s = $settings; $s['tokens']['color-primary'] = $vals['color_accent'] ?? '#2563eb'; $s['tokens']['color-secondary'] = $vals['color_dark'] ?? '#0f172a';
 	$links = '<link rel="stylesheet" href="file://' . $HB . 'assets/frontend/core.css">';
@@ -128,7 +132,7 @@ foreach ( glob( dirname( __DIR__, 2 ) . '/skins/*', GLOB_ONLYDIR ) as $dir ) {
 	}
 	// The skin's bundled font pair, as Fonts adds it on the real page.
 	foreach ( array_unique( $skin->fonts() ) as $fid ) $links .= '<link rel="stylesheet" href="file://' . HEXATHEMES_DIR . 'fonts/' . $fid . '/font.css">';
-	$css .= \HexaThemes\Fonts::type_css( $skin->type() ) . \HexaThemes\Fonts::css( $skin->fonts() );
+	$css .= 'body.hxt-skin{--hxt-dark:' . $vals['color_dark'] . ';--hxt-accent:' . $vals['color_accent'] . '}' . \HexaThemes\Fonts::type_css( $skin->type() ) . \HexaThemes\Fonts::css( $skin->fonts() );
 	$doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' . $links . '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;color:#1f2937}h1{font-size:46px;line-height:1.15;margin:0}h2{font-size:34px;line-height:1.2;margin:0}h3{font-size:21px;margin:0}p{margin:0 0 .6em}a{color:inherit}' . \HexaBuilder\Builder\Css_Compiler::global_css( $s ) . $css . '</style></head><body class="hxb-canvas hxt-skin hxt-fonts"><main class="hxb-canvas__main">' . $html . '</main></body></html>';
 	file_put_contents( rtrim( $argv[2], '/' ) . "/{$skin->slug}.html", $doc );
 	echo "shot html {$skin->slug}\n";

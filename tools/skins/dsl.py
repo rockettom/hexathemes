@@ -93,6 +93,12 @@ def logo(align="left", invert=False):
     ]
 
 
+def burger(nav, label="Menu"):
+    """Phone menu: a <details> drop-down (no script needed), shown only on phones where nav_text() is hidden."""
+    links = "".join(f'<a href="#{a}">{b}</a>' for a, b in nav)
+    return T(f'<details class="hxt-burger"><summary>{label}</summary><nav>{links}</nav></details>', props={"hide_desktop": True, "hide_tablet": True})
+
+
 def nav_text(nav, align="left", sep=" &nbsp;&nbsp; ", **props):
     links = sep.join(f'<a href="#{a}">{b}</a>' for a, b in nav)
     return T(f"<p>{links}</p>", align, props={"css_class": "hxt-nav", **props})

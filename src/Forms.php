@@ -82,19 +82,20 @@ final class Forms {
 		return $values;
 	}
 
-	/** Static sample form for the preview: looks like a contact form, sends nothing. */
+	/** Static sample form for the preview: CF7-like markup (styled like the real form by Fonts::form_css()), sends nothing. */
 	public static function sample(): string {
 		$field = static function ( string $label, string $tag = 'input' ): string {
-			$control = 'textarea' === $tag ? '<textarea rows="4" disabled></textarea>' : '<input type="text" disabled>';
+			$control = 'textarea' === $tag
+				? '<textarea class="wpcf7-form-control wpcf7-textarea" rows="5"></textarea>'
+				: '<input class="wpcf7-form-control wpcf7-text" type="' . esc_attr( $tag ) . '">';
 			return '<p><label>' . esc_html( $label ) . '<br>' . $control . '</label></p>';
 		};
-		return '<div class="hxt-sample-form" style="display:grid;gap:4px">'
-			. '<style>.hxt-sample-form input,.hxt-sample-form textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #d1d5db;border-radius:6px;background:#fff}.hxt-sample-form p{margin:0 0 10px}</style>'
-			. $field( __( 'Your name', 'hexathemes' ) )
-			. $field( __( 'Your email', 'hexathemes' ) )
+		return '<div class="hxt-sample-form">'
+			. $field( __( 'Your name', 'hexathemes' ), 'text' )
+			. $field( __( 'Your email', 'hexathemes' ), 'email' )
 			. $field( __( 'Your message', 'hexathemes' ), 'textarea' )
-			. '<p><button type="button" disabled style="padding:10px 22px;border:0;border-radius:6px;background:#111827;color:#fff;opacity:.85">' . esc_html__( 'Send', 'hexathemes' ) . '</button></p>'
-			. '<p style="font-size:13px;opacity:.7">' . esc_html__( 'Sample form shown in the preview only. After import, choose a Contact Form 7 form in the skin panel.', 'hexathemes' ) . '</p>'
+			. '<p><button type="submit" class="wpcf7-submit" onclick="return false">' . esc_html__( 'Send', 'hexathemes' ) . '</button></p>'
+			. '<p class="hxt-sample-form__note">' . esc_html__( 'Sample form shown in the preview only. After import, choose a Contact Form 7 form in the skin panel.', 'hexathemes' ) . '</p>'
 			. '</div>';
 	}
 }
