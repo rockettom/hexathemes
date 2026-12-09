@@ -6,6 +6,7 @@ Each package is expected at <folder>/fontsource[-variable]-<id>-<ver>/package (n
 Writes fonts/<id>/*.woff2, fonts/<id>/font.css (@font-face rules), fonts/<id>/OFL.txt and fonts/fonts.json.
 """
 import json, os, re, shutil, sys
+from fontTools.ttLib import TTFont  # pip install fonttools brotli
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = sys.argv[1]
@@ -23,6 +24,35 @@ FONTS = {
     "barlow": ("Barlow", SANS, [400, 600, 700]), "lato": ("Lato", SANS, [400, 700]),
 }
 SUBSETS = ["latin-ext", "latin"]
+
+# Metric-matched fallback (no layout shift when the web font arrives): the local system font is scaled with size-adjust
+# and its vertical metrics overridden to match the web font (same method as Next.js / Capsize).
+LIB = "/usr/share/fonts/truetype/liberation/"  # Liberation Sans / Serif have the metrics of Arial / Times New Roman.
+FALLBACK = {
+    "sans": ("Liberation" + "Sans-Regular.ttf", "local('Arial'),local('Liberation Sans'),local('Roboto'),local('Helvetica Neue')"),
+    "serif": ("Liberation" + "Serif-Regular.ttf", "local('Times New Roman'),local('Liberation Serif'),local('Noto Serif'),local('Georgia')"),
+}
+# Letter frequencies of English text (with space), as used by Capsize for the average character width.
+FREQ = {" ": .1855, "e": .1029, "t": .0752, "a": .0653, "o": .0616, "n": .0571, "i": .0567, "s": .0532, "r": .0499, "h": .0498,
+        "l": .0332, "d": .0328, "u": .0228, "c": .0223, "m": .0203, "f": .0198, "w": .0170, "g": .0162, "p": .0151, "y": .0143,
+        "b": .0126, "v": .0080, "k": .0056, "x": .0014, "j": .0010, "q": .0008, "z": .0005}
+
+
+def metrics(path):
+    f = TTFont(path)
+    upm = f["head"].unitsPerEm
+    cmap, hmtx = f.getBestCmap(), f["hmtx"]
+    w = sum(hmtx[cmap[ord(ch)]][0] * q for ch, q in FREQ.items() if ord(ch) in cmap) / sum(FREQ.values())
+    hh = f["hhea"]
+    return {"upm": upm, "avg": w / upm, "asc": hh.ascent / upm, "desc": abs(hh.descent) / upm, "gap": hh.lineGap / upm}
+
+
+def fallback_face(name, font_file, kind):
+    fb = metrics(LIB + FALLBACK[kind][0])
+    m = metrics(font_file)
+    adj = m["avg"] / fb["avg"]
+    return ("@font-face{font-family:'%s HXT Fallback';src:%s;size-adjust:%.2f%%;ascent-override:%.2f%%;descent-override:%.2f%%;line-gap-override:%.2f%%}"
+            % (name, FALLBACK[kind][1], adj * 100, m["asc"] / adj * 100, m["desc"] / adj * 100, m["gap"] / adj * 100))
 
 out_all = {}
 os.makedirs(os.path.join(ROOT, "fonts"), exist_ok=True)
@@ -52,11 +82,14 @@ for fid, (name, fallback, weights) in FONTS.items():
         rules.append("@font-face{font-family:'%s';font-style:normal;font-display:swap;font-weight:%s;src:url(%s) format('woff2')%s;unicode-range:%s}"
                      % (name + " HXT", weight, short, "" if fmt == "woff2" else "", rng))
     assert len(files) == len(SUBSETS) * (1 if weights is None else len(weights)), (fid, files)
+    kind = "serif" if fallback == SERIF else "sans"
+    rules.append(fallback_face(name, os.path.join(dest, "latin.woff2" if weights is None else "latin-%d.woff2" % weights[0]), kind))
     with open(os.path.join(dest, "font.css"), "w", encoding="utf-8") as fh:
         fh.write("/* %s - SIL Open Font License 1.1 (OFL.txt). Latin and Latin Extended subsets. */\n" % name + "\n".join(rules) + "\n")
     shutil.copyfile(os.path.join(base, "LICENSE"), os.path.join(dest, "OFL.txt"))
-    preload = "latin.woff2" if weights is None else "latin-%d.woff2" % (700 if 700 in weights else weights[-1])
-    out_all[fid] = {"name": name, "family": "'%s HXT',%s" % (name, fallback), "preload": preload,
+    # Variable fonts: one Latin file. Static fonts: regular and the next weight used for menus and buttons.
+    preload = ["latin.woff2"] if weights is None else ["latin-%d.woff2" % w for w in weights[:2]]
+    out_all[fid] = {"name": name, "family": "'%s HXT','%s HXT Fallback',%s" % (name, name, fallback), "preload": preload,
                     "bytes": sum(os.path.getsize(os.path.join(dest, f)) for f in files)}
 with open(os.path.join(ROOT, "fonts", "fonts.json"), "w", encoding="utf-8") as fh:
     json.dump(out_all, fh, indent=1)

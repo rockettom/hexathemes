@@ -3,7 +3,7 @@
  * Plugin Name:       HexaThemes
  * Plugin URI:        https://hexaapp.org/hexathemes/
  * Description:       Ready-made website skins for the HexaBuilder page builder: import a complete page, then change the logo, texts, contact details and colours from one simple panel.
- * Version:           0.7.2
+ * Version:           0.7.3
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            HexaApp
@@ -46,7 +46,7 @@ if ( defined( 'HEXATHEMES_VERSION' ) ) {
 	return;
 }
 
-define( 'HEXATHEMES_VERSION', '0.7.2' );
+define( 'HEXATHEMES_VERSION', '0.7.3' );
 define( 'HEXATHEMES_FILE', __FILE__ );
 define( 'HEXATHEMES_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HEXATHEMES_URL', plugin_dir_url( __FILE__ ) );

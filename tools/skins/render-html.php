@@ -104,6 +104,7 @@ require dirname( __DIR__, 2 ) . '/src/Samples.php';
 require dirname( __DIR__, 2 ) . '/src/Fonts.php';
 require dirname( __DIR__, 2 ) . '/src/Forms.php';
 if ( ! defined( 'HEXATHEMES_DIR' ) ) define( 'HEXATHEMES_DIR', dirname( __DIR__, 2 ) . '/' );
+if ( ! defined( 'HEXATHEMES_URL' ) ) define( 'HEXATHEMES_URL', 'file://' . HEXATHEMES_DIR );
 \HexaBuilder\Widgets\Registry::init();
 
 $HB = rtrim( $argv[1], '/' ) . '/';
@@ -131,7 +132,13 @@ foreach ( glob( dirname( __DIR__, 2 ) . '/skins/*', GLOB_ONLYDIR ) as $dir ) {
 		if ( ! empty( $a['css'] ) ) $links .= '<link rel="stylesheet" href="file://' . $HB . 'assets/widgets/' . $a['css'] . '">';
 	}
 	// The skin's bundled font pair, as Fonts adds it on the real page.
-	foreach ( array_unique( $skin->fonts() ) as $fid ) $links .= '<link rel="stylesheet" href="file://' . HEXATHEMES_DIR . 'fonts/' . $fid . '/font.css">';
+	// As on the real page (Fonts::preload() and Fonts::enqueue()): preloaded Latin files, @font-face rules inline.
+	$faces = '';
+	foreach ( array_unique( $skin->fonts() ) as $fid ) {
+		foreach ( (array) \HexaThemes\Fonts::all()[ $fid ]['preload'] as $pf ) $links .= '<link rel="preload" href="' . \HexaThemes\Fonts::url( $fid, $pf ) . '" as="font" type="font/woff2" crossorigin>';
+		$faces .= \HexaThemes\Fonts::faces( $fid );
+	}
+	$css = $faces . $css;
 	$css .= 'body.hxt-skin{--hxt-dark:' . $vals['color_dark'] . ';--hxt-accent:' . $vals['color_accent'] . '}' . \HexaThemes\Fonts::type_css( $skin->type() ) . \HexaThemes\Fonts::css( $skin->fonts() );
 	$doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' . $links . '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;color:#1f2937}h1{font-size:46px;line-height:1.15;margin:0}h2{font-size:34px;line-height:1.2;margin:0}h3{font-size:21px;margin:0}p{margin:0 0 .6em}a{color:inherit}' . \HexaBuilder\Builder\Css_Compiler::global_css( $s ) . $css . '</style></head><body class="hxb-canvas hxt-skin hxt-fonts"><main class="hxb-canvas__main">' . $html . '</main></body></html>';
 	file_put_contents( rtrim( $argv[2], '/' ) . "/{$skin->slug}.html", $doc );

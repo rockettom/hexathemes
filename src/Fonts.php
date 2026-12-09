@@ -108,24 +108,39 @@ final class Fonts {
 		return HEXATHEMES_URL . 'fonts/' . rawurlencode( $id ) . '/' . rawurlencode( $file );
 	}
 
-	/** Preload the heading font (the hero headline is usually the largest element on screen). */
+	/** Preload the Latin files of both fonts (the hero headline and text are on screen at once). */
 	public static function preload(): void {
-		$id = self::$pair['heading'] ?? ( self::$pair['body'] ?? '' );
-		$f  = self::all()[ $id ]['preload'] ?? '';
-		if ( '' !== $f ) {
-			echo '<link rel="preload" href="' . esc_url( self::url( $id, (string) $f ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		foreach ( array_unique( array_values( self::$pair ) ) as $id ) {
+			foreach ( (array) ( self::all()[ $id ]['preload'] ?? array() ) as $f ) {
+				echo '<link rel="preload" href="' . esc_url( self::url( $id, (string) $f ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+			}
 		}
 	}
 
-	public static function enqueue(): void {
-		$deps = array();
-		foreach ( array_unique( array_values( self::$pair ) ) as $id ) {
-			wp_enqueue_style( 'hexathemes-font-' . $id, HEXATHEMES_URL . 'fonts/' . $id . '/font.css', array(), HEXATHEMES_VERSION );
-			$deps[] = 'hexathemes-font-' . $id;
+	/** The @font-face rules of a font (fonts/<id>/font.css: web font plus metric-matched local fallback) with absolute URLs. */
+	public static function faces( string $id ): string {
+		if ( ! self::exists( $id ) ) {
+			return '';
 		}
-		wp_register_style( 'hexathemes-skin', false, $deps, HEXATHEMES_VERSION );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+		$css = (string) @file_get_contents( HEXATHEMES_DIR . 'fonts/' . $id . '/font.css' );
+		$css = (string) preg_replace( '#/\*.*?\*/#s', '', $css );
+		return (string) preg_replace_callback(
+			'/url\(([a-z0-9.-]+\.woff2)\)/',
+			static fn( $m ) => 'url(' . self::url( $id, $m[1] ) . ')',
+			$css
+		);
+	}
+
+	public static function enqueue(): void {
+		// @font-face rules inline (no extra render-blocking request), with absolute file URLs.
+		$faces = '';
+		foreach ( array_unique( array_values( self::$pair ) ) as $id ) {
+			$faces .= self::faces( $id );
+		}
+		wp_register_style( 'hexathemes-skin', false, array(), HEXATHEMES_VERSION );
 		wp_enqueue_style( 'hexathemes-skin' );
-		wp_add_inline_style( 'hexathemes-skin', self::colour_css( (int) get_queried_object_id() ) . self::type_css( self::$skin ? self::$skin->type() : array() ) . self::css( self::$pair ) );
+		wp_add_inline_style( 'hexathemes-skin', $faces . self::colour_css( (int) get_queried_object_id() ) . self::type_css( self::$skin ? self::$skin->type() : array() ) . self::css( self::$pair ) );
 		// The mobile menu is a <details> element: close it after a link in it is followed.
 		wp_register_script( 'hexathemes-skin', false, array(), HEXATHEMES_VERSION, array( 'in_footer' => true ) );
 		wp_enqueue_script( 'hexathemes-skin' );
