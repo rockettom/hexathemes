@@ -11,6 +11,22 @@
 
 define( 'ABSPATH', '/tmp/' ); define('DAY_IN_SECONDS',86400);
 
+// Sample photos as fake attachments (id => file), so thumbnails show the skins with their photos.
+$GLOBALS['hxt_att'] = array();
+function get_post_type( $id = null ) { return isset( $GLOBALS['hxt_att'][ (int) $id ] ) ? 'attachment' : false; }
+function get_post_meta( $id, $k = '', $s = false ) { return ''; }
+function wp_attachment_is_image( $id ) { return isset( $GLOBALS['hxt_att'][ (int) $id ] ); }
+function wp_get_attachment_image_url( $id ) { return isset( $GLOBALS['hxt_att'][ (int) $id ] ) ? 'file://' . $GLOBALS['hxt_att'][ (int) $id ] : ''; }
+function wp_get_attachment_image( $id, $size = 'thumbnail', $icon = false, $attr = array() ) {
+	$f = $GLOBALS['hxt_att'][ (int) $id ] ?? '';
+	if ( '' === $f ) { return ''; }
+	list( $w, $h ) = getimagesize( $f );
+	$a = array_merge( array( 'alt' => '' ), (array) $attr );
+	$out = '<img src="file://' . htmlspecialchars( $f ) . '" width="' . $w . '" height="' . $h . '"';
+	foreach ( $a as $k => $v ) { $out .= ' ' . $k . '="' . htmlspecialchars( (string) $v ) . '"'; }
+	return $out . '>';
+}
+
 // --- Minimal WordPress stubs -------------------------------------------------
 function __( $s ) { return $s; }
 function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' ); }
@@ -80,13 +96,20 @@ function determine_locale() { return $GLOBALS['t_locale'] ?? 'en_US'; }
 function untrailingslashit( $s ) { return rtrim( $s, '/\\' ); }
 require dirname( __DIR__, 2 ) . '/src/Skin.php';
 require dirname( __DIR__, 2 ) . '/src/Builder.php';
+require dirname( __DIR__, 2 ) . '/src/Samples.php';
 \HexaBuilder\Widgets\Registry::init();
 
 $HB = rtrim( $argv[1], '/' ) . '/';
 $settings = \HexaBuilder\Core\Settings::defaults();
 foreach ( glob( dirname( __DIR__, 2 ) . '/skins/*', GLOB_ONLYDIR ) as $dir ) {
 	$skin = \HexaThemes\Skin::from_dir( $dir );
-	$vals = $skin->sanitize_values( array() );
+	$vals = $skin->defaults();
+	foreach ( \HexaThemes\Samples::of( $skin ) as $key => $items ) {
+		if ( '' !== $vals[ $key ] ) { continue; }
+		$ids = array();
+		foreach ( $items as $it ) { $ids[] = $n = 9000 + count( $GLOBALS['hxt_att'] ); $GLOBALS['hxt_att'][ $n ] = $skin->dir . '/' . $it['file']; }
+		$vals[ $key ] = implode( ',', $ids );
+	}
 	$tree = \HexaThemes\Builder::build( $skin, $vals );
 	$w = array();
 	$clean = \HexaBuilder\Builder\Tree::sanitize( $tree, $w );

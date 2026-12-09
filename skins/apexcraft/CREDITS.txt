@@ -1,0 +1,11 @@
+Sample photos in images/ come from StockSnap.io and are released under the CC0 licence
+(https://stocksnap.io/license): free for personal and commercial use, no attribution required.
+They were cropped and converted to WebP for this skin.
+
+images/hero.webp
+  Construction worker on site
+  https://stocksnap.io/photo/construction-worker-26F4EL6HIG
+
+images/about.webp
+  Finished kitchen interior
+  https://stocksnap.io/photo/house-interior-APBDJIC32G

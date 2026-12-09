@@ -194,5 +194,45 @@
    "Photos and links": "Zdjęcia i linki",
    "Text logo": "Logo tekstowe"
   }
+ },
+ "samples": {
+  "hero_image": [
+   {
+    "file": "images/hero.webp",
+    "alt": "Wood-fired pizzas and red wine"
+   }
+  ],
+  "about_image": [
+   {
+    "file": "images/about.webp",
+    "alt": "Chef plating dishes in the kitchen"
+   }
+  ],
+  "gallery": [
+   {
+    "file": "images/gallery-1.webp",
+    "alt": "Cafe counter in the evening"
+   },
+   {
+    "file": "images/gallery-2.webp",
+    "alt": "Cheese and charcuterie board"
+   },
+   {
+    "file": "images/gallery-3.webp",
+    "alt": "Latte with latte art"
+   },
+   {
+    "file": "images/gallery-4.webp",
+    "alt": "Brunch being served"
+   },
+   {
+    "file": "images/gallery-5.webp",
+    "alt": "Restaurant table set for dinner"
+   },
+   {
+    "file": "images/gallery-6.webp",
+    "alt": "Fresh bread, tomatoes and olives"
+   }
+  ]
  }
 }

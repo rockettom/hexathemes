@@ -1,0 +1,35 @@
+Sample photos in images/ come from StockSnap.io and are released under the CC0 licence
+(https://stocksnap.io/license): free for personal and commercial use, no attribution required.
+They were cropped and converted to WebP for this skin.
+
+images/hero.webp
+  Photographer with a camera
+  https://stocksnap.io/photo/female-photographer-JMV8OP7OGI
+
+images/about.webp
+  Camera on a desk
+  https://stocksnap.io/photo/helios-analog-ZCIZ1AWXTC
+
+images/gallery-1.webp
+  Waterfall in Iceland
+  https://stocksnap.io/photo/waterfall-iceland-AF9QPX5P5T
+
+images/gallery-2.webp
+  Mountain lake
+  https://stocksnap.io/photo/lake-mountains-VZBJUVPO25
+
+images/gallery-3.webp
+  Country road at sunset
+  https://stocksnap.io/photo/green-field-MXY858BLDH
+
+images/gallery-4.webp
+  Mountains in the fog
+  https://stocksnap.io/photo/fog-mountain-EKOXS3TONG
+
+images/gallery-5.webp
+  Fjord between mountains
+  https://stocksnap.io/photo/mountain-landscape-T9HYV1TU5R
+
+images/gallery-6.webp
+  Rocky coast at sea
+  https://stocksnap.io/photo/landscape-rock-4EZIPYRDH0

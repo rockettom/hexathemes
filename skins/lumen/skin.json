@@ -227,5 +227,45 @@
    "YouTube channel URL": "Adres kanału na YouTube",
    "Your profession": "Twój zawód"
   }
+ },
+ "samples": {
+  "hero_image": [
+   {
+    "file": "images/hero.webp",
+    "alt": "Photographer with a camera"
+   }
+  ],
+  "about_image": [
+   {
+    "file": "images/about.webp",
+    "alt": "Camera on a desk"
+   }
+  ],
+  "gallery": [
+   {
+    "file": "images/gallery-1.webp",
+    "alt": "Waterfall in Iceland"
+   },
+   {
+    "file": "images/gallery-2.webp",
+    "alt": "Mountain lake"
+   },
+   {
+    "file": "images/gallery-3.webp",
+    "alt": "Country road at sunset"
+   },
+   {
+    "file": "images/gallery-4.webp",
+    "alt": "Mountains in the fog"
+   },
+   {
+    "file": "images/gallery-5.webp",
+    "alt": "Fjord between mountains"
+   },
+   {
+    "file": "images/gallery-6.webp",
+    "alt": "Rocky coast at sea"
+   }
+  ]
  }
 }

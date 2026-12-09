@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,12 +44,22 @@ Requires the HexaBuilder plugin, version 1.6.0 or newer.
 == Frequently Asked Questions ==
 
 = Does it work with HexaBuilder Free? =
-Yes. Skins that need PRO widgets will say so; the bundled skin uses only free widgets.
+Yes. Skins that need PRO widgets will say so; the bundled skins use only free widgets.
 
 = What happens if I deactivate HexaThemes? =
 Pages you created from skins stay as they are. Only the Skins screen disappears.
 
+= Where do the sample photos come from? =
+From StockSnap.io, under the CC0 licence: free for personal and commercial use, no attribution required. Each skin folder has a CREDITS.txt with the source of every photo. Replace them with your own photos whenever you like.
+
 == Changelog ==
+
+= 0.4.0 =
+* Sample photos: every skin comes with free (CC0) photos. Import "with sample photos" adds them to the media library once and fills the skin's image and gallery fields; "Clean skin" keeps colour panels instead.
+* Photos are small WebP files (about 0.8 MB for all skins together); WordPress makes the usual sizes and srcset for them.
+* The preview shows the skin with its photos.
+* Skins screen: button to delete sample photos that no page uses any more (also done on uninstall).
+* Lighter WebP thumbnails.
 
 = 0.3.0 =
 * Every skin has a thumbnail on the Skins screen.

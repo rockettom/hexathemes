@@ -1,0 +1,19 @@
+Sample photos in images/ come from StockSnap.io and are released under the CC0 licence
+(https://stocksnap.io/license): free for personal and commercial use, no attribution required.
+They were cropped and converted to WebP for this skin.
+
+images/hero.webp
+  Relaxing back massage
+  https://stocksnap.io/photo/woman-massage-XVEZDYZASS
+
+images/team-1.webp
+  Doctor talking with a patient
+  https://stocksnap.io/photo/female-doctor-1IJGVZGUH3
+
+images/team-2.webp
+  Medical team at work
+  https://stocksnap.io/photo/medical-staff-YG98MVAAAF
+
+images/team-3.webp
+  Doctor during a consultation
+  https://stocksnap.io/photo/doctor-patient-7NQJS4WWQW

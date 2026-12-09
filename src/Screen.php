@@ -21,6 +21,7 @@ final class Screen {
 		add_action( 'admin_menu', array( self::class, 'register' ), 20 );
 		add_action( 'admin_post_hexathemes_import', array( self::class, 'handle_import' ) );
 		add_action( 'admin_post_hexathemes_apply', array( self::class, 'handle_apply' ) );
+		add_action( 'admin_post_hexathemes_samples_clean', array( self::class, 'handle_samples_clean' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
 
@@ -104,8 +105,12 @@ final class Screen {
 			exit;
 		}
 		$values = $skin->defaults();
-		$tree   = Builder::build( $skin, $values );
-		$id     = $tree ? wp_insert_post(
+		$images = isset( $_POST['hexathemes_images'] ) ? sanitize_key( wp_unslash( $_POST['hexathemes_images'] ) ) : 'sample';
+		if ( 'none' !== $images ) {
+			$values = Samples::fill( $skin, $values );
+		}
+		$tree = Builder::build( $skin, $values );
+		$id   = $tree ? wp_insert_post(
 			array(
 				'post_type'   => 'page',
 				'post_status' => 'draft',
@@ -157,6 +162,16 @@ final class Screen {
 		exit;
 	}
 
+	public static function handle_samples_clean(): void {
+		if ( ! current_user_can( self::CAP ) || ! current_user_can( 'delete_posts' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexathemes' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'hexathemes_samples_clean' );
+		$n = Samples::delete_unused();
+		wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'cleaned', 'n' => $n ) ) );
+		exit;
+	}
+
 	/**
 	 * @param array<string,mixed>  $tree   Layout tree.
 	 * @param array<string,string> $values Values it was built from.
@@ -203,6 +218,7 @@ final class Screen {
 			'requires' => array( 'error', __( 'Install and activate the required plugins first.', 'hexathemes' ) ),
 			'failed'   => array( 'error', __( 'The skin could not be built.', 'hexathemes' ) ),
 			'nokskin'  => array( 'error', __( 'This skin is not available.', 'hexathemes' ) ),
+			'cleaned'  => array( 'success', __( 'Unused sample photos deleted from the media library.', 'hexathemes' ) ),
 			'edited'   => array( 'warning', __( 'This page was changed in the builder after the skin generated it. Tick the confirmation box to overwrite those changes.', 'hexathemes' ) ),
 		);
 		if ( isset( $map[ $msg ] ) ) {
@@ -281,6 +297,12 @@ final class Screen {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '">';
 			wp_nonce_field( 'hexathemes_import' );
+			if ( Samples::has( $skin ) ) {
+				echo '<fieldset class="hxt-images"><legend class="screen-reader-text">' . esc_html__( 'Images', 'hexathemes' ) . '</legend>';
+				echo '<label><input type="radio" name="hexathemes_images" value="sample" checked> ' . esc_html__( 'With sample photos', 'hexathemes' ) . '</label> ';
+				echo '<label><input type="radio" name="hexathemes_images" value="none"> ' . esc_html__( 'Clean skin (colour panels instead of photos)', 'hexathemes' ) . '</label>';
+				echo '</fieldset>';
+			}
 			echo '<a class="button" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
 			echo '<button class="button button-primary" type="submit"' . ( $unmet || $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button>';
 			if ( $locked ) {
@@ -294,6 +316,7 @@ final class Screen {
 			echo '</form></div>';
 		}
 		echo '</div>';
+		self::render_samples();
 
 		$items = self::instances();
 		echo '<h2>' . esc_html__( 'Imported skins', 'hexathemes' ) . '</h2>';
@@ -316,6 +339,25 @@ final class Screen {
 			echo '<a class="button" href="' . esc_url( Bridge::editor_url( $p->ID ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a></td></tr>';
 		}
 		echo '</tbody></table>';
+	}
+
+	/** Sample photos in the media library, with a button to delete the unused ones. */
+	private static function render_samples(): void {
+		$all = Samples::all();
+		if ( ! $all ) {
+			return;
+		}
+		$unused = count( Samples::unused() );
+		echo '<p class="hxt-samples description">';
+		/* translators: 1: number of sample photos, 2: number not used on any page */
+		echo esc_html( sprintf( __( 'Sample photos in the media library: %1$d (not used on any page: %2$d). They are free to use (CC0 licence); replace them with your own photos when you can.', 'hexathemes' ), count( $all ), $unused ) );
+		if ( $unused && current_user_can( 'delete_posts' ) ) {
+			echo '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="hexathemes_samples_clean">';
+			wp_nonce_field( 'hexathemes_samples_clean' );
+			echo '<button class="button" type="submit">' . esc_html__( 'Delete unused sample photos', 'hexathemes' ) . '</button></form>';
+			return;
+		}
+		echo '</p>';
 	}
 
 	private static function render_panel( int $post_id ): void {

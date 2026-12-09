@@ -203,5 +203,39 @@
    "TikTok profile URL": "Adres profilu na TikToku",
    "Velvet - Beauty Salon": "Velvet - salon urody"
   }
+ },
+ "samples": {
+  "hero_image": [
+   {
+    "file": "images/hero.webp",
+    "alt": "Modern beauty salon interior"
+   }
+  ],
+  "gallery": [
+   {
+    "file": "images/gallery-1.webp",
+    "alt": "Haircut in progress"
+   },
+   {
+    "file": "images/gallery-2.webp",
+    "alt": "Manicured nails"
+   },
+   {
+    "file": "images/gallery-3.webp",
+    "alt": "Hairdresser cutting hair"
+   },
+   {
+    "file": "images/gallery-4.webp",
+    "alt": "Nail polish bottle"
+   },
+   {
+    "file": "images/gallery-5.webp",
+    "alt": "Nail art being painted"
+   },
+   {
+    "file": "images/gallery-6.webp",
+    "alt": "Make-up brushes"
+   }
+  ]
  }
 }

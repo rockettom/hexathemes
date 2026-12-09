@@ -250,5 +250,31 @@
    "Text logo": "Logo tekstowe",
    "Vitalis - Clinic & Physiotherapy": "Vitalis - klinika i fizjoterapia"
   }
+ },
+ "samples": {
+  "hero_image": [
+   {
+    "file": "images/hero.webp",
+    "alt": "Relaxing back massage"
+   }
+  ],
+  "team1_photo": [
+   {
+    "file": "images/team-1.webp",
+    "alt": "Doctor talking with a patient"
+   }
+  ],
+  "team2_photo": [
+   {
+    "file": "images/team-2.webp",
+    "alt": "Medical team at work"
+   }
+  ],
+  "team3_photo": [
+   {
+    "file": "images/team-3.webp",
+    "alt": "Doctor during a consultation"
+   }
+  ]
  }
 }

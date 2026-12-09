@@ -32,7 +32,7 @@ final class Preview {
 		check_admin_referer( 'hexathemes_preview' );
 		$slug = isset( $_GET['skin'] ) ? sanitize_key( wp_unslash( $_GET['skin'] ) ) : '';
 		$skin = Registry::get( $slug );
-		$tree = $skin ? Builder::build( $skin, $skin->defaults() ) : null;
+		$tree = $skin ? Builder::build( $skin, Samples::fill( $skin, $skin->defaults() ) ) : null;
 		$id   = $skin && $tree ? self::page_for( $skin ) : 0;
 		if ( ! $skin || ! $tree || ! $id || ! Bridge::save( $id, $tree, $skin->template() ) ) {
 			wp_die( esc_html__( 'The preview could not be created.', 'hexathemes' ) );
@@ -100,7 +100,7 @@ final class Preview {
 		echo '<span>' . esc_html( sprintf( __( 'Preview of the skin "%s" with sample content.', 'hexathemes' ), $skin->name() ) ) . '</span>';
 		if ( $can ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:0">';
-			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '">';
+			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '"><input type="hidden" name="hexathemes_images" value="sample">';
 			wp_nonce_field( 'hexathemes_import' );
 			echo '<button type="submit" style="cursor:pointer;border:0;border-radius:8px;padding:8px 14px;background:#2271b1;color:#fff;font:inherit;font-weight:600">' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button></form>';
 		}

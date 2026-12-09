@@ -44,10 +44,10 @@ def emberoak():
                   {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
                 Rating("4.8", "4.8 out of 5 from 600+ guest reviews"),
             ], "460px", "20px"),
-            photo("hero_image", "Dishes from our seasonal menu", "#44403c", "{{color_accent}}", "420px"),
+            *photo("hero_image", "Dishes from our seasonal menu", "#44403c", "{{color_accent}}", "420px"),
         ])], "{{color_dark}}", "#ffffff", padding="96px 20px"),
         section("Our story", [row([
-            photo("about_image", "Our chef preparing food in the open kitchen", "{{color_accent}}", "#78350f", "380px"),
+            *photo("about_image", "Our chef preparing food in the open kitchen", "{{color_accent}}", "#78350f", "380px"),
             col([
                 intro("Our story", "Cooked with fire, served with heart"),
                 T("<p>We opened our doors with a simple idea: honest food made from local ingredients, cooked over real wood and served without fuss. Our menu follows the seasons, our bread is baked every morning and our coffee is roasted a few streets away.</p>"),
@@ -116,7 +116,8 @@ def vitalis():
         return card([Icon(icon), H(title, "h3"), T(f"<p>{text}</p>")])
 
     def member(i):
-        return card([C([Img(f"team{i}_photo", f"{{{{team{i}_name}}}}", "medium")], {"radius": "12px", "min_height": "220px", "bg_grad_from": "{{color_accent}}", "bg_grad_to": "{{color_dark}}", "bg_grad_angle": 160, "display": "flex", "direction": "column", "justify": "center"}),
+        return card([Img(f"team{i}_photo", f"{{{{team{i}_name}}}}", "medium_large"),
+                     C([], {"radius": "12px", "min_height": "220px", "bg_grad_from": "{{color_accent}}", "bg_grad_to": "{{color_dark}}", "bg_grad_angle": 160}, unless=f"team{i}_photo"),
                      H(f"{{{{team{i}_name}}}}", "h3"), T(f"<p>{{{{team{i}_role}}}}</p>")], padding="18px")
 
     def step(n, title, text):
@@ -131,7 +132,7 @@ def vitalis():
                 C([Btn("Book a visit", "#contact"), call_btn()], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
                 IL([("clock", "Appointments within the same week"), ("shield", "Certified, experienced specialists"), ("heart", "A calm, friendly place to get better")]),
             ], "460px", "20px"),
-            photo("hero_image", "Our clinic's treatment room", "{{color_accent}}", "{{color_dark}}", "420px"),
+            *photo("hero_image", "Our clinic's treatment room", "{{color_accent}}", "{{color_dark}}", "420px"),
         ])], light, "{{color_dark}}", padding="96px 20px"),
         section("Key numbers", [Stats([("12+", "Years of practice"), ("8,000+", "Patients treated"), ("4.9/5", "Patient rating"), ("6", "Specialists")])],
                 "{{color_dark}}", "#ffffff", padding="44px 20px"),
@@ -243,7 +244,7 @@ def velvet():
             ], 3),
             Notice("Gift vouchers", "Treat someone special: vouchers for any amount or treatment, available at the reception."),
         ], "#ffffff", "{{color_dark}}", "prices"),
-        C([wrap([intro("Our work", "Fresh from the chair", None, "center"), Gallery("gallery", "4", "3x4")])],
+        C([wrap([intro("Our work", "Fresh from the chair", None, "center"), Gallery("gallery", "3", "3x4")])],
           {"tag": "section", "bg_color": light, "text_color": "{{color_dark}}", "padding": "88px 20px", "html_id": "gallery"},
           name="Gallery", mobile={"padding": "56px 18px"}, cond="gallery"),
         section("Why us", [grid([
@@ -302,7 +303,7 @@ def lumen():
                 C([Btn("See my work", "#work", cond="gallery"), Btn("Get in touch", "#contact", "outline")], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
                 social,
             ], "460px", "20px"),
-            photo("hero_image", "{{company_name}}", "{{color_accent}}", "#1f2937", "460px", "360px"),
+            *photo("hero_image", "{{company_name}}", "{{color_accent}}", "#1f2937", "460px", "360px"),
         ])], "{{color_dark}}", "#ffffff", padding="104px 20px"),
         C([wrap([
             intro("Selected work", "Recent projects", "A few favourite projects. Click a picture to see it larger.", "center"),
@@ -313,7 +314,7 @@ def lumen():
           {"tag": "section", "bg_color": light, "text_color": "{{color_dark}}", "padding": "88px 20px", "html_id": "showreel"},
           name="Showreel", mobile={"padding": "56px 18px"}, cond="video_url"),
         section("About", [row([
-            photo("about_image", "Portrait of {{company_name}}", "#374151", "{{color_accent}}", "400px", "360px"),
+            *photo("about_image", "Portrait of {{company_name}}", "#374151", "{{color_accent}}", "400px", "360px"),
             col([
                 intro("About me", "Hi, nice to meet you"),
                 T("<p>{{about_text}}</p>"),
@@ -419,7 +420,7 @@ def ledger():
             ], 4),
         ], "#ffffff", "{{color_dark}}", "process"),
         section("Why us", [row([
-            photo("about_image", "Our advisors in the office", "{{color_dark}}", "{{color_accent}}", "380px"),
+            *photo("about_image", "Our advisors in the office", "{{color_dark}}", "{{color_accent}}", "380px"),
             col([
                 intro("Why us", "Experience you can count on"),
                 T("<p>We are a team of accountants and lawyers who speak plain language. Every client has one dedicated advisor who knows the business and answers the phone.</p>"),
@@ -462,3 +463,8 @@ def ledger():
 for fn in (emberoak, vitalis, velvet, lumen, ledger):
     fn()
     print("ok", fn.__name__)
+
+# Sample photos (samples.py) live in skin.json too: put them back after rewriting the manifests.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import samples  # noqa: E402
+samples.main(sys.argv[1] if len(sys.argv) > 1 else ".")

@@ -1068,11 +1068,6 @@
          "props": {
           "grow": 1,
           "basis": "400px",
-          "radius": "18px",
-          "min_height": "380px",
-          "bg_grad_from": "{{color_dark}}",
-          "bg_grad_to": "{{color_accent}}",
-          "bg_grad_angle": 135,
           "display": "flex",
           "direction": "column",
           "justify": "center"
@@ -1096,13 +1091,38 @@
          "responsive": {
           "mobile": {
            "basis": "100%",
-           "grow": 0,
-           "min_height": "240px"
+           "grow": 0
           }
-         }
+         },
+         "$if": "about_image"
         },
         {
          "id": "c_084",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center",
+          "radius": "18px",
+          "min_height": "380px",
+          "bg_grad_from": "{{color_dark}}",
+          "bg_grad_to": "{{color_accent}}",
+          "bg_grad_angle": 135
+         },
+         "children": [],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0,
+           "min_height": "240px"
+          }
+         },
+         "$unless": "about_image"
+        },
+        {
+         "id": "c_085",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1113,7 +1133,7 @@
          },
          "children": [
           {
-           "id": "c_085",
+           "id": "c_086",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1123,7 +1143,7 @@
            },
            "children": [
             {
-             "id": "w_086",
+             "id": "w_087",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1135,7 +1155,7 @@
              }
             },
             {
-             "id": "w_087",
+             "id": "w_088",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1147,7 +1167,7 @@
            ]
           },
           {
-           "id": "w_088",
+           "id": "w_089",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1156,7 +1176,7 @@
            }
           },
           {
-           "id": "w_089",
+           "id": "w_090",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -1209,7 +1229,7 @@
    }
   },
   {
-   "id": "c_090",
+   "id": "c_091",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1221,7 +1241,7 @@
    "name": "FAQ",
    "children": [
     {
-     "id": "c_091",
+     "id": "c_092",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1232,7 +1252,7 @@
      },
      "children": [
       {
-       "id": "c_092",
+       "id": "c_093",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1243,7 +1263,7 @@
        },
        "children": [
         {
-         "id": "w_093",
+         "id": "w_094",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1255,7 +1275,7 @@
          }
         },
         {
-         "id": "w_094",
+         "id": "w_095",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1267,7 +1287,7 @@
        ]
       },
       {
-       "id": "c_095",
+       "id": "c_096",
        "type": "container",
        "props": {
         "display": "grid",
@@ -1276,7 +1296,7 @@
        },
        "children": [
         {
-         "id": "c_096",
+         "id": "c_097",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1285,7 +1305,7 @@
          },
          "children": [
           {
-           "id": "w_097",
+           "id": "w_098",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1295,7 +1315,7 @@
            }
           },
           {
-           "id": "w_098",
+           "id": "w_099",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1306,7 +1326,7 @@
          ]
         },
         {
-         "id": "c_099",
+         "id": "c_100",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1315,7 +1335,7 @@
          },
          "children": [
           {
-           "id": "w_100",
+           "id": "w_101",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1325,7 +1345,7 @@
            }
           },
           {
-           "id": "w_101",
+           "id": "w_102",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1336,7 +1356,7 @@
          ]
         },
         {
-         "id": "c_102",
+         "id": "c_103",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1345,7 +1365,7 @@
          },
          "children": [
           {
-           "id": "w_103",
+           "id": "w_104",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1355,7 +1375,7 @@
            }
           },
           {
-           "id": "w_104",
+           "id": "w_105",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1366,7 +1386,7 @@
          ]
         },
         {
-         "id": "c_105",
+         "id": "c_106",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1375,7 +1395,7 @@
          },
          "children": [
           {
-           "id": "w_106",
+           "id": "w_107",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1385,7 +1405,7 @@
            }
           },
           {
-           "id": "w_107",
+           "id": "w_108",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1415,7 +1435,7 @@
    }
   },
   {
-   "id": "c_108",
+   "id": "c_109",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1427,7 +1447,7 @@
    "name": "Contact",
    "children": [
     {
-     "id": "c_109",
+     "id": "c_110",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1438,7 +1458,7 @@
      },
      "children": [
       {
-       "id": "c_110",
+       "id": "c_111",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1449,7 +1469,7 @@
        },
        "children": [
         {
-         "id": "c_111",
+         "id": "c_112",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1460,7 +1480,7 @@
          },
          "children": [
           {
-           "id": "c_112",
+           "id": "c_113",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1470,7 +1490,7 @@
            },
            "children": [
             {
-             "id": "w_113",
+             "id": "w_114",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1482,7 +1502,7 @@
              }
             },
             {
-             "id": "w_114",
+             "id": "w_115",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1494,7 +1514,7 @@
            ]
           },
           {
-           "id": "w_115",
+           "id": "w_116",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1503,7 +1523,7 @@
            }
           },
           {
-           "id": "c_116",
+           "id": "c_117",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1513,7 +1533,7 @@
            },
            "children": [
             {
-             "id": "w_117",
+             "id": "w_118",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1524,7 +1544,7 @@
              }
             },
             {
-             "id": "w_118",
+             "id": "w_119",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1545,7 +1565,7 @@
          }
         },
         {
-         "id": "c_119",
+         "id": "c_120",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1556,7 +1576,7 @@
          },
          "children": [
           {
-           "id": "w_120",
+           "id": "w_121",
            "type": "widget",
            "widget": "hxb/map",
            "data": {
@@ -1596,7 +1616,7 @@
    }
   },
   {
-   "id": "c_121",
+   "id": "c_122",
    "type": "container",
    "props": {
     "tag": "footer",
@@ -1607,7 +1627,7 @@
    "name": "Footer",
    "children": [
     {
-     "id": "c_122",
+     "id": "c_123",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1618,7 +1638,7 @@
      },
      "children": [
       {
-       "id": "c_123",
+       "id": "c_124",
        "type": "container",
        "props": {
         "display": "grid",
@@ -1627,7 +1647,7 @@
        },
        "children": [
         {
-         "id": "c_124",
+         "id": "c_125",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1636,7 +1656,7 @@
          },
          "children": [
           {
-           "id": "w_125",
+           "id": "w_126",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1646,7 +1666,7 @@
            }
           },
           {
-           "id": "w_126",
+           "id": "w_127",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1657,7 +1677,7 @@
          ]
         },
         {
-         "id": "c_127",
+         "id": "c_128",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1666,7 +1686,7 @@
          },
          "children": [
           {
-           "id": "w_128",
+           "id": "w_129",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1676,7 +1696,7 @@
            }
           },
           {
-           "id": "w_129",
+           "id": "w_130",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1687,7 +1707,7 @@
          ]
         },
         {
-         "id": "c_130",
+         "id": "c_131",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1696,7 +1716,7 @@
          },
          "children": [
           {
-           "id": "w_131",
+           "id": "w_132",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1706,7 +1726,7 @@
            }
           },
           {
-           "id": "w_132",
+           "id": "w_133",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1727,7 +1747,7 @@
        }
       },
       {
-       "id": "w_133",
+       "id": "w_134",
        "type": "widget",
        "widget": "hxb/divider",
        "data": {
@@ -1739,7 +1759,7 @@
        }
       },
       {
-       "id": "w_134",
+       "id": "w_135",
        "type": "widget",
        "widget": "hxb/text",
        "data": {

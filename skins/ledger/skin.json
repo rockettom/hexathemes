@@ -157,5 +157,13 @@
    "Phone number": "Numer telefonu",
    "Text logo": "Logo tekstowe"
   }
+ },
+ "samples": {
+  "about_image": [
+   {
+    "file": "images/about.webp",
+    "alt": "Advisors in a meeting"
+   }
+  ]
  }
 }

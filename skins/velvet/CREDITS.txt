@@ -1,0 +1,31 @@
+Sample photos in images/ come from StockSnap.io and are released under the CC0 licence
+(https://stocksnap.io/license): free for personal and commercial use, no attribution required.
+They were cropped and converted to WebP for this skin.
+
+images/hero.webp
+  Modern beauty salon interior
+  https://stocksnap.io/photo/beauty-salon-0AA03E91E8
+
+images/gallery-1.webp
+  Haircut in progress
+  https://stocksnap.io/photo/hair-cut-ASMG0XOU6M
+
+images/gallery-2.webp
+  Manicured nails
+  https://stocksnap.io/photo/people-hands-XX356Q6EI4
+
+images/gallery-3.webp
+  Hairdresser cutting hair
+  https://stocksnap.io/photo/hairdresser-cut-S7UEWWIRTD
+
+images/gallery-4.webp
+  Nail polish bottle
+  https://stocksnap.io/photo/nailpolish-nailvarnish-V2JTH0ST4Y
+
+images/gallery-5.webp
+  Nail art being painted
+  https://stocksnap.io/photo/female-nails-CDE7ZLPS70
+
+images/gallery-6.webp
+  Make-up brushes
+  https://stocksnap.io/photo/woman-makeup-2XXA0XX9G0

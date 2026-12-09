@@ -245,11 +245,6 @@
          "props": {
           "grow": 1,
           "basis": "360px",
-          "radius": "18px",
-          "min_height": "460px",
-          "bg_grad_from": "{{color_accent}}",
-          "bg_grad_to": "#1f2937",
-          "bg_grad_angle": 135,
           "display": "flex",
           "direction": "column",
           "justify": "center"
@@ -273,10 +268,35 @@
          "responsive": {
           "mobile": {
            "basis": "100%",
+           "grow": 0
+          }
+         },
+         "$if": "hero_image"
+        },
+        {
+         "id": "c_022",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "360px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center",
+          "radius": "18px",
+          "min_height": "460px",
+          "bg_grad_from": "{{color_accent}}",
+          "bg_grad_to": "#1f2937",
+          "bg_grad_angle": 135
+         },
+         "children": [],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
            "grow": 0,
            "min_height": "240px"
           }
-         }
+         },
+         "$unless": "hero_image"
         }
        ],
        "responsive": {
@@ -297,7 +317,7 @@
    }
   },
   {
-   "id": "c_022",
+   "id": "c_023",
    "type": "container",
    "props": {
     "tag": "section",
@@ -309,7 +329,7 @@
    "name": "Work",
    "children": [
     {
-     "id": "c_023",
+     "id": "c_024",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -320,7 +340,7 @@
      },
      "children": [
       {
-       "id": "c_024",
+       "id": "c_025",
        "type": "container",
        "props": {
         "display": "flex",
@@ -331,7 +351,7 @@
        },
        "children": [
         {
-         "id": "w_025",
+         "id": "w_026",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -343,7 +363,7 @@
          }
         },
         {
-         "id": "w_026",
+         "id": "w_027",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -353,7 +373,7 @@
          }
         },
         {
-         "id": "w_027",
+         "id": "w_028",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -364,7 +384,7 @@
        ]
       },
       {
-       "id": "w_028",
+       "id": "w_029",
        "type": "widget",
        "widget": "hxb/gallery",
        "data": {
@@ -391,7 +411,7 @@
    "$if": "gallery"
   },
   {
-   "id": "c_029",
+   "id": "c_030",
    "type": "container",
    "props": {
     "tag": "section",
@@ -403,7 +423,7 @@
    "name": "Showreel",
    "children": [
     {
-     "id": "c_030",
+     "id": "c_031",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -414,7 +434,7 @@
      },
      "children": [
       {
-       "id": "c_031",
+       "id": "c_032",
        "type": "container",
        "props": {
         "display": "flex",
@@ -425,7 +445,7 @@
        },
        "children": [
         {
-         "id": "w_032",
+         "id": "w_033",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -437,7 +457,7 @@
          }
         },
         {
-         "id": "w_033",
+         "id": "w_034",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -449,7 +469,7 @@
        ]
       },
       {
-       "id": "c_034",
+       "id": "c_035",
        "type": "container",
        "props": {
         "max_width": "900px",
@@ -457,7 +477,7 @@
        },
        "children": [
         {
-         "id": "w_035",
+         "id": "w_036",
          "type": "widget",
          "widget": "hxb/video",
          "data": {
@@ -483,7 +503,7 @@
    "$if": "video_url"
   },
   {
-   "id": "c_036",
+   "id": "c_037",
    "type": "container",
    "props": {
     "tag": "section",
@@ -495,7 +515,7 @@
    "name": "About",
    "children": [
     {
-     "id": "c_037",
+     "id": "c_038",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -506,7 +526,7 @@
      },
      "children": [
       {
-       "id": "c_038",
+       "id": "c_039",
        "type": "container",
        "props": {
         "display": "flex",
@@ -517,23 +537,18 @@
        },
        "children": [
         {
-         "id": "c_039",
+         "id": "c_040",
          "type": "container",
          "props": {
           "grow": 1,
           "basis": "360px",
-          "radius": "18px",
-          "min_height": "400px",
-          "bg_grad_from": "#374151",
-          "bg_grad_to": "{{color_accent}}",
-          "bg_grad_angle": 135,
           "display": "flex",
           "direction": "column",
           "justify": "center"
          },
          "children": [
           {
-           "id": "w_040",
+           "id": "w_041",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -550,13 +565,38 @@
          "responsive": {
           "mobile": {
            "basis": "100%",
+           "grow": 0
+          }
+         },
+         "$if": "about_image"
+        },
+        {
+         "id": "c_042",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "360px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center",
+          "radius": "18px",
+          "min_height": "400px",
+          "bg_grad_from": "#374151",
+          "bg_grad_to": "{{color_accent}}",
+          "bg_grad_angle": 135
+         },
+         "children": [],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
            "grow": 0,
            "min_height": "240px"
           }
-         }
+         },
+         "$unless": "about_image"
         },
         {
-         "id": "c_041",
+         "id": "c_043",
          "type": "container",
          "props": {
           "display": "flex",
@@ -567,7 +607,7 @@
          },
          "children": [
           {
-           "id": "c_042",
+           "id": "c_044",
            "type": "container",
            "props": {
             "display": "flex",
@@ -577,7 +617,7 @@
            },
            "children": [
             {
-             "id": "w_043",
+             "id": "w_045",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -589,7 +629,7 @@
              }
             },
             {
-             "id": "w_044",
+             "id": "w_046",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -601,7 +641,7 @@
            ]
           },
           {
-           "id": "w_045",
+           "id": "w_047",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -610,7 +650,7 @@
            }
           },
           {
-           "id": "w_046",
+           "id": "w_048",
            "type": "widget",
            "widget": "hxb/stats",
            "data": {
@@ -658,7 +698,7 @@
    }
   },
   {
-   "id": "c_047",
+   "id": "c_049",
    "type": "container",
    "props": {
     "tag": "section",
@@ -670,7 +710,7 @@
    "name": "Services",
    "children": [
     {
-     "id": "c_048",
+     "id": "c_050",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -681,7 +721,7 @@
      },
      "children": [
       {
-       "id": "c_049",
+       "id": "c_051",
        "type": "container",
        "props": {
         "display": "flex",
@@ -692,7 +732,7 @@
        },
        "children": [
         {
-         "id": "w_050",
+         "id": "w_052",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -704,7 +744,7 @@
          }
         },
         {
-         "id": "w_051",
+         "id": "w_053",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -716,7 +756,7 @@
        ]
       },
       {
-       "id": "c_052",
+       "id": "c_054",
        "type": "container",
        "props": {
         "display": "grid",
@@ -725,7 +765,7 @@
        },
        "children": [
         {
-         "id": "c_053",
+         "id": "c_055",
          "type": "container",
          "props": {
           "display": "flex",
@@ -739,7 +779,7 @@
          },
          "children": [
           {
-           "id": "w_054",
+           "id": "w_056",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -751,7 +791,7 @@
            }
           },
           {
-           "id": "w_055",
+           "id": "w_057",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -761,7 +801,7 @@
            }
           },
           {
-           "id": "w_056",
+           "id": "w_058",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -772,7 +812,7 @@
          ]
         },
         {
-         "id": "c_057",
+         "id": "c_059",
          "type": "container",
          "props": {
           "display": "flex",
@@ -786,7 +826,7 @@
          },
          "children": [
           {
-           "id": "w_058",
+           "id": "w_060",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -798,7 +838,7 @@
            }
           },
           {
-           "id": "w_059",
+           "id": "w_061",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -808,7 +848,7 @@
            }
           },
           {
-           "id": "w_060",
+           "id": "w_062",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -819,7 +859,7 @@
          ]
         },
         {
-         "id": "c_061",
+         "id": "c_063",
          "type": "container",
          "props": {
           "display": "flex",
@@ -833,7 +873,7 @@
          },
          "children": [
           {
-           "id": "w_062",
+           "id": "w_064",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -845,7 +885,7 @@
            }
           },
           {
-           "id": "w_063",
+           "id": "w_065",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -855,7 +895,7 @@
            }
           },
           {
-           "id": "w_064",
+           "id": "w_066",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -876,7 +916,7 @@
        }
       },
       {
-       "id": "c_065",
+       "id": "c_067",
        "type": "container",
        "props": {
         "display": "grid",
@@ -884,32 +924,6 @@
         "gap": "24px"
        },
        "children": [
-        {
-         "id": "c_066",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "12px",
-          "bg_color": "#f9fafb",
-          "text_color": "{{color_dark}}",
-          "padding": "28px",
-          "radius": "14px",
-          "shadow": "sm"
-         },
-         "children": [
-          {
-           "id": "w_067",
-           "type": "widget",
-           "widget": "hxb/quote",
-           "data": {
-            "text": "<p>Working together was effortless. The results exceeded what we imagined. Sample review: replace with your own.</p>",
-            "author": "Sample client, Company",
-            "align": "left"
-           }
-          }
-         ]
-        },
         {
          "id": "c_068",
          "type": "container",
@@ -926,6 +940,32 @@
          "children": [
           {
            "id": "w_069",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>Working together was effortless. The results exceeded what we imagined. Sample review: replace with your own.</p>",
+            "author": "Sample client, Company",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_070",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#f9fafb",
+          "text_color": "{{color_dark}}",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_071",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -956,7 +996,7 @@
    }
   },
   {
-   "id": "c_070",
+   "id": "c_072",
    "type": "container",
    "props": {
     "tag": "section",
@@ -968,7 +1008,7 @@
    "name": "Contact",
    "children": [
     {
-     "id": "c_071",
+     "id": "c_073",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -979,7 +1019,7 @@
      },
      "children": [
       {
-       "id": "c_072",
+       "id": "c_074",
        "type": "container",
        "props": {
         "display": "flex",
@@ -990,7 +1030,7 @@
        },
        "children": [
         {
-         "id": "c_073",
+         "id": "c_075",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1001,7 +1041,7 @@
          },
          "children": [
           {
-           "id": "c_074",
+           "id": "c_076",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1011,7 +1051,7 @@
            },
            "children": [
             {
-             "id": "w_075",
+             "id": "w_077",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1023,7 +1063,7 @@
              }
             },
             {
-             "id": "w_076",
+             "id": "w_078",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1033,7 +1073,7 @@
              }
             },
             {
-             "id": "w_077",
+             "id": "w_079",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1044,7 +1084,7 @@
            ]
           },
           {
-           "id": "w_078",
+           "id": "w_080",
            "type": "widget",
            "widget": "hxb/shortcode",
            "data": {
@@ -1060,7 +1100,7 @@
          }
         },
         {
-         "id": "c_079",
+         "id": "c_081",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1071,7 +1111,7 @@
          },
          "children": [
           {
-           "id": "c_080",
+           "id": "c_082",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1085,7 +1125,7 @@
            },
            "children": [
             {
-             "id": "w_081",
+             "id": "w_083",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1095,7 +1135,7 @@
              }
             },
             {
-             "id": "w_082",
+             "id": "w_084",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1104,7 +1144,7 @@
              }
             },
             {
-             "id": "w_083",
+             "id": "w_085",
              "type": "widget",
              "widget": "hxb/social",
              "data": {
@@ -1158,7 +1198,7 @@
    }
   },
   {
-   "id": "c_084",
+   "id": "c_086",
    "type": "container",
    "props": {
     "tag": "footer",
@@ -1169,7 +1209,7 @@
    "name": "Footer",
    "children": [
     {
-     "id": "c_085",
+     "id": "c_087",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1180,7 +1220,7 @@
      },
      "children": [
       {
-       "id": "c_086",
+       "id": "c_088",
        "type": "container",
        "props": {
         "display": "grid",
@@ -1189,7 +1229,7 @@
        },
        "children": [
         {
-         "id": "c_087",
+         "id": "c_089",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1198,7 +1238,7 @@
          },
          "children": [
           {
-           "id": "w_088",
+           "id": "w_090",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1208,7 +1248,7 @@
            }
           },
           {
-           "id": "w_089",
+           "id": "w_091",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1217,7 +1257,7 @@
            }
           },
           {
-           "id": "w_090",
+           "id": "w_092",
            "type": "widget",
            "widget": "hxb/social",
            "data": {
@@ -1245,7 +1285,7 @@
          ]
         },
         {
-         "id": "c_091",
+         "id": "c_093",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1254,7 +1294,7 @@
          },
          "children": [
           {
-           "id": "w_092",
+           "id": "w_094",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1264,7 +1304,7 @@
            }
           },
           {
-           "id": "w_093",
+           "id": "w_095",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1275,7 +1315,7 @@
          ]
         },
         {
-         "id": "c_094",
+         "id": "c_096",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1284,7 +1324,7 @@
          },
          "children": [
           {
-           "id": "w_095",
+           "id": "w_097",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1294,7 +1334,7 @@
            }
           },
           {
-           "id": "w_096",
+           "id": "w_098",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1315,7 +1355,7 @@
        }
       },
       {
-       "id": "w_097",
+       "id": "w_099",
        "type": "widget",
        "widget": "hxb/divider",
        "data": {
@@ -1327,7 +1367,7 @@
        }
       },
       {
-       "id": "w_098",
+       "id": "w_100",
        "type": "widget",
        "widget": "hxb/text",
        "data": {

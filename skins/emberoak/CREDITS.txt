@@ -1,0 +1,35 @@
+Sample photos in images/ come from StockSnap.io and are released under the CC0 licence
+(https://stocksnap.io/license): free for personal and commercial use, no attribution required.
+They were cropped and converted to WebP for this skin.
+
+images/hero.webp
+  Wood-fired pizzas and red wine
+  https://stocksnap.io/photo/pizza-wine-IJESKJTYB6
+
+images/about.webp
+  Chef plating dishes in the kitchen
+  https://stocksnap.io/photo/food-chef-70RXKSHZDO
+
+images/gallery-1.webp
+  Cafe counter in the evening
+  https://stocksnap.io/photo/restaurant-bar-KI4IDLRWIJ
+
+images/gallery-2.webp
+  Cheese and charcuterie board
+  https://stocksnap.io/photo/cheese-board-AOUHXQUXDO
+
+images/gallery-3.webp
+  Latte with latte art
+  https://stocksnap.io/photo/barista-latte-JTML1ADOPE
+
+images/gallery-4.webp
+  Brunch being served
+  https://stocksnap.io/photo/brunch-breakfast-GPNAYQCHQV
+
+images/gallery-5.webp
+  Restaurant table set for dinner
+  https://stocksnap.io/photo/places-restaurant-P8Q51D175I
+
+images/gallery-6.webp
+  Fresh bread, tomatoes and olives
+  https://stocksnap.io/photo/bread-tomatoes-MWXADD0GIB

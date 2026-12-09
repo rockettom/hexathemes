@@ -149,11 +149,14 @@ def card(children, bg="#ffffff", gap="12px", padding="28px", **props):
 
 
 def photo(field, alt, grad_from, grad_to, min_height="360px", basis="400px"):
-    """Photo panel: the chosen image, or a colour gradient while no photo is chosen."""
-    return C([Img(field, alt)], {"grow": 1, "basis": basis, "radius": "18px", "min_height": min_height,
-                                 "bg_grad_from": grad_from, "bg_grad_to": grad_to, "bg_grad_angle": 135,
-                                 "display": "flex", "direction": "column", "justify": "center"},
-             mobile={"basis": "100%", "grow": 0, "min_height": "240px"})
+    """Photo panel: the chosen image, or a colour gradient panel while no photo is chosen."""
+    flex = {"grow": 1, "basis": basis, "display": "flex", "direction": "column", "justify": "center"}
+    mob = {"basis": "100%", "grow": 0}
+    return [
+        C([Img(field, alt)], dict(flex), mobile=dict(mob), cond=field),
+        C([], {**flex, "radius": "18px", "min_height": min_height, "bg_grad_from": grad_from, "bg_grad_to": grad_to,
+               "bg_grad_angle": 135}, mobile={**mob, "min_height": "240px"}, unless=field),
+    ]
 
 
 def intro(kicker, title, text=None, align="left"):

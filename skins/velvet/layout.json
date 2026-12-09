@@ -566,7 +566,7 @@
        "widget": "hxb/gallery",
        "data": {
         "images": "{{gallery}}",
-        "columns": "4",
+        "columns": "3",
         "columns_tablet": "2",
         "columns_mobile": "2",
         "gap": "s",
