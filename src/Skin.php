@@ -14,14 +14,14 @@ final class Skin {
 	public string $dir  = '';
 	/** @var array<string,mixed> */
 	public array $manifest = array();
-	/** @var array<string,mixed>|null This site's skin studio settings. */
-	public ?array $patch = null;
+	/** Manifest and layout pass through the hexathemes_skin_* filters. */
+	public bool $filtered = true;
 
 	/**
 	 * @param string $dir     Skin folder.
-	 * @param bool   $patched Apply this site's skin studio settings (Studio::patch()).
+	 * @param bool   $filtered Pass the manifest through the hexathemes_skin_manifest filter (false: as shipped).
 	 */
-	public static function from_dir( string $dir, bool $patched = true ): ?Skin {
+	public static function from_dir( string $dir, bool $filtered = true ): ?Skin {
 		$dir  = untrailingslashit( $dir );
 		$file = $dir . '/skin.json';
 		if ( ! is_readable( $file ) || ! is_readable( $dir . '/layout.json' ) ) {
@@ -35,11 +35,18 @@ final class Skin {
 		$skin           = new self();
 		$skin->slug     = (string) $data['slug'];
 		$skin->dir      = $dir;
-		$skin->manifest = $data;
-		$skin->patch    = $patched ? Studio::patch( $skin->slug ) : null;
-		if ( $skin->patch ) {
-			$skin->manifest = Studio::apply( $data, $skin->patch );
+		$skin->filtered = $filtered;
+		if ( $filtered ) {
+			/**
+			 * Manifest (skin.json) of a skin, e.g. changed by a skin authoring tool (HexaStudio).
+			 *
+			 * @param array<string,mixed> $data Manifest.
+			 * @param string              $slug Skin slug.
+			 */
+			$f    = apply_filters( 'hexathemes_skin_manifest', $data, $skin->slug );
+			$data = is_array( $f ) && ( $f['slug'] ?? '' ) === $skin->slug ? $f : $data;
 		}
+		$skin->manifest = $data;
 		return $skin;
 	}
 
@@ -224,8 +231,15 @@ final class Skin {
 		$file = $this->has_own_layout() ? self::own_layout_file( $this->slug ) : $this->dir . '/layout.json';
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
 		$data = json_decode( (string) file_get_contents( $file ), true );
-		if ( is_array( $data ) && $this->patch ) {
-			$data = Studio::apply_layout( $data, $this->patch );
+		if ( is_array( $data ) && $this->filtered ) {
+			/**
+			 * Layout (layout.json) of a skin, e.g. sections reordered by a skin authoring tool (HexaStudio).
+			 *
+			 * @param array<string,mixed> $data Layout.
+			 * @param string              $slug Skin slug.
+			 */
+			$f    = apply_filters( 'hexathemes_skin_layout', $data, $this->slug );
+			$data = is_array( $f ) && isset( $f['root'] ) ? $f : $data;
 		}
 		return is_array( $data ) ? $data : null;
 	}

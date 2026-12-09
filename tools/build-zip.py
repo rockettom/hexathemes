@@ -14,8 +14,8 @@ import os, re, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(ROOT)
-SKIP_DIRS = {'tests', 'tools', 'node_modules', '.git', '.github'}
-SKIP_FILES = {'.gitignore', '.gitattributes', 'README.md', '.DS_Store', '.studio'}
+SKIP_DIRS = {'tests', 'tools', 'node_modules', '.git', '.github', 'hexastudio'}
+SKIP_FILES = {'.gitignore', '.gitattributes', 'README.md', '.DS_Store'}
 PRO_ONLY = re.compile(r'(^|/)(freemius/|skins-pro/|src/Licensing/)')
 
 header = open(os.path.join(ROOT, 'hexathemes.php'), encoding='utf-8').read()

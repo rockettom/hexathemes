@@ -5,7 +5,7 @@
 
 overrides/<slug>.json         saved page layout ("Save as the skin's version"), used by dsl.write()
 overrides/<slug>.studio.json  studio settings, applied by apply() after the skins are generated
-                              (mirror of HexaThemes\\Studio::apply() / apply_layout() in PHP)
+                              (mirror of HexaStudio\\Patch::apply() / apply_layout() in PHP)
 """
 import json, os, sys
 
