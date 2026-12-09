@@ -109,6 +109,7 @@ final class Screen {
 		if ( 'none' !== $images ) {
 			$values = Samples::fill( $skin, $values );
 		}
+		$values = Forms::fill( $skin, $values, false );
 		$tree = Builder::build( $skin, $values );
 		$id   = $tree ? wp_insert_post(
 			array(
@@ -150,7 +151,7 @@ final class Screen {
 			exit;
 		}
 		$raw    = isset( $_POST['hexathemes_skin'] ) && is_array( $_POST['hexathemes_skin'] ) ? map_deep( wp_unslash( $_POST['hexathemes_skin'] ), 'strval' ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field type below.
-		$values = $skin->sanitize_values( $raw );
+		$values = Forms::fill( $skin, $skin->sanitize_values( $raw ), false );
 		$tree   = Builder::build( $skin, $values );
 		if ( ! $tree ) {
 			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'failed' ) ) );
@@ -397,6 +398,9 @@ final class Screen {
 			foreach ( $in_group as $f ) {
 				echo '<tr><th scope="row"><label for="hexathemes-f-' . esc_attr( $f['key'] ) . '">' . esc_html( $f['label'] ) . '</label></th><td>';
 				self::field( $f, (string) ( $values[ $f['key'] ] ?? '' ) );
+				if ( Forms::FIELD === $f['key'] ) {
+					self::form_hint( (string) ( $values[ $f['key'] ] ?? '' ) );
+				}
 				if ( '' !== $f['help'] ) {
 					echo '<p class="description">' . esc_html( $f['help'] ) . '</p>';
 				}
@@ -412,6 +416,22 @@ final class Screen {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'This skin needs an active HexaThemes PRO licence to be changed here. You can still edit the page in the builder.', 'hexathemes' ) . '</p></div>';
 		}
 		echo '<p><button class="button button-primary" type="submit"' . ( $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Save and update the page', 'hexathemes' ) . '</button></p></form>';
+	}
+
+	/** Warn when the skin's form is empty or points at a missing Contact Form 7 form, and list the site's forms. */
+	private static function form_hint( string $value ): void {
+		$forms = Forms::all();
+		if ( '' === trim( $value ) || Forms::is_broken( $value ) ) {
+			$link = Forms::cf7_active() ? ' <a href="' . esc_url( admin_url( 'admin.php?page=wpcf7-new' ) ) . '">' . esc_html__( 'Create a form', 'hexathemes' ) . '</a>' : '';
+			echo '<p class="hxt-warn">' . esc_html__( 'The page shows no contact form: no existing Contact Form 7 form is set here.', 'hexathemes' ) . $link . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		}
+		if ( $forms ) {
+			echo '<p class="description">' . esc_html__( 'Your forms:', 'hexathemes' ) . ' ';
+			foreach ( $forms as $i => $form ) {
+				echo ( $i ? ', ' : '' ) . '<code>' . esc_html( Forms::shortcode_for( $form ) ) . '</code>';
+			}
+			echo '</p>';
+		}
 	}
 
 	/** @param array<string,mixed> $f Field definition. */

@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.6.1
+Stable tag: 0.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,10 @@ From StockSnap.io, under the CC0 licence: free for personal and commercial use, 
 Every skin has its own font pair, bundled with the plugin and served from your own site (no requests to Google Fonts): ApexCraft - Manrope and Inter, Ember & Oak - Fraunces and DM Sans, Vitalis - Figtree and Nunito Sans, Velvet - Cormorant Garamond and Jost, Lumen - Space Grotesk and Inter, Ledger - Source Serif 4 and Source Sans 3, Haven - Lora and Nunito Sans, Torque - Oswald and Barlow, Evermore - Playfair Display and Lato. Only the Latin and Latin Extended characters are included, and only the fonts of the skin on the current page are loaded. All fonts are under the SIL Open Font License 1.1 (fonts/<font>/OFL.txt). To use your theme's fonts instead, choose "Theme fonts" in the skin panel.
 
 == Changelog ==
+
+= 0.6.2 =
+* Skins with a contact form (ApexCraft, Vitalis, Lumen, Evermore) use an existing Contact Form 7 form of the site in the preview and on import, instead of a placeholder that showed an error.
+* Without any form, the preview shows a sample form (it sends nothing) and the skin panel says how to add one. HexaThemes never creates forms itself.
 
 = 0.6.1 =
 * Skin thumbnails are refreshed after an update (no more old thumbnails from the browser or page cache).

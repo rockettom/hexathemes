@@ -12,6 +12,7 @@ final class Plugin {
 		if ( Bridge::available() ) {
 			Preview::init(); // also on the front end: the bar on top of a skin preview.
 			Fonts::init();   // front end: the skin's bundled font pair.
+			Forms::init();   // sample contact form shown in previews when the site has no CF7 form yet.
 		}
 		if ( ! is_admin() ) {
 			return;

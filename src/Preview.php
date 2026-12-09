@@ -32,7 +32,7 @@ final class Preview {
 		check_admin_referer( 'hexathemes_preview' );
 		$slug = isset( $_GET['skin'] ) ? sanitize_key( wp_unslash( $_GET['skin'] ) ) : '';
 		$skin = Registry::get( $slug );
-		$tree = $skin ? Builder::build( $skin, Samples::fill( $skin, $skin->defaults() ) ) : null;
+		$tree = $skin ? Builder::build( $skin, Forms::fill( $skin, Samples::fill( $skin, $skin->defaults() ), true ) ) : null;
 		$id   = $skin && $tree ? self::page_for( $skin ) : 0;
 		if ( ! $skin || ! $tree || ! $id || ! Bridge::save( $id, $tree, $skin->template() ) ) {
 			wp_die( esc_html__( 'The preview could not be created.', 'hexathemes' ) );
