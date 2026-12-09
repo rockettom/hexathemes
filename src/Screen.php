@@ -439,6 +439,9 @@ final class Screen {
 		$name = 'hexathemes_skin[' . $f['key'] . ']';
 		$id   = 'hexathemes-f-' . $f['key'];
 		switch ( $f['type'] ) {
+			case 'number':
+				echo '<input class="small-text" type="number" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" min="' . esc_attr( (string) $f['min'] ) . '" max="' . esc_attr( (string) $f['max'] ) . '"> ' . esc_html( $f['unit'] );
+				break;
 			case 'select':
 				echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
 				foreach ( $f['options'] as $v => $label ) {

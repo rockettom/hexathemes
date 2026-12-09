@@ -8,7 +8,7 @@
     "tag": "header",
     "bg_color": "#f7f3ec",
     "text_color": "{{color_dark}}",
-    "padding": "18px 20px"
+    "padding": "12px 20px 8px"
    },
    "name": "Header",
    "children": [
@@ -17,7 +17,10 @@
      "type": "container",
      "props": {
       "max_width": "1140px",
-      "margin": "0 auto"
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "0"
      },
      "children": [
       {
@@ -29,65 +32,123 @@
         "justify": "between",
         "align": "center",
         "wrap": true,
-        "gap": "16px"
+        "gap": "12px"
        },
        "children": [
         {
          "id": "w_004",
          "type": "widget",
-         "widget": "hxb/heading",
-         "data": {
-          "text": "{{short_name}}",
-          "tag": "h3",
-          "align": "left"
-         },
-         "$unless": "logo"
-        },
-        {
-         "id": "c_005",
-         "type": "container",
-         "props": {
-          "max_width": "200px"
-         },
-         "children": [
-          {
-           "id": "w_006",
-           "type": "widget",
-           "widget": "hxb/image",
-           "data": {
-            "image": "{{logo}}",
-            "size": "medium",
-            "alt": "{{company_name}}",
-            "url": "",
-            "new_tab": false,
-            "align": "left"
-           }
-          }
-         ],
-         "$if": "logo"
-        },
-        {
-         "id": "w_007",
-         "type": "widget",
          "widget": "hxb/text",
          "data": {
-          "content": "<p><a href=\"#rooms\">Rooms</a> &nbsp;·&nbsp; <a href=\"#about\">The house</a> &nbsp;·&nbsp; <a href=\"#area\">Around us</a> &nbsp;·&nbsp; <a href=\"#book\">Book</a></p>",
+          "content": "<p>{{address}}</p>",
+          "align": "left"
+         },
+         "props": {
+          "font_size": "14px"
+         }
+        },
+        {
+         "id": "w_005",
+         "type": "widget",
+         "widget": "hxb/rating",
+         "data": {
+          "value": "5",
+          "caption": "Rated 9.6 by our guests",
+          "size": "m",
+          "color": "gold",
           "align": "left"
          },
          "props": {
           "hide_mobile": true
          }
-        },
+        }
+       ]
+      },
+      {
+       "id": "c_006",
+       "type": "container",
+       "props": {
+        "bg_color": "#ffffff",
+        "padding": "14px 24px",
+        "radius": "14px",
+        "shadow": "md",
+        "margin": "10px 0 0"
+       },
+       "children": [
         {
-         "id": "w_008",
-         "type": "widget",
-         "widget": "hxb/button",
-         "data": {
-          "text": "{{cta_text}}",
-          "url": "#book",
-          "style": "primary",
-          "size": "s"
-         }
+         "id": "c_007",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "row",
+          "justify": "between",
+          "align": "center",
+          "wrap": true,
+          "gap": "20px"
+         },
+         "children": [
+          {
+           "id": "w_008",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"{{logo_href}}\">{{short_name}}</a></p>",
+            "align": "left"
+           },
+           "props": {
+            "css_class": "hxt-logo"
+           },
+           "$unless": "logo"
+          },
+          {
+           "id": "c_009",
+           "type": "container",
+           "props": {
+            "width": "{{logo_width}}px",
+            "max_width": "100%"
+           },
+           "children": [
+            {
+             "id": "w_010",
+             "type": "widget",
+             "widget": "hxb/image",
+             "data": {
+              "image": "{{logo}}",
+              "size": "medium",
+              "alt": "{{company_name}}",
+              "url": "{{logo_href}}",
+              "new_tab": false,
+              "align": "left"
+             }
+            }
+           ],
+           "$if": "logo"
+          },
+          {
+           "id": "w_011",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"#rooms\">Rooms</a> &nbsp;&nbsp; <a href=\"#about\">The house</a> &nbsp;&nbsp; <a href=\"#area\">Around us</a> &nbsp;&nbsp; <a href=\"#book\">Book</a></p>",
+            "align": "left"
+           },
+           "props": {
+            "css_class": "hxt-nav",
+            "hide_mobile": true
+           }
+          },
+          {
+           "id": "w_012",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "{{cta_text}}",
+            "url": "#book",
+            "style": "primary",
+            "size": "s"
+           }
+          }
+         ]
         }
        ]
       }
@@ -96,7 +157,7 @@
    ]
   },
   {
-   "id": "c_009",
+   "id": "c_013",
    "type": "container",
    "props": {
     "tag": "section",
@@ -107,7 +168,7 @@
    "name": "Hero",
    "children": [
     {
-     "id": "c_010",
+     "id": "c_014",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -118,7 +179,7 @@
      },
      "children": [
       {
-       "id": "c_011",
+       "id": "c_015",
        "type": "container",
        "props": {
         "display": "flex",
@@ -129,7 +190,7 @@
        },
        "children": [
         {
-         "id": "c_012",
+         "id": "c_016",
          "type": "container",
          "props": {
           "grow": 1,
@@ -140,7 +201,7 @@
          },
          "children": [
           {
-           "id": "w_013",
+           "id": "w_017",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -163,7 +224,7 @@
          "$if": "hero_image"
         },
         {
-         "id": "c_014",
+         "id": "c_018",
          "type": "container",
          "props": {
           "grow": 1,
@@ -188,7 +249,7 @@
          "$unless": "hero_image"
         },
         {
-         "id": "c_015",
+         "id": "c_019",
          "type": "container",
          "props": {
           "display": "flex",
@@ -204,7 +265,7 @@
          },
          "children": [
           {
-           "id": "w_016",
+           "id": "w_020",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -216,7 +277,7 @@
            }
           },
           {
-           "id": "w_017",
+           "id": "w_021",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -226,7 +287,7 @@
            }
           },
           {
-           "id": "w_018",
+           "id": "w_022",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -235,7 +296,7 @@
            }
           },
           {
-           "id": "w_019",
+           "id": "w_023",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -258,7 +319,7 @@
            }
           },
           {
-           "id": "c_020",
+           "id": "c_024",
            "type": "container",
            "props": {
             "display": "flex",
@@ -269,7 +330,7 @@
            },
            "children": [
             {
-             "id": "w_021",
+             "id": "w_025",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -281,7 +342,7 @@
              "$if": "booking_url"
             },
             {
-             "id": "w_022",
+             "id": "w_026",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -293,7 +354,7 @@
              "$unless": "booking_url"
             },
             {
-             "id": "w_023",
+             "id": "w_027",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -326,7 +387,7 @@
    }
   },
   {
-   "id": "c_024",
+   "id": "c_028",
    "type": "container",
    "props": {
     "tag": "section",
@@ -337,7 +398,7 @@
    "name": "Highlights",
    "children": [
     {
-     "id": "c_025",
+     "id": "c_029",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -348,7 +409,7 @@
      },
      "children": [
       {
-       "id": "c_026",
+       "id": "c_030",
        "type": "container",
        "props": {
         "display": "grid",
@@ -356,48 +417,6 @@
         "gap": "28px"
        },
        "children": [
-        {
-         "id": "c_027",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "8px"
-         },
-         "children": [
-          {
-           "id": "w_028",
-           "type": "widget",
-           "widget": "hxb/icon",
-           "data": {
-            "icon": "pin",
-            "size": "m",
-            "style": "circle",
-            "color": "primary",
-            "align": "center"
-           }
-          },
-          {
-           "id": "w_029",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "200 m to the lake",
-            "tag": "h3",
-            "align": "center"
-           }
-          },
-          {
-           "id": "w_030",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>A short walk through the garden to the beach and jetty.</p>",
-            "align": "center"
-           }
-          }
-         ]
-        },
         {
          "id": "c_031",
          "type": "container",
@@ -412,7 +431,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "heart",
+            "icon": "pin",
             "size": "m",
             "style": "circle",
             "color": "primary",
@@ -424,7 +443,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Breakfast included",
+            "text": "200 m to the lake",
             "tag": "h3",
             "align": "center"
            }
@@ -434,7 +453,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Fresh bread, eggs from the farm next door and home-made jam.</p>",
+            "content": "<p>A short walk through the garden to the beach and jetty.</p>",
             "align": "center"
            }
           }
@@ -454,7 +473,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "shield",
+            "icon": "heart",
             "size": "m",
             "style": "circle",
             "color": "primary",
@@ -466,7 +485,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Free parking",
+            "text": "Breakfast included",
             "tag": "h3",
             "align": "center"
            }
@@ -476,7 +495,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Safe parking on site, with a charger for electric cars.</p>",
+            "content": "<p>Fresh bread, eggs from the farm next door and home-made jam.</p>",
             "align": "center"
            }
           }
@@ -496,7 +515,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "star",
+            "icon": "shield",
             "size": "m",
             "style": "circle",
             "color": "primary",
@@ -508,13 +527,55 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Pets welcome",
+            "text": "Free parking",
             "tag": "h3",
             "align": "center"
            }
           },
           {
            "id": "w_042",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Safe parking on site, with a charger for electric cars.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_043",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_044",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "star",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_045",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Pets welcome",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_046",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -544,7 +605,7 @@
    }
   },
   {
-   "id": "c_043",
+   "id": "c_047",
    "type": "container",
    "props": {
     "tag": "section",
@@ -556,7 +617,7 @@
    "name": "About",
    "children": [
     {
-     "id": "c_044",
+     "id": "c_048",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -567,7 +628,7 @@
      },
      "children": [
       {
-       "id": "c_045",
+       "id": "c_049",
        "type": "container",
        "props": {
         "display": "flex",
@@ -578,7 +639,7 @@
        },
        "children": [
         {
-         "id": "c_046",
+         "id": "c_050",
          "type": "container",
          "props": {
           "display": "flex",
@@ -589,7 +650,7 @@
          },
          "children": [
           {
-           "id": "c_047",
+           "id": "c_051",
            "type": "container",
            "props": {
             "display": "flex",
@@ -599,7 +660,7 @@
            },
            "children": [
             {
-             "id": "w_048",
+             "id": "w_052",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -611,7 +672,7 @@
              }
             },
             {
-             "id": "w_049",
+             "id": "w_053",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -623,7 +684,7 @@
            ]
           },
           {
-           "id": "w_050",
+           "id": "w_054",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -632,7 +693,7 @@
            }
           },
           {
-           "id": "w_051",
+           "id": "w_055",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -640,6 +701,42 @@
             "author": "The hosts",
             "align": "left"
            }
+          },
+          {
+           "id": "w_056",
+           "type": "widget",
+           "widget": "hxb/stats",
+           "data": {
+            "columns": "3",
+            "items": [
+             {
+              "number": "6",
+              "label": "Rooms"
+             },
+             {
+              "number": "200 m",
+              "label": "To the lake"
+             },
+             {
+              "number": "9.6",
+              "label": "Guest rating"
+             }
+            ]
+           }
+          },
+          {
+           "id": "w_057",
+           "type": "widget",
+           "widget": "hxb/video",
+           "data": {
+            "source": "youtube",
+            "url": "{{video_url}}",
+            "file": "",
+            "poster": "",
+            "title": "",
+            "ratio": "16x9"
+           },
+           "$if": "video_url"
           }
          ],
          "responsive": {
@@ -650,7 +747,7 @@
          }
         },
         {
-         "id": "c_052",
+         "id": "c_058",
          "type": "container",
          "props": {
           "grow": 1,
@@ -661,7 +758,7 @@
          },
          "children": [
           {
-           "id": "w_053",
+           "id": "w_059",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -684,7 +781,7 @@
          "$if": "about_image"
         },
         {
-         "id": "c_054",
+         "id": "c_060",
          "type": "container",
          "props": {
           "grow": 1,
@@ -727,7 +824,7 @@
    }
   },
   {
-   "id": "c_055",
+   "id": "c_061",
    "type": "container",
    "props": {
     "tag": "section",
@@ -739,7 +836,7 @@
    "name": "Rooms",
    "children": [
     {
-     "id": "c_056",
+     "id": "c_062",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -750,7 +847,7 @@
      },
      "children": [
       {
-       "id": "c_057",
+       "id": "c_063",
        "type": "container",
        "props": {
         "display": "flex",
@@ -761,7 +858,7 @@
        },
        "children": [
         {
-         "id": "w_058",
+         "id": "w_064",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -773,7 +870,7 @@
          }
         },
         {
-         "id": "w_059",
+         "id": "w_065",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -783,7 +880,7 @@
          }
         },
         {
-         "id": "w_060",
+         "id": "w_066",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -794,7 +891,7 @@
        ]
       },
       {
-       "id": "c_061",
+       "id": "c_067",
        "type": "container",
        "props": {
         "display": "grid",
@@ -803,7 +900,7 @@
        },
        "children": [
         {
-         "id": "c_062",
+         "id": "c_068",
          "type": "container",
          "props": {
           "display": "flex",
@@ -817,7 +914,7 @@
          },
          "children": [
           {
-           "id": "w_063",
+           "id": "w_069",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -831,7 +928,7 @@
            "$if": "room1_photo"
           },
           {
-           "id": "c_064",
+           "id": "c_070",
            "type": "container",
            "props": {
             "radius": "10px",
@@ -844,7 +941,7 @@
            "$unless": "room1_photo"
           },
           {
-           "id": "w_065",
+           "id": "w_071",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -854,7 +951,7 @@
            }
           },
           {
-           "id": "w_066",
+           "id": "w_072",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -863,7 +960,7 @@
            }
           },
           {
-           "id": "w_067",
+           "id": "w_073",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -886,7 +983,7 @@
            }
           },
           {
-           "id": "w_068",
+           "id": "w_074",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -900,7 +997,7 @@
          ]
         },
         {
-         "id": "c_069",
+         "id": "c_075",
          "type": "container",
          "props": {
           "display": "flex",
@@ -914,7 +1011,7 @@
          },
          "children": [
           {
-           "id": "w_070",
+           "id": "w_076",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -928,7 +1025,7 @@
            "$if": "room2_photo"
           },
           {
-           "id": "c_071",
+           "id": "c_077",
            "type": "container",
            "props": {
             "radius": "10px",
@@ -941,7 +1038,7 @@
            "$unless": "room2_photo"
           },
           {
-           "id": "w_072",
+           "id": "w_078",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -951,7 +1048,7 @@
            }
           },
           {
-           "id": "w_073",
+           "id": "w_079",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -960,7 +1057,7 @@
            }
           },
           {
-           "id": "w_074",
+           "id": "w_080",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -983,7 +1080,7 @@
            }
           },
           {
-           "id": "w_075",
+           "id": "w_081",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -997,7 +1094,7 @@
          ]
         },
         {
-         "id": "c_076",
+         "id": "c_082",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1011,7 +1108,7 @@
          },
          "children": [
           {
-           "id": "w_077",
+           "id": "w_083",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -1025,7 +1122,7 @@
            "$if": "room3_photo"
           },
           {
-           "id": "c_078",
+           "id": "c_084",
            "type": "container",
            "props": {
             "radius": "10px",
@@ -1038,7 +1135,7 @@
            "$unless": "room3_photo"
           },
           {
-           "id": "w_079",
+           "id": "w_085",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1048,7 +1145,7 @@
            }
           },
           {
-           "id": "w_080",
+           "id": "w_086",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1057,7 +1154,7 @@
            }
           },
           {
-           "id": "w_081",
+           "id": "w_087",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -1080,7 +1177,7 @@
            }
           },
           {
-           "id": "w_082",
+           "id": "w_088",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1102,6 +1199,16 @@
          "columns": 1
         }
        }
+      },
+      {
+       "id": "w_089",
+       "type": "widget",
+       "widget": "hxb/notice",
+       "data": {
+        "type": "info",
+        "title": "Longer stays",
+        "text": "<p>Stay 7 nights or more and get 10% off. Just ask when you book.</p>"
+       }
       }
      ]
     }
@@ -1113,7 +1220,7 @@
    }
   },
   {
-   "id": "c_083",
+   "id": "c_090",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1124,7 +1231,7 @@
    "name": "Gallery",
    "children": [
     {
-     "id": "c_084",
+     "id": "c_091",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1135,7 +1242,7 @@
      },
      "children": [
       {
-       "id": "c_085",
+       "id": "c_092",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1146,7 +1253,7 @@
        },
        "children": [
         {
-         "id": "w_086",
+         "id": "w_093",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1158,7 +1265,7 @@
          }
         },
         {
-         "id": "w_087",
+         "id": "w_094",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1170,7 +1277,7 @@
        ]
       },
       {
-       "id": "w_088",
+       "id": "w_095",
        "type": "widget",
        "widget": "hxb/gallery",
        "data": {
@@ -1197,7 +1304,7 @@
    "$if": "gallery"
   },
   {
-   "id": "c_089",
+   "id": "c_096",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1209,7 +1316,7 @@
    "name": "Around us",
    "children": [
     {
-     "id": "c_090",
+     "id": "c_097",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1220,7 +1327,7 @@
      },
      "children": [
       {
-       "id": "c_091",
+       "id": "c_098",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1230,7 +1337,7 @@
        },
        "children": [
         {
-         "id": "w_092",
+         "id": "w_099",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1242,7 +1349,7 @@
          }
         },
         {
-         "id": "w_093",
+         "id": "w_100",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1254,7 +1361,7 @@
        ]
       },
       {
-       "id": "c_094",
+       "id": "c_101",
        "type": "container",
        "props": {
         "display": "grid",
@@ -1263,7 +1370,7 @@
        },
        "children": [
         {
-         "id": "c_095",
+         "id": "c_102",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1277,7 +1384,7 @@
          },
          "children": [
           {
-           "id": "w_096",
+           "id": "w_103",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1289,7 +1396,7 @@
            }
           },
           {
-           "id": "w_097",
+           "id": "w_104",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1299,7 +1406,7 @@
            }
           },
           {
-           "id": "w_098",
+           "id": "w_105",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1310,7 +1417,7 @@
          ]
         },
         {
-         "id": "c_099",
+         "id": "c_106",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1324,7 +1431,7 @@
          },
          "children": [
           {
-           "id": "w_100",
+           "id": "w_107",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1336,7 +1443,7 @@
            }
           },
           {
-           "id": "w_101",
+           "id": "w_108",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1346,7 +1453,7 @@
            }
           },
           {
-           "id": "w_102",
+           "id": "w_109",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1357,7 +1464,7 @@
          ]
         },
         {
-         "id": "c_103",
+         "id": "c_110",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1371,7 +1478,7 @@
          },
          "children": [
           {
-           "id": "w_104",
+           "id": "w_111",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1383,7 +1490,7 @@
            }
           },
           {
-           "id": "w_105",
+           "id": "w_112",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1393,7 +1500,7 @@
            }
           },
           {
-           "id": "w_106",
+           "id": "w_113",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1423,7 +1530,7 @@
    }
   },
   {
-   "id": "c_107",
+   "id": "c_114",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1434,7 +1541,7 @@
    "name": "Review",
    "children": [
     {
-     "id": "c_108",
+     "id": "c_115",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1445,7 +1552,7 @@
      },
      "children": [
       {
-       "id": "c_109",
+       "id": "c_116",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1456,7 +1563,7 @@
        },
        "children": [
         {
-         "id": "w_110",
+         "id": "w_117",
          "type": "widget",
          "widget": "hxb/rating",
          "data": {
@@ -1468,7 +1575,7 @@
          }
         },
         {
-         "id": "w_111",
+         "id": "w_118",
          "type": "widget",
          "widget": "hxb/quote",
          "data": {
@@ -1489,7 +1596,7 @@
    }
   },
   {
-   "id": "c_112",
+   "id": "c_119",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1501,7 +1608,7 @@
    "name": "Book",
    "children": [
     {
-     "id": "c_113",
+     "id": "c_120",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1512,7 +1619,7 @@
      },
      "children": [
       {
-       "id": "c_114",
+       "id": "c_121",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1523,7 +1630,7 @@
        },
        "children": [
         {
-         "id": "w_115",
+         "id": "w_122",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1533,7 +1640,7 @@
          }
         },
         {
-         "id": "w_116",
+         "id": "w_123",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1542,7 +1649,7 @@
          }
         },
         {
-         "id": "c_117",
+         "id": "c_124",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1553,7 +1660,7 @@
          },
          "children": [
           {
-           "id": "w_118",
+           "id": "w_125",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -1565,7 +1672,7 @@
            "$if": "booking_url"
           },
           {
-           "id": "w_119",
+           "id": "w_126",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -1577,7 +1684,7 @@
            "$unless": "booking_url"
           },
           {
-           "id": "w_120",
+           "id": "w_127",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -1601,7 +1708,7 @@
    }
   },
   {
-   "id": "c_121",
+   "id": "c_128",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1613,7 +1720,7 @@
    "name": "Contact",
    "children": [
     {
-     "id": "c_122",
+     "id": "c_129",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1624,7 +1731,7 @@
      },
      "children": [
       {
-       "id": "c_123",
+       "id": "c_130",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1635,7 +1742,7 @@
        },
        "children": [
         {
-         "id": "c_124",
+         "id": "c_131",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1646,14 +1753,14 @@
          },
          "children": [
           {
-           "id": "w_125",
+           "id": "w_132",
            "type": "widget",
            "widget": "hxb/map",
            "data": {
-            "provider": "osm",
+            "provider": "google",
             "address": "{{address}}",
-            "lat": "{{map_lat}}",
-            "lon": "{{map_lon}}",
+            "lat": "",
+            "lon": "",
             "zoom": "15",
             "height": "m",
             "title": "Our guesthouse"
@@ -1668,7 +1775,7 @@
          }
         },
         {
-         "id": "c_126",
+         "id": "c_133",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1679,7 +1786,7 @@
          },
          "children": [
           {
-           "id": "w_127",
+           "id": "w_134",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1689,7 +1796,7 @@
            }
           },
           {
-           "id": "w_128",
+           "id": "w_135",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1698,7 +1805,7 @@
            }
           },
           {
-           "id": "w_129",
+           "id": "w_136",
            "type": "widget",
            "widget": "hxb/social",
            "data": {
@@ -1746,57 +1853,88 @@
    }
   },
   {
-   "id": "c_130",
+   "id": "c_137",
    "type": "container",
    "props": {
     "tag": "footer",
     "bg_color": "{{color_dark}}",
     "text_color": "#ffffff",
-    "padding": "56px 20px 28px"
+    "padding": "64px 20px 24px"
    },
    "name": "Footer",
    "children": [
     {
-     "id": "c_131",
+     "id": "c_138",
      "type": "container",
      "props": {
       "max_width": "1140px",
       "margin": "0 auto",
       "display": "flex",
       "direction": "column",
-      "gap": "28px"
+      "gap": "0"
      },
      "children": [
       {
-       "id": "c_132",
+       "id": "c_139",
        "type": "container",
        "props": {
-        "display": "grid",
-        "columns": 3,
-        "gap": "32px"
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "start",
+        "gap": "48px"
        },
        "children": [
         {
-         "id": "c_133",
+         "id": "c_140",
          "type": "container",
          "props": {
           "display": "flex",
           "direction": "column",
-          "gap": "10px"
+          "gap": "14px",
+          "grow": 1,
+          "basis": "420px"
          },
          "children": [
           {
-           "id": "w_134",
+           "id": "w_141",
            "type": "widget",
-           "widget": "hxb/heading",
+           "widget": "hxb/text",
            "data": {
-            "text": "{{company_name}}",
-            "tag": "h3",
+            "content": "<p><a href=\"{{logo_href}}\">{{short_name}}</a></p>",
             "align": "left"
-           }
+           },
+           "props": {
+            "css_class": "hxt-logo"
+           },
+           "$unless": "logo"
           },
           {
-           "id": "w_135",
+           "id": "c_142",
+           "type": "container",
+           "props": {
+            "width": "{{logo_width}}px",
+            "max_width": "100%"
+           },
+           "children": [
+            {
+             "id": "w_143",
+             "type": "widget",
+             "widget": "hxb/image",
+             "data": {
+              "image": "{{logo}}",
+              "size": "medium",
+              "alt": "{{company_name}}",
+              "url": "{{logo_href}}",
+              "new_tab": false,
+              "align": "left"
+             }
+            }
+           ],
+           "$if": "logo"
+          },
+          {
+           "id": "w_144",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1805,70 +1943,49 @@
            }
           },
           {
-           "id": "w_136",
+           "id": "w_145",
            "type": "widget",
-           "widget": "hxb/social",
+           "widget": "hxb/icon-list",
            "data": {
+            "same_icon": false,
+            "icon": "check",
             "items": [
              {
-              "network": "instagram",
-              "link": "{{instagram_url}}"
+              "text": "Breakfast included",
+              "icon": "check"
              },
              {
-              "network": "facebook",
-              "link": "{{facebook_url}}"
+              "text": "Free parking and EV charger",
+              "icon": "check"
+             },
+             {
+              "text": "Pets welcome",
+              "icon": "check"
              }
-            ],
-            "style": "circle",
-            "colors": "mono",
-            "size": "m",
-            "align": "left",
-            "new_tab": true
+            ]
            }
           }
-         ]
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
         },
         {
-         "id": "c_137",
+         "id": "c_146",
          "type": "container",
          "props": {
           "display": "flex",
           "direction": "column",
-          "gap": "10px"
+          "gap": "14px",
+          "grow": 1,
+          "basis": "320px"
          },
          "children": [
           {
-           "id": "w_138",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Quick links",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_139",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p><a href=\"#rooms\">Rooms</a><br><a href=\"#about\">The house</a><br><a href=\"#area\">Around us</a><br><a href=\"#book\">Book</a></p>",
-            "align": "left"
-           }
-          }
-         ]
-        },
-        {
-         "id": "c_140",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "10px"
-         },
-         "children": [
-          {
-           "id": "w_141",
+           "id": "w_147",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1878,28 +1995,92 @@
            }
           },
           {
-           "id": "w_142",
+           "id": "w_148",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>{{hours}}</p>",
+            "content": "<p>{{hours}}</p><p>{{address}}</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "c_149",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "wrap": true,
+            "gap": "10px",
+            "justify": "start",
+            "align": "center"
+           },
+           "children": [
+            {
+             "id": "w_150",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Call {{phone}}",
+              "url": "{{phone_href}}",
+              "style": "primary",
+              "size": "m"
+             }
+            },
+            {
+             "id": "w_151",
+             "type": "widget",
+             "widget": "hxb/social",
+             "data": {
+              "items": [
+               {
+                "network": "instagram",
+                "link": "{{instagram_url}}"
+               },
+               {
+                "network": "facebook",
+                "link": "{{facebook_url}}"
+               }
+              ],
+              "style": "circle",
+              "colors": "mono",
+              "size": "m",
+              "align": "left",
+              "new_tab": true
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_152",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5",
+            "caption": "Rated 9.6 by our guests",
+            "size": "m",
+            "color": "gold",
             "align": "left"
            }
           }
-         ]
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
         }
        ],
        "responsive": {
-        "tablet": {
-         "columns": 2
-        },
         "mobile": {
-         "columns": 1
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
         }
        }
       },
       {
-       "id": "w_143",
+       "id": "w_153",
        "type": "widget",
        "widget": "hxb/divider",
        "data": {
@@ -1908,15 +2089,22 @@
         "width": "full",
         "color": "muted",
         "align": "center"
+       },
+       "props": {
+        "margin": "32px 0 16px",
+        "opacity": 30
        }
       },
       {
-       "id": "w_144",
+       "id": "w_154",
        "type": "widget",
        "widget": "hxb/text",
        "data": {
         "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
         "align": "center"
+       },
+       "props": {
+        "font_size": "14px"
        }
       }
      ]

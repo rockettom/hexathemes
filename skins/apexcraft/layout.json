@@ -2,101 +2,192 @@
  "version": 2,
  "root": [
   {
-   "id": "c_006",
+   "id": "c_001",
    "type": "container",
    "props": {
     "tag": "header",
-    "bg_color": "#ffffff",
-    "text_color": "{{color_dark}}",
-    "padding": "18px 20px"
+    "text_color": "{{color_dark}}"
    },
+   "name": "Header",
    "children": [
     {
-     "id": "c_005",
+     "id": "c_002",
      "type": "container",
      "props": {
-      "max_width": "1140px",
-      "margin": "0 auto",
-      "display": "flex",
-      "direction": "column",
-      "gap": "32px"
+      "bg_color": "{{color_dark}}",
+      "text_color": "#ffffff",
+      "padding": "8px 20px",
+      "hide_mobile": true
      },
      "children": [
       {
-       "id": "c_004",
+       "id": "c_003",
        "type": "container",
        "props": {
+        "max_width": "1140px",
+        "margin": "0 auto",
         "display": "flex",
-        "direction": "row",
-        "justify": "between",
-        "align": "center",
-        "wrap": true,
-        "gap": "16px"
+        "direction": "column",
+        "gap": "0"
        },
        "children": [
         {
-         "id": "w_001",
-         "type": "widget",
-         "widget": "hxb/heading",
-         "data": {
-          "text": "{{short_name}}",
-          "tag": "h3",
-          "align": "left"
-         },
-         "$unless": "logo"
-        },
-        {
-         "id": "c_logo",
+         "id": "c_004",
          "type": "container",
-         "$if": "logo",
          "props": {
-          "max_width": "200px"
+          "display": "flex",
+          "direction": "row",
+          "justify": "between",
+          "align": "center",
+          "wrap": true,
+          "gap": "12px"
          },
          "children": [
           {
-           "id": "w_logo",
+           "id": "w_005",
            "type": "widget",
-           "widget": "hxb/image",
+           "widget": "hxb/text",
            "data": {
-            "image": "{{logo}}",
-            "size": "medium",
-            "alt": "{{company_name}}",
-            "url": "",
-            "new_tab": false,
+            "content": "<p><a href=\"{{phone_href}}\">{{phone}}</a> &nbsp;·&nbsp; {{hours}}</p>",
             "align": "left"
+           },
+           "props": {
+            "font_size": "14px"
+           }
+          },
+          {
+           "id": "w_006",
+           "type": "widget",
+           "widget": "hxb/social",
+           "data": {
+            "items": [
+             {
+              "network": "facebook",
+              "link": "{{facebook_url}}"
+             },
+             {
+              "network": "instagram",
+              "link": "{{instagram_url}}"
+             }
+            ],
+            "style": "plain",
+            "colors": "mono",
+            "size": "s",
+            "align": "right",
+            "new_tab": true
            }
           }
          ]
-        },
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c_007",
+     "type": "container",
+     "props": {
+      "bg_color": "#ffffff",
+      "padding": "18px 20px",
+      "border_width": "1px",
+      "border_style": "solid",
+      "border_color": "#e5e7eb"
+     },
+     "children": [
+      {
+       "id": "c_008",
+       "type": "container",
+       "props": {
+        "max_width": "1140px",
+        "margin": "0 auto",
+        "display": "flex",
+        "direction": "column",
+        "gap": "0"
+       },
+       "children": [
         {
-         "id": "w_002",
-         "type": "widget",
-         "widget": "hxb/text",
-         "data": {
-          "content": "<p><a href=\"#services\">Services</a> &nbsp;·&nbsp; <a href=\"#about\">About</a> &nbsp;·&nbsp; <a href=\"#reviews\">Reviews</a> &nbsp;·&nbsp; <a href=\"#contact\">Contact</a></p>",
-          "align": "left"
-         }
-        },
-        {
-         "id": "w_003",
-         "type": "widget",
-         "widget": "hxb/button",
-         "data": {
-          "text": "{{cta_text}}",
-          "url": "#contact",
-          "style": "primary",
-          "size": "s"
-         }
+         "id": "c_009",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "row",
+          "justify": "between",
+          "align": "center",
+          "wrap": true,
+          "gap": "20px"
+         },
+         "children": [
+          {
+           "id": "w_010",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"{{logo_href}}\">{{short_name}}</a></p>",
+            "align": "left"
+           },
+           "props": {
+            "css_class": "hxt-logo"
+           },
+           "$unless": "logo"
+          },
+          {
+           "id": "c_011",
+           "type": "container",
+           "props": {
+            "width": "{{logo_width}}px",
+            "max_width": "100%"
+           },
+           "children": [
+            {
+             "id": "w_012",
+             "type": "widget",
+             "widget": "hxb/image",
+             "data": {
+              "image": "{{logo}}",
+              "size": "medium",
+              "alt": "{{company_name}}",
+              "url": "{{logo_href}}",
+              "new_tab": false,
+              "align": "left"
+             }
+            }
+           ],
+           "$if": "logo"
+          },
+          {
+           "id": "w_013",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"#services\">Services</a> &nbsp;&nbsp; <a href=\"#about\">About</a> &nbsp;&nbsp; <a href=\"#reviews\">Reviews</a> &nbsp;&nbsp; <a href=\"#contact\">Contact</a></p>",
+            "align": "left"
+           },
+           "props": {
+            "css_class": "hxt-nav",
+            "hide_mobile": true
+           }
+          },
+          {
+           "id": "w_014",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "{{cta_text}}",
+            "url": "#contact",
+            "style": "primary",
+            "size": "m"
+           }
+          }
+         ]
         }
        ]
       }
      ]
     }
-   ],
-   "name": "Header"
+   ]
   },
   {
-   "id": "c_019",
+   "id": "c_015",
    "type": "container",
    "props": {
     "tag": "section",
@@ -106,7 +197,7 @@
    },
    "children": [
     {
-     "id": "c_018",
+     "id": "c_016",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -128,7 +219,7 @@
        },
        "children": [
         {
-         "id": "c_014",
+         "id": "c_018",
          "type": "container",
          "props": {
           "display": "flex",
@@ -140,7 +231,7 @@
          },
          "children": [
           {
-           "id": "w_007",
+           "id": "w_019",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -152,7 +243,7 @@
            }
           },
           {
-           "id": "w_008",
+           "id": "w_020",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -162,7 +253,7 @@
            }
           },
           {
-           "id": "w_009",
+           "id": "w_021",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -171,7 +262,7 @@
            }
           },
           {
-           "id": "c_012",
+           "id": "c_022",
            "type": "container",
            "props": {
             "display": "flex",
@@ -181,7 +272,7 @@
            },
            "children": [
             {
-             "id": "w_010",
+             "id": "w_023",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -192,7 +283,7 @@
              }
             },
             {
-             "id": "w_011",
+             "id": "w_024",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -205,7 +296,7 @@
            ]
           },
           {
-           "id": "w_013",
+           "id": "w_025",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -236,7 +327,7 @@
          }
         },
         {
-         "id": "c_016",
+         "id": "c_026",
          "type": "container",
          "props": {
           "grow": 1,
@@ -252,7 +343,7 @@
          },
          "children": [
           {
-           "id": "w_015",
+           "id": "w_027",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -287,7 +378,7 @@
    "name": "Hero"
   },
   {
-   "id": "c_022",
+   "id": "c_028",
    "type": "container",
    "props": {
     "tag": "section",
@@ -297,7 +388,7 @@
    },
    "children": [
     {
-     "id": "c_021",
+     "id": "c_029",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -308,7 +399,7 @@
      },
      "children": [
       {
-       "id": "w_020",
+       "id": "w_030",
        "type": "widget",
        "widget": "hxb/stats",
        "data": {
@@ -339,7 +430,7 @@
    "name": "Key numbers"
   },
   {
-   "id": "c_058",
+   "id": "c_031",
    "type": "container",
    "props": {
     "tag": "section",
@@ -350,7 +441,7 @@
    },
    "children": [
     {
-     "id": "c_057",
+     "id": "c_032",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -361,7 +452,7 @@
      },
      "children": [
       {
-       "id": "c_055",
+       "id": "c_033",
        "type": "container",
        "props": {
         "display": "flex",
@@ -373,7 +464,7 @@
        },
        "children": [
         {
-         "id": "w_053",
+         "id": "w_034",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -383,7 +474,7 @@
          }
         },
         {
-         "id": "w_054",
+         "id": "w_035",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -394,7 +485,7 @@
        ]
       },
       {
-       "id": "c_056",
+       "id": "c_036",
        "type": "container",
        "props": {
         "display": "grid",
@@ -402,124 +493,6 @@
         "gap": "24px"
        },
        "children": [
-        {
-         "id": "c_027",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "14px",
-          "bg_color": "#f8fafc",
-          "radius": "12px",
-          "padding": "28px",
-          "border_width": "1px",
-          "border_style": "solid",
-          "border_color": "#e2e8f0"
-         },
-         "children": [
-          {
-           "id": "w_023",
-           "type": "widget",
-           "widget": "hxb/icon",
-           "data": {
-            "icon": "star",
-            "size": "l",
-            "style": "circle",
-            "color": "primary",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_024",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Kitchen & Bath Remodeling",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_025",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>Full design-and-build remodels with fixed pricing and a clear schedule.</p>",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_026",
-           "type": "widget",
-           "widget": "hxb/button",
-           "data": {
-            "text": "Get Quote",
-            "url": "#contact",
-            "style": "outline",
-            "size": "s"
-           }
-          }
-         ]
-        },
-        {
-         "id": "c_032",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "14px",
-          "bg_color": "#f8fafc",
-          "radius": "12px",
-          "padding": "28px",
-          "border_width": "1px",
-          "border_style": "solid",
-          "border_color": "#e2e8f0"
-         },
-         "children": [
-          {
-           "id": "w_028",
-           "type": "widget",
-           "widget": "hxb/icon",
-           "data": {
-            "icon": "bolt",
-            "size": "l",
-            "style": "circle",
-            "color": "primary",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_029",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Electrical Repairs & Upgrades",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_030",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>Panels, lighting, outlets and EV chargers installed safely to code.</p>",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_031",
-           "type": "widget",
-           "widget": "hxb/button",
-           "data": {
-            "text": "Get Quote",
-            "url": "#contact",
-            "style": "outline",
-            "size": "s"
-           }
-          }
-         ]
-        },
         {
          "id": "c_037",
          "type": "container",
@@ -536,11 +509,11 @@
          },
          "children": [
           {
-           "id": "w_033",
+           "id": "w_038",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "shield",
+            "icon": "star",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -548,26 +521,26 @@
            }
           },
           {
-           "id": "w_034",
+           "id": "w_039",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Plumbing & Leak Repair",
+            "text": "Kitchen & Bath Remodeling",
             "tag": "h3",
             "align": "left"
            }
           },
           {
-           "id": "w_035",
+           "id": "w_040",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Fast diagnosis and lasting fixes for leaks, drains and water heaters.</p>",
+            "content": "<p>Full design-and-build remodels with fixed pricing and a clear schedule.</p>",
             "align": "left"
            }
           },
           {
-           "id": "w_036",
+           "id": "w_041",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -595,11 +568,11 @@
          },
          "children": [
           {
-           "id": "w_038",
+           "id": "w_043",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "clock",
+            "icon": "bolt",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -607,26 +580,26 @@
            }
           },
           {
-           "id": "w_039",
+           "id": "w_044",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "HVAC & Solar Installation",
+            "text": "Electrical Repairs & Upgrades",
             "tag": "h3",
             "align": "left"
            }
           },
           {
-           "id": "w_040",
+           "id": "w_045",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Efficient heating, cooling and rooftop solar, sized for your home.</p>",
+            "content": "<p>Panels, lighting, outlets and EV chargers installed safely to code.</p>",
             "align": "left"
            }
           },
           {
-           "id": "w_041",
+           "id": "w_046",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -654,11 +627,11 @@
          },
          "children": [
           {
-           "id": "w_043",
+           "id": "w_048",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "pin",
+            "icon": "shield",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -666,26 +639,26 @@
            }
           },
           {
-           "id": "w_044",
+           "id": "w_049",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Roofing & Exterior Repair",
+            "text": "Plumbing & Leak Repair",
             "tag": "h3",
             "align": "left"
            }
           },
           {
-           "id": "w_045",
+           "id": "w_050",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Roof repair, gutters, siding and decks that stand up to the weather.</p>",
+            "content": "<p>Fast diagnosis and lasting fixes for leaks, drains and water heaters.</p>",
             "align": "left"
            }
           },
           {
-           "id": "w_046",
+           "id": "w_051",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -713,7 +686,125 @@
          },
          "children": [
           {
-           "id": "w_048",
+           "id": "w_053",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "clock",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_054",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "HVAC & Solar Installation",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_055",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Efficient heating, cooling and rooftop solar, sized for your home.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_056",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Get Quote",
+            "url": "#contact",
+            "style": "outline",
+            "size": "s"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_057",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#f8fafc",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_058",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "pin",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_059",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Roofing & Exterior Repair",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_060",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Roof repair, gutters, siding and decks that stand up to the weather.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_061",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Get Quote",
+            "url": "#contact",
+            "style": "outline",
+            "size": "s"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_062",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#f8fafc",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_063",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -725,7 +816,7 @@
            }
           },
           {
-           "id": "w_049",
+           "id": "w_064",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -735,7 +826,7 @@
            }
           },
           {
-           "id": "w_050",
+           "id": "w_065",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -744,7 +835,7 @@
            }
           },
           {
-           "id": "w_051",
+           "id": "w_066",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -772,7 +863,7 @@
    "name": "Services"
   },
   {
-   "id": "c_068",
+   "id": "c_067",
    "type": "container",
    "props": {
     "tag": "section",
@@ -783,7 +874,7 @@
    },
    "children": [
     {
-     "id": "c_067",
+     "id": "c_068",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -794,7 +885,7 @@
      },
      "children": [
       {
-       "id": "c_066",
+       "id": "c_069",
        "type": "container",
        "props": {
         "display": "flex",
@@ -805,7 +896,7 @@
        },
        "children": [
         {
-         "id": "c_060",
+         "id": "c_070",
          "type": "container",
          "props": {
           "grow": 1,
@@ -821,7 +912,7 @@
          },
          "children": [
           {
-           "id": "w_059",
+           "id": "w_071",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -842,7 +933,7 @@
          }
         },
         {
-         "id": "c_065",
+         "id": "c_072",
          "type": "container",
          "props": {
           "display": "flex",
@@ -853,7 +944,7 @@
          },
          "children": [
           {
-           "id": "w_061",
+           "id": "w_073",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -863,7 +954,7 @@
            }
           },
           {
-           "id": "w_062",
+           "id": "w_074",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -872,7 +963,7 @@
            }
           },
           {
-           "id": "w_063",
+           "id": "w_075",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -895,7 +986,7 @@
            }
           },
           {
-           "id": "w_064",
+           "id": "w_076",
            "type": "widget",
            "widget": "hxb/notice",
            "data": {
@@ -927,18 +1018,18 @@
    "name": "Why choose us"
   },
   {
-   "id": "c_083",
+   "id": "c_077",
    "type": "container",
    "props": {
     "tag": "section",
-    "bg_color": "#f8fafc",
+    "bg_color": "#ffffff",
     "text_color": "{{color_dark}}",
-    "padding": "80px 20px",
-    "html_id": "reviews"
+    "padding": "80px 20px"
    },
+   "name": "Gallery",
    "children": [
     {
-     "id": "c_082",
+     "id": "c_078",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -949,7 +1040,148 @@
      },
      "children": [
       {
-       "id": "c_080",
+       "id": "c_079",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_080",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Our work</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_081",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Recent projects",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "w_082",
+       "type": "widget",
+       "widget": "hxb/gallery",
+       "data": {
+        "images": "{{gallery}}",
+        "columns": "3",
+        "columns_tablet": "2",
+        "columns_mobile": "2",
+        "gap": "s",
+        "ratio": "4x3",
+        "size": "medium",
+        "link": "lightbox",
+        "captions": false
+       },
+       "$if": "gallery"
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   },
+   "$if": "gallery"
+  },
+  {
+   "id": "c_083",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f8fafc",
+    "text_color": "{{color_dark}}",
+    "padding": "64px 20px"
+   },
+   "name": "Video",
+   "children": [
+    {
+     "id": "c_084",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_085",
+       "type": "container",
+       "props": {
+        "max_width": "860px",
+        "margin": "0 auto",
+        "width": "100%"
+       },
+       "children": [
+        {
+         "id": "w_086",
+         "type": "widget",
+         "widget": "hxb/video",
+         "data": {
+          "source": "youtube",
+          "url": "{{video_url}}",
+          "file": "",
+          "poster": "",
+          "title": "",
+          "ratio": "16x9"
+         },
+         "$if": "video_url"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "40px 18px"
+    }
+   },
+   "$if": "video_url"
+  },
+  {
+   "id": "c_087",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f8fafc",
+    "text_color": "{{color_dark}}",
+    "padding": "80px 20px",
+    "html_id": "reviews"
+   },
+   "children": [
+    {
+     "id": "c_088",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_089",
        "type": "container",
        "props": {
         "display": "flex",
@@ -961,7 +1193,7 @@
        },
        "children": [
         {
-         "id": "w_078",
+         "id": "w_090",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -971,7 +1203,7 @@
          }
         },
         {
-         "id": "w_079",
+         "id": "w_091",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -982,7 +1214,7 @@
        ]
       },
       {
-       "id": "c_081",
+       "id": "c_092",
        "type": "container",
        "props": {
         "display": "grid",
@@ -991,7 +1223,7 @@
        },
        "children": [
         {
-         "id": "c_071",
+         "id": "c_093",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1007,7 +1239,7 @@
          },
          "children": [
           {
-           "id": "w_069",
+           "id": "w_094",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1019,7 +1251,7 @@
            }
           },
           {
-           "id": "w_070",
+           "id": "w_095",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1031,7 +1263,7 @@
          ]
         },
         {
-         "id": "c_074",
+         "id": "c_096",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1047,7 +1279,7 @@
          },
          "children": [
           {
-           "id": "w_072",
+           "id": "w_097",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1059,7 +1291,7 @@
            }
           },
           {
-           "id": "w_073",
+           "id": "w_098",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1071,7 +1303,7 @@
          ]
         },
         {
-         "id": "c_077",
+         "id": "c_099",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1087,7 +1319,7 @@
          },
          "children": [
           {
-           "id": "w_075",
+           "id": "w_100",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1099,7 +1331,7 @@
            }
           },
           {
-           "id": "w_076",
+           "id": "w_101",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1126,7 +1358,7 @@
    "name": "Reviews"
   },
   {
-   "id": "c_094",
+   "id": "c_102",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1137,7 +1369,7 @@
    },
    "children": [
     {
-     "id": "c_093",
+     "id": "c_103",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1148,7 +1380,7 @@
      },
      "children": [
       {
-       "id": "c_092",
+       "id": "c_104",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1159,7 +1391,7 @@
        },
        "children": [
         {
-         "id": "c_087",
+         "id": "c_105",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1170,7 +1402,7 @@
          },
          "children": [
           {
-           "id": "w_084",
+           "id": "w_106",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1180,7 +1412,7 @@
            }
           },
           {
-           "id": "w_085",
+           "id": "w_107",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -1207,14 +1439,14 @@
            }
           },
           {
-           "id": "w_086",
+           "id": "w_108",
            "type": "widget",
            "widget": "hxb/map",
            "data": {
-            "provider": "osm",
+            "provider": "google",
             "address": "{{address}}",
-            "lat": "{{map_lat}}",
-            "lon": "{{map_lon}}",
+            "lat": "",
+            "lon": "",
             "zoom": "14",
             "height": "m",
             "title": "Our location"
@@ -1229,7 +1461,7 @@
          }
         },
         {
-         "id": "c_091",
+         "id": "c_109",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1243,7 +1475,7 @@
          },
          "children": [
           {
-           "id": "w_088",
+           "id": "w_110",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1253,7 +1485,7 @@
            }
           },
           {
-           "id": "w_089",
+           "id": "w_111",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1262,7 +1494,7 @@
            }
           },
           {
-           "id": "w_090",
+           "id": "w_112",
            "type": "widget",
            "widget": "hxb/shortcode",
            "data": {
@@ -1292,76 +1524,174 @@
    "name": "Contact"
   },
   {
-   "id": "c_108",
+   "id": "c_113",
    "type": "container",
    "props": {
     "tag": "footer",
     "bg_color": "{{color_dark}}",
     "text_color": "#ffffff",
-    "padding": "56px 20px 28px"
+    "padding": "64px 20px 24px"
    },
+   "name": "Footer",
    "children": [
     {
-     "id": "c_107",
+     "id": "c_114",
      "type": "container",
      "props": {
       "max_width": "1140px",
       "margin": "0 auto",
       "display": "flex",
       "direction": "column",
-      "gap": "32px"
+      "gap": "0"
      },
      "children": [
       {
-       "id": "c_104",
+       "id": "c_115",
        "type": "container",
        "props": {
         "display": "grid",
-        "columns": 3,
+        "columns": 4,
         "gap": "32px"
        },
        "children": [
         {
-         "id": "c_097",
+         "id": "c_116",
          "type": "container",
          "props": {
           "display": "flex",
           "direction": "column",
-          "gap": "8px"
+          "gap": "12px"
          },
          "children": [
           {
-           "id": "w_095",
+           "id": "w_117",
            "type": "widget",
-           "widget": "hxb/heading",
+           "widget": "hxb/text",
            "data": {
-            "text": "{{company_name}}",
-            "tag": "h3",
+            "content": "<p><a href=\"{{logo_href}}\">{{short_name}}</a></p>",
+            "align": "left"
+           },
+           "props": {
+            "css_class": "hxt-logo"
+           },
+           "$unless": "logo"
+          },
+          {
+           "id": "c_118",
+           "type": "container",
+           "props": {
+            "width": "{{logo_width}}px",
+            "max_width": "100%"
+           },
+           "children": [
+            {
+             "id": "w_119",
+             "type": "widget",
+             "widget": "hxb/image",
+             "data": {
+              "image": "{{logo}}",
+              "size": "medium",
+              "alt": "{{company_name}}",
+              "url": "{{logo_href}}",
+              "new_tab": false,
+              "align": "left"
+             }
+            }
+           ],
+           "$if": "logo"
+          },
+          {
+           "id": "w_120",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Licensed and insured home repair and remodeling team. A written quote within 24 hours.</p>",
             "align": "left"
            }
           },
           {
-           "id": "w_096",
+           "id": "w_121",
            "type": "widget",
-           "widget": "hxb/text",
+           "widget": "hxb/social",
            "data": {
-            "content": "<p>Licensed, insured and locally owned. Quality home improvement you can rely on.</p>",
-            "align": "left"
+            "items": [
+             {
+              "network": "facebook",
+              "link": "{{facebook_url}}"
+             },
+             {
+              "network": "instagram",
+              "link": "{{instagram_url}}"
+             }
+            ],
+            "style": "circle",
+            "colors": "mono",
+            "size": "m",
+            "align": "left",
+            "new_tab": true
            }
           }
          ]
         },
         {
-         "id": "c_100",
+         "id": "c_122",
          "type": "container",
          "props": {
           "display": "flex",
           "direction": "column",
-          "gap": "8px"
+          "gap": "12px"
          },
          "children": [
           {
-           "id": "w_098",
+           "id": "w_123",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Services",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_124",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Kitchen & bath remodeling",
+              "icon": "check"
+             },
+             {
+              "text": "Repairs & handyman",
+              "icon": "check"
+             },
+             {
+              "text": "Electrical & plumbing",
+              "icon": "check"
+             },
+             {
+              "text": "Painting & finishing",
+              "icon": "check"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_125",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px"
+         },
+         "children": [
+          {
+           "id": "w_126",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1371,7 +1701,7 @@
            }
           },
           {
-           "id": "w_099",
+           "id": "w_127",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1382,44 +1712,65 @@
          ]
         },
         {
-         "id": "c_103",
+         "id": "c_128",
          "type": "container",
          "props": {
           "display": "flex",
           "direction": "column",
-          "gap": "8px"
+          "gap": "12px"
          },
          "children": [
           {
-           "id": "w_101",
+           "id": "w_129",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Service hours",
+            "text": "Contact",
             "tag": "h3",
             "align": "left"
            }
           },
           {
-           "id": "w_102",
+           "id": "w_130",
            "type": "widget",
-           "widget": "hxb/text",
+           "widget": "hxb/icon-list",
            "data": {
-            "content": "<p>{{hours}}<br>Sun: Emergency calls only</p>",
-            "align": "left"
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "{{phone}}",
+              "icon": "phone"
+             },
+             {
+              "text": "{{email}}",
+              "icon": "mail"
+             },
+             {
+              "text": "{{address}}",
+              "icon": "pin"
+             },
+             {
+              "text": "{{hours}}",
+              "icon": "clock"
+             }
+            ]
            }
           }
          ]
         }
        ],
        "responsive": {
+        "tablet": {
+         "columns": 2
+        },
         "mobile": {
          "columns": 1
         }
        }
       },
       {
-       "id": "w_106",
+       "id": "w_131",
        "type": "widget",
        "widget": "hxb/divider",
        "data": {
@@ -1428,21 +1779,53 @@
         "width": "full",
         "color": "muted",
         "align": "center"
+       },
+       "props": {
+        "margin": "36px 0 18px",
+        "opacity": 30
        }
       },
       {
-       "id": "w_105",
-       "type": "widget",
-       "widget": "hxb/text",
-       "data": {
-        "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
-        "align": "center"
-       }
+       "id": "c_132",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "justify": "between",
+        "align": "center",
+        "wrap": true,
+        "gap": "20px"
+       },
+       "children": [
+        {
+         "id": "w_133",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
+          "align": "left"
+         },
+         "props": {
+          "font_size": "14px"
+         }
+        },
+        {
+         "id": "w_134",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"#\">Privacy policy</a></p>",
+          "align": "left"
+         },
+         "props": {
+          "font_size": "14px"
+         }
+        }
+       ]
       }
      ]
     }
-   ],
-   "name": "Footer"
+   ]
   }
  ]
 }

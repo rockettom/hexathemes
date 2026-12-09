@@ -3,6 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dsl import *  # noqa
 from common import *  # noqa
+from parts import *  # noqa
 
 ROOT = sys.argv[1]
 ALL_GROUPS = ["brand", "hero", "content", "team", "contact", "style"]
@@ -33,8 +34,9 @@ def emberoak():
     def menu_card(title, icon, dishes):
         return card([Icon(icon, "m"), H(title, "h3"), T("".join(dish(*d) for d in dishes))])
 
+    social = Social([("instagram", "instagram_url"), ("facebook", "facebook_url")], "circle", "mono", "center")
     root = [
-        header(nav, "#visit"),
+        header_centred(nav, "#visit"),
         section("Hero", [row([
             col([
                 T("<p><strong>Seasonal kitchen · Wood-fired oven · Specialty coffee</strong></p>", props={"text_color": "{{color_accent}}"}),
@@ -52,6 +54,8 @@ def emberoak():
                 intro("Our story", "Cooked with fire, served with heart"),
                 T("<p>We opened our doors with a simple idea: honest food made from local ingredients, cooked over real wood and served without fuss. Our menu follows the seasons, our bread is baked every morning and our coffee is roasted a few streets away.</p>"),
                 IL([("check", "Local farmers and producers"), ("heart", "Vegetarian and gluten-free options every day"), ("star", "Fresh bread and pastries baked in-house")]),
+                Stats([("12", "Years by the fire"), ("600+", "Guest reviews"), ("40", "Seats in the back room")], "3"),
+                Video(),
             ], "440px"),
         ])], light, "{{color_dark}}", "about"),
         section("Menu", [
@@ -78,20 +82,19 @@ def emberoak():
             col([
                 intro("Visit us", "Come hungry, leave happy"),
                 T(contact_lines()),
-                C([Btn("Book a table", "{{phone_href}}"), Btn("Get directions", "https://www.openstreetmap.org/?mlat={{map_lat}}&mlon={{map_lon}}#map=17/{{map_lat}}/{{map_lon}}", "outline")],
+                C([Btn("Book a table", "{{phone_href}}"), Btn("Get directions", DIRECTIONS, "outline")],
                   {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
             ], "380px"),
             col([Map("Find us")], "460px"),
         ], align="start")], light, "{{color_dark}}", "visit"),
-        footer("Seasonal food, wood-fired flavour and great coffee in the heart of the neighbourhood.", nav,
-               "Opening hours", "<p>{{hours}}</p><p>Kitchen closes 30 minutes before closing time.</p>",
-               Social([("instagram", "instagram_url"), ("facebook", "facebook_url")])),
+        footer_centred("Seasonal food, wood-fired flavour and great coffee in the heart of the neighbourhood.",
+                       "<p><strong>Opening hours</strong><br>{{hours}}<br>Kitchen closes 30 minutes before closing time.</p>", social),
     ]
     d = out(slug)
     write(os.path.join(d, "layout.json"), root)
-    fields = (brand("Ember & Oak", "Ember & Oak Kitchen", "Book a Table")
+    fields = (brand("Ember & Oak", "Ember & Oak Kitchen", "Book a Table", 200)
               + hero("Seasonal food from a wood-fired kitchen", "Fresh, local ingredients cooked over real fire. Breakfast, lunch and dinner, with specialty coffee all day.")
-              + [f("about_image", "image", "hero", "\"Our story\" photo"), gallery_field()] + social_fields("instagram", "facebook")
+              + [f("about_image", "image", "hero", "\"Our story\" photo"), gallery_field(), video_field()] + social_fields("instagram", "facebook")
               + contact("(555) 410-2290", "hello@emberoak.example", "48 Market Square, Your City", "Tue-Sun, 8:00-22:00")
               + colours("#1c1917", "#b45309"))
     manifest(os.path.join(d, "skin.json"), slug, "Ember & Oak - Restaurant & Cafe",
@@ -123,8 +126,9 @@ def vitalis():
     def step(n, title, text):
         return stack([H(n, "h3", props={"text_color": "{{color_accent}}"}), H(title, "h3"), T(f"<p>{text}</p>")], "8px")
 
+    social = Social([("facebook", "facebook_url"), ("instagram", "instagram_url")], "circle", "mono")
     root = [
-        header(nav, "#contact"),
+        header_two_buttons(nav, light),
         section("Hero", [row([
             col([
                 H("{{hero_title}}", "h1"),
@@ -160,7 +164,11 @@ def vitalis():
                 step("04", "Follow-up", "Exercises for home and a check-up to make sure the results last."),
             ], 4),
             Notice("Bring with you", "Any recent test results, scans or referrals, and comfortable clothes for your session."),
+            C([Video()], {"max_width": "860px", "margin": "0 auto", "width": "100%"}, cond="video_url"),
         ], "#ffffff", "{{color_dark}}", "visit"),
+        C([wrap([intro("Our clinic", "A calm place to get better", None, "center"), Gallery("gallery", "4", "1x1")])],
+          {"tag": "section", "bg_color": light, "text_color": "{{color_dark}}", "padding": "88px 20px"},
+          name="Gallery", mobile={"padding": "56px 18px"}, cond="gallery"),
         section("Reviews", [
             intro("Patient reviews", "Kind words from our patients", None, "center"),
             grid([
@@ -173,8 +181,8 @@ def vitalis():
             col([intro("Book a visit", "Request an appointment", "Send the form and we will call you back to confirm a time."), Shortcode()], "460px"),
             col([card([H("Contact", "h3"), T(contact_lines()), call_btn("primary")]), Map("Our clinic")], "380px"),
         ], align="start")], "#ffffff", "{{color_dark}}", "contact"),
-        footer("Physiotherapy, rehabilitation and manual therapy. Caring for your health since day one.", nav,
-               "Opening hours", "<p>{{hours}}</p><p>Appointments by booking only.</p>"),
+        footer_cta("Physiotherapy, rehabilitation and manual therapy. Caring for your health since day one.", nav,
+                   "Ready for your first visit?", "Book a visit", "#contact", social),
     ]
     d = out(slug)
     write(os.path.join(d, "layout.json"), root)
@@ -184,6 +192,7 @@ def vitalis():
     fields = (brand("Vitalis", "Vitalis Clinic", "Book a Visit")
               + hero("Feel better, move freely, live without pain", "Physiotherapy, rehabilitation and manual therapy in a modern clinic. Clear diagnosis, a personal plan and specialists who listen.")
               + team
+              + [gallery_field(), video_field()] + social_fields("facebook", "instagram")
               + contact("(555) 300-1200", "contact@vitalis.example", "12 Health Avenue, Your City", "Mon-Fri, 8:00-20:00, Sat 9:00-14:00")
               + [form_field("Booking form shortcode", '[contact-form-7 id="1" title="Appointment request"]')]
               + colours("#0b3b4a", "#14b8a6"))
@@ -222,9 +231,10 @@ def velvet():
             Btn("See prices", "#prices", "outline"),
         ], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px", "justify": "center"})
 
-    social = Social([("instagram", "instagram_url"), ("facebook", "facebook_url"), ("tiktok", "tiktok_url")], "circle", "accent")
+    social = Social([("instagram", "instagram_url"), ("facebook", "facebook_url"), ("tiktok", "tiktok_url")], "circle", "accent", "center")
+    social_s = Social([("instagram", "instagram_url"), ("facebook", "facebook_url"), ("tiktok", "tiktok_url")], "plain", "mono", "right", "s", props={"hide_mobile": True})
     root = [
-        header(nav, "#visit"),
+        header_split(nav, social_s),
         section("Hero", [
             stack([
                 T("<p><strong>Hair · Nails · Beauty</strong></p>", "center", props={"text_color": "{{color_accent}}"}),
@@ -235,6 +245,8 @@ def velvet():
             ], "20px", max_width="760px", margin="0 auto"),
             C([Img("hero_image", "Our salon interior")], {"radius": "18px", "max_width": "960px", "margin": "0 auto"}, cond="hero_image"),
         ], light, "{{color_dark}}", padding="104px 20px", gap="48px"),
+        section("Numbers", [Stats([("12", "Stylists and therapists"), ("350+", "Five-star reviews"), ("9", "Years in town"), ("100%", "Cruelty-free products")])],
+                "{{color_dark}}", "#ffffff", padding="44px 20px"),
         section("Prices", [
             intro("Price list", "Treatments and prices", "Prices are a guide; the final price depends on hair length and the products used.", "center"),
             grid([
@@ -261,16 +273,18 @@ def velvet():
             ], 3),
         ], light, "{{color_dark}}", "reviews"),
         section("Visit", [row([
-            col([intro("Visit us", "Book your appointment"), T(contact_lines()), book_buttons(), social], "380px"),
+            col([intro("Visit us", "Book your appointment"), T(contact_lines()),
+                 IL([("heart", "Coffee, tea and Wi-Fi while you wait"), ("check", "Card and contactless payments"), ("star", "Gift vouchers at the reception")]),
+                 book_buttons(), Video()], "380px"),
             col([Map("Our salon")], "460px"),
         ], align="start")], "#ffffff", "{{color_dark}}", "visit"),
-        footer("Hair, nails and beauty treatments in a calm, friendly salon.", nav, "Opening hours", "<p>{{hours}}</p>", social),
+        footer_light(nav, social, light, "4.9 out of 5 from 350+ happy clients"),
     ]
     d = out(slug)
     write(os.path.join(d, "layout.json"), root)
-    fields = (brand("Velvet", "Velvet Beauty Studio", "Book Now")
+    fields = (brand("Velvet", "Velvet Beauty Studio", "Book Now", 200)
               + hero("Look good, feel even better", "Hair, nails and beauty treatments by an experienced team, in a calm space where you can truly relax.")
-              + [f("booking_url", "url", "content", "Online booking link", help_="Link to your booking system (e.g. Booksy). Leave empty to show a phone button instead."), gallery_field()]
+              + [f("booking_url", "url", "content", "Online booking link", help_="Link to your booking system (e.g. Booksy). Leave empty to show a phone button instead."), gallery_field(), video_field()]
               + social_fields("instagram", "facebook", "tiktok")
               + contact("(555) 720-4455", "hello@velvet.example", "7 Rose Street, Your City", "Mon-Fri 9:00-20:00, Sat 9:00-16:00")
               + colours("#2d1b2e", "#db2777"))
@@ -293,8 +307,9 @@ def lumen():
     light = "#f9fafb"
     nav = [("work", "Work"), ("about", "About"), ("services", "Services"), ("contact", "Contact")]
     social = Social([("instagram", "instagram_url"), ("linkedin", "linkedin_url"), ("youtube", "youtube_url")], "circle", "mono")
+    social_s = Social([("instagram", "instagram_url"), ("linkedin", "linkedin_url"), ("youtube", "youtube_url")], "plain", "mono", "right", "s", props={"hide_mobile": True})
     root = [
-        header(nav, "#contact"),
+        header_minimal(nav, social_s),
         section("Hero", [row([
             col([
                 T("<p><strong>{{role}}</strong></p>", props={"text_color": "{{color_accent}}"}),
@@ -318,6 +333,7 @@ def lumen():
             col([
                 intro("About me", "Hi, nice to meet you"),
                 T("<p>{{about_text}}</p>"),
+                IL([("star", "Portraits, products and events"), ("bolt", "Brand identities and print"), ("heart", "Monthly content for social media")]),
                 Stats([("10+", "Years of experience"), ("250+", "Projects delivered"), ("90+", "Happy clients")], "3"),
             ], "460px"),
         ])], light, "{{color_dark}}", "about"),
@@ -329,15 +345,16 @@ def lumen():
                 card([Icon("heart"), H("Social content", "h3"), T("<p>Photos and short videos ready for your channels, every month.</p>")]),
             ], 3),
             grid([
-                card([Quote("Working together was effortless. The results exceeded what we imagined. Sample review: replace with your own.", "Sample client, Company")], light),
-                card([Quote("Fast, creative and always on brief. Our new brand finally looks like us. Sample review.", "Sample client, Company")], light),
+                card([Rating("5", ""), Quote("Working together was effortless. The results exceeded what we imagined. Sample review: replace with your own.", "Sample client, Company")], light),
+                card([Rating("5", ""), Quote("Fast, creative and always on brief. Our new brand finally looks like us. Sample review.", "Sample client, Company")], light),
             ], 2),
         ], "#ffffff", "{{color_dark}}", "services"),
         section("Contact", [row([
             col([intro("Contact", "Let's work together", "Tell me about your project and I will reply within one working day."), Shortcode()], "460px"),
-            col([card([H("Direct contact", "h3"), T('<p><strong>Email:</strong> <a href="mailto:{{email}}">{{email}}</a></p><p><strong>Phone:</strong> <a href="{{phone_href}}">{{phone}}</a></p><p><strong>Based in:</strong> {{address}}</p>'), social], light)], "340px"),
+            col([card([H("Direct contact", "h3"), T('<p><strong>Email:</strong> <a href="mailto:{{email}}">{{email}}</a></p><p><strong>Phone:</strong> <a href="{{phone_href}}">{{phone}}</a></p><p><strong>Based in:</strong> {{address}}</p>'), social], light),
+                 Notice("Availability", "{{hours}}"), Map("Studio", "s")], "340px"),
         ], align="start")], "#ffffff", "{{color_dark}}", "contact"),
-        footer("Photography and design for brands and people with a story to tell.", nav, "Availability", "<p>{{hours}}</p>", social),
+        footer_statement(nav, social, "Have a project in mind? Let's make it happen."),
     ]
     d = out(slug)
     write(os.path.join(d, "layout.json"), root)
@@ -383,8 +400,9 @@ def ledger():
     def faq(q, a):
         return stack([H(q, "h3"), T(f"<p>{a}</p>")], "8px")
 
+    social = Social([("linkedin", "linkedin_url"), ("facebook", "facebook_url")], "square", "mono")
     root = [
-        header(nav, "#contact"),
+        header_corporate(nav),
         section("Hero", [row([
             col([
                 H("{{hero_title}}", "h1"),
@@ -425,8 +443,20 @@ def ledger():
                 intro("Why us", "Experience you can count on"),
                 T("<p>We are a team of accountants and lawyers who speak plain language. Every client has one dedicated advisor who knows the business and answers the phone.</p>"),
                 IL([("check", "Licensed accountants and attorneys"), ("shield", "Insured for professional liability"), ("mail", "Online document exchange"), ("phone", "A dedicated advisor for every client")]),
+                Video(),
             ], "440px"),
         ])], light, "{{color_dark}}", "about"),
+        section("Clients", [
+            intro("Clients", "What our clients say", None, "center"),
+            grid([
+                card([Rating("5", ""), Quote("They took over our books mid-year and everything was in order within a month. Sample review: replace with your own.", "Sample client, Company")], border_width="1px", border_style="solid", border_color="#e2e8f0"),
+                card([Rating("5", ""), Quote("One advisor who knows our company and always answers the phone. Exactly what we needed. Sample review.", "Sample client, Company")], border_width="1px", border_style="solid", border_color="#e2e8f0"),
+                card([Rating("5", ""), Quote("Clear fees, no surprises and great advice when we opened a second location. Sample review.", "Sample client, Company")], border_width="1px", border_style="solid", border_color="#e2e8f0"),
+            ], 3),
+        ], "#ffffff", "{{color_dark}}", "clients"),
+        C([wrap([intro("Our office", "Come and meet us", None, "center"), Gallery("gallery", "3", "4x3")])],
+          {"tag": "section", "bg_color": light, "text_color": "{{color_dark}}", "padding": "88px 20px"},
+          name="Gallery", mobile={"padding": "56px 18px"}, cond="gallery"),
         section("FAQ", [
             intro("FAQ", "Frequently asked questions", None, "center"),
             grid([
@@ -435,19 +465,23 @@ def ledger():
                 faq("Do I have to come to the office?", "No. You can send documents online and meet your advisor by video call. We are also happy to see you in person."),
                 faq("Do you work with sole traders?", "Yes, as well as partnerships, limited companies and foundations of every size."),
             ], 2, "32px"),
+            Notice("Not sure where to start?", "Book a free 30-minute consultation. We will look at your situation and tell you honestly what you need, and what you do not."),
         ], "#ffffff", "{{color_dark}}", "faq"),
         section("Contact", [row([
             col([intro("Contact", "Let's talk about your business"), T(contact_lines()),
-                 C([Btn("Call us", "{{phone_href}}"), Btn("Send an email", "mailto:{{email}}", "outline")], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"})], "380px"),
+                 C([Btn("Call us", "{{phone_href}}"), Btn("Send an email", "mailto:{{email}}", "outline")], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}), social], "380px"),
             col([Map("Our office")], "460px"),
         ], align="start")], light, "{{color_dark}}", "contact"),
-        footer("Accounting, tax and legal services for small and medium-sized businesses.", nav, "Office hours", "<p>{{hours}}</p>"),
+        footer_corporate("Accounting, tax and legal services for small and medium-sized businesses.", nav,
+                         ["Bookkeeping", "Tax returns", "Payroll & HR", "Legal advice", "Company setup"],
+                         "The information on this website is general and is not tax or legal advice. Sample text: replace it with the details of your office (registration number, licences, insurance)."),
     ]
     d = out(slug)
     write(os.path.join(d, "layout.json"), root)
     fields = (brand("Ledger & Co", "Ledger & Co Accounting and Law", "Free Consultation")
               + hero("Accounting and legal care for your business", "Bookkeeping, taxes, payroll and legal advice under one roof. Fixed monthly fees and one dedicated advisor who knows your company.")
-              + [f("about_image", "image", "hero", "\"Why us\" photo")]
+              + [f("about_image", "image", "hero", "\"Why us\" photo"), gallery_field(), video_field()]
+              + social_fields("linkedin", "facebook")
               + contact("(555) 600-7788", "office@ledger.example", "200 Commerce Street, Suite 4, Your City", "Mon-Fri, 8:00-17:00")
               + colours("#172554", "#ca8a04"))
     fields = [x for x in fields if x["key"] != "hero_image"]
@@ -465,7 +499,8 @@ for fn in (emberoak, vitalis, velvet, lumen, ledger):
     print("ok", fn.__name__)
 
 import skins_more  # noqa: E402
-for fn in (skins_more.haven, skins_more.torque, skins_more.evermore):
+import apexcraft  # noqa: E402
+for fn in (apexcraft.apexcraft, skins_more.haven, skins_more.torque, skins_more.evermore):
     fn(out, ALL_GROUPS)
     print("ok", fn.__name__)
 

@@ -11,9 +11,13 @@ def f(key, type_, group, label, default=None, help_=None):
     return d
 
 
-def brand(short, company, cta):
+def brand(short, company, cta, logo_width=180):
+    w = f("logo_width", "number", "brand", "Logo width", str(logo_width), "Width of the image logo in the header. The height follows the logo's proportions.")
+    w.update({"min": 40, "max": 400, "unit": "px"})
     return [
         f("logo", "image", "brand", "Logo", help_="Leave empty to show the company name as a text logo."),
+        w,
+        f("logo_link", "url", "brand", "Logo link", help_="Where a click on the logo leads. Leave empty for the home page."),
         f("short_name", "text", "brand", "Text logo", short),
         f("company_name", "text", "brand", "Company name", company),
         f("cta_text", "text", "brand", "Header button text", cta),
@@ -32,10 +36,8 @@ def contact(phone, email, address, hours, lat="52.2297", lon="21.0122"):
     return [
         f("phone", "text", "contact", "Phone number", phone),
         f("email", "email", "contact", "Email address", email),
-        f("address", "text", "contact", "Address", address),
+        f("address", "text", "contact", "Address", address, "Also used for the Google map and the directions link."),
         f("hours", "text", "contact", "Opening hours", hours),
-        f("map_lat", "text", "contact", "Map latitude", lat, "Decimal degrees, e.g. 52.2297."),
-        f("map_lon", "text", "contact", "Map longitude", lon),
     ]
 
 
@@ -67,6 +69,13 @@ PL = {
     "Phone number": "Numer telefonu", "Email address": "Adres e-mail", "Address": "Adres", "Opening hours": "Godziny otwarcia",
     "Map latitude": "Szerokość geograficzna mapy", "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
     "Map longitude": "Długość geograficzna mapy",
+    "Logo width": "Szerokość logo",
+    "Width of the image logo in the header. The height follows the logo's proportions.": "Szerokość logo graficznego w nagłówku. Wysokość dopasuje się do proporcji logo.",
+    "Logo link": "Link logo",
+    "Where a click on the logo leads. Leave empty for the home page.": "Dokąd prowadzi kliknięcie w logo. Zostaw puste, aby prowadziło na stronę główną.",
+    "Also used for the Google map and the directions link.": "Używany też na mapie Google i w linku do wyznaczenia trasy.",
+    "Video (YouTube or Vimeo link)": "Film (link do YouTube lub Vimeo)",
+    "Leave empty to hide the video.": "Zostaw puste, aby ukryć film.",
     "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
     "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
     "Gallery photos": "Zdjęcia do galerii",
@@ -75,8 +84,29 @@ PL = {
     "TikTok profile URL": "Adres profilu na TikToku", "LinkedIn profile URL": "Adres profilu na LinkedInie",
     "YouTube channel URL": "Adres kanału na YouTube",
     "Leave a link empty to hide that icon.": "Zostaw link pusty, aby ukryć tę ikonę.",
+    "Replace with the link to your own profile. Leave a link empty to hide that icon.": "Wpisz link do własnego profilu. Zostaw link pusty, aby ukryć tę ikonę.",
     "Form shortcode": "Shortcode formularza",
     "Create a form in Contact Form 7 and paste its shortcode here.": "Utwórz formularz w Contact Form 7 i wklej tutaj jego shortcode.",
+}
+
+
+def video_field(label="Video (YouTube or Vimeo link)", help_="Leave empty to hide the video."):
+    return f("video_url", "url", "content", label, help_=help_)
+
+
+# Type scale per skin (Fonts::TYPE in PHP holds the defaults): heading sizes, body, menu, buttons, logo, heading style.
+TYPE = {
+    "apexcraft": {"h1": "clamp(2.5rem, 1.5rem + 3.2vw, 4.1rem)", "heading_weight": "800", "heading_tracking": "-0.02em", "logo": "1.6rem"},
+    "emberoak": {"h1": "clamp(2.6rem, 1.6rem + 3.4vw, 4.4rem)", "h2": "clamp(2rem, 1.5rem + 2vw, 3rem)", "heading_weight": "600", "heading_tracking": "-0.015em", "logo": "1.9rem"},
+    "vitalis": {"h1": "clamp(2.4rem, 1.6rem + 2.8vw, 3.75rem)", "heading_weight": "700", "heading_tracking": "-0.02em", "button": "1.0625rem"},
+    "velvet": {"h1": "clamp(3rem, 1.8rem + 4vw, 5rem)", "h2": "clamp(2.4rem, 1.7rem + 2.4vw, 3.5rem)", "h3": "clamp(1.5rem, 1.3rem + .6vw, 1.85rem)",
+               "heading_weight": "500", "heading_tracking": "0", "logo": "2.3rem", "nav": ".875rem"},
+    "lumen": {"h1": "clamp(2.7rem, 1.6rem + 3.8vw, 4.75rem)", "heading_weight": "700", "heading_tracking": "-0.035em", "logo": "1.6rem"},
+    "ledger": {"h1": "clamp(2.4rem, 1.6rem + 2.8vw, 3.75rem)", "h2": "clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem)", "heading_weight": "600", "heading_tracking": "-0.01em", "logo": "1.7rem"},
+    "haven": {"h1": "clamp(2.5rem, 1.6rem + 3vw, 4rem)", "heading_weight": "600", "heading_tracking": "-0.01em", "logo": "1.9rem"},
+    "torque": {"h1": "clamp(2.9rem, 1.6rem + 4.4vw, 5.25rem)", "h2": "clamp(2.2rem, 1.6rem + 2.2vw, 3.25rem)", "h3": "clamp(1.3rem, 1.2rem + .5vw, 1.6rem)",
+               "heading_weight": "600", "heading_case": "uppercase", "heading_tracking": "0.01em", "logo": "1.9rem", "button": "1.0625rem"},
+    "evermore": {"h1": "clamp(2.8rem, 1.7rem + 3.8vw, 4.75rem)", "h2": "clamp(2.2rem, 1.6rem + 2vw, 3.25rem)", "heading_weight": "500", "heading_tracking": "0", "logo": "2.1rem"},
 }
 
 
@@ -87,8 +117,10 @@ def gallery_field():
 def social_fields(*nets):
     labels = {"instagram": "Instagram profile URL", "facebook": "Facebook page URL", "tiktok": "TikTok profile URL",
               "linkedin": "LinkedIn profile URL", "youtube": "YouTube channel URL"}
-    out = [f(n + "_url", "url", "content", labels[n]) for n in nets]
-    out[0]["help"] = "Leave a link empty to hide that icon."
+    home = {"instagram": "https://www.instagram.com/", "facebook": "https://www.facebook.com/", "tiktok": "https://www.tiktok.com/",
+            "linkedin": "https://www.linkedin.com/", "youtube": "https://www.youtube.com/"}
+    out = [f(n + "_url", "url", "content", labels[n], home[n]) for n in nets]
+    out[0]["help"] = "Replace with the link to your own profile. Leave a link empty to hide that icon."
     return out
 
 
@@ -129,6 +161,8 @@ def manifest(path, slug, name, description, fields, groups, pl, requires=None):
     }
     if slug in FONT_PAIRS:
         m["fonts"] = {"heading": FONT_PAIRS[slug][0], "body": FONT_PAIRS[slug][1]}
+    if slug in TYPE:
+        m["type"] = TYPE[slug]
     tr = dict(PL)
     tr.update(pl)
     needed = {name, description} | {g["label"] for g in m["groups"]} | {x["label"] for x in fields} | {x["help"] for x in fields if "help" in x} | {r["reason"] for r in m["requires"]} | {o["label"] for x in fields for o in x.get("options", [])}

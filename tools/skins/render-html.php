@@ -13,6 +13,7 @@ define( 'ABSPATH', '/tmp/' ); define('DAY_IN_SECONDS',86400);
 
 // Sample photos as fake attachments (id => file), so thumbnails show the skins with their photos.
 $GLOBALS['hxt_att'] = array();
+function home_url( $p = '' ) { return 'https://example.test' . $p; }
 function get_post_type( $id = null ) { return isset( $GLOBALS['hxt_att'][ (int) $id ] ) ? 'attachment' : false; }
 function get_post_meta( $id, $k = '', $s = false ) { return ''; }
 function wp_attachment_is_image( $id ) { return isset( $GLOBALS['hxt_att'][ (int) $id ] ); }
@@ -127,8 +128,8 @@ foreach ( glob( dirname( __DIR__, 2 ) . '/skins/*', GLOB_ONLYDIR ) as $dir ) {
 	}
 	// The skin's bundled font pair, as Fonts adds it on the real page.
 	foreach ( array_unique( $skin->fonts() ) as $fid ) $links .= '<link rel="stylesheet" href="file://' . HEXATHEMES_DIR . 'fonts/' . $fid . '/font.css">';
-	$css .= \HexaThemes\Fonts::css( $skin->fonts() );
-	$doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' . $links . '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;color:#1f2937}h1{font-size:46px;line-height:1.15;margin:0}h2{font-size:34px;line-height:1.2;margin:0}h3{font-size:21px;margin:0}p{margin:0 0 .6em}a{color:inherit}' . \HexaBuilder\Builder\Css_Compiler::global_css( $s ) . $css . '</style></head><body class="hxb-canvas hxt-fonts"><main class="hxb-canvas__main">' . $html . '</main></body></html>';
+	$css .= \HexaThemes\Fonts::type_css( $skin->type() ) . \HexaThemes\Fonts::css( $skin->fonts() );
+	$doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' . $links . '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;color:#1f2937}h1{font-size:46px;line-height:1.15;margin:0}h2{font-size:34px;line-height:1.2;margin:0}h3{font-size:21px;margin:0}p{margin:0 0 .6em}a{color:inherit}' . \HexaBuilder\Builder\Css_Compiler::global_css( $s ) . $css . '</style></head><body class="hxb-canvas hxt-skin hxt-fonts"><main class="hxb-canvas__main">' . $html . '</main></body></html>';
 	file_put_contents( rtrim( $argv[2], '/' ) . "/{$skin->slug}.html", $doc );
 	echo "shot html {$skin->slug}\n";
 }

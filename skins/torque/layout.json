@@ -5,10 +5,7 @@
    "id": "c_001",
    "type": "container",
    "props": {
-    "tag": "header",
-    "bg_color": "#ffffff",
-    "text_color": "{{color_dark}}",
-    "padding": "18px 20px"
+    "tag": "header"
    },
    "name": "Header",
    "children": [
@@ -16,77 +13,158 @@
      "id": "c_002",
      "type": "container",
      "props": {
-      "max_width": "1140px",
-      "margin": "0 auto"
+      "bg_color": "#0b0f19",
+      "text_color": "#ffffff",
+      "padding": "16px 20px"
      },
      "children": [
       {
        "id": "c_003",
        "type": "container",
        "props": {
+        "max_width": "1140px",
+        "margin": "0 auto",
         "display": "flex",
-        "direction": "row",
-        "justify": "between",
-        "align": "center",
-        "wrap": true,
-        "gap": "16px"
+        "direction": "column",
+        "gap": "0"
        },
        "children": [
         {
-         "id": "w_004",
-         "type": "widget",
-         "widget": "hxb/heading",
-         "data": {
-          "text": "{{short_name}}",
-          "tag": "h3",
-          "align": "left"
-         },
-         "$unless": "logo"
-        },
-        {
-         "id": "c_005",
+         "id": "c_004",
          "type": "container",
          "props": {
-          "max_width": "200px"
+          "display": "flex",
+          "direction": "row",
+          "justify": "between",
+          "align": "center",
+          "wrap": true,
+          "gap": "20px"
          },
          "children": [
           {
-           "id": "w_006",
+           "id": "w_005",
            "type": "widget",
-           "widget": "hxb/image",
+           "widget": "hxb/text",
            "data": {
-            "image": "{{logo}}",
-            "size": "medium",
-            "alt": "{{company_name}}",
-            "url": "",
-            "new_tab": false,
+            "content": "<p><a href=\"{{logo_href}}\">{{short_name}}</a></p>",
             "align": "left"
-           }
+           },
+           "props": {
+            "css_class": "hxt-logo"
+           },
+           "$unless": "logo"
+          },
+          {
+           "id": "c_006",
+           "type": "container",
+           "props": {
+            "width": "{{logo_width}}px",
+            "max_width": "100%"
+           },
+           "children": [
+            {
+             "id": "w_007",
+             "type": "widget",
+             "widget": "hxb/image",
+             "data": {
+              "image": "{{logo}}",
+              "size": "medium",
+              "alt": "{{company_name}}",
+              "url": "{{logo_href}}",
+              "new_tab": false,
+              "align": "left"
+             }
+            }
+           ],
+           "$if": "logo"
+          },
+          {
+           "id": "c_008",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "justify": "end",
+            "align": "center",
+            "wrap": true,
+            "gap": "14px"
+           },
+           "children": [
+            {
+             "id": "w_009",
+             "type": "widget",
+             "widget": "hxb/icon",
+             "data": {
+              "icon": "phone",
+              "size": "m",
+              "style": "circle",
+              "color": "primary",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_010",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p>Call the workshop<br><strong><a href=\"{{phone_href}}\">{{phone}}</a></strong></p>",
+              "align": "left"
+             },
+             "props": {
+              "hide_mobile": true
+             }
+            },
+            {
+             "id": "w_011",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "{{cta_text}}",
+              "url": "#contact",
+              "style": "primary",
+              "size": "m"
+             }
+            }
+           ]
           }
-         ],
-         "$if": "logo"
-        },
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c_012",
+     "type": "container",
+     "props": {
+      "bg_color": "{{color_accent}}",
+      "text_color": "#ffffff",
+      "padding": "10px 20px",
+      "hide_mobile": true
+     },
+     "children": [
+      {
+       "id": "c_013",
+       "type": "container",
+       "props": {
+        "max_width": "1140px",
+        "margin": "0 auto",
+        "display": "flex",
+        "direction": "column",
+        "gap": "0"
+       },
+       "children": [
         {
-         "id": "w_007",
+         "id": "w_014",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
-          "content": "<p><a href=\"#services\">Services</a> &nbsp;·&nbsp; <a href=\"#how\">How it works</a> &nbsp;·&nbsp; <a href=\"#reviews\">Reviews</a> &nbsp;·&nbsp; <a href=\"#contact\">Contact</a></p>",
-          "align": "left"
+          "content": "<p><a href=\"#services\">Services</a> &nbsp;&nbsp;&nbsp; <a href=\"#how\">How it works</a> &nbsp;&nbsp;&nbsp; <a href=\"#reviews\">Reviews</a> &nbsp;&nbsp;&nbsp; <a href=\"#contact\">Contact</a></p>",
+          "align": "center"
          },
          "props": {
-          "hide_mobile": true
-         }
-        },
-        {
-         "id": "w_008",
-         "type": "widget",
-         "widget": "hxb/button",
-         "data": {
-          "text": "{{cta_text}}",
-          "url": "#contact",
-          "style": "primary",
-          "size": "s"
+          "css_class": "hxt-nav",
+          "font_weight": "semibold"
          }
         }
        ]
@@ -96,7 +174,7 @@
    ]
   },
   {
-   "id": "c_009",
+   "id": "c_015",
    "type": "container",
    "props": {
     "tag": "section",
@@ -115,7 +193,7 @@
    "name": "Hero",
    "children": [
     {
-     "id": "c_010",
+     "id": "c_016",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -126,7 +204,7 @@
      },
      "children": [
       {
-       "id": "c_011",
+       "id": "c_017",
        "type": "container",
        "props": {
         "display": "flex",
@@ -136,7 +214,7 @@
        },
        "children": [
         {
-         "id": "w_012",
+         "id": "w_018",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -148,7 +226,7 @@
          }
         },
         {
-         "id": "w_013",
+         "id": "w_019",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -158,7 +236,7 @@
          }
         },
         {
-         "id": "w_014",
+         "id": "w_020",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -167,7 +245,7 @@
          }
         },
         {
-         "id": "c_015",
+         "id": "c_021",
          "type": "container",
          "props": {
           "display": "flex",
@@ -177,7 +255,7 @@
          },
          "children": [
           {
-           "id": "w_016",
+           "id": "w_022",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -188,7 +266,7 @@
            }
           },
           {
-           "id": "w_017",
+           "id": "w_023",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -201,7 +279,7 @@
          ]
         },
         {
-         "id": "w_018",
+         "id": "w_024",
          "type": "widget",
          "widget": "hxb/icon-list",
          "data": {
@@ -237,7 +315,7 @@
    "$if": "hero_image"
   },
   {
-   "id": "c_019",
+   "id": "c_025",
    "type": "container",
    "props": {
     "tag": "section",
@@ -252,7 +330,7 @@
    "name": "Hero",
    "children": [
     {
-     "id": "c_020",
+     "id": "c_026",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -263,7 +341,7 @@
      },
      "children": [
       {
-       "id": "c_021",
+       "id": "c_027",
        "type": "container",
        "props": {
         "display": "flex",
@@ -273,7 +351,7 @@
        },
        "children": [
         {
-         "id": "w_022",
+         "id": "w_028",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -285,7 +363,7 @@
          }
         },
         {
-         "id": "w_023",
+         "id": "w_029",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -295,7 +373,7 @@
          }
         },
         {
-         "id": "w_024",
+         "id": "w_030",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -304,7 +382,7 @@
          }
         },
         {
-         "id": "c_025",
+         "id": "c_031",
          "type": "container",
          "props": {
           "display": "flex",
@@ -314,7 +392,7 @@
          },
          "children": [
           {
-           "id": "w_026",
+           "id": "w_032",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -325,7 +403,7 @@
            }
           },
           {
-           "id": "w_027",
+           "id": "w_033",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -338,7 +416,7 @@
          ]
         },
         {
-         "id": "w_028",
+         "id": "w_034",
          "type": "widget",
          "widget": "hxb/icon-list",
          "data": {
@@ -374,7 +452,7 @@
    "$unless": "hero_image"
   },
   {
-   "id": "c_029",
+   "id": "c_035",
    "type": "container",
    "props": {
     "tag": "section",
@@ -385,7 +463,7 @@
    "name": "Numbers",
    "children": [
     {
-     "id": "c_030",
+     "id": "c_036",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -396,7 +474,7 @@
      },
      "children": [
       {
-       "id": "w_031",
+       "id": "w_037",
        "type": "widget",
        "widget": "hxb/stats",
        "data": {
@@ -431,7 +509,7 @@
    }
   },
   {
-   "id": "c_032",
+   "id": "c_038",
    "type": "container",
    "props": {
     "tag": "section",
@@ -443,7 +521,7 @@
    "name": "Services",
    "children": [
     {
-     "id": "c_033",
+     "id": "c_039",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -454,7 +532,7 @@
      },
      "children": [
       {
-       "id": "c_034",
+       "id": "c_040",
        "type": "container",
        "props": {
         "display": "flex",
@@ -464,7 +542,7 @@
        },
        "children": [
         {
-         "id": "w_035",
+         "id": "w_041",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -476,7 +554,7 @@
          }
         },
         {
-         "id": "w_036",
+         "id": "w_042",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -486,7 +564,7 @@
          }
         },
         {
-         "id": "w_037",
+         "id": "w_043",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -497,7 +575,7 @@
        ]
       },
       {
-       "id": "c_038",
+       "id": "c_044",
        "type": "container",
        "props": {
         "display": "grid",
@@ -506,7 +584,7 @@
        },
        "children": [
         {
-         "id": "c_039",
+         "id": "c_045",
          "type": "container",
          "props": {
           "display": "flex",
@@ -514,75 +592,6 @@
           "gap": "0"
          },
          "children": [
-          {
-           "id": "c_040",
-           "type": "container",
-           "props": {
-            "display": "flex",
-            "direction": "row",
-            "align": "center",
-            "gap": "16px",
-            "padding": "16px 0"
-           },
-           "children": [
-            {
-             "id": "w_041",
-             "type": "widget",
-             "widget": "hxb/icon",
-             "data": {
-              "icon": "check",
-              "size": "m",
-              "style": "square",
-              "color": "primary",
-              "align": "left"
-             }
-            },
-            {
-             "id": "c_042",
-             "type": "container",
-             "props": {
-              "display": "flex",
-              "direction": "column",
-              "gap": "4px",
-              "grow": 1,
-              "basis": "200px"
-             },
-             "children": [
-              {
-               "id": "w_043",
-               "type": "widget",
-               "widget": "hxb/heading",
-               "data": {
-                "text": "Oil and filter change",
-                "tag": "h3",
-                "align": "left"
-               }
-              },
-              {
-               "id": "w_044",
-               "type": "widget",
-               "widget": "hxb/text",
-               "data": {
-                "content": "<p>Engine oil to the maker's spec, new filter, service reset.</p>",
-                "align": "left"
-               }
-              }
-             ]
-            },
-            {
-             "id": "w_045",
-             "type": "widget",
-             "widget": "hxb/text",
-             "data": {
-              "content": "<p><strong>from $69</strong></p>",
-              "align": "right"
-             },
-             "props": {
-              "text_color": "{{color_accent}}"
-             }
-            }
-           ]
-          },
           {
            "id": "c_046",
            "type": "container",
@@ -599,7 +608,7 @@
              "type": "widget",
              "widget": "hxb/icon",
              "data": {
-              "icon": "shield",
+              "icon": "check",
               "size": "m",
               "style": "square",
               "color": "primary",
@@ -622,7 +631,7 @@
                "type": "widget",
                "widget": "hxb/heading",
                "data": {
-                "text": "Brakes",
+                "text": "Oil and filter change",
                 "tag": "h3",
                 "align": "left"
                }
@@ -632,7 +641,7 @@
                "type": "widget",
                "widget": "hxb/text",
                "data": {
-                "content": "<p>Pads, discs and brake fluid, with a free brake check.</p>",
+                "content": "<p>Engine oil to the maker's spec, new filter, service reset.</p>",
                 "align": "left"
                }
               }
@@ -643,7 +652,7 @@
              "type": "widget",
              "widget": "hxb/text",
              "data": {
-              "content": "<p><strong>from $119</strong></p>",
+              "content": "<p><strong>from $69</strong></p>",
               "align": "right"
              },
              "props": {
@@ -668,7 +677,7 @@
              "type": "widget",
              "widget": "hxb/icon",
              "data": {
-              "icon": "bolt",
+              "icon": "shield",
               "size": "m",
               "style": "square",
               "color": "primary",
@@ -691,7 +700,7 @@
                "type": "widget",
                "widget": "hxb/heading",
                "data": {
-                "text": "Diagnostics",
+                "text": "Brakes",
                 "tag": "h3",
                 "align": "left"
                }
@@ -701,7 +710,7 @@
                "type": "widget",
                "widget": "hxb/text",
                "data": {
-                "content": "<p>Computer diagnostics and a clear report of what we found.</p>",
+                "content": "<p>Pads, discs and brake fluid, with a free brake check.</p>",
                 "align": "left"
                }
               }
@@ -712,7 +721,7 @@
              "type": "widget",
              "widget": "hxb/text",
              "data": {
-              "content": "<p><strong>$49</strong></p>",
+              "content": "<p><strong>from $119</strong></p>",
               "align": "right"
              },
              "props": {
@@ -737,7 +746,7 @@
              "type": "widget",
              "widget": "hxb/icon",
              "data": {
-              "icon": "clock",
+              "icon": "bolt",
               "size": "m",
               "style": "square",
               "color": "primary",
@@ -760,13 +769,82 @@
                "type": "widget",
                "widget": "hxb/heading",
                "data": {
-                "text": "Timing belt",
+                "text": "Diagnostics",
                 "tag": "h3",
                 "align": "left"
                }
               },
               {
                "id": "w_062",
+               "type": "widget",
+               "widget": "hxb/text",
+               "data": {
+                "content": "<p>Computer diagnostics and a clear report of what we found.</p>",
+                "align": "left"
+               }
+              }
+             ]
+            },
+            {
+             "id": "w_063",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p><strong>$49</strong></p>",
+              "align": "right"
+             },
+             "props": {
+              "text_color": "{{color_accent}}"
+             }
+            }
+           ]
+          },
+          {
+           "id": "c_064",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "align": "center",
+            "gap": "16px",
+            "padding": "16px 0"
+           },
+           "children": [
+            {
+             "id": "w_065",
+             "type": "widget",
+             "widget": "hxb/icon",
+             "data": {
+              "icon": "clock",
+              "size": "m",
+              "style": "square",
+              "color": "primary",
+              "align": "left"
+             }
+            },
+            {
+             "id": "c_066",
+             "type": "container",
+             "props": {
+              "display": "flex",
+              "direction": "column",
+              "gap": "4px",
+              "grow": 1,
+              "basis": "200px"
+             },
+             "children": [
+              {
+               "id": "w_067",
+               "type": "widget",
+               "widget": "hxb/heading",
+               "data": {
+                "text": "Timing belt",
+                "tag": "h3",
+                "align": "left"
+               }
+              },
+              {
+               "id": "w_068",
                "type": "widget",
                "widget": "hxb/text",
                "data": {
@@ -777,7 +855,7 @@
              ]
             },
             {
-             "id": "w_063",
+             "id": "w_069",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -793,7 +871,7 @@
          ]
         },
         {
-         "id": "c_064",
+         "id": "c_070",
          "type": "container",
          "props": {
           "display": "flex",
@@ -801,75 +879,6 @@
           "gap": "0"
          },
          "children": [
-          {
-           "id": "c_065",
-           "type": "container",
-           "props": {
-            "display": "flex",
-            "direction": "row",
-            "align": "center",
-            "gap": "16px",
-            "padding": "16px 0"
-           },
-           "children": [
-            {
-             "id": "w_066",
-             "type": "widget",
-             "widget": "hxb/icon",
-             "data": {
-              "icon": "star",
-              "size": "m",
-              "style": "square",
-              "color": "primary",
-              "align": "left"
-             }
-            },
-            {
-             "id": "c_067",
-             "type": "container",
-             "props": {
-              "display": "flex",
-              "direction": "column",
-              "gap": "4px",
-              "grow": 1,
-              "basis": "200px"
-             },
-             "children": [
-              {
-               "id": "w_068",
-               "type": "widget",
-               "widget": "hxb/heading",
-               "data": {
-                "text": "Air conditioning",
-                "tag": "h3",
-                "align": "left"
-               }
-              },
-              {
-               "id": "w_069",
-               "type": "widget",
-               "widget": "hxb/text",
-               "data": {
-                "content": "<p>Refill, leak test and cabin filter.</p>",
-                "align": "left"
-               }
-              }
-             ]
-            },
-            {
-             "id": "w_070",
-             "type": "widget",
-             "widget": "hxb/text",
-             "data": {
-              "content": "<p><strong>from $89</strong></p>",
-              "align": "right"
-             },
-             "props": {
-              "text_color": "{{color_accent}}"
-             }
-            }
-           ]
-          },
           {
            "id": "c_071",
            "type": "container",
@@ -886,7 +895,7 @@
              "type": "widget",
              "widget": "hxb/icon",
              "data": {
-              "icon": "heart",
+              "icon": "star",
               "size": "m",
               "style": "square",
               "color": "primary",
@@ -909,7 +918,7 @@
                "type": "widget",
                "widget": "hxb/heading",
                "data": {
-                "text": "Tyres",
+                "text": "Air conditioning",
                 "tag": "h3",
                 "align": "left"
                }
@@ -919,7 +928,7 @@
                "type": "widget",
                "widget": "hxb/text",
                "data": {
-                "content": "<p>Fitting, balancing and seasonal storage.</p>",
+                "content": "<p>Refill, leak test and cabin filter.</p>",
                 "align": "left"
                }
               }
@@ -930,7 +939,7 @@
              "type": "widget",
              "widget": "hxb/text",
              "data": {
-              "content": "<p><strong>from $59</strong></p>",
+              "content": "<p><strong>from $89</strong></p>",
               "align": "right"
              },
              "props": {
@@ -955,7 +964,7 @@
              "type": "widget",
              "widget": "hxb/icon",
              "data": {
-              "icon": "plus",
+              "icon": "heart",
               "size": "m",
               "style": "square",
               "color": "primary",
@@ -978,7 +987,7 @@
                "type": "widget",
                "widget": "hxb/heading",
                "data": {
-                "text": "Pre-purchase inspection",
+                "text": "Tyres",
                 "tag": "h3",
                 "align": "left"
                }
@@ -988,7 +997,7 @@
                "type": "widget",
                "widget": "hxb/text",
                "data": {
-                "content": "<p>A 100-point check before you buy a used car.</p>",
+                "content": "<p>Fitting, balancing and seasonal storage.</p>",
                 "align": "left"
                }
               }
@@ -999,7 +1008,7 @@
              "type": "widget",
              "widget": "hxb/text",
              "data": {
-              "content": "<p><strong>$99</strong></p>",
+              "content": "<p><strong>from $59</strong></p>",
               "align": "right"
              },
              "props": {
@@ -1024,7 +1033,7 @@
              "type": "widget",
              "widget": "hxb/icon",
              "data": {
-              "icon": "arrow",
+              "icon": "plus",
               "size": "m",
               "style": "square",
               "color": "primary",
@@ -1047,13 +1056,82 @@
                "type": "widget",
                "widget": "hxb/heading",
                "data": {
-                "text": "MOT / roadworthiness prep",
+                "text": "Pre-purchase inspection",
                 "tag": "h3",
                 "align": "left"
                }
               },
               {
                "id": "w_087",
+               "type": "widget",
+               "widget": "hxb/text",
+               "data": {
+                "content": "<p>A 100-point check before you buy a used car.</p>",
+                "align": "left"
+               }
+              }
+             ]
+            },
+            {
+             "id": "w_088",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p><strong>$99</strong></p>",
+              "align": "right"
+             },
+             "props": {
+              "text_color": "{{color_accent}}"
+             }
+            }
+           ]
+          },
+          {
+           "id": "c_089",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "align": "center",
+            "gap": "16px",
+            "padding": "16px 0"
+           },
+           "children": [
+            {
+             "id": "w_090",
+             "type": "widget",
+             "widget": "hxb/icon",
+             "data": {
+              "icon": "arrow",
+              "size": "m",
+              "style": "square",
+              "color": "primary",
+              "align": "left"
+             }
+            },
+            {
+             "id": "c_091",
+             "type": "container",
+             "props": {
+              "display": "flex",
+              "direction": "column",
+              "gap": "4px",
+              "grow": 1,
+              "basis": "200px"
+             },
+             "children": [
+              {
+               "id": "w_092",
+               "type": "widget",
+               "widget": "hxb/heading",
+               "data": {
+                "text": "MOT / roadworthiness prep",
+                "tag": "h3",
+                "align": "left"
+               }
+              },
+              {
+               "id": "w_093",
                "type": "widget",
                "widget": "hxb/text",
                "data": {
@@ -1064,7 +1142,7 @@
              ]
             },
             {
-             "id": "w_088",
+             "id": "w_094",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1099,7 +1177,7 @@
    }
   },
   {
-   "id": "c_089",
+   "id": "c_095",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1111,7 +1189,7 @@
    "name": "How it works",
    "children": [
     {
-     "id": "c_090",
+     "id": "c_096",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1122,7 +1200,7 @@
      },
      "children": [
       {
-       "id": "c_091",
+       "id": "c_097",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1133,7 +1211,7 @@
        },
        "children": [
         {
-         "id": "w_092",
+         "id": "w_098",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1145,7 +1223,7 @@
          }
         },
         {
-         "id": "w_093",
+         "id": "w_099",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1157,7 +1235,7 @@
        ]
       },
       {
-       "id": "c_094",
+       "id": "c_100",
        "type": "container",
        "props": {
         "display": "grid",
@@ -1166,7 +1244,7 @@
        },
        "children": [
         {
-         "id": "c_095",
+         "id": "c_101",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1175,7 +1253,7 @@
          },
          "children": [
           {
-           "id": "w_096",
+           "id": "w_102",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1189,7 +1267,7 @@
            }
           },
           {
-           "id": "w_097",
+           "id": "w_103",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1199,7 +1277,7 @@
            }
           },
           {
-           "id": "w_098",
+           "id": "w_104",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1210,7 +1288,7 @@
          ]
         },
         {
-         "id": "c_099",
+         "id": "c_105",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1219,7 +1297,7 @@
          },
          "children": [
           {
-           "id": "w_100",
+           "id": "w_106",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1233,7 +1311,7 @@
            }
           },
           {
-           "id": "w_101",
+           "id": "w_107",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1243,7 +1321,7 @@
            }
           },
           {
-           "id": "w_102",
+           "id": "w_108",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1254,7 +1332,7 @@
          ]
         },
         {
-         "id": "c_103",
+         "id": "c_109",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1263,7 +1341,7 @@
          },
          "children": [
           {
-           "id": "w_104",
+           "id": "w_110",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1277,7 +1355,7 @@
            }
           },
           {
-           "id": "w_105",
+           "id": "w_111",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1287,7 +1365,7 @@
            }
           },
           {
-           "id": "w_106",
+           "id": "w_112",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1298,7 +1376,7 @@
          ]
         },
         {
-         "id": "c_107",
+         "id": "c_113",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1307,7 +1385,7 @@
          },
          "children": [
           {
-           "id": "w_108",
+           "id": "w_114",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1321,7 +1399,7 @@
            }
           },
           {
-           "id": "w_109",
+           "id": "w_115",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1331,7 +1409,7 @@
            }
           },
           {
-           "id": "w_110",
+           "id": "w_116",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1361,7 +1439,7 @@
    }
   },
   {
-   "id": "c_111",
+   "id": "c_117",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1373,7 +1451,7 @@
    "name": "Why us",
    "children": [
     {
-     "id": "c_112",
+     "id": "c_118",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1384,7 +1462,7 @@
      },
      "children": [
       {
-       "id": "c_113",
+       "id": "c_119",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1395,7 +1473,7 @@
        },
        "children": [
         {
-         "id": "c_114",
+         "id": "c_120",
          "type": "container",
          "props": {
           "grow": 1,
@@ -1406,7 +1484,7 @@
          },
          "children": [
           {
-           "id": "w_115",
+           "id": "w_121",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -1429,7 +1507,7 @@
          "$if": "about_image"
         },
         {
-         "id": "c_116",
+         "id": "c_122",
          "type": "container",
          "props": {
           "grow": 1,
@@ -1454,7 +1532,7 @@
          "$unless": "about_image"
         },
         {
-         "id": "c_117",
+         "id": "c_123",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1465,7 +1543,7 @@
          },
          "children": [
           {
-           "id": "c_118",
+           "id": "c_124",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1475,7 +1553,7 @@
            },
            "children": [
             {
-             "id": "w_119",
+             "id": "w_125",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1487,7 +1565,7 @@
              }
             },
             {
-             "id": "w_120",
+             "id": "w_126",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1499,7 +1577,7 @@
            ]
           },
           {
-           "id": "w_121",
+           "id": "w_127",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1508,7 +1586,7 @@
            }
           },
           {
-           "id": "w_122",
+           "id": "w_128",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -1531,7 +1609,7 @@
            }
           },
           {
-           "id": "w_123",
+           "id": "w_129",
            "type": "widget",
            "widget": "hxb/notice",
            "data": {
@@ -1539,6 +1617,20 @@
             "title": "Courtesy car",
             "text": "<p>Need to keep moving? Ask for a courtesy car when you book.</p>"
            }
+          },
+          {
+           "id": "w_130",
+           "type": "widget",
+           "widget": "hxb/video",
+           "data": {
+            "source": "youtube",
+            "url": "{{video_url}}",
+            "file": "",
+            "poster": "",
+            "title": "",
+            "ratio": "16x9"
+           },
+           "$if": "video_url"
           }
          ],
          "responsive": {
@@ -1567,7 +1659,7 @@
    }
   },
   {
-   "id": "c_124",
+   "id": "c_131",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1578,7 +1670,7 @@
    "name": "Gallery",
    "children": [
     {
-     "id": "c_125",
+     "id": "c_132",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1589,7 +1681,7 @@
      },
      "children": [
       {
-       "id": "c_126",
+       "id": "c_133",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1600,7 +1692,7 @@
        },
        "children": [
         {
-         "id": "w_127",
+         "id": "w_134",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1612,7 +1704,7 @@
          }
         },
         {
-         "id": "w_128",
+         "id": "w_135",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1624,7 +1716,7 @@
        ]
       },
       {
-       "id": "w_129",
+       "id": "w_136",
        "type": "widget",
        "widget": "hxb/gallery",
        "data": {
@@ -1651,7 +1743,7 @@
    "$if": "gallery"
   },
   {
-   "id": "c_130",
+   "id": "c_137",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1663,7 +1755,7 @@
    "name": "Reviews",
    "children": [
     {
-     "id": "c_131",
+     "id": "c_138",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1674,7 +1766,7 @@
      },
      "children": [
       {
-       "id": "c_132",
+       "id": "c_139",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1685,7 +1777,7 @@
        },
        "children": [
         {
-         "id": "c_133",
+         "id": "c_140",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1696,7 +1788,7 @@
          },
          "children": [
           {
-           "id": "w_134",
+           "id": "w_141",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1709,7 +1801,7 @@
            }
           },
           {
-           "id": "w_135",
+           "id": "w_142",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1721,7 +1813,7 @@
            }
           },
           {
-           "id": "w_136",
+           "id": "w_143",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1738,7 +1830,7 @@
          }
         },
         {
-         "id": "c_137",
+         "id": "c_144",
          "type": "container",
          "props": {
           "display": "grid",
@@ -1749,7 +1841,7 @@
          },
          "children": [
           {
-           "id": "c_138",
+           "id": "c_145",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1763,7 +1855,7 @@
            },
            "children": [
             {
-             "id": "w_139",
+             "id": "w_146",
              "type": "widget",
              "widget": "hxb/quote",
              "data": {
@@ -1775,7 +1867,7 @@
            ]
           },
           {
-           "id": "c_140",
+           "id": "c_147",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1789,7 +1881,7 @@
            },
            "children": [
             {
-             "id": "w_141",
+             "id": "w_148",
              "type": "widget",
              "widget": "hxb/quote",
              "data": {
@@ -1830,7 +1922,7 @@
    }
   },
   {
-   "id": "c_142",
+   "id": "c_149",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1842,7 +1934,7 @@
    "name": "Contact",
    "children": [
     {
-     "id": "c_143",
+     "id": "c_150",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1853,7 +1945,7 @@
      },
      "children": [
       {
-       "id": "c_144",
+       "id": "c_151",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1864,7 +1956,7 @@
        },
        "children": [
         {
-         "id": "w_145",
+         "id": "w_152",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1876,7 +1968,7 @@
          }
         },
         {
-         "id": "w_146",
+         "id": "w_153",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1888,7 +1980,7 @@
        ]
       },
       {
-       "id": "c_147",
+       "id": "c_154",
        "type": "container",
        "props": {
         "display": "grid",
@@ -1897,7 +1989,7 @@
        },
        "children": [
         {
-         "id": "c_148",
+         "id": "c_155",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1911,7 +2003,7 @@
          },
          "children": [
           {
-           "id": "w_149",
+           "id": "w_156",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -1923,7 +2015,7 @@
            }
           },
           {
-           "id": "w_150",
+           "id": "w_157",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1933,7 +2025,7 @@
            }
           },
           {
-           "id": "w_151",
+           "id": "w_158",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1944,7 +2036,7 @@
          ]
         },
         {
-         "id": "c_152",
+         "id": "c_159",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1958,7 +2050,7 @@
          },
          "children": [
           {
-           "id": "w_153",
+           "id": "w_160",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -1970,7 +2062,7 @@
            }
           },
           {
-           "id": "w_154",
+           "id": "w_161",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1980,7 +2072,7 @@
            }
           },
           {
-           "id": "w_155",
+           "id": "w_162",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1991,7 +2083,7 @@
          ]
         },
         {
-         "id": "c_156",
+         "id": "c_163",
          "type": "container",
          "props": {
           "display": "flex",
@@ -2005,7 +2097,7 @@
          },
          "children": [
           {
-           "id": "w_157",
+           "id": "w_164",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -2017,7 +2109,7 @@
            }
           },
           {
-           "id": "w_158",
+           "id": "w_165",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -2027,7 +2119,7 @@
            }
           },
           {
-           "id": "w_159",
+           "id": "w_166",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -2048,14 +2140,14 @@
        }
       },
       {
-       "id": "w_160",
+       "id": "w_167",
        "type": "widget",
        "widget": "hxb/map",
        "data": {
-        "provider": "osm",
+        "provider": "google",
         "address": "{{address}}",
-        "lat": "{{map_lat}}",
-        "lon": "{{map_lon}}",
+        "lat": "",
+        "lon": "",
         "zoom": "15",
         "height": "m",
         "title": "Our workshop"
@@ -2071,156 +2163,256 @@
    }
   },
   {
-   "id": "c_161",
+   "id": "c_168",
    "type": "container",
    "props": {
-    "tag": "footer",
-    "bg_color": "{{color_dark}}",
-    "text_color": "#ffffff",
-    "padding": "56px 20px 28px"
+    "tag": "footer"
    },
    "name": "Footer",
    "children": [
     {
-     "id": "c_162",
+     "id": "c_169",
      "type": "container",
      "props": {
-      "max_width": "1140px",
-      "margin": "0 auto",
-      "display": "flex",
-      "direction": "column",
-      "gap": "28px"
+      "bg_color": "#0b0f19",
+      "text_color": "#ffffff",
+      "padding": "64px 20px 48px"
      },
      "children": [
       {
-       "id": "c_163",
+       "id": "c_170",
        "type": "container",
        "props": {
-        "display": "grid",
-        "columns": 3,
-        "gap": "32px"
+        "max_width": "1140px",
+        "margin": "0 auto",
+        "display": "flex",
+        "direction": "column",
+        "gap": "0"
        },
        "children": [
         {
-         "id": "c_164",
+         "id": "c_171",
          "type": "container",
          "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "10px"
+          "display": "grid",
+          "columns": 3,
+          "gap": "40px"
          },
          "children": [
           {
-           "id": "w_165",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "{{company_name}}",
-            "tag": "h3",
-            "align": "left"
-           }
+           "id": "c_172",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "12px"
+           },
+           "children": [
+            {
+             "id": "w_173",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p><a href=\"{{logo_href}}\">{{short_name}}</a></p>",
+              "align": "left"
+             },
+             "props": {
+              "css_class": "hxt-logo"
+             },
+             "$unless": "logo"
+            },
+            {
+             "id": "c_174",
+             "type": "container",
+             "props": {
+              "width": "{{logo_width}}px",
+              "max_width": "100%"
+             },
+             "children": [
+              {
+               "id": "w_175",
+               "type": "widget",
+               "widget": "hxb/image",
+               "data": {
+                "image": "{{logo}}",
+                "size": "medium",
+                "alt": "{{company_name}}",
+                "url": "{{logo_href}}",
+                "new_tab": false,
+                "align": "left"
+               }
+              }
+             ],
+             "$if": "logo"
+            },
+            {
+             "id": "w_176",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p>Independent car service and repairs. Fixed prices and a 12-month warranty.</p>",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_177",
+             "type": "widget",
+             "widget": "hxb/social",
+             "data": {
+              "items": [
+               {
+                "network": "facebook",
+                "link": "{{facebook_url}}"
+               },
+               {
+                "network": "instagram",
+                "link": "{{instagram_url}}"
+               }
+              ],
+              "style": "square",
+              "colors": "brand",
+              "size": "m",
+              "align": "left",
+              "new_tab": true
+             }
+            }
+           ]
           },
           {
-           "id": "w_166",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>Independent car service and repairs. Fixed prices and a 12-month warranty.</p>",
-            "align": "left"
-           }
-          }
-         ]
-        },
-        {
-         "id": "c_167",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "10px"
-         },
-         "children": [
-          {
-           "id": "w_168",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Quick links",
-            "tag": "h3",
-            "align": "left"
-           }
+           "id": "c_178",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "12px"
+           },
+           "children": [
+            {
+             "id": "w_179",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Opening hours",
+              "tag": "h3",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_180",
+             "type": "widget",
+             "widget": "hxb/icon-list",
+             "data": {
+              "same_icon": false,
+              "icon": "check",
+              "items": [
+               {
+                "text": "{{hours}}",
+                "icon": "clock"
+               },
+               {
+                "text": "Courtesy car on request",
+                "icon": "check"
+               },
+               {
+                "text": "12-month warranty on repairs",
+                "icon": "shield"
+               }
+              ]
+             }
+            }
+           ]
           },
           {
-           "id": "w_169",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p><a href=\"#services\">Services</a><br><a href=\"#how\">How it works</a><br><a href=\"#reviews\">Reviews</a><br><a href=\"#contact\">Contact</a></p>",
-            "align": "left"
-           }
+           "id": "c_181",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "12px"
+           },
+           "children": [
+            {
+             "id": "w_182",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Contact",
+              "tag": "h3",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_183",
+             "type": "widget",
+             "widget": "hxb/icon-list",
+             "data": {
+              "same_icon": false,
+              "icon": "check",
+              "items": [
+               {
+                "text": "{{phone}}",
+                "icon": "phone"
+               },
+               {
+                "text": "{{email}}",
+                "icon": "mail"
+               },
+               {
+                "text": "{{address}}",
+                "icon": "pin"
+               }
+              ]
+             }
+            }
+           ]
           }
-         ]
-        },
-        {
-         "id": "c_170",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "10px"
-         },
-         "children": [
-          {
-           "id": "w_171",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Opening hours",
-            "tag": "h3",
-            "align": "left"
-           }
+         ],
+         "responsive": {
+          "tablet": {
+           "columns": 2
           },
-          {
-           "id": "w_172",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>{{hours}}</p>",
-            "align": "left"
-           }
+          "mobile": {
+           "columns": 1
           }
-         ]
+         }
         }
-       ],
-       "responsive": {
-        "tablet": {
-         "columns": 2
-        },
-        "mobile": {
-         "columns": 1
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c_184",
+     "type": "container",
+     "props": {
+      "bg_color": "{{color_accent}}",
+      "text_color": "#ffffff",
+      "padding": "14px 20px"
+     },
+     "children": [
+      {
+       "id": "c_185",
+       "type": "container",
+       "props": {
+        "max_width": "1140px",
+        "margin": "0 auto",
+        "display": "flex",
+        "direction": "column",
+        "gap": "0"
+       },
+       "children": [
+        {
+         "id": "w_186",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
+          "align": "center"
+         },
+         "props": {
+          "font_size": "14px"
+         }
         }
-       }
-      },
-      {
-       "id": "w_173",
-       "type": "widget",
-       "widget": "hxb/divider",
-       "data": {
-        "line": "solid",
-        "weight": "1",
-        "width": "full",
-        "color": "muted",
-        "align": "center"
-       }
-      },
-      {
-       "id": "w_174",
-       "type": "widget",
-       "widget": "hxb/text",
-       "data": {
-        "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
-        "align": "center"
-       }
+       ]
       }
      ]
     }

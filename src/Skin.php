@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Skin {
 
-	public const FIELD_TYPES = array( 'text', 'textarea', 'email', 'url', 'color', 'image', 'gallery', 'select' );
+	public const FIELD_TYPES = array( 'text', 'textarea', 'email', 'url', 'color', 'image', 'gallery', 'select', 'number' );
 
 	public string $slug = '';
 	public string $dir  = '';
@@ -121,6 +121,9 @@ final class Skin {
 				'help'    => $this->t( (string) ( $f['help'] ?? '' ) ),
 				'default' => (string) ( $f['default'] ?? '' ),
 				'options' => 'select' === $f['type'] ? $this->options( $f ) : array(),
+				'min'     => (int) ( $f['min'] ?? 0 ),
+				'max'     => (int) ( $f['max'] ?? 9999 ),
+				'unit'    => (string) preg_replace( '/[^a-z%]/', '', (string) ( $f['unit'] ?? '' ) ),
 			);
 			if ( 'select' === $f['type'] && ( ! $out[ $f['key'] ]['options'] || ! isset( $out[ $f['key'] ]['options'][ $out[ $f['key'] ]['default'] ] ) ) ) {
 				$out[ $f['key'] ]['default'] = (string) array_key_first( $out[ $f['key'] ]['options'] ?: array( '' => '' ) );
@@ -156,6 +159,21 @@ final class Skin {
 			$id = (string) ( $this->manifest['fonts'][ $role ] ?? '' );
 			if ( '' !== $id && Fonts::exists( $id ) ) {
 				$out[ $role ] = $id;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Type scale of the skin ("type" in skin.json): font sizes and heading style, as CSS values.
+	 *
+	 * @return array<string,string>
+	 */
+	public function type(): array {
+		$out = array();
+		foreach ( (array) ( $this->manifest['type'] ?? array() ) as $k => $v ) {
+			if ( in_array( $k, Fonts::TYPE_KEYS, true ) && is_scalar( $v ) && 1 === preg_match( '/^[a-z0-9.,+\-\s()%]{1,80}$/i', (string) $v ) ) {
+				$out[ $k ] = (string) $v;
 			}
 		}
 		return $out;
@@ -235,6 +253,9 @@ final class Skin {
 					break;
 				case 'select':
 					$v = isset( $f['options'][ $v ] ) ? $v : $f['default'];
+					break;
+				case 'number':
+					$v = is_numeric( trim( $v ) ) ? (string) max( $f['min'], min( $f['max'], (int) round( (float) $v ) ) ) : $f['default'];
 					break;
 				case 'textarea':
 					$v = trim( sanitize_textarea_field( $v ) );

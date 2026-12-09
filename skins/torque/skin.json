@@ -37,6 +37,24 @@
    "help": "Leave empty to show the company name as a text logo."
   },
   {
+   "key": "logo_width",
+   "type": "number",
+   "group": "brand",
+   "label": "Logo width",
+   "default": "170",
+   "help": "Width of the image logo in the header. The height follows the logo's proportions.",
+   "min": 40,
+   "max": 400,
+   "unit": "px"
+  },
+  {
+   "key": "logo_link",
+   "type": "url",
+   "group": "brand",
+   "label": "Logo link",
+   "help": "Where a click on the logo leads. Leave empty for the home page."
+  },
+  {
    "key": "short_name",
    "type": "text",
    "group": "brand",
@@ -91,6 +109,28 @@
    "help": "Leave empty to hide the gallery section."
   },
   {
+   "key": "video_url",
+   "type": "url",
+   "group": "content",
+   "label": "Video (YouTube or Vimeo link)",
+   "help": "Leave empty to hide the video."
+  },
+  {
+   "key": "facebook_url",
+   "type": "url",
+   "group": "content",
+   "label": "Facebook page URL",
+   "default": "https://www.facebook.com/",
+   "help": "Replace with the link to your own profile. Leave a link empty to hide that icon."
+  },
+  {
+   "key": "instagram_url",
+   "type": "url",
+   "group": "content",
+   "label": "Instagram profile URL",
+   "default": "https://www.instagram.com/"
+  },
+  {
    "key": "phone",
    "type": "text",
    "group": "contact",
@@ -109,7 +149,8 @@
    "type": "text",
    "group": "contact",
    "label": "Address",
-   "default": "18 Industrial Road, Your City"
+   "default": "18 Industrial Road, Your City",
+   "help": "Also used for the Google map and the directions link."
   },
   {
    "key": "hours",
@@ -117,21 +158,6 @@
    "group": "contact",
    "label": "Opening hours",
    "default": "Mon-Fri 7:30-18:00, Sat 8:00-13:00"
-  },
-  {
-   "key": "map_lat",
-   "type": "text",
-   "group": "contact",
-   "label": "Map latitude",
-   "default": "52.2297",
-   "help": "Decimal degrees, e.g. 52.2297."
-  },
-  {
-   "key": "map_lon",
-   "type": "text",
-   "group": "contact",
-   "label": "Map longitude",
-   "default": "21.0122"
   },
   {
    "key": "color_dark",
@@ -170,11 +196,22 @@
   "heading": "oswald",
   "body": "barlow"
  },
+ "type": {
+  "h1": "clamp(2.9rem, 1.6rem + 4.4vw, 5.25rem)",
+  "h2": "clamp(2.2rem, 1.6rem + 2.2vw, 3.25rem)",
+  "h3": "clamp(1.3rem, 1.2rem + .5vw, 1.6rem)",
+  "heading_weight": "600",
+  "heading_case": "uppercase",
+  "heading_tracking": "0.01em",
+  "logo": "1.9rem",
+  "button": "1.0625rem"
+ },
  "translations": {
   "pl_PL": {
    "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
    "Address": "Adres",
+   "Also used for the Google map and the directions link.": "Używany też na mapie Google i w linku do wyznaczenia trasy.",
    "Brand": "Marka",
    "Classic car with an open engine": "Klasyczne auto z odkrytym silnikiem",
    "Colours and fonts": "Kolory i czcionki",
@@ -182,27 +219,30 @@
    "Contact details": "Dane kontaktowe",
    "Cylinder head of an engine": "Głowica silnika",
    "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
-   "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
    "Email address": "Adres e-mail",
    "Engine valves close up": "Zawory silnika z bliska",
+   "Facebook page URL": "Adres strony na Facebooku",
    "Fonts": "Czcionki",
    "Gallery photos": "Zdjęcia do galerii",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero background photo": "Zdjęcie w tle sekcji głównej",
    "Hero section": "Sekcja główna",
+   "Instagram profile URL": "Adres profilu na Instagramie",
    "Intro text": "Tekst wprowadzający",
    "Jump cables on a car battery": "Kable rozruchowe na akumulatorze",
    "Leave empty to hide the gallery section.": "Zostaw puste, aby ukryć sekcję galerii.",
+   "Leave empty to hide the video.": "Zostaw puste, aby ukryć film.",
    "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
    "Logo": "Logo",
+   "Logo link": "Link logo",
+   "Logo width": "Szerokość logo",
    "Main headline": "Główny nagłówek",
-   "Map latitude": "Szerokość geograficzna mapy",
-   "Map longitude": "Długość geograficzna mapy",
    "One-page website for a car repair shop or tyre service: price list, how it works, workshop photos, reviews, contact cards and map.": "Jednostronicowa strona dla warsztatu samochodowego lub serwisu opon: cennik, przebieg naprawy, zdjęcia warsztatu, opinie, karty kontaktowe i mapa.",
    "Opening hours": "Godziny otwarcia",
    "Phone number": "Numer telefonu",
    "Photos and links": "Zdjęcia i linki",
    "Red car after service": "Czerwone auto po serwisie",
+   "Replace with the link to your own profile. Leave a link empty to hide that icon.": "Wpisz link do własnego profilu. Zostaw link pusty, aby ukryć tę ikonę.",
    "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
    "Skin fonts: Oswald and Barlow": "Czcionki skórki: Oswald i Barlow",
    "Socket wrench set": "Zestaw kluczy nasadowych",
@@ -210,7 +250,10 @@
    "Text logo": "Logo tekstowe",
    "Theme fonts": "Czcionki motywu",
    "Torque - Car Repair & Service": "Torque - warsztat samochodowy",
-   "Tyre tread": "Bieżnik opony"
+   "Tyre tread": "Bieżnik opony",
+   "Video (YouTube or Vimeo link)": "Film (link do YouTube lub Vimeo)",
+   "Where a click on the logo leads. Leave empty for the home page.": "Dokąd prowadzi kliknięcie w logo. Zostaw puste, aby prowadziło na stronę główną.",
+   "Width of the image logo in the header. The height follows the logo's proportions.": "Szerokość logo graficznego w nagłówku. Wysokość dopasuje się do proporcji logo."
   }
  },
  "samples": {

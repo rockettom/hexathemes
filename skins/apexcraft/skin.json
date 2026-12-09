@@ -24,6 +24,10 @@
    "label": "Hero section"
   },
   {
+   "id": "content",
+   "label": "Photos and links"
+  },
+  {
    "id": "contact",
    "label": "Contact details"
   },
@@ -39,6 +43,24 @@
    "group": "brand",
    "label": "Logo",
    "help": "Leave empty to show the company name as a text logo."
+  },
+  {
+   "key": "logo_width",
+   "type": "number",
+   "group": "brand",
+   "label": "Logo width",
+   "default": "180",
+   "help": "Width of the image logo in the header. The height follows the logo's proportions.",
+   "min": 40,
+   "max": 400,
+   "unit": "px"
+  },
+  {
+   "key": "logo_link",
+   "type": "url",
+   "group": "brand",
+   "label": "Logo link",
+   "help": "Where a click on the logo leads. Leave empty for the home page."
   },
   {
    "key": "short_name",
@@ -88,6 +110,35 @@
    "label": "\"Why choose us\" photo"
   },
   {
+   "key": "gallery",
+   "type": "gallery",
+   "group": "content",
+   "label": "Gallery photos",
+   "help": "Leave empty to hide the gallery section."
+  },
+  {
+   "key": "video_url",
+   "type": "url",
+   "group": "content",
+   "label": "Video (YouTube or Vimeo link)",
+   "help": "Leave empty to hide the video."
+  },
+  {
+   "key": "facebook_url",
+   "type": "url",
+   "group": "content",
+   "label": "Facebook page URL",
+   "default": "https://www.facebook.com/",
+   "help": "Replace with the link to your own profile. Leave a link empty to hide that icon."
+  },
+  {
+   "key": "instagram_url",
+   "type": "url",
+   "group": "content",
+   "label": "Instagram profile URL",
+   "default": "https://www.instagram.com/"
+  },
+  {
    "key": "phone",
    "type": "text",
    "group": "contact",
@@ -106,7 +157,8 @@
    "type": "text",
    "group": "contact",
    "label": "Address",
-   "default": "123 Main Street, Your City"
+   "default": "123 Main Street, Your City",
+   "help": "Also used for the Google map and the directions link."
   },
   {
    "key": "hours",
@@ -114,21 +166,6 @@
    "group": "contact",
    "label": "Opening hours",
    "default": "Mon-Sat, 7:00-19:00"
-  },
-  {
-   "key": "map_lat",
-   "type": "text",
-   "group": "contact",
-   "label": "Map latitude",
-   "default": "52.2297",
-   "help": "Decimal degrees, e.g. 52.2297."
-  },
-  {
-   "key": "map_lon",
-   "type": "text",
-   "group": "contact",
-   "label": "Map longitude",
-   "default": "21.0122"
   },
   {
    "key": "form_shortcode",
@@ -171,11 +208,22 @@
    ]
   }
  ],
+ "fonts": {
+  "heading": "manrope",
+  "body": "inter"
+ },
+ "type": {
+  "h1": "clamp(2.5rem, 1.5rem + 3.2vw, 4.1rem)",
+  "heading_weight": "800",
+  "heading_tracking": "-0.02em",
+  "logo": "1.6rem"
+ },
  "translations": {
   "pl_PL": {
    "\"Why choose us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
    "Accent colour (photo frames)": "Kolor akcentu (ramki zdjęć)",
    "Address": "Adres",
+   "Also used for the Google map and the directions link.": "Używany też na mapie Google i w linku do wyznaczenia trasy.",
    "ApexCraft - Local Services": "ApexCraft - usługi lokalne",
    "Brand": "Marka",
    "Colours and fonts": "Kolory i czcionki",
@@ -184,28 +232,37 @@
    "Contact details": "Dane kontaktowe",
    "Create a form in Contact Form 7 and paste its shortcode here.": "Utwórz formularz w Contact Form 7 i wklej tutaj jego shortcode.",
    "Dark colour (header text, dark sections)": "Kolor ciemny (tekst nagłówka, ciemne sekcje)",
-   "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
    "Email address": "Adres e-mail",
+   "Facebook page URL": "Adres strony na Facebooku",
    "Finished kitchen interior": "Wykończone wnętrze kuchni",
    "Fonts": "Czcionki",
+   "Gallery photos": "Zdjęcia do galerii",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero photo": "Zdjęcie w sekcji głównej",
    "Hero section": "Sekcja główna",
+   "Instagram profile URL": "Adres profilu na Instagramie",
    "Intro text": "Tekst wstępny",
+   "Leave empty to hide the gallery section.": "Zostaw puste, aby ukryć sekcję galerii.",
+   "Leave empty to hide the video.": "Zostaw puste, aby ukryć film.",
    "Leave empty to show the company name as a text logo.": "Zostaw puste, aby pokazać nazwę firmy jako logo tekstowe.",
    "Logo": "Logo",
+   "Logo link": "Link logo",
+   "Logo width": "Szerokość logo",
    "Main headline": "Główny nagłówek",
-   "Map latitude": "Szerokość geograficzna mapy",
-   "Map longitude": "Długość geograficzna mapy",
    "One-page website for a local service business (renovation, electrical, plumbing, HVAC): hero, services, reviews, contact form and map.": "Jednostronicowa strona dla lokalnej firmy usługowej (remonty, elektryka, hydraulika, HVAC): sekcja główna, usługi, opinie, formularz kontaktowy i mapa.",
    "Opening hours": "Godziny otwarcia",
    "Phone number": "Numer telefonu",
+   "Photos and links": "Zdjęcia i linki",
    "Powers the quote request form in the Contact section.": "Obsługuje formularz zapytania ofertowego w sekcji Kontakt.",
    "Quote form shortcode": "Shortcode formularza ofertowego",
+   "Replace with the link to your own profile. Leave a link empty to hide that icon.": "Wpisz link do własnego profilu. Zostaw link pusty, aby ukryć tę ikonę.",
    "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
    "Skin fonts: Manrope and Inter": "Czcionki skórki: Manrope i Inter",
    "Text logo": "Logo tekstowe",
-   "Theme fonts": "Czcionki motywu"
+   "Theme fonts": "Czcionki motywu",
+   "Video (YouTube or Vimeo link)": "Film (link do YouTube lub Vimeo)",
+   "Where a click on the logo leads. Leave empty for the home page.": "Dokąd prowadzi kliknięcie w logo. Zostaw puste, aby prowadziło na stronę główną.",
+   "Width of the image logo in the header. The height follows the logo's proportions.": "Szerokość logo graficznego w nagłówku. Wysokość dopasuje się do proporcji logo."
   }
  },
  "samples": {
@@ -221,9 +278,5 @@
     "alt": "Finished kitchen interior"
    }
   ]
- },
- "fonts": {
-  "heading": "manrope",
-  "body": "inter"
  }
 }

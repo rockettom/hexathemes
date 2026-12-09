@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.6.2
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Ready-made website skins for the HexaBuilder page builder. Import a complete pag
 HexaThemes is an add-on for the HexaBuilder page builder (the free or the PRO edition). It adds a **Skins** screen to the HexaBuilder menu:
 
 * See every skin as a thumbnail, open a full live preview with sample content, then import it as a new draft page.
-* Every imported skin has its own panel where you can quickly replace the logo and photos, change the company name, texts, contact details, map position and colours.
+* Every imported skin has its own panel where you can quickly replace the logo and photos, change the company name, texts, contact details, logo size and link, fonts and colours.
 * If a skin needs another plugin (for example a form plugin), HexaThemes tells you which one, whether it is active, and gives you an Install or Activate button. A skin that depends on a plugin cannot be imported until that plugin is active.
 * Pages made from skins are normal HexaBuilder pages. You can fine-tune them in the builder at any time, and they keep working if you deactivate HexaThemes.
 * If you changed a page in the builder and then change its skin settings, HexaThemes asks before overwriting your changes and keeps a revision.
@@ -58,7 +58,18 @@ From StockSnap.io, under the CC0 licence: free for personal and commercial use, 
 = Which fonts do the skins use? Do they load anything from Google? =
 Every skin has its own font pair, bundled with the plugin and served from your own site (no requests to Google Fonts): ApexCraft - Manrope and Inter, Ember & Oak - Fraunces and DM Sans, Vitalis - Figtree and Nunito Sans, Velvet - Cormorant Garamond and Jost, Lumen - Space Grotesk and Inter, Ledger - Source Serif 4 and Source Sans 3, Haven - Lora and Nunito Sans, Torque - Oswald and Barlow, Evermore - Playfair Display and Lato. Only the Latin and Latin Extended characters are included, and only the fonts of the skin on the current page are loaded. All fonts are under the SIL Open Font License 1.1 (fonts/<font>/OFL.txt). To use your theme's fonts instead, choose "Theme fonts" in the skin panel.
 
+= Which map do the skins use? =
+Google Maps, found by the address from the skin panel. To protect your visitors' privacy (GDPR), the map loads only after the visitor clicks "Show map"; until then nothing is sent to Google. The "Open in Google Maps" link works without loading the map.
+
 == Changelog ==
+
+= 0.7.0 =
+* Every skin has its own header and footer design (top info strip, centred logo, split menu, floating card, bold phone bar, call-to-action band, big statement footer and more).
+* New type scale: larger headings, more compact body text and menu, slightly larger buttons; each skin has its own scale and heading style.
+* Logo: the image logo has a width setting (in px) and a link; the text logo is larger and links to the home page.
+* Maps use Google Maps by address (still loaded only after a click). The map latitude and longitude fields are gone.
+* Demo pages use more free HexaBuilder widgets: statistics, notices, ratings, social icons, galleries and video in every skin.
+* New field type for skins: number.
 
 = 0.6.2 =
 * Skins with a contact form (ApexCraft, Vitalis, Lumen, Evermore) use an existing Contact Form 7 form of the site in the preview and on import, instead of a placeholder that showed an error.

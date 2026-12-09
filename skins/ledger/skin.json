@@ -16,6 +16,10 @@
    "label": "Hero section"
   },
   {
+   "id": "content",
+   "label": "Photos and links"
+  },
+  {
    "id": "contact",
    "label": "Contact details"
   },
@@ -31,6 +35,24 @@
    "group": "brand",
    "label": "Logo",
    "help": "Leave empty to show the company name as a text logo."
+  },
+  {
+   "key": "logo_width",
+   "type": "number",
+   "group": "brand",
+   "label": "Logo width",
+   "default": "180",
+   "help": "Width of the image logo in the header. The height follows the logo's proportions.",
+   "min": 40,
+   "max": 400,
+   "unit": "px"
+  },
+  {
+   "key": "logo_link",
+   "type": "url",
+   "group": "brand",
+   "label": "Logo link",
+   "help": "Where a click on the logo leads. Leave empty for the home page."
   },
   {
    "key": "short_name",
@@ -74,6 +96,35 @@
    "label": "\"Why us\" photo"
   },
   {
+   "key": "gallery",
+   "type": "gallery",
+   "group": "content",
+   "label": "Gallery photos",
+   "help": "Leave empty to hide the gallery section."
+  },
+  {
+   "key": "video_url",
+   "type": "url",
+   "group": "content",
+   "label": "Video (YouTube or Vimeo link)",
+   "help": "Leave empty to hide the video."
+  },
+  {
+   "key": "linkedin_url",
+   "type": "url",
+   "group": "content",
+   "label": "LinkedIn profile URL",
+   "default": "https://www.linkedin.com/",
+   "help": "Replace with the link to your own profile. Leave a link empty to hide that icon."
+  },
+  {
+   "key": "facebook_url",
+   "type": "url",
+   "group": "content",
+   "label": "Facebook page URL",
+   "default": "https://www.facebook.com/"
+  },
+  {
    "key": "phone",
    "type": "text",
    "group": "contact",
@@ -92,7 +143,8 @@
    "type": "text",
    "group": "contact",
    "label": "Address",
-   "default": "200 Commerce Street, Suite 4, Your City"
+   "default": "200 Commerce Street, Suite 4, Your City",
+   "help": "Also used for the Google map and the directions link."
   },
   {
    "key": "hours",
@@ -100,21 +152,6 @@
    "group": "contact",
    "label": "Opening hours",
    "default": "Mon-Fri, 8:00-17:00"
-  },
-  {
-   "key": "map_lat",
-   "type": "text",
-   "group": "contact",
-   "label": "Map latitude",
-   "default": "52.2297",
-   "help": "Decimal degrees, e.g. 52.2297."
-  },
-  {
-   "key": "map_lon",
-   "type": "text",
-   "group": "contact",
-   "label": "Map longitude",
-   "default": "21.0122"
   },
   {
    "key": "color_dark",
@@ -153,36 +190,53 @@
   "heading": "source-serif-4",
   "body": "source-sans-3"
  },
+ "type": {
+  "h1": "clamp(2.4rem, 1.6rem + 2.8vw, 3.75rem)",
+  "h2": "clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem)",
+  "heading_weight": "600",
+  "heading_tracking": "-0.01em",
+  "logo": "1.7rem"
+ },
  "translations": {
   "pl_PL": {
    "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
    "Address": "Adres",
    "Advisors in a meeting": "Doradcy podczas spotkania",
+   "Also used for the Google map and the directions link.": "Używany też na mapie Google i w linku do wyznaczenia trasy.",
    "Brand": "Marka",
    "Colours and fonts": "Kolory i czcionki",
    "Company name": "Nazwa firmy",
    "Contact details": "Dane kontaktowe",
    "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
-   "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
    "Email address": "Adres e-mail",
+   "Facebook page URL": "Adres strony na Facebooku",
    "Fonts": "Czcionki",
+   "Gallery photos": "Zdjęcia do galerii",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero section": "Sekcja główna",
    "Intro text": "Tekst wprowadzający",
+   "Leave empty to hide the gallery section.": "Zostaw puste, aby ukryć sekcję galerii.",
+   "Leave empty to hide the video.": "Zostaw puste, aby ukryć film.",
    "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
    "Ledger - Accounting & Law Office": "Ledger - biuro rachunkowe i kancelaria",
+   "LinkedIn profile URL": "Adres profilu na LinkedInie",
    "Logo": "Logo",
+   "Logo link": "Link logo",
+   "Logo width": "Szerokość logo",
    "Main headline": "Główny nagłówek",
-   "Map latitude": "Szerokość geograficzna mapy",
-   "Map longitude": "Długość geograficzna mapy",
    "One-page website for an accounting, tax or law office: services, how you work, key numbers, FAQ, contact details and map.": "Jednostronicowa strona dla biura rachunkowego, doradcy podatkowego lub kancelarii: usługi, sposób pracy, liczby, FAQ, dane kontaktowe i mapa.",
    "Opening hours": "Godziny otwarcia",
    "Phone number": "Numer telefonu",
+   "Photos and links": "Zdjęcia i linki",
+   "Replace with the link to your own profile. Leave a link empty to hide that icon.": "Wpisz link do własnego profilu. Zostaw link pusty, aby ukryć tę ikonę.",
    "Skin fonts are bundled with the plugin (no Google requests). Choose theme fonts to use the fonts of your WordPress theme.": "Czcionki skórki są dołączone do wtyczki (bez zapytań do Google). Wybierz czcionki motywu, aby użyć czcionek Twojego motywu WordPress.",
    "Skin fonts: Source Serif 4 and Source Sans 3": "Czcionki skórki: Source Serif 4 i Source Sans 3",
    "Text logo": "Logo tekstowe",
-   "Theme fonts": "Czcionki motywu"
+   "Theme fonts": "Czcionki motywu",
+   "Video (YouTube or Vimeo link)": "Film (link do YouTube lub Vimeo)",
+   "Where a click on the logo leads. Leave empty for the home page.": "Dokąd prowadzi kliknięcie w logo. Zostaw puste, aby prowadziło na stronę główną.",
+   "Width of the image logo in the header. The height follows the logo's proportions.": "Szerokość logo graficznego w nagłówku. Wysokość dopasuje się do proporcji logo."
   }
  },
  "samples": {

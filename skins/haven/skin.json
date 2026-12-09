@@ -41,6 +41,24 @@
    "help": "Leave empty to show the company name as a text logo."
   },
   {
+   "key": "logo_width",
+   "type": "number",
+   "group": "brand",
+   "label": "Logo width",
+   "default": "190",
+   "help": "Width of the image logo in the header. The height follows the logo's proportions.",
+   "min": 40,
+   "max": 400,
+   "unit": "px"
+  },
+  {
+   "key": "logo_link",
+   "type": "url",
+   "group": "brand",
+   "label": "Logo link",
+   "help": "Where a click on the logo leads. Leave empty for the home page."
+  },
+  {
    "key": "short_name",
    "type": "text",
    "group": "brand",
@@ -162,17 +180,26 @@
    "help": "Leave empty to hide the gallery section."
   },
   {
+   "key": "video_url",
+   "type": "url",
+   "group": "content",
+   "label": "Video (YouTube or Vimeo link)",
+   "help": "Leave empty to hide the video."
+  },
+  {
    "key": "instagram_url",
    "type": "url",
    "group": "content",
    "label": "Instagram profile URL",
-   "help": "Leave a link empty to hide that icon."
+   "default": "https://www.instagram.com/",
+   "help": "Replace with the link to your own profile. Leave a link empty to hide that icon."
   },
   {
    "key": "facebook_url",
    "type": "url",
    "group": "content",
-   "label": "Facebook page URL"
+   "label": "Facebook page URL",
+   "default": "https://www.facebook.com/"
   },
   {
    "key": "phone",
@@ -193,7 +220,8 @@
    "type": "text",
    "group": "contact",
    "label": "Address",
-   "default": "3 Lakeside Lane, Your Village"
+   "default": "3 Lakeside Lane, Your Village",
+   "help": "Also used for the Google map and the directions link."
   },
   {
    "key": "hours",
@@ -201,21 +229,6 @@
    "group": "contact",
    "label": "Opening hours",
    "default": "Every day, 8:00-21:00"
-  },
-  {
-   "key": "map_lat",
-   "type": "text",
-   "group": "contact",
-   "label": "Map latitude",
-   "default": "52.2297",
-   "help": "Decimal degrees, e.g. 52.2297."
-  },
-  {
-   "key": "map_lon",
-   "type": "text",
-   "group": "contact",
-   "label": "Map longitude",
-   "default": "21.0122"
   },
   {
    "key": "color_dark",
@@ -254,11 +267,18 @@
   "heading": "lora",
   "body": "nunito-sans"
  },
+ "type": {
+  "h1": "clamp(2.5rem, 1.6rem + 3vw, 4rem)",
+  "heading_weight": "600",
+  "heading_tracking": "-0.01em",
+  "logo": "1.9rem"
+ },
  "translations": {
   "pl_PL": {
    "\"The house\" photo": "Zdjęcie w sekcji „Dom”",
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
    "Address": "Adres",
+   "Also used for the Google map and the directions link.": "Używany też na mapie Google i w linku do wyznaczenia trasy.",
    "Balcony with a mountain view": "Balkon z widokiem na góry",
    "Boats at a jetty": "Łodzie przy pomoście",
    "Brand": "Marka",
@@ -268,7 +288,6 @@
    "Contact details": "Dane kontaktowe",
    "Cosy bedroom with wooden walls": "Przytulna sypialnia z drewnianymi ścianami",
    "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
-   "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
    "Double room with a balcony": "Pokój dwuosobowy z balkonem",
    "Email address": "Adres e-mail",
    "Facebook page URL": "Adres strony na Facebooku",
@@ -281,14 +300,14 @@
    "Instagram profile URL": "Adres profilu na Instagramie",
    "Intro text": "Tekst wprowadzający",
    "Lake in the mountains": "Jezioro w górach",
-   "Leave a link empty to hide that icon.": "Zostaw link pusty, aby ukryć tę ikonę.",
    "Leave empty to hide the gallery section.": "Zostaw puste, aby ukryć sekcję galerii.",
+   "Leave empty to hide the video.": "Zostaw puste, aby ukryć film.",
    "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
    "Link to your booking page (e.g. Booking.com). Leave empty to show a phone button instead.": "Link do strony rezerwacji (np. Booking.com). Zostaw puste, aby zamiast tego pokazać przycisk z telefonem.",
    "Logo": "Logo",
+   "Logo link": "Link logo",
+   "Logo width": "Szerokość logo",
    "Main headline": "Główny nagłówek",
-   "Map latitude": "Szerokość geograficzna mapy",
-   "Map longitude": "Długość geograficzna mapy",
    "One-page website for a guesthouse, B&B or holiday home: rooms with prices, highlights, gallery, things to do nearby, a guest review and booking.": "Jednostronicowa strona dla pensjonatu, agroturystyki lub domu wakacyjnego: pokoje z cenami, atuty, galeria, atrakcje w okolicy, opinia gościa i rezerwacja.",
    "Online booking link": "Link do rezerwacji online",
    "Opening hours": "Godziny otwarcia",
@@ -296,6 +315,7 @@
    "Photos and links": "Zdjęcia i linki",
    "Picnic by the lake": "Piknik nad jeziorem",
    "Red house by a lake": "Czerwony dom nad jeziorem",
+   "Replace with the link to your own profile. Leave a link empty to hide that icon.": "Wpisz link do własnego profilu. Zostaw link pusty, aby ukryć tę ikonę.",
    "Room 1: name": "Pokój 1: nazwa",
    "Room 1: photo": "Pokój 1: zdjęcie",
    "Room 1: price": "Pokój 1: cena",
@@ -312,6 +332,9 @@
    "Skin fonts: Lora and Nunito Sans": "Czcionki skórki: Lora i Nunito Sans",
    "Text logo": "Logo tekstowe",
    "Theme fonts": "Czcionki motywu",
+   "Video (YouTube or Vimeo link)": "Film (link do YouTube lub Vimeo)",
+   "Where a click on the logo leads. Leave empty for the home page.": "Dokąd prowadzi kliknięcie w logo. Zostaw puste, aby prowadziło na stronę główną.",
+   "Width of the image logo in the header. The height follows the logo's proportions.": "Szerokość logo graficznego w nagłówku. Wysokość dopasuje się do proporcji logo.",
    "Wooden cabin in the evening": "Drewniany domek wieczorem"
   }
  },

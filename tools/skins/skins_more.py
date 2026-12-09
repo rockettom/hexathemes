@@ -3,14 +3,11 @@ Each one uses a different page structure from the others and from the first six 
 import os
 from dsl import *  # noqa
 from common import *  # noqa
+from parts import *  # noqa
 
 
 def _call_btn(style="outline"):
     return Btn("Call {{phone}}", "{{phone_href}}", style)
-
-
-def _no_map(fields):
-    return [x for x in fields if x["key"] not in ("map_lat", "map_lon")]
 
 
 # =========================================================================
@@ -48,7 +45,7 @@ def haven(out, all_groups):
 
     social = Social([("instagram", "instagram_url"), ("facebook", "facebook_url")], "circle", "mono")
     root = [
-        header(nav, "#book", light),
+        header_card(nav, light),
         C([wrap([row([
             *photo("hero_image", "Our guesthouse", "{{color_dark}}", "{{color_accent}}", "460px", "560px"),
             card([
@@ -69,7 +66,9 @@ def haven(out, all_groups):
         section("About", [row([
             col([intro("The house", "A quiet place to slow down"),
                  T("<p>Our family has looked after this house for three generations. We kept the old beams and the tiled stove, and added everything you need for a comfortable stay: good beds, fast Wi-Fi and a garden that is yours to enjoy.</p>"),
-                 Quote("We want you to feel at home from the moment you arrive.", "The hosts")], "420px"),
+                 Quote("We want you to feel at home from the moment you arrive.", "The hosts"),
+                 Stats([("6", "Rooms"), ("200 m", "To the lake"), ("9.6", "Guest rating")], "3"),
+                 Video()], "420px"),
             *photo("about_image", "Our living room with a fireplace", "{{color_accent}}", "{{color_dark}}", "380px"),
         ])], light, "{{color_dark}}", "about"),
         section("Rooms", [
@@ -79,6 +78,7 @@ def haven(out, all_groups):
                 room(2, "Cosy and bright, under the old wooden beams.", ["Double bed", "Garden view", "Up to 2 guests"]),
                 room(3, "Two connected rooms, ideal for families with children.", ["Double + 2 single beds", "Kitchenette", "Up to 4 guests"]),
             ], 3, "28px"),
+            Notice("Longer stays", "Stay 7 nights or more and get 10% off. Just ask when you book."),
         ], "{{color_dark}}", "#ffffff", "rooms"),
         C([wrap([intro("Gallery", "Life at the house", None, "center"), Gallery("gallery", "3", "1x1")])],
           {"tag": "section", "bg_color": "#ffffff", "text_color": "{{color_dark}}", "padding": "88px 20px"},
@@ -104,18 +104,19 @@ def haven(out, all_groups):
             col([Map("Our guesthouse")], "460px"),
             col([H("How to find us", "h2"), T(contact_lines()), social], "340px"),
         ], align="start")], "#ffffff", "{{color_dark}}", "contact"),
-        footer("A family-run guesthouse by the lake. Rooms, breakfast and a garden to relax in.", nav, "Reception", "<p>{{hours}}</p>", social),
+        footer_split("A family-run guesthouse by the lake. Rooms, breakfast and a garden to relax in.",
+                     ["Breakfast included", "Free parking and EV charger", "Pets welcome"], social),
     ]
     d = out(slug)
     write(os.path.join(d, "layout.json"), root)
     rooms = []
     for i, (n, p) in enumerate([("Lake Suite", "from $129 / night"), ("Attic Room", "from $89 / night"), ("Family Room", "from $149 / night")], 1):
         rooms += [f(f"room{i}_photo", "image", "rooms", f"Room {i}: photo"), f(f"room{i}_name", "text", "rooms", f"Room {i}: name", n), f(f"room{i}_price", "text", "rooms", f"Room {i}: price", p)]
-    fields = (brand("Haven", "Haven Lake House", "Book a Room")
+    fields = (brand("Haven", "Haven Lake House", "Book a Room", 190)
               + hero("Your quiet home by the lake", "Six comfortable rooms in a family-run house, with a big garden, home-made breakfast and the lake just a short walk away.")
               + [f("about_image", "image", "hero", "\"The house\" photo")]
               + rooms
-              + [f("booking_url", "url", "content", "Online booking link", help_="Link to your booking page (e.g. Booking.com). Leave empty to show a phone button instead."), gallery_field()]
+              + [f("booking_url", "url", "content", "Online booking link", help_="Link to your booking page (e.g. Booking.com). Leave empty to show a phone button instead."), gallery_field(), video_field()]
               + social_fields("instagram", "facebook")
               + contact("(555) 410-7780", "stay@haven.example", "3 Lakeside Lane, Your Village", "Every day, 8:00-21:00")
               + colours("#1f3a2e", "#c2410c"))
@@ -170,8 +171,9 @@ def torque(out, all_groups):
     def info(icon, title, html):
         return card([Icon(icon, "m", "circle", "primary"), H(title, "h3"), T(html)], bg="#1f2937", text_color="#ffffff")
 
+    social = Social([("facebook", "facebook_url"), ("instagram", "instagram_url")], "square", "brand")
     root = [
-        header(nav, "#contact"),
+        header_bold(nav),
         C([hero_inner()], {**hero_base, "bg_image": "{{hero_image_url}}", "bg_size": "cover", "bg_position": "center",
                            "overlay_color": "#0b0f19", "overlay_opacity": 72},
           name="Hero", mobile={"padding": "72px 18px", "min_height": "480px"}, cond="hero_image"),
@@ -205,7 +207,7 @@ def torque(out, all_groups):
             col([intro("Why drivers choose us", "A workshop you can trust"),
                  T("<p>We are a family workshop with modern diagnostic equipment and mechanics trained on all major brands. You always talk to the person who works on your car.</p>"),
                  IL([("check", "All makes and models, petrol, diesel and hybrid"), ("check", "Courtesy car on request"), ("check", "Card payment and invoices for companies")]),
-                 Notice("Courtesy car", "Need to keep moving? Ask for a courtesy car when you book.")], "440px"),
+                 Notice("Courtesy car", "Need to keep moving? Ask for a courtesy car when you book."), Video()], "440px"),
         ])], "#ffffff", "{{color_dark}}", "about"),
         C([wrap([intro("Workshop", "Inside the workshop", None, "center"), Gallery("gallery", "3", "16x9")])],
           {"tag": "section", "bg_color": grey, "text_color": "{{color_dark}}", "padding": "88px 20px"},
@@ -226,13 +228,15 @@ def torque(out, all_groups):
             ], 3),
             Map("Our workshop"),
         ], "{{color_dark}}", "#ffffff", "contact"),
-        footer("Independent car service and repairs. Fixed prices and a 12-month warranty.", nav, "Opening hours", "<p>{{hours}}</p>"),
+        footer_hours("Independent car service and repairs. Fixed prices and a 12-month warranty.",
+                     [("check", "Courtesy car on request"), ("shield", "12-month warranty on repairs")], social),
     ]
     d = out(slug)
     write(os.path.join(d, "layout.json"), root)
-    fields = (brand("TORQUE", "Torque Auto Service", "Book a Service")
+    fields = (brand("TORQUE", "Torque Auto Service", "Book a Service", 170)
               + hero("Car repairs done right, at a fair price", "Servicing, brakes, diagnostics and air conditioning for all makes. A fixed price before we start and a 12-month warranty on every repair.", "Hero background photo")
-              + [f("about_image", "image", "hero", "\"Why us\" photo"), gallery_field()]
+              + [f("about_image", "image", "hero", "\"Why us\" photo"), gallery_field(), video_field()]
+              + social_fields("facebook", "instagram")
               + contact("(555) 880-2040", "service@torque.example", "18 Industrial Road, Your City", "Mon-Fri 7:30-18:00, Sat 8:00-13:00")
               + colours("#111827", "#dc2626"))
     manifest(os.path.join(d, "skin.json"), slug, "Torque - Car Repair & Service",
@@ -279,8 +283,9 @@ def evermore(out, all_groups):
         ], {"display": "flex", "direction": "row", "gap": "24px", "align": "start"})
 
     social = Social([("instagram", "instagram_url"), ("facebook", "facebook_url"), ("tiktok", "tiktok_url")], "plain", "mono", "center")
+    social_s = Social([("instagram", "instagram_url"), ("facebook", "facebook_url"), ("tiktok", "tiktok_url")], "plain", "mono", "left", "s", props={"hide_mobile": True})
     root = [
-        header(nav, "#contact", cream),
+        header_elegant(nav, social_s, cream),
         C([wrap([
             stack([
                 T("<p>WEDDING &amp; EVENT PLANNING</p>", "center", props={"text_color": "{{color_accent}}"}),
@@ -293,12 +298,14 @@ def evermore(out, all_groups):
               {"display": "grid", "columns": 3, "gap": "18px", "align": "center"}, mobile={"columns": 1}),
         ], "48px")], {"tag": "section", "bg_color": cream, "text_color": "{{color_dark}}", "padding": "88px 20px"},
           name="Hero", mobile={"padding": "56px 18px"}),
+        section("Numbers", [Stats([("120+", "Weddings planned"), ("10", "Years of experience"), ("5.0", "Average rating"), ("40", "Trusted suppliers")])],
+                "#ffffff", "{{color_dark}}", padding="48px 20px"),
         section("Services", [
             intro("What we do", "Every detail, taken care of", None, "center"),
             row([*photo("about_image", "Ceremony chairs ready for guests", "{{color_accent}}", "{{color_dark}}", "360px"),
-                 col([H("Full planning", "h3"), T("<p>From the first idea to the last dance: venue, suppliers, budget, schedule and design. You enjoy the engagement, we do the spreadsheets.</p>"),
+                 col([Icon("heart", "m", "circle", "primary"), H("Full planning", "h3"), T("<p>From the first idea to the last dance: venue, suppliers, budget, schedule and design. You enjoy the engagement, we do the spreadsheets.</p>"),
                       IL([("check", "Venue search and visits"), ("check", "Trusted photographers, florists and bands"), ("check", "Budget and guest list tools")])], "420px")]),
-            row([col([H("Day-of coordination", "h3"), T("<p>Already planned everything? We take over a month before the day, confirm every supplier and run the schedule so you never have to look at your phone.</p>"),
+            row([col([Icon("clock", "m", "circle", "primary"), H("Day-of coordination", "h3"), T("<p>Already planned everything? We take over a month before the day, confirm every supplier and run the schedule so you never have to look at your phone.</p>"),
                       IL([("check", "Timeline and supplier briefings"), ("check", "Two coordinators on the day"), ("check", "Rehearsal included")])], "420px"),
                  *photo("detail_image", "Wedding rings", "{{color_dark}}", "{{color_accent}}", "360px")]),
         ], "#ffffff", "{{color_dark}}", "services", gap="56px"),
@@ -309,6 +316,7 @@ def evermore(out, all_groups):
                 pkg("Partial planning", "from $3,900", ["Everything in Coordination", "Venue and supplier search", "Design and styling plan"], True),
                 pkg("Full planning", "from $6,900", ["Everything in Partial", "Unlimited meetings", "Guest travel and stay"]),
             ], 3, "20px"),
+            Notice("Planning a company event?", "We also organise company parties, anniversaries and conferences. Ask us for a custom quote."),
         ], cream, "{{color_dark}}", "packages"),
         section("Process", [stack([
             intro("How we work", "From hello to happily ever after", None, "center"),
@@ -322,28 +330,30 @@ def evermore(out, all_groups):
           name="Gallery", mobile={"padding": "56px 18px"}, cond="gallery"),
         section("Stories", [
             intro("Love notes", "What our couples say", None, "center"),
+            Rating("5", "Rated 5.0 by our couples", "center"),
             grid([
                 Quote("They thought of everything, and we did not have to worry about a single thing on the day. Sample review: replace with your own.", "Sample couple", "center"),
                 Quote("Calm, kind and incredibly organised. Our guests still talk about the evening. Sample review.", "Sample couple", "center"),
             ], 2, "48px"),
+            C([Video()], {"max_width": "860px", "margin": "0 auto", "width": "100%"}, cond="video_url"),
         ], "{{color_dark}}", "#ffffff", "stories"),
         section("Contact", [stack([
             intro("Enquire", "Tell us about your day", "Send us the date, place and number of guests; we will reply within two working days.", "center"),
             Shortcode(),
             T('<p><a href="{{phone_href}}">{{phone}}</a> &nbsp;·&nbsp; <a href="mailto:{{email}}">{{email}}</a><br>{{address}}</p>', "center"),
-            social,
+            Map("Our studio", "s"),
         ], "22px", max_width="680px", margin="0 auto")], "#ffffff", "{{color_dark}}", "contact"),
-        footer("Wedding and event planning with a personal touch.", nav, "Office hours", "<p>{{hours}}</p><p>Meetings by appointment.</p>", social),
+        footer_quote(nav, social, cream, "The best decision we made for our wedding was letting them plan it. Sample review: replace with your own.", "Sample couple"),
     ]
     d = out(slug)
     write(os.path.join(d, "layout.json"), root)
-    fields = (brand("Evermore", "Evermore Weddings & Events", "Enquire")
+    fields = (brand("Evermore", "Evermore Weddings & Events", "Enquire", 220)
               + hero("Your day, beautifully planned", "Wedding and event planning for couples who want to enjoy every moment: we take care of the venue, suppliers and schedule.", "Main photo (centre)")
               + [f("hero_image_2", "image", "hero", "Photo on the left"), f("hero_image_3", "image", "hero", "Photo on the right"),
                  f("about_image", "image", "content", "\"Full planning\" photo"), f("detail_image", "image", "content", "\"Day-of coordination\" photo"),
-                 gallery_field()]
+                 gallery_field(), video_field()]
               + social_fields("instagram", "facebook", "tiktok")
-              + _no_map(contact("(555) 260-1414", "hello@evermore.example", "12 Garden Row, Your City", "Mon-Fri 10:00-18:00"))
+              + (contact("(555) 260-1414", "hello@evermore.example", "12 Garden Row, Your City", "Mon-Fri 10:00-18:00"))
               + [form_field("Enquiry form shortcode", '[contact-form-7 id="1" title="Wedding enquiry"]')]
               + colours("#3b2f2f", "#a47551"))
     manifest(os.path.join(d, "skin.json"), slug, "Evermore - Weddings & Events",

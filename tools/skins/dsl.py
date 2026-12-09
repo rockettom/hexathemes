@@ -76,8 +76,26 @@ def Rating(value, caption, align="left", **kw):
     return W("rating", {"value": value, "caption": caption, "size": "m", "color": "gold", "align": align}, **kw)
 
 
-def Map(title="Our location", **kw):
-    return W("map", {"provider": "osm", "address": "{{address}}", "lat": "{{map_lat}}", "lon": "{{map_lon}}", "zoom": "15", "height": "m", "title": title}, **kw)
+def Map(title="Our location", height="m", zoom="15", **kw):
+    """Google Maps by address. HexaBuilder still loads it only after the visitor clicks (GDPR)."""
+    return W("map", {"provider": "google", "address": "{{address}}", "lat": "", "lon": "", "zoom": zoom, "height": height, "title": title}, **kw)
+
+
+DIRECTIONS = "https://www.google.com/maps/search/?api=1&query={{address_q}}"
+
+
+def logo(align="left", invert=False):
+    """Text logo (company short name, links home) or the chosen image logo at the width set in the panel."""
+    return [
+        T('<p><a href="{{logo_href}}">{{short_name}}</a></p>', align, props={"css_class": "hxt-logo"}, unless="logo"),
+        C([W("image", {"image": "{{logo}}", "size": "medium", "alt": "{{company_name}}", "url": "{{logo_href}}", "new_tab": False, "align": align})],
+          {"width": "{{logo_width}}px", "max_width": "100%", **({"margin": "0 auto"} if align == "center" else {})}, cond="logo"),
+    ]
+
+
+def nav_text(nav, align="left", sep=" &nbsp;&nbsp; ", **props):
+    links = sep.join(f'<a href="#{a}">{b}</a>' for a, b in nav)
+    return T(f"<p>{links}</p>", align, props={"css_class": "hxt-nav", **props})
 
 
 def Shortcode(field="form_shortcode", **kw):
