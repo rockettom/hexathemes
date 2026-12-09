@@ -41,6 +41,8 @@ final class Screen {
 			array(
 				'choose' => __( 'Choose image', 'hexathemes' ),
 				'use'    => __( 'Use this image', 'hexathemes' ),
+				'many'   => __( 'Choose images', 'hexathemes' ),
+				'useAll' => __( 'Use these images', 'hexathemes' ),
 			)
 		);
 	}
@@ -375,6 +377,18 @@ final class Screen {
 				echo '<img class="hxt-media__preview" alt="" src="' . esc_url( (string) $src ) . '"' . ( $src ? '' : ' hidden' ) . '> ';
 				echo '<button type="button" class="button hxt-media__pick">' . esc_html__( 'Choose image', 'hexathemes' ) . '</button> ';
 				echo '<button type="button" class="button-link hxt-media__clear"' . ( $src ? '' : ' hidden' ) . '>' . esc_html__( 'Remove', 'hexathemes' ) . '</button></div>';
+				break;
+			case 'gallery':
+				echo '<div class="hxt-gallery"><input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+				echo '<span class="hxt-gallery__thumbs">';
+				foreach ( array_filter( array_map( 'absint', explode( ',', $value ) ) ) as $img ) {
+					$src = wp_get_attachment_image_url( $img, 'thumbnail' );
+					if ( $src ) {
+						echo '<img alt="" src="' . esc_url( $src ) . '">';
+					}
+				}
+				echo '</span> <button type="button" class="button hxt-gallery__pick">' . esc_html__( 'Choose images', 'hexathemes' ) . '</button> ';
+				echo '<button type="button" class="button-link hxt-gallery__clear"' . ( '' === $value ? ' hidden' : '' ) . '>' . esc_html__( 'Remove all', 'hexathemes' ) . '</button></div>';
 				break;
 			default:
 				$type = 'email' === $f['type'] ? 'email' : ( 'url' === $f['type'] ? 'url' : 'text' );

@@ -1,0 +1,1744 @@
+{
+ "version": 2,
+ "root": [
+  {
+   "id": "c_001",
+   "type": "container",
+   "props": {
+    "tag": "header",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "18px 20px"
+   },
+   "name": "Header",
+   "children": [
+    {
+     "id": "c_002",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto"
+     },
+     "children": [
+      {
+       "id": "c_003",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "justify": "between",
+        "align": "center",
+        "wrap": true,
+        "gap": "16px"
+       },
+       "children": [
+        {
+         "id": "w_004",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "{{short_name}}",
+          "tag": "h3",
+          "align": "left"
+         },
+         "$unless": "logo"
+        },
+        {
+         "id": "c_005",
+         "type": "container",
+         "props": {
+          "max_width": "200px"
+         },
+         "children": [
+          {
+           "id": "w_006",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{logo}}",
+            "size": "medium",
+            "alt": "{{company_name}}",
+            "url": "",
+            "new_tab": false,
+            "align": "left"
+           }
+          }
+         ],
+         "$if": "logo"
+        },
+        {
+         "id": "w_007",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"#services\">Services</a> &nbsp;·&nbsp; <a href=\"#process\">How we work</a> &nbsp;·&nbsp; <a href=\"#faq\">FAQ</a> &nbsp;·&nbsp; <a href=\"#contact\">Contact</a></p>",
+          "align": "left"
+         },
+         "props": {
+          "hide_mobile": true
+         }
+        },
+        {
+         "id": "w_008",
+         "type": "widget",
+         "widget": "hxb/button",
+         "data": {
+          "text": "{{cta_text}}",
+          "url": "#contact",
+          "style": "primary",
+          "size": "s"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_009",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "104px 20px",
+    "bg_grad_from": "{{color_dark}}",
+    "bg_grad_to": "#1e3a8a",
+    "bg_grad_angle": 135
+   },
+   "name": "Hero",
+   "children": [
+    {
+     "id": "c_010",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_011",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_012",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "22px",
+          "grow": 1,
+          "basis": "520px"
+         },
+         "children": [
+          {
+           "id": "w_013",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{hero_title}}",
+            "tag": "h1",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_014",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hero_text}}</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "c_015",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "wrap": true,
+            "gap": "12px"
+           },
+           "children": [
+            {
+             "id": "w_016",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Book a free consultation",
+              "url": "#contact",
+              "style": "primary",
+              "size": "m"
+             }
+            },
+            {
+             "id": "w_017",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Call {{phone}}",
+              "url": "{{phone_href}}",
+              "style": "outline",
+              "size": "m"
+             }
+            }
+           ]
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_018",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "340px"
+         },
+         "children": [
+          {
+           "id": "c_019",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "12px",
+            "bg_color": "#ffffff",
+            "padding": "32px",
+            "radius": "14px",
+            "shadow": "sm"
+           },
+           "children": [
+            {
+             "id": "w_020",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "First consultation free",
+              "tag": "h3",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_021",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p>30 minutes with an advisor, in the office or online. No obligation.</p>",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_022",
+             "type": "widget",
+             "widget": "hxb/icon-list",
+             "data": {
+              "same_icon": false,
+              "icon": "check",
+              "items": [
+               {
+                "text": "Transparent monthly fees",
+                "icon": "check"
+               },
+               {
+                "text": "Professional liability insurance",
+                "icon": "shield"
+               },
+               {
+                "text": "Answers within one working day",
+                "icon": "clock"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_023",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f8fafc",
+    "text_color": "{{color_dark}}",
+    "padding": "44px 20px"
+   },
+   "name": "Key numbers",
+   "children": [
+    {
+     "id": "c_024",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "w_025",
+       "type": "widget",
+       "widget": "hxb/stats",
+       "data": {
+        "columns": "4",
+        "items": [
+         {
+          "number": "20+",
+          "label": "Years in practice"
+         },
+         {
+          "number": "450+",
+          "label": "Clients served"
+         },
+         {
+          "number": "100%",
+          "label": "Deadlines met"
+         },
+         {
+          "number": "3",
+          "label": "Licensed advisors"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_026",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "services"
+   },
+   "name": "Services",
+   "children": [
+    {
+     "id": "c_027",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_028",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_029",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Services</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_030",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Everything your business needs",
+          "tag": "h2",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_031",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>We take care of the paperwork so you can focus on running your company.</p>",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_032",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "24px"
+       },
+       "children": [
+        {
+         "id": "c_033",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_034",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "check",
+            "size": "m",
+            "style": "square",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_035",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Bookkeeping",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_036",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Full accounting, ledgers and monthly reports, done on time.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_037",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_038",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "star",
+            "size": "m",
+            "style": "square",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_039",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Tax returns",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_040",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Personal and business tax returns, with every allowance you are entitled to.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_041",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_042",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "plus",
+            "size": "m",
+            "style": "square",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_043",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Payroll & HR",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_044",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Salaries, contracts and contributions handled end to end.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_045",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_046",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "shield",
+            "size": "m",
+            "style": "square",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_047",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Legal advice",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_048",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Contracts, company formation and everyday legal questions.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_049",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_050",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "bolt",
+            "size": "m",
+            "style": "square",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_051",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Company setup",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_052",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Choosing the right legal form and registering your business.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_053",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_054",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "arrow",
+            "size": "m",
+            "style": "square",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_055",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Audit support",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_056",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Preparation for inspections and representation before authorities.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_057",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "process"
+   },
+   "name": "How we work",
+   "children": [
+    {
+     "id": "c_058",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_059",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_060",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>How we work</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_061",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Simple from the first meeting",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_062",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 4,
+        "gap": "24px"
+       },
+       "children": [
+        {
+         "id": "c_063",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#f8fafc",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_064",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "1",
+            "tag": "h2",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_065",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Free consultation",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_066",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>We get to know your business and answer your questions.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_067",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#f8fafc",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_068",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "2",
+            "tag": "h2",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_069",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Clear offer",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_070",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>A fixed monthly fee, in writing, with no hidden costs.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_071",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#f8fafc",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_072",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "3",
+            "tag": "h2",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_073",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Easy handover",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_074",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>We take over your documents and deal with the previous office.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_075",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#f8fafc",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_076",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "4",
+            "tag": "h2",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_077",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Ongoing care",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_078",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>A dedicated advisor and a monthly summary of your finances.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_079",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f8fafc",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "about"
+   },
+   "name": "Why us",
+   "children": [
+    {
+     "id": "c_080",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_081",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_082",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "radius": "18px",
+          "min_height": "380px",
+          "bg_grad_from": "{{color_dark}}",
+          "bg_grad_to": "{{color_accent}}",
+          "bg_grad_angle": 135,
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_083",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{about_image}}",
+            "size": "large",
+            "alt": "Our advisors in the office",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "about_image"
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0,
+           "min_height": "240px"
+          }
+         }
+        },
+        {
+         "id": "c_084",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "440px"
+         },
+         "children": [
+          {
+           "id": "c_085",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "10px",
+            "max_width": "720px"
+           },
+           "children": [
+            {
+             "id": "w_086",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p><strong>Why us</strong></p>",
+              "align": "left"
+             },
+             "props": {
+              "text_color": "{{color_accent}}"
+             }
+            },
+            {
+             "id": "w_087",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Experience you can count on",
+              "tag": "h2",
+              "align": "left"
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_088",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>We are a team of accountants and lawyers who speak plain language. Every client has one dedicated advisor who knows the business and answers the phone.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_089",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Licensed accountants and attorneys",
+              "icon": "check"
+             },
+             {
+              "text": "Insured for professional liability",
+              "icon": "shield"
+             },
+             {
+              "text": "Online document exchange",
+              "icon": "mail"
+             },
+             {
+              "text": "A dedicated advisor for every client",
+              "icon": "phone"
+             }
+            ]
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_090",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "faq"
+   },
+   "name": "FAQ",
+   "children": [
+    {
+     "id": "c_091",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_092",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_093",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>FAQ</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_094",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Frequently asked questions",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_095",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 2,
+        "gap": "32px"
+       },
+       "children": [
+        {
+         "id": "c_096",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_097",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "How much do your services cost?",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_098",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Most small businesses pay a fixed monthly fee that depends on the number of documents and employees. You get the exact price after the free consultation.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_099",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_100",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Can I switch to you in the middle of the year?",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_101",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Yes. We take over your documents and records at any time and contact your previous office for you.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_102",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_103",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Do I have to come to the office?",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_104",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>No. You can send documents online and meet your advisor by video call. We are also happy to see you in person.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_105",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_106",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Do you work with sole traders?",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_107",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Yes, as well as partnerships, limited companies and foundations of every size.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_108",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f8fafc",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "contact"
+   },
+   "name": "Contact",
+   "children": [
+    {
+     "id": "c_109",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_110",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "start",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_111",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "380px"
+         },
+         "children": [
+          {
+           "id": "c_112",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "10px",
+            "max_width": "720px"
+           },
+           "children": [
+            {
+             "id": "w_113",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p><strong>Contact</strong></p>",
+              "align": "left"
+             },
+             "props": {
+              "text_color": "{{color_accent}}"
+             }
+            },
+            {
+             "id": "w_114",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Let's talk about your business",
+              "tag": "h2",
+              "align": "left"
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_115",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Phone:</strong> <a href=\"{{phone_href}}\">{{phone}}</a></p><p><strong>Email:</strong> <a href=\"mailto:{{email}}\">{{email}}</a></p><p><strong>Address:</strong> {{address}}</p><p><strong>Opening hours:</strong> {{hours}}</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "c_116",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "wrap": true,
+            "gap": "12px"
+           },
+           "children": [
+            {
+             "id": "w_117",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Call us",
+              "url": "{{phone_href}}",
+              "style": "primary",
+              "size": "m"
+             }
+            },
+            {
+             "id": "w_118",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Send an email",
+              "url": "mailto:{{email}}",
+              "style": "outline",
+              "size": "m"
+             }
+            }
+           ]
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_119",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "460px"
+         },
+         "children": [
+          {
+           "id": "w_120",
+           "type": "widget",
+           "widget": "hxb/map",
+           "data": {
+            "provider": "osm",
+            "address": "{{address}}",
+            "lat": "{{map_lat}}",
+            "lon": "{{map_lon}}",
+            "zoom": "15",
+            "height": "m",
+            "title": "Our office"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_121",
+   "type": "container",
+   "props": {
+    "tag": "footer",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "56px 20px 28px"
+   },
+   "name": "Footer",
+   "children": [
+    {
+     "id": "c_122",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "28px"
+     },
+     "children": [
+      {
+       "id": "c_123",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "32px"
+       },
+       "children": [
+        {
+         "id": "c_124",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_125",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{company_name}}",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_126",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Accounting, tax and legal services for small and medium-sized businesses.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_127",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_128",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Quick links",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_129",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"#services\">Services</a><br><a href=\"#process\">How we work</a><br><a href=\"#faq\">FAQ</a><br><a href=\"#contact\">Contact</a></p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_130",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_131",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Office hours",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_132",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hours}}</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      },
+      {
+       "id": "w_133",
+       "type": "widget",
+       "widget": "hxb/divider",
+       "data": {
+        "line": "solid",
+        "weight": "1",
+        "width": "full",
+        "color": "muted",
+        "align": "center"
+       }
+      },
+      {
+       "id": "w_134",
+       "type": "widget",
+       "widget": "hxb/text",
+       "data": {
+        "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
+        "align": "center"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

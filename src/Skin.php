@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Skin {
 
-	public const FIELD_TYPES = array( 'text', 'textarea', 'email', 'url', 'color', 'image' );
+	public const FIELD_TYPES = array( 'text', 'textarea', 'email', 'url', 'color', 'image', 'gallery' );
 
 	public string $slug = '';
 	public string $dir  = '';
@@ -158,6 +158,16 @@ final class Skin {
 				case 'image':
 					$id = absint( $v );
 					$v  = ( $id && 'attachment' === get_post_type( $id ) && wp_attachment_is_image( $id ) ) ? (string) $id : '';
+					break;
+				case 'gallery':
+					$ids = array();
+					foreach ( explode( ',', $v ) as $part ) {
+						$id = absint( $part );
+						if ( $id && ! in_array( $id, $ids, true ) && 'attachment' === get_post_type( $id ) && wp_attachment_is_image( $id ) ) {
+							$ids[] = $id;
+						}
+					}
+					$v = implode( ',', array_slice( $ids, 0, 30 ) );
 					break;
 				case 'textarea':
 					$v = trim( sanitize_textarea_field( $v ) );

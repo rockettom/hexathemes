@@ -1,0 +1,1345 @@
+{
+ "version": 2,
+ "root": [
+  {
+   "id": "c_001",
+   "type": "container",
+   "props": {
+    "tag": "header",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "18px 20px"
+   },
+   "name": "Header",
+   "children": [
+    {
+     "id": "c_002",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto"
+     },
+     "children": [
+      {
+       "id": "c_003",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "justify": "between",
+        "align": "center",
+        "wrap": true,
+        "gap": "16px"
+       },
+       "children": [
+        {
+         "id": "w_004",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "{{short_name}}",
+          "tag": "h3",
+          "align": "left"
+         },
+         "$unless": "logo"
+        },
+        {
+         "id": "c_005",
+         "type": "container",
+         "props": {
+          "max_width": "200px"
+         },
+         "children": [
+          {
+           "id": "w_006",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{logo}}",
+            "size": "medium",
+            "alt": "{{company_name}}",
+            "url": "",
+            "new_tab": false,
+            "align": "left"
+           }
+          }
+         ],
+         "$if": "logo"
+        },
+        {
+         "id": "w_007",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"#menu\">Menu</a> &nbsp;·&nbsp; <a href=\"#about\">Our story</a> &nbsp;·&nbsp; <a href=\"#gallery\">Gallery</a> &nbsp;·&nbsp; <a href=\"#visit\">Visit us</a></p>",
+          "align": "left"
+         },
+         "props": {
+          "hide_mobile": true
+         }
+        },
+        {
+         "id": "w_008",
+         "type": "widget",
+         "widget": "hxb/button",
+         "data": {
+          "text": "{{cta_text}}",
+          "url": "#visit",
+          "style": "primary",
+          "size": "s"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_009",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "96px 20px"
+   },
+   "name": "Hero",
+   "children": [
+    {
+     "id": "c_010",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_011",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_012",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "20px",
+          "grow": 1,
+          "basis": "460px"
+         },
+         "children": [
+          {
+           "id": "w_013",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Seasonal kitchen · Wood-fired oven · Specialty coffee</strong></p>",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_014",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{hero_title}}",
+            "tag": "h1",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_015",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hero_text}}</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "c_016",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "wrap": true,
+            "gap": "12px"
+           },
+           "children": [
+            {
+             "id": "w_017",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "See the menu",
+              "url": "#menu",
+              "style": "primary",
+              "size": "m"
+             }
+            },
+            {
+             "id": "w_018",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Book a table: {{phone}}",
+              "url": "{{phone_href}}",
+              "style": "outline",
+              "size": "m"
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_019",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "4.8",
+            "caption": "4.8 out of 5 from 600+ guest reviews",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_020",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "radius": "18px",
+          "min_height": "420px",
+          "bg_grad_from": "#44403c",
+          "bg_grad_to": "{{color_accent}}",
+          "bg_grad_angle": 135,
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_021",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{hero_image}}",
+            "size": "large",
+            "alt": "Dishes from our seasonal menu",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "hero_image"
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0,
+           "min_height": "240px"
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_022",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#fdf8f3",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "about"
+   },
+   "name": "Our story",
+   "children": [
+    {
+     "id": "c_023",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_024",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_025",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "radius": "18px",
+          "min_height": "380px",
+          "bg_grad_from": "{{color_accent}}",
+          "bg_grad_to": "#78350f",
+          "bg_grad_angle": 135,
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_026",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{about_image}}",
+            "size": "large",
+            "alt": "Our chef preparing food in the open kitchen",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "about_image"
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0,
+           "min_height": "240px"
+          }
+         }
+        },
+        {
+         "id": "c_027",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "440px"
+         },
+         "children": [
+          {
+           "id": "c_028",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "10px",
+            "max_width": "720px"
+           },
+           "children": [
+            {
+             "id": "w_029",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p><strong>Our story</strong></p>",
+              "align": "left"
+             },
+             "props": {
+              "text_color": "{{color_accent}}"
+             }
+            },
+            {
+             "id": "w_030",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Cooked with fire, served with heart",
+              "tag": "h2",
+              "align": "left"
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_031",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>We opened our doors with a simple idea: honest food made from local ingredients, cooked over real wood and served without fuss. Our menu follows the seasons, our bread is baked every morning and our coffee is roasted a few streets away.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_032",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Local farmers and producers",
+              "icon": "check"
+             },
+             {
+              "text": "Vegetarian and gluten-free options every day",
+              "icon": "heart"
+             },
+             {
+              "text": "Fresh bread and pastries baked in-house",
+              "icon": "star"
+             }
+            ]
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_033",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "menu"
+   },
+   "name": "Menu",
+   "children": [
+    {
+     "id": "c_034",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_035",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_036",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Menu</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_037",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Something for every appetite",
+          "tag": "h2",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_038",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>A taste of what we serve. Prices include VAT; ask our team about allergens.</p>",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_039",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "24px"
+       },
+       "children": [
+        {
+         "id": "c_040",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_041",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "star",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_042",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Starters",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_043",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Wood-fired flatbread</strong> &nbsp;—&nbsp; $9<br>Garlic butter, rosemary, sea salt</p><p><strong>Burrata & tomatoes</strong> &nbsp;—&nbsp; $13<br>Heirloom tomatoes, basil oil, sourdough</p><p><strong>Soup of the day</strong> &nbsp;—&nbsp; $8<br>Ask your server about today's choice</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_044",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_045",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "bolt",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_046",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Mains",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_047",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Oak-grilled steak</strong> &nbsp;—&nbsp; $29<br>Hand-cut fries, herb butter, green salad</p><p><strong>Roasted cauliflower</strong> &nbsp;—&nbsp; $19<br>Tahini, pomegranate, toasted almonds</p><p><strong>Catch of the day</strong> &nbsp;—&nbsp; $26<br>Seasonal vegetables, lemon beurre blanc</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_048",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_049",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "heart",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_050",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Desserts & coffee",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_051",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Burnt Basque cheesecake</strong> &nbsp;—&nbsp; $8<br>Seasonal fruit compote</p><p><strong>Chocolate fondant</strong> &nbsp;—&nbsp; $9<br>Vanilla ice cream</p><p><strong>Flat white or espresso</strong> &nbsp;—&nbsp; $4<br>Beans from our local roaster</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      },
+      {
+       "id": "w_052",
+       "type": "widget",
+       "widget": "hxb/notice",
+       "data": {
+        "type": "info",
+        "title": "Private dining and events",
+        "text": "<p>Birthday, business dinner or small wedding? We host groups of up to 40 guests. Call us to plan your menu.</p>"
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_053",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#fdf8f3",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "gallery"
+   },
+   "name": "Gallery",
+   "children": [
+    {
+     "id": "c_054",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_055",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_056",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Gallery</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_057",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "A look inside",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "w_058",
+       "type": "widget",
+       "widget": "hxb/gallery",
+       "data": {
+        "images": "{{gallery}}",
+        "columns": "3",
+        "columns_tablet": "2",
+        "columns_mobile": "2",
+        "gap": "s",
+        "ratio": "4x3",
+        "size": "medium",
+        "link": "lightbox",
+        "captions": false
+       },
+       "$if": "gallery"
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   },
+   "$if": "gallery"
+  },
+  {
+   "id": "c_059",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "reviews"
+   },
+   "name": "Reviews",
+   "children": [
+    {
+     "id": "c_060",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_061",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_062",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Guest reviews</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_063",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "What our guests say",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_064",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "24px"
+       },
+       "children": [
+        {
+         "id": "c_065",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_066",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_067",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>The best brunch in town. Friendly staff, great coffee and the pastries are unreal. Sample review: replace with your own.</p>",
+            "author": "Sample guest",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_068",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_069",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_070",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>We booked the back room for a birthday dinner and everything was perfect, from the menu to the service. Sample review.</p>",
+            "author": "Sample guest",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_071",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_072",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_073",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>You can taste the wood fire in every dish. The steak and the cheesecake are a must. Sample review.</p>",
+            "author": "Sample guest",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_074",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#fdf8f3",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "visit"
+   },
+   "name": "Visit us",
+   "children": [
+    {
+     "id": "c_075",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_076",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "start",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_077",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "380px"
+         },
+         "children": [
+          {
+           "id": "c_078",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "10px",
+            "max_width": "720px"
+           },
+           "children": [
+            {
+             "id": "w_079",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p><strong>Visit us</strong></p>",
+              "align": "left"
+             },
+             "props": {
+              "text_color": "{{color_accent}}"
+             }
+            },
+            {
+             "id": "w_080",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Come hungry, leave happy",
+              "tag": "h2",
+              "align": "left"
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_081",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Phone:</strong> <a href=\"{{phone_href}}\">{{phone}}</a></p><p><strong>Email:</strong> <a href=\"mailto:{{email}}\">{{email}}</a></p><p><strong>Address:</strong> {{address}}</p><p><strong>Opening hours:</strong> {{hours}}</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "c_082",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "wrap": true,
+            "gap": "12px"
+           },
+           "children": [
+            {
+             "id": "w_083",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Book a table",
+              "url": "{{phone_href}}",
+              "style": "primary",
+              "size": "m"
+             }
+            },
+            {
+             "id": "w_084",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Get directions",
+              "url": "https://www.openstreetmap.org/?mlat={{map_lat}}&mlon={{map_lon}}#map=17/{{map_lat}}/{{map_lon}}",
+              "style": "outline",
+              "size": "m"
+             }
+            }
+           ]
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_085",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "460px"
+         },
+         "children": [
+          {
+           "id": "w_086",
+           "type": "widget",
+           "widget": "hxb/map",
+           "data": {
+            "provider": "osm",
+            "address": "{{address}}",
+            "lat": "{{map_lat}}",
+            "lon": "{{map_lon}}",
+            "zoom": "15",
+            "height": "m",
+            "title": "Find us"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_087",
+   "type": "container",
+   "props": {
+    "tag": "footer",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "56px 20px 28px"
+   },
+   "name": "Footer",
+   "children": [
+    {
+     "id": "c_088",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "28px"
+     },
+     "children": [
+      {
+       "id": "c_089",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "32px"
+       },
+       "children": [
+        {
+         "id": "c_090",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_091",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{company_name}}",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_092",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Seasonal food, wood-fired flavour and great coffee in the heart of the neighbourhood.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_093",
+           "type": "widget",
+           "widget": "hxb/social",
+           "data": {
+            "items": [
+             {
+              "network": "instagram",
+              "link": "{{instagram_url}}"
+             },
+             {
+              "network": "facebook",
+              "link": "{{facebook_url}}"
+             }
+            ],
+            "style": "circle",
+            "colors": "mono",
+            "size": "m",
+            "align": "left",
+            "new_tab": true
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_094",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_095",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Quick links",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_096",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"#menu\">Menu</a><br><a href=\"#about\">Our story</a><br><a href=\"#gallery\">Gallery</a><br><a href=\"#visit\">Visit us</a></p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_097",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_098",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Opening hours",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_099",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hours}}</p><p>Kitchen closes 30 minutes before closing time.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      },
+      {
+       "id": "w_100",
+       "type": "widget",
+       "widget": "hxb/divider",
+       "data": {
+        "line": "solid",
+        "weight": "1",
+        "width": "full",
+        "color": "muted",
+        "align": "center"
+       }
+      },
+      {
+       "id": "w_101",
+       "type": "widget",
+       "widget": "hxb/text",
+       "data": {
+        "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
+        "align": "center"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

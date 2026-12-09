@@ -1,0 +1,254 @@
+{
+ "slug": "vitalis",
+ "name": "Vitalis - Clinic & Physiotherapy",
+ "version": "1.0.0",
+ "description": "One-page website for a clinic, physiotherapy or dental practice: services, team, visit steps, patient reviews and a booking form.",
+ "author": "HexaApp",
+ "template": "canvas",
+ "requires": [
+  {
+   "name": "Contact Form 7",
+   "slug": "contact-form-7",
+   "file": "contact-form-7/wp-contact-form-7.php",
+   "required": true,
+   "reason": "Powers the appointment request form in the Book section."
+  }
+ ],
+ "groups": [
+  {
+   "id": "brand",
+   "label": "Brand"
+  },
+  {
+   "id": "hero",
+   "label": "Hero section"
+  },
+  {
+   "id": "team",
+   "label": "Team"
+  },
+  {
+   "id": "contact",
+   "label": "Contact details"
+  },
+  {
+   "id": "style",
+   "label": "Colours"
+  }
+ ],
+ "fields": [
+  {
+   "key": "logo",
+   "type": "image",
+   "group": "brand",
+   "label": "Logo",
+   "help": "Leave empty to show the company name as a text logo."
+  },
+  {
+   "key": "short_name",
+   "type": "text",
+   "group": "brand",
+   "label": "Text logo",
+   "default": "Vitalis"
+  },
+  {
+   "key": "company_name",
+   "type": "text",
+   "group": "brand",
+   "label": "Company name",
+   "default": "Vitalis Clinic"
+  },
+  {
+   "key": "cta_text",
+   "type": "text",
+   "group": "brand",
+   "label": "Header button text",
+   "default": "Book a Visit"
+  },
+  {
+   "key": "hero_title",
+   "type": "text",
+   "group": "hero",
+   "label": "Main headline",
+   "default": "Feel better, move freely, live without pain"
+  },
+  {
+   "key": "hero_text",
+   "type": "textarea",
+   "group": "hero",
+   "label": "Intro text",
+   "default": "Physiotherapy, rehabilitation and manual therapy in a modern clinic. Clear diagnosis, a personal plan and specialists who listen."
+  },
+  {
+   "key": "hero_image",
+   "type": "image",
+   "group": "hero",
+   "label": "Hero photo"
+  },
+  {
+   "key": "team1_photo",
+   "type": "image",
+   "group": "team",
+   "label": "Specialist 1: photo"
+  },
+  {
+   "key": "team1_name",
+   "type": "text",
+   "group": "team",
+   "label": "Specialist 1: name",
+   "default": "Dr. Anna Example"
+  },
+  {
+   "key": "team1_role",
+   "type": "text",
+   "group": "team",
+   "label": "Specialist 1: role",
+   "default": "Physiotherapist, clinic founder"
+  },
+  {
+   "key": "team2_photo",
+   "type": "image",
+   "group": "team",
+   "label": "Specialist 2: photo"
+  },
+  {
+   "key": "team2_name",
+   "type": "text",
+   "group": "team",
+   "label": "Specialist 2: name",
+   "default": "Mark Sample"
+  },
+  {
+   "key": "team2_role",
+   "type": "text",
+   "group": "team",
+   "label": "Specialist 2: role",
+   "default": "Sports rehabilitation specialist"
+  },
+  {
+   "key": "team3_photo",
+   "type": "image",
+   "group": "team",
+   "label": "Specialist 3: photo"
+  },
+  {
+   "key": "team3_name",
+   "type": "text",
+   "group": "team",
+   "label": "Specialist 3: name",
+   "default": "Eva Placeholder"
+  },
+  {
+   "key": "team3_role",
+   "type": "text",
+   "group": "team",
+   "label": "Specialist 3: role",
+   "default": "Manual therapist"
+  },
+  {
+   "key": "phone",
+   "type": "text",
+   "group": "contact",
+   "label": "Phone number",
+   "default": "(555) 300-1200"
+  },
+  {
+   "key": "email",
+   "type": "email",
+   "group": "contact",
+   "label": "Email address",
+   "default": "contact@vitalis.example"
+  },
+  {
+   "key": "address",
+   "type": "text",
+   "group": "contact",
+   "label": "Address",
+   "default": "12 Health Avenue, Your City"
+  },
+  {
+   "key": "hours",
+   "type": "text",
+   "group": "contact",
+   "label": "Opening hours",
+   "default": "Mon-Fri, 8:00-20:00, Sat 9:00-14:00"
+  },
+  {
+   "key": "map_lat",
+   "type": "text",
+   "group": "contact",
+   "label": "Map latitude",
+   "default": "52.2297",
+   "help": "Decimal degrees, e.g. 52.2297."
+  },
+  {
+   "key": "map_lon",
+   "type": "text",
+   "group": "contact",
+   "label": "Map longitude",
+   "default": "21.0122"
+  },
+  {
+   "key": "form_shortcode",
+   "type": "textarea",
+   "group": "contact",
+   "label": "Booking form shortcode",
+   "default": "[contact-form-7 id=\"1\" title=\"Appointment request\"]",
+   "help": "Create a form in Contact Form 7 and paste its shortcode here."
+  },
+  {
+   "key": "color_dark",
+   "type": "color",
+   "group": "style",
+   "label": "Dark colour (text, dark sections)",
+   "default": "#0b3b4a"
+  },
+  {
+   "key": "color_accent",
+   "type": "color",
+   "group": "style",
+   "label": "Accent colour (highlights, photo frames)",
+   "default": "#14b8a6"
+  }
+ ],
+ "translations": {
+  "pl_PL": {
+   "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
+   "Address": "Adres",
+   "Booking form shortcode": "Shortcode formularza rezerwacji",
+   "Brand": "Marka",
+   "Colours": "Kolory",
+   "Company name": "Nazwa firmy",
+   "Contact details": "Dane kontaktowe",
+   "Create a form in Contact Form 7 and paste its shortcode here.": "Utwórz formularz w Contact Form 7 i wklej tutaj jego shortcode.",
+   "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
+   "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
+   "Email address": "Adres e-mail",
+   "Header button text": "Tekst przycisku w nagłówku",
+   "Hero photo": "Zdjęcie w sekcji głównej",
+   "Hero section": "Sekcja główna",
+   "Intro text": "Tekst wprowadzający",
+   "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
+   "Logo": "Logo",
+   "Main headline": "Główny nagłówek",
+   "Map latitude": "Szerokość geograficzna mapy",
+   "Map longitude": "Długość geograficzna mapy",
+   "One-page website for a clinic, physiotherapy or dental practice: services, team, visit steps, patient reviews and a booking form.": "Jednostronicowa strona dla przychodni, gabinetu fizjoterapii lub stomatologii: usługi, zespół, przebieg wizyty, opinie pacjentów i formularz rezerwacji.",
+   "Opening hours": "Godziny otwarcia",
+   "Phone number": "Numer telefonu",
+   "Powers the appointment request form in the Book section.": "Obsługuje formularz rezerwacji wizyty w sekcji „Umów wizytę”.",
+   "Specialist 1: name": "Specjalista 1: imię i nazwisko",
+   "Specialist 1: photo": "Specjalista 1: zdjęcie",
+   "Specialist 1: role": "Specjalista 1: funkcja",
+   "Specialist 2: name": "Specjalista 2: imię i nazwisko",
+   "Specialist 2: photo": "Specjalista 2: zdjęcie",
+   "Specialist 2: role": "Specjalista 2: funkcja",
+   "Specialist 3: name": "Specjalista 3: imię i nazwisko",
+   "Specialist 3: photo": "Specjalista 3: zdjęcie",
+   "Specialist 3: role": "Specjalista 3: funkcja",
+   "Team": "Zespół",
+   "Text logo": "Logo tekstowe",
+   "Vitalis - Clinic & Physiotherapy": "Vitalis - klinika i fizjoterapia"
+  }
+ }
+}

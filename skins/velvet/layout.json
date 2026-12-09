@@ -1,0 +1,1365 @@
+{
+ "version": 2,
+ "root": [
+  {
+   "id": "c_001",
+   "type": "container",
+   "props": {
+    "tag": "header",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "18px 20px"
+   },
+   "name": "Header",
+   "children": [
+    {
+     "id": "c_002",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto"
+     },
+     "children": [
+      {
+       "id": "c_003",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "justify": "between",
+        "align": "center",
+        "wrap": true,
+        "gap": "16px"
+       },
+       "children": [
+        {
+         "id": "w_004",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "{{short_name}}",
+          "tag": "h3",
+          "align": "left"
+         },
+         "$unless": "logo"
+        },
+        {
+         "id": "c_005",
+         "type": "container",
+         "props": {
+          "max_width": "200px"
+         },
+         "children": [
+          {
+           "id": "w_006",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{logo}}",
+            "size": "medium",
+            "alt": "{{company_name}}",
+            "url": "",
+            "new_tab": false,
+            "align": "left"
+           }
+          }
+         ],
+         "$if": "logo"
+        },
+        {
+         "id": "w_007",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"#prices\">Prices</a> &nbsp;·&nbsp; <a href=\"#gallery\">Our work</a> &nbsp;·&nbsp; <a href=\"#reviews\">Reviews</a> &nbsp;·&nbsp; <a href=\"#visit\">Visit</a></p>",
+          "align": "left"
+         },
+         "props": {
+          "hide_mobile": true
+         }
+        },
+        {
+         "id": "w_008",
+         "type": "widget",
+         "widget": "hxb/button",
+         "data": {
+          "text": "{{cta_text}}",
+          "url": "#visit",
+          "style": "primary",
+          "size": "s"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_009",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#fdf2f8",
+    "text_color": "{{color_dark}}",
+    "padding": "104px 20px"
+   },
+   "name": "Hero",
+   "children": [
+    {
+     "id": "c_010",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "48px"
+     },
+     "children": [
+      {
+       "id": "c_011",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "20px",
+        "max_width": "760px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_012",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Hair · Nails · Beauty</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_013",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "{{hero_title}}",
+          "tag": "h1",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_014",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>{{hero_text}}</p>",
+          "align": "center"
+         }
+        },
+        {
+         "id": "c_015",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "row",
+          "wrap": true,
+          "gap": "12px",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_016",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Book online",
+            "url": "{{booking_url}}",
+            "style": "primary",
+            "size": "m"
+           },
+           "$if": "booking_url"
+          },
+          {
+           "id": "w_017",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Book: {{phone}}",
+            "url": "{{phone_href}}",
+            "style": "primary",
+            "size": "m"
+           },
+           "$unless": "booking_url"
+          },
+          {
+           "id": "w_018",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "See prices",
+            "url": "#prices",
+            "style": "outline",
+            "size": "m"
+           }
+          }
+         ]
+        },
+        {
+         "id": "w_019",
+         "type": "widget",
+         "widget": "hxb/rating",
+         "data": {
+          "value": "4.9",
+          "caption": "4.9 out of 5 from 350+ happy clients",
+          "size": "m",
+          "color": "gold",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_020",
+       "type": "container",
+       "props": {
+        "radius": "18px",
+        "max_width": "960px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_021",
+         "type": "widget",
+         "widget": "hxb/image",
+         "data": {
+          "image": "{{hero_image}}",
+          "size": "large",
+          "alt": "Our salon interior",
+          "url": "",
+          "new_tab": false,
+          "align": "center"
+         },
+         "$if": "hero_image"
+        }
+       ],
+       "$if": "hero_image"
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_022",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "prices"
+   },
+   "name": "Prices",
+   "children": [
+    {
+     "id": "c_023",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_024",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_025",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Price list</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_026",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Treatments and prices",
+          "tag": "h2",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_027",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>Prices are a guide; the final price depends on hair length and the products used.</p>",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_028",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "24px"
+       },
+       "children": [
+        {
+         "id": "c_029",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_030",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "star",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_031",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Hair",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_032",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Women's cut & style</strong> &nbsp;—&nbsp; from $55</p><p><strong>Men's cut</strong> &nbsp;—&nbsp; $30</p><p><strong>Colour, roots</strong> &nbsp;—&nbsp; from $70</p><p><strong>Balayage</strong> &nbsp;—&nbsp; from $160</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_033",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_034",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "heart",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_035",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Nails",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_036",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Classic manicure</strong> &nbsp;—&nbsp; $30</p><p><strong>Gel manicure</strong> &nbsp;—&nbsp; $45</p><p><strong>Pedicure</strong> &nbsp;—&nbsp; $50</p><p><strong>Nail art</strong> &nbsp;—&nbsp; from $10</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_037",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_038",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "bolt",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_039",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Beauty",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_040",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Brow shaping & tint</strong> &nbsp;—&nbsp; $25</p><p><strong>Lash lift</strong> &nbsp;—&nbsp; $60</p><p><strong>Facial, 60 min</strong> &nbsp;—&nbsp; $80</p><p><strong>Make-up</strong> &nbsp;—&nbsp; from $65</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      },
+      {
+       "id": "w_041",
+       "type": "widget",
+       "widget": "hxb/notice",
+       "data": {
+        "type": "info",
+        "title": "Gift vouchers",
+        "text": "<p>Treat someone special: vouchers for any amount or treatment, available at the reception.</p>"
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_042",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#fdf2f8",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "gallery"
+   },
+   "name": "Gallery",
+   "children": [
+    {
+     "id": "c_043",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_044",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_045",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Our work</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_046",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Fresh from the chair",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "w_047",
+       "type": "widget",
+       "widget": "hxb/gallery",
+       "data": {
+        "images": "{{gallery}}",
+        "columns": "4",
+        "columns_tablet": "2",
+        "columns_mobile": "2",
+        "gap": "s",
+        "ratio": "3x4",
+        "size": "medium",
+        "link": "lightbox",
+        "captions": false
+       },
+       "$if": "gallery"
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   },
+   "$if": "gallery"
+  },
+  {
+   "id": "c_048",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "about"
+   },
+   "name": "Why us",
+   "children": [
+    {
+     "id": "c_049",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_050",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "36px"
+       },
+       "children": [
+        {
+         "id": "c_051",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "16px"
+         },
+         "children": [
+          {
+           "id": "w_052",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "star",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_053",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Experienced stylists",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_054",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Our team trains every season to bring you the latest cuts and techniques.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_055",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "16px"
+         },
+         "children": [
+          {
+           "id": "w_056",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "shield",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_057",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Premium products",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_058",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>We use professional, cruelty-free products that are kind to hair and skin.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_059",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "16px"
+         },
+         "children": [
+          {
+           "id": "w_060",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "clock",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_061",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "On time, every time",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_062",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Your appointment starts when it should. Relax, we take care of the rest.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_063",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#fdf2f8",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "reviews"
+   },
+   "name": "Reviews",
+   "children": [
+    {
+     "id": "c_064",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_065",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_066",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Reviews</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_067",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Our clients love the results",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_068",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "24px"
+       },
+       "children": [
+        {
+         "id": "c_069",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_070",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_071",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>Best colour I have ever had, and the team made me feel so welcome. Sample review: replace with your own.</p>",
+            "author": "Sample client",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_072",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_073",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_074",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>My gel nails lasted three weeks without a single chip. Booking again! Sample review.</p>",
+            "author": "Sample client",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_075",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_076",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_077",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>Beautiful salon, lovely people and a perfect cut. Highly recommended. Sample review.</p>",
+            "author": "Sample client",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_078",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "visit"
+   },
+   "name": "Visit",
+   "children": [
+    {
+     "id": "c_079",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_080",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "start",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_081",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "380px"
+         },
+         "children": [
+          {
+           "id": "c_082",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "10px",
+            "max_width": "720px"
+           },
+           "children": [
+            {
+             "id": "w_083",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p><strong>Visit us</strong></p>",
+              "align": "left"
+             },
+             "props": {
+              "text_color": "{{color_accent}}"
+             }
+            },
+            {
+             "id": "w_084",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Book your appointment",
+              "tag": "h2",
+              "align": "left"
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_085",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Phone:</strong> <a href=\"{{phone_href}}\">{{phone}}</a></p><p><strong>Email:</strong> <a href=\"mailto:{{email}}\">{{email}}</a></p><p><strong>Address:</strong> {{address}}</p><p><strong>Opening hours:</strong> {{hours}}</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "c_086",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "wrap": true,
+            "gap": "12px",
+            "justify": "center"
+           },
+           "children": [
+            {
+             "id": "w_087",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Book online",
+              "url": "{{booking_url}}",
+              "style": "primary",
+              "size": "m"
+             },
+             "$if": "booking_url"
+            },
+            {
+             "id": "w_088",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Book: {{phone}}",
+              "url": "{{phone_href}}",
+              "style": "primary",
+              "size": "m"
+             },
+             "$unless": "booking_url"
+            },
+            {
+             "id": "w_089",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "See prices",
+              "url": "#prices",
+              "style": "outline",
+              "size": "m"
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_090",
+           "type": "widget",
+           "widget": "hxb/social",
+           "data": {
+            "items": [
+             {
+              "network": "instagram",
+              "link": "{{instagram_url}}"
+             },
+             {
+              "network": "facebook",
+              "link": "{{facebook_url}}"
+             },
+             {
+              "network": "tiktok",
+              "link": "{{tiktok_url}}"
+             }
+            ],
+            "style": "circle",
+            "colors": "accent",
+            "size": "m",
+            "align": "left",
+            "new_tab": true
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_091",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "460px"
+         },
+         "children": [
+          {
+           "id": "w_092",
+           "type": "widget",
+           "widget": "hxb/map",
+           "data": {
+            "provider": "osm",
+            "address": "{{address}}",
+            "lat": "{{map_lat}}",
+            "lon": "{{map_lon}}",
+            "zoom": "15",
+            "height": "m",
+            "title": "Our salon"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_093",
+   "type": "container",
+   "props": {
+    "tag": "footer",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "56px 20px 28px"
+   },
+   "name": "Footer",
+   "children": [
+    {
+     "id": "c_094",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "28px"
+     },
+     "children": [
+      {
+       "id": "c_095",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "32px"
+       },
+       "children": [
+        {
+         "id": "c_096",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_097",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{company_name}}",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_098",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Hair, nails and beauty treatments in a calm, friendly salon.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_099",
+           "type": "widget",
+           "widget": "hxb/social",
+           "data": {
+            "items": [
+             {
+              "network": "instagram",
+              "link": "{{instagram_url}}"
+             },
+             {
+              "network": "facebook",
+              "link": "{{facebook_url}}"
+             },
+             {
+              "network": "tiktok",
+              "link": "{{tiktok_url}}"
+             }
+            ],
+            "style": "circle",
+            "colors": "accent",
+            "size": "m",
+            "align": "left",
+            "new_tab": true
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_100",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_101",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Quick links",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_102",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"#prices\">Prices</a><br><a href=\"#gallery\">Our work</a><br><a href=\"#reviews\">Reviews</a><br><a href=\"#visit\">Visit</a></p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_103",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_104",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Opening hours",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_105",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hours}}</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      },
+      {
+       "id": "w_106",
+       "type": "widget",
+       "widget": "hxb/divider",
+       "data": {
+        "line": "solid",
+        "weight": "1",
+        "width": "full",
+        "color": "muted",
+        "align": "center"
+       }
+      },
+      {
+       "id": "w_107",
+       "type": "widget",
+       "widget": "hxb/text",
+       "data": {
+        "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
+        "align": "center"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "slug": "ledger",
+ "name": "Ledger - Accounting & Law Office",
+ "version": "1.0.0",
+ "description": "One-page website for an accounting, tax or law office: services, how you work, key numbers, FAQ, contact details and map.",
+ "author": "HexaApp",
+ "template": "canvas",
+ "requires": [],
+ "groups": [
+  {
+   "id": "brand",
+   "label": "Brand"
+  },
+  {
+   "id": "hero",
+   "label": "Hero section"
+  },
+  {
+   "id": "contact",
+   "label": "Contact details"
+  },
+  {
+   "id": "style",
+   "label": "Colours"
+  }
+ ],
+ "fields": [
+  {
+   "key": "logo",
+   "type": "image",
+   "group": "brand",
+   "label": "Logo",
+   "help": "Leave empty to show the company name as a text logo."
+  },
+  {
+   "key": "short_name",
+   "type": "text",
+   "group": "brand",
+   "label": "Text logo",
+   "default": "Ledger & Co"
+  },
+  {
+   "key": "company_name",
+   "type": "text",
+   "group": "brand",
+   "label": "Company name",
+   "default": "Ledger & Co Accounting and Law"
+  },
+  {
+   "key": "cta_text",
+   "type": "text",
+   "group": "brand",
+   "label": "Header button text",
+   "default": "Free Consultation"
+  },
+  {
+   "key": "hero_title",
+   "type": "text",
+   "group": "hero",
+   "label": "Main headline",
+   "default": "Accounting and legal care for your business"
+  },
+  {
+   "key": "hero_text",
+   "type": "textarea",
+   "group": "hero",
+   "label": "Intro text",
+   "default": "Bookkeeping, taxes, payroll and legal advice under one roof. Fixed monthly fees and one dedicated advisor who knows your company."
+  },
+  {
+   "key": "about_image",
+   "type": "image",
+   "group": "hero",
+   "label": "\"Why us\" photo"
+  },
+  {
+   "key": "phone",
+   "type": "text",
+   "group": "contact",
+   "label": "Phone number",
+   "default": "(555) 600-7788"
+  },
+  {
+   "key": "email",
+   "type": "email",
+   "group": "contact",
+   "label": "Email address",
+   "default": "office@ledger.example"
+  },
+  {
+   "key": "address",
+   "type": "text",
+   "group": "contact",
+   "label": "Address",
+   "default": "200 Commerce Street, Suite 4, Your City"
+  },
+  {
+   "key": "hours",
+   "type": "text",
+   "group": "contact",
+   "label": "Opening hours",
+   "default": "Mon-Fri, 8:00-17:00"
+  },
+  {
+   "key": "map_lat",
+   "type": "text",
+   "group": "contact",
+   "label": "Map latitude",
+   "default": "52.2297",
+   "help": "Decimal degrees, e.g. 52.2297."
+  },
+  {
+   "key": "map_lon",
+   "type": "text",
+   "group": "contact",
+   "label": "Map longitude",
+   "default": "21.0122"
+  },
+  {
+   "key": "color_dark",
+   "type": "color",
+   "group": "style",
+   "label": "Dark colour (text, dark sections)",
+   "default": "#172554"
+  },
+  {
+   "key": "color_accent",
+   "type": "color",
+   "group": "style",
+   "label": "Accent colour (highlights, photo frames)",
+   "default": "#ca8a04"
+  }
+ ],
+ "translations": {
+  "pl_PL": {
+   "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
+   "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
+   "Address": "Adres",
+   "Brand": "Marka",
+   "Colours": "Kolory",
+   "Company name": "Nazwa firmy",
+   "Contact details": "Dane kontaktowe",
+   "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
+   "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
+   "Email address": "Adres e-mail",
+   "Header button text": "Tekst przycisku w nagłówku",
+   "Hero section": "Sekcja główna",
+   "Intro text": "Tekst wprowadzający",
+   "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
+   "Ledger - Accounting & Law Office": "Ledger - biuro rachunkowe i kancelaria",
+   "Logo": "Logo",
+   "Main headline": "Główny nagłówek",
+   "Map latitude": "Szerokość geograficzna mapy",
+   "Map longitude": "Długość geograficzna mapy",
+   "One-page website for an accounting, tax or law office: services, how you work, key numbers, FAQ, contact details and map.": "Jednostronicowa strona dla biura rachunkowego, doradcy podatkowego lub kancelarii: usługi, sposób pracy, liczby, FAQ, dane kontaktowe i mapa.",
+   "Opening hours": "Godziny otwarcia",
+   "Phone number": "Numer telefonu",
+   "Text logo": "Logo tekstowe"
+  }
+ }
+}

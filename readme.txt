@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.1.1
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,16 @@ HexaThemes is an add-on for the HexaBuilder page builder (the free or the PRO ed
 
 HexaThemes does not contact any external server. Skins are bundled with the plugin.
 
-Included skin: **ApexCraft - Local Services**, a one-page website for a renovation, electrical, plumbing or HVAC business.
+Included skins (all built only with free HexaBuilder widgets):
+
+* **ApexCraft - Local Services**: renovation, electrical, plumbing or HVAC business.
+* **Ember & Oak - Restaurant & Cafe**: menu with prices, story, gallery, guest reviews, opening hours and map.
+* **Vitalis - Clinic & Physiotherapy**: services, team, visit steps, patient reviews and a booking form.
+* **Velvet - Beauty Salon**: price list, gallery, reviews, online booking link, social media and map.
+* **Lumen - Creative Portfolio**: gallery, showreel video, about, services, testimonials and a contact form.
+* **Ledger - Accounting & Law Office**: services, how you work, key numbers, FAQ, contact details and map.
+
+Skins marked "needs Contact Form 7" use that plugin for their form; HexaThemes shows an Install button for it.
 
 Requires the HexaBuilder plugin, version 1.6.0 or newer.
 
@@ -41,6 +50,10 @@ Yes. Skins that need PRO widgets will say so; the bundled skin uses only free wi
 Pages you created from skins stay as they are. Only the Skins screen disappears.
 
 == Changelog ==
+
+= 0.2.0 =
+* Five new free skins: Ember & Oak (restaurant), Vitalis (clinic), Velvet (beauty salon), Lumen (portfolio), Ledger (accounting and law office).
+* New skin panel field: gallery (choose several images at once).
 
 = 0.1.1 =
 * Requires PHP 8.3 or newer (shows a notice and stays inactive on older PHP).
