@@ -167,6 +167,10 @@
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
    "Address": "Adres",
    "Brand": "Marka",
+   "Brunch being served": "Podawanie brunchu",
+   "Cafe counter in the evening": "Bar kawiarni wieczorem",
+   "Cheese and charcuterie board": "Deska serów i wędlin",
+   "Chef plating dishes in the kitchen": "Szef kuchni wydaje dania",
    "Colours": "Kolory",
    "Company name": "Nazwa firmy",
    "Contact details": "Dane kontaktowe",
@@ -175,12 +179,14 @@
    "Email address": "Adres e-mail",
    "Ember & Oak - Restaurant & Cafe": "Ember & Oak - restauracja i kawiarnia",
    "Facebook page URL": "Adres strony na Facebooku",
+   "Fresh bread, tomatoes and olives": "Świeże pieczywo, pomidory i oliwki",
    "Gallery photos": "Zdjęcia do galerii",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero photo": "Zdjęcie w sekcji głównej",
    "Hero section": "Sekcja główna",
    "Instagram profile URL": "Adres profilu na Instagramie",
    "Intro text": "Tekst wprowadzający",
+   "Latte with latte art": "Latte ze wzorem z mleka",
    "Leave a link empty to hide that icon.": "Zostaw link pusty, aby ukryć tę ikonę.",
    "Leave empty to hide the gallery section.": "Zostaw puste, aby ukryć sekcję galerii.",
    "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
@@ -192,7 +198,9 @@
    "Opening hours": "Godziny otwarcia",
    "Phone number": "Numer telefonu",
    "Photos and links": "Zdjęcia i linki",
-   "Text logo": "Logo tekstowe"
+   "Restaurant table set for dinner": "Stół w restauracji nakryty do kolacji",
+   "Text logo": "Logo tekstowe",
+   "Wood-fired pizzas and red wine": "Pizza z pieca opalanego drewnem i czerwone wino"
   }
  },
  "samples": {

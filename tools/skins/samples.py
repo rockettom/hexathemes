@@ -61,6 +61,40 @@ SAMPLES = {
 }
 
 
+# Polish alt texts (added to the skin's translations map).
+PL = {
+    'Construction worker on site': 'Pracownik budowlany na budowie',
+    'Finished kitchen interior': 'Wykończone wnętrze kuchni',
+    'Wood-fired pizzas and red wine': 'Pizza z pieca opalanego drewnem i czerwone wino',
+    'Chef plating dishes in the kitchen': 'Szef kuchni wydaje dania',
+    'Cafe counter in the evening': 'Bar kawiarni wieczorem',
+    'Cheese and charcuterie board': 'Deska serów i wędlin',
+    'Latte with latte art': 'Latte ze wzorem z mleka',
+    'Brunch being served': 'Podawanie brunchu',
+    'Restaurant table set for dinner': 'Stół w restauracji nakryty do kolacji',
+    'Fresh bread, tomatoes and olives': 'Świeże pieczywo, pomidory i oliwki',
+    'Relaxing back massage': 'Relaksujący masaż pleców',
+    'Doctor talking with a patient': 'Lekarz rozmawia z pacjentem',
+    'Medical team at work': 'Zespół medyczny przy pracy',
+    'Doctor during a consultation': 'Lekarz podczas konsultacji',
+    'Modern beauty salon interior': 'Nowoczesne wnętrze salonu urody',
+    'Haircut in progress': 'Strzyżenie włosów',
+    'Manicured nails': 'Paznokcie po manicure',
+    'Hairdresser cutting hair': 'Fryzjer strzyże włosy',
+    'Nail polish bottle': 'Buteleczka lakieru do paznokci',
+    'Nail art being painted': 'Malowanie wzorów na paznokciach',
+    'Make-up brushes': 'Pędzle do makijażu',
+    'Photographer with a camera': 'Fotografka z aparatem',
+    'Camera on a desk': 'Aparat na biurku',
+    'Waterfall in Iceland': 'Wodospad na Islandii',
+    'Mountain lake': 'Górskie jezioro',
+    'Country road at sunset': 'Polna droga o zachodzie słońca',
+    'Mountains in the fog': 'Góry we mgle',
+    'Fjord between mountains': 'Fiord między górami',
+    'Rocky coast at sea': 'Skaliste wybrzeże morza',
+    'Advisors in a meeting': 'Doradcy podczas spotkania'}
+
+
 def main(repo, src=None):
     for slug, fields in SAMPLES.items():
         d = os.path.join(repo, "skins", slug)
@@ -82,6 +116,11 @@ def main(repo, src=None):
                 credits.append(f"{rel}\n  {alt}\n  https://stocksnap.io/photo/{sid.replace("_", "-")}\n")
             samples[field] = entries
         m["samples"] = samples
+        tr = m.setdefault("translations", {}).setdefault("pl_PL", {})
+        for items in fields.values():
+            for _, _, alt in items:
+                tr[alt] = PL[alt]
+        m["translations"]["pl_PL"] = dict(sorted(tr.items()))
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(m, fh, ensure_ascii=False, indent=1)
             fh.write("\n")
