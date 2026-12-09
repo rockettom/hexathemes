@@ -56,7 +56,7 @@ final class Upsell {
 		if ( '' !== $url ) {
 			echo '<div class="hxt-pro__actions"><a class="button button-primary" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get HexaThemes PRO', 'hexathemes' ) . '</a>';
 			if ( '' !== License::account_url() ) {
-				echo ' <a class="button" href="' . esc_url( License::account_url() ) . '">' . esc_html__( 'I have a licence', 'hexathemes' ) . '</a>';
+				echo '<a class="button" href="' . esc_url( License::account_url() ) . '">' . esc_html__( 'I have a licence', 'hexathemes' ) . '</a>';
 			}
 			echo '</div>';
 		}
