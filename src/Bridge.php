@@ -62,4 +62,15 @@ final class Bridge {
 		\HexaBuilder\Builder\Tree::sanitize( $tree, $w );
 		return $w;
 	}
+
+	/**
+	 * A layout as HexaBuilder stores it (validated and cleaned).
+	 *
+	 * @param array<string,mixed> $tree Tree.
+	 * @return array<string,mixed>
+	 */
+	public static function sanitize( array $tree ): array {
+		$w = array();
+		return \HexaBuilder\Builder\Tree::sanitize( $tree, $w );
+	}
 }

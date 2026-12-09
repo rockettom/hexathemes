@@ -22,6 +22,9 @@ final class Screen {
 		add_action( 'admin_post_hexathemes_import', array( self::class, 'handle_import' ) );
 		add_action( 'admin_post_hexathemes_apply', array( self::class, 'handle_apply' ) );
 		add_action( 'admin_post_hexathemes_samples_clean', array( self::class, 'handle_samples_clean' ) );
+		add_action( 'admin_post_hexathemes_version_save', array( self::class, 'handle_version_save' ) );
+		add_action( 'admin_post_hexathemes_version_download', array( self::class, 'handle_version_download' ) );
+		add_action( 'admin_post_hexathemes_version_reset', array( self::class, 'handle_version_reset' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
 
@@ -177,6 +180,68 @@ final class Screen {
 	 * @param array<string,mixed>  $tree   Layout tree.
 	 * @param array<string,string> $values Values it was built from.
 	 */
+	/** Post and skin of a skin page for the version actions, or exit with an error. */
+	private static function version_target( string $nonce ): array {
+		$id = isset( $_REQUEST['post'] ) ? absint( $_REQUEST['post'] ) : 0;
+		if ( ! current_user_can( self::CAP ) || ! $id || ! current_user_can( 'edit_post', $id ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexathemes' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( $nonce . $id );
+		$meta = self::meta( $id );
+		$skin = $meta ? Registry::get( $meta['slug'] ) : null;
+		$tree = Bridge::load( $id );
+		if ( ! $meta || ! $skin || ! is_array( $tree ) ) {
+			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'nokskin' ) ) );
+			exit;
+		}
+		return array( $id, $meta, $skin, $tree );
+	}
+
+	/** Save the page, as edited in the builder, as the skin's own version on this site. */
+	public static function handle_version_save(): void {
+		list( $id, $meta, $skin, $tree ) = self::version_target( 'hexathemes_version_save_' );
+		if ( '' !== $meta['version'] && $meta['version'] !== $skin->version() ) {
+			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'version_old' ) ) );
+			exit;
+		}
+		$out = Export::layout( $skin, $tree, $meta['values'] );
+		if ( ! $out ) {
+			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'failed' ) ) );
+			exit;
+		}
+		$file = Skin::own_layout_file( $skin->slug );
+		wp_mkdir_p( dirname( $file ) );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- own file in uploads.
+		file_put_contents( $file, wp_json_encode( $out['layout'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n" );
+		// The page now is the skin: panel changes no longer count as overwriting builder edits.
+		$meta['hash'] = self::tree_hash( $id );
+		update_post_meta( $id, self::META, $meta );
+		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => $out['warnings'] ? 'version_img' : 'version' ) ) );
+		exit;
+	}
+
+	/** Download the page, as edited, as a layout.json for the skin's folder in the plugin. */
+	public static function handle_version_download(): void {
+		list( $id, $meta, $skin, $tree ) = self::version_target( 'hexathemes_version_download_' );
+		$out = Export::layout( $skin, $tree, $meta['values'] );
+		if ( ! $out ) {
+			wp_die( esc_html__( 'The skin layout could not be read.', 'hexathemes' ) );
+		}
+		nocache_headers();
+		header( 'Content-Type: application/json; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $skin->slug . '-layout.json' ) . '"' );
+		echo wp_json_encode( $out['layout'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON download.
+		exit;
+	}
+
+	/** Go back to the skin layout from the plugin package. */
+	public static function handle_version_reset(): void {
+		list( $id, , $skin ) = self::version_target( 'hexathemes_version_reset_' );
+		wp_delete_file( Skin::own_layout_file( $skin->slug ) );
+		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'reset' ) ) );
+		exit;
+	}
+
 	private static function save_page( int $id, Skin $skin, array $tree, array $values ): void {
 		Bridge::save( $id, $tree, $skin->template() );
 		update_post_meta(
@@ -220,6 +285,10 @@ final class Screen {
 			'failed'   => array( 'error', __( 'The skin could not be built.', 'hexathemes' ) ),
 			'nokskin'  => array( 'error', __( 'This skin is not available.', 'hexathemes' ) ),
 			'cleaned'  => array( 'success', __( 'Unused sample photos deleted from the media library.', 'hexathemes' ) ),
+			'version'  => array( 'success', __( 'Saved as this skin\'s version: new imports and previews of the skin on this site now use it. Download the file to put it into the plugin package.', 'hexathemes' ) ),
+			'version_img' => array( 'warning', __( 'Saved as this skin\'s version. Note: images added by hand in the builder point to this site\'s media library; on another site they stay empty until replaced. Images chosen in the skin panel are fine.', 'hexathemes' ) ),
+			'version_old' => array( 'warning', __( 'This page was built with an older version of the skin. Click "Save and update the page" first, then make your changes in the builder and save the version again.', 'hexathemes' ) ),
+			'reset'    => array( 'success', __( 'The skin uses the version from the plugin package again.', 'hexathemes' ) ),
 			'edited'   => array( 'warning', __( 'This page was changed in the builder after the skin generated it. Tick the confirmation box to overwrite those changes.', 'hexathemes' ) ),
 		);
 		if ( isset( $map[ $msg ] ) ) {
@@ -416,6 +485,30 @@ final class Screen {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'This skin needs an active HexaThemes PRO licence to be changed here. You can still edit the page in the builder.', 'hexathemes' ) . '</p></div>';
 		}
 		echo '<p><button class="button button-primary" type="submit"' . ( $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Save and update the page', 'hexathemes' ) . '</button></p></form>';
+		self::version_box( $post_id, $skin, $locked );
+	}
+
+	/** "Save as the skin's version": the page as edited in the builder becomes the skin (on this site, and as a file for the package). */
+	private static function version_box( int $post_id, Skin $skin, bool $locked ): void {
+		$post = admin_url( 'admin-post.php' );
+		echo '<div class="hxt-card"><h3>' . esc_html__( 'Skin version', 'hexathemes' ) . '</h3>';
+		echo '<p class="description">' . esc_html__( 'Improved this page in the builder? Save it as the skin\'s version: new imports and previews of this skin on this site will look like this page. Texts, photos and colours from the panel above stay editable; what you changed by hand in the builder is kept as you made it.', 'hexathemes' ) . '</p>';
+		if ( $skin->has_own_layout() ) {
+			echo '<p><strong>' . esc_html__( 'This site uses its own saved version of this skin.', 'hexathemes' ) . '</strong></p>';
+		}
+		echo '<form method="post" action="' . esc_url( $post ) . '" style="display:inline">';
+		echo '<input type="hidden" name="action" value="hexathemes_version_save"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
+		wp_nonce_field( 'hexathemes_version_save_' . $post_id );
+		echo '<button class="button button-primary" type="submit"' . ( $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Save as the skin\'s version', 'hexathemes' ) . '</button></form> ';
+		$dl = wp_nonce_url( add_query_arg( array( 'action' => 'hexathemes_version_download', 'post' => $post_id ), $post ), 'hexathemes_version_download_' . $post_id );
+		echo '<a class="button" href="' . esc_url( $dl ) . '">' . esc_html__( 'Download layout.json', 'hexathemes' ) . '</a> ';
+		if ( $skin->has_own_layout() ) {
+			echo '<form method="post" action="' . esc_url( $post ) . '" style="display:inline">';
+			echo '<input type="hidden" name="action" value="hexathemes_version_reset"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
+			wp_nonce_field( 'hexathemes_version_reset_' . $post_id );
+			echo '<button class="button" type="submit">' . esc_html__( 'Use the version from the plugin again', 'hexathemes' ) . '</button></form>';
+		}
+		echo '<p class="description">' . esc_html__( 'To ship it with the plugin (also on new sites), the file goes into the skin\'s folder in the package: skins/<skin>/layout.json.', 'hexathemes' ) . '</p></div>';
 	}
 
 	/** Warn when the skin's form is empty or points at a missing Contact Form 7 form, and list the site's forms. */

@@ -1,5 +1,5 @@
 """Tiny DSL that writes HexaThemes skin layouts (layout.json tree, version 2)."""
-import itertools, json
+import itertools, json, os
 
 _ids = itertools.count(1)
 
@@ -225,8 +225,22 @@ def contact_lines(show_email=True):
     return "".join(lines)
 
 
+OVERRIDES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "overrides")
+
+
 def write(path, root):
-    import copy
+    """Write a skin's layout.json. A version saved by hand in WordPress (tools/skins/overrides/<slug>.json,
+    from "Save as the skin's version" / "Download layout.json") wins over the generated one."""
+    slug = os.path.basename(os.path.dirname(os.path.abspath(path)))
+    own = os.path.join(OVERRIDES, slug + ".json")
+    if os.path.exists(own):
+        with open(own, encoding="utf-8") as f:
+            data = json.load(f)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"version": data.get("version", 2), "root": data["root"]}, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print("override", slug)
+        return
     root = json.loads(json.dumps(root))
     counter = itertools.count(1)
 

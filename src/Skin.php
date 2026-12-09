@@ -209,9 +209,20 @@ final class Skin {
 
 	/** @return array<string,mixed>|null */
 	public function layout(): ?array {
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
-		$data = json_decode( (string) file_get_contents( $this->dir . '/layout.json' ), true );
+		// The site's own saved version of the skin (Screen: "Save as the skin's version") wins over the packaged one.
+		$file = $this->has_own_layout() ? self::own_layout_file( $this->slug ) : $this->dir . '/layout.json';
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
+		$data = json_decode( (string) file_get_contents( $file ), true );
 		return is_array( $data ) ? $data : null;
+	}
+
+	/** Where the site keeps its own version of a skin's layout (uploads/hexathemes/layouts/<slug>.json). */
+	public static function own_layout_file( string $slug ): string {
+		return trailingslashit( wp_upload_dir( null, false )['basedir'] ) . 'hexathemes/layouts/' . sanitize_key( $slug ) . '.json';
+	}
+
+	public function has_own_layout(): bool {
+		return is_readable( self::own_layout_file( $this->slug ) );
 	}
 
 	/**

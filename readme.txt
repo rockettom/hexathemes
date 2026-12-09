@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.7.4
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,11 @@ Every skin has its own font pair, bundled with the plugin and served from your o
 Google Maps, found by the address from the skin panel. To protect your visitors' privacy (GDPR), the map loads only after the visitor clicks "Show map"; until then nothing is sent to Google. The "Open in Google Maps" link works without loading the map.
 
 == Changelog ==
+
+= 0.8.0 =
+* Save as the skin's version: improve a skin page in HexaBuilder, then save it as the skin. New imports and previews of that skin on the site use it; panel texts, photos and colours stay editable, hand-made changes are kept.
+* Download layout.json of an edited skin page, to ship it in the plugin package (tools/skins/overrides/).
+* Use the version from the plugin again (removes the site's saved version).
 
 = 0.7.4 =
 * Accessible contrast in every skin: slightly darker default accent colours (Vitalis, Velvet, Lumen, Ledger, Torque, Evermore) so text and buttons pass WCAG AA.

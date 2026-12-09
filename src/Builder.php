@@ -23,21 +23,7 @@ final class Builder {
 		if ( ! $layout || ! isset( $layout['root'] ) || ! is_array( $layout['root'] ) ) {
 			return null;
 		}
-		$values               = array_merge( $skin->defaults(), $values );
-		$values['year']       = gmdate( 'Y' );
-		$values['phone_href'] = 'tel:' . preg_replace( '/[^0-9+]/', '', (string) ( $values['phone'] ?? '' ) );
-		$values['home_url']   = home_url( '/' );
-		$values['logo_href']  = '' !== trim( (string) ( $values['logo_link'] ?? '' ) ) ? (string) $values['logo_link'] : $values['home_url'];
-		$values['address_q']  = rawurlencode( (string) ( $values['address'] ?? '' ) );
-		// Accent for text on dark sections: lightened until it reads on the dark colour (WCAG AA).
-		$values['color_accent_light'] = self::on_dark( (string) ( $values['color_accent'] ?? '' ), (string) ( $values['color_dark'] ?? '' ) );
-		// {{<image field>_url}}: full-size URL of a chosen image, for container backgrounds (e.g. a full-width hero).
-		foreach ( $skin->fields() as $key => $f ) {
-			if ( 'image' === $f['type'] ) {
-				$id                     = absint( $values[ $key ] ?? 0 );
-				$values[ $key . '_url' ] = $id ? (string) wp_get_attachment_image_url( $id, 'full' ) : '';
-			}
-		}
+		$values               = self::values( array_merge( $skin->defaults(), $values ), $skin );
 		$root                 = array();
 		foreach ( $layout['root'] as $node ) {
 			$n = self::node( $node, $values );
@@ -46,6 +32,41 @@ final class Builder {
 			}
 		}
 		return array( 'version' => 2, 'root' => $root );
+	}
+
+	/**
+	 * Panel values plus the built-in tokens ({{year}}, {{phone_href}}, ...).
+	 *
+	 * @param array<string,mixed> $values Panel values (with defaults).
+	 * @param Skin|null           $skin   Skin, for the {{<image field>_url}} tokens.
+	 * @return array<string,mixed>
+	 */
+	public static function values( array $values, ?Skin $skin = null ): array {
+		$values['year']       = gmdate( 'Y' );
+		$values['phone_href'] = 'tel:' . preg_replace( '/[^0-9+]/', '', (string) ( $values['phone'] ?? '' ) );
+		$values['home_url']   = home_url( '/' );
+		$values['logo_href']  = '' !== trim( (string) ( $values['logo_link'] ?? '' ) ) ? (string) $values['logo_link'] : $values['home_url'];
+		$values['address_q']  = rawurlencode( (string) ( $values['address'] ?? '' ) );
+		// Accent for text on dark sections: lightened until it reads on the dark colour (WCAG AA).
+		$values['color_accent_light'] = self::on_dark( (string) ( $values['color_accent'] ?? '' ), (string) ( $values['color_dark'] ?? '' ) );
+		// {{<image field>_url}}: full-size URL of a chosen image, for container backgrounds (e.g. a full-width hero).
+		foreach ( $skin ? $skin->fields() : array() as $key => $f ) {
+			if ( 'image' === $f['type'] ) {
+				$id                     = absint( $values[ $key ] ?? 0 );
+				$values[ $key . '_url' ] = $id ? (string) wp_get_attachment_image_url( $id, 'full' ) : '';
+			}
+		}
+		return $values;
+	}
+
+	/**
+	 * One layout value with the tokens filled in (as build() does it).
+	 *
+	 * @param mixed $v Value.
+	 * @return mixed
+	 */
+	public static function subst_value( $v, array $values ) {
+		return self::subst( $v, $values );
 	}
 
 	/**
