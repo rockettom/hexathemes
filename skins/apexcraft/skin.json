@@ -1,0 +1,187 @@
+{
+  "slug": "apexcraft",
+  "name": "ApexCraft - Local Services",
+  "version": "1.0.0",
+  "description": "One-page website for a local service business (renovation, electrical, plumbing, HVAC): hero, services, reviews, contact form and map.",
+  "author": "HexaApp",
+  "template": "canvas",
+  "requires": [
+    {
+      "name": "Contact Form 7",
+      "slug": "contact-form-7",
+      "file": "contact-form-7/wp-contact-form-7.php",
+      "reason": "Powers the quote request form in the Contact section.",
+      "required": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "brand",
+      "label": "Brand"
+    },
+    {
+      "id": "hero",
+      "label": "Hero section"
+    },
+    {
+      "id": "contact",
+      "label": "Contact details"
+    },
+    {
+      "id": "style",
+      "label": "Colours"
+    }
+  ],
+  "fields": [
+    {
+      "key": "logo",
+      "type": "image",
+      "group": "brand",
+      "label": "Logo",
+      "help": "Leave empty to show the company name as a text logo."
+    },
+    {
+      "key": "short_name",
+      "type": "text",
+      "group": "brand",
+      "label": "Text logo",
+      "default": "ApexCraft"
+    },
+    {
+      "key": "company_name",
+      "type": "text",
+      "group": "brand",
+      "label": "Company name",
+      "default": "ApexCraft Home Services"
+    },
+    {
+      "key": "cta_text",
+      "type": "text",
+      "group": "brand",
+      "label": "Header button text",
+      "default": "Request a Free Quote"
+    },
+    {
+      "key": "hero_title",
+      "type": "text",
+      "group": "hero",
+      "label": "Main headline",
+      "default": "Reliable Home Remodeling & Repair Done Right the First Time"
+    },
+    {
+      "key": "hero_text",
+      "type": "textarea",
+      "group": "hero",
+      "label": "Intro text",
+      "default": "From small repairs to full renovations: licensed, insured professionals, a written quote within 24 hours and a clean worksite every day."
+    },
+    {
+      "key": "hero_image",
+      "type": "image",
+      "group": "hero",
+      "label": "Hero photo"
+    },
+    {
+      "key": "about_image",
+      "type": "image",
+      "group": "hero",
+      "label": "\"Why choose us\" photo"
+    },
+    {
+      "key": "phone",
+      "type": "text",
+      "group": "contact",
+      "label": "Phone number",
+      "default": "(555) 234-5678"
+    },
+    {
+      "key": "email",
+      "type": "email",
+      "group": "contact",
+      "label": "Email address",
+      "default": "hello@apexcraft.example"
+    },
+    {
+      "key": "address",
+      "type": "text",
+      "group": "contact",
+      "label": "Address",
+      "default": "123 Main Street, Your City"
+    },
+    {
+      "key": "hours",
+      "type": "text",
+      "group": "contact",
+      "label": "Opening hours",
+      "default": "Mon-Sat, 7:00-19:00"
+    },
+    {
+      "key": "map_lat",
+      "type": "text",
+      "group": "contact",
+      "label": "Map latitude",
+      "default": "52.2297",
+      "help": "Decimal degrees, e.g. 52.2297."
+    },
+    {
+      "key": "map_lon",
+      "type": "text",
+      "group": "contact",
+      "label": "Map longitude",
+      "default": "21.0122"
+    },
+    {
+      "key": "form_shortcode",
+      "type": "textarea",
+      "group": "contact",
+      "label": "Quote form shortcode",
+      "default": "[contact-form-7 id=\"1\" title=\"Quote Request\"]",
+      "help": "Create a form in Contact Form 7 and paste its shortcode here."
+    },
+    {
+      "key": "color_dark",
+      "type": "color",
+      "group": "style",
+      "label": "Dark colour (header text, dark sections)",
+      "default": "#0f172a"
+    },
+    {
+      "key": "color_accent",
+      "type": "color",
+      "group": "style",
+      "label": "Accent colour (photo frames)",
+      "default": "#2563eb"
+    }
+  ],
+  "translations": {
+    "pl_PL": {
+      "ApexCraft - Local Services": "ApexCraft - usługi lokalne",
+      "One-page website for a local service business (renovation, electrical, plumbing, HVAC): hero, services, reviews, contact form and map.": "Jednostronicowa strona dla lokalnej firmy usługowej (remonty, elektryka, hydraulika, HVAC): sekcja główna, usługi, opinie, formularz kontaktowy i mapa.",
+      "Brand": "Marka",
+      "Hero section": "Sekcja główna",
+      "Contact details": "Dane kontaktowe",
+      "Colours": "Kolory",
+      "Powers the quote request form in the Contact section.": "Obsługuje formularz zapytania ofertowego w sekcji Kontakt.",
+      "Logo": "Logo",
+      "Leave empty to show the company name as a text logo.": "Zostaw puste, aby pokazać nazwę firmy jako logo tekstowe.",
+      "Text logo": "Logo tekstowe",
+      "Company name": "Nazwa firmy",
+      "Header button text": "Tekst przycisku w nagłówku",
+      "Main headline": "Główny nagłówek",
+      "Intro text": "Tekst wstępny",
+      "Hero photo": "Zdjęcie w sekcji głównej",
+      "\"Why choose us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
+      "Phone number": "Numer telefonu",
+      "Email address": "Adres e-mail",
+      "Address": "Adres",
+      "Opening hours": "Godziny otwarcia",
+      "Map latitude": "Szerokość geograficzna mapy",
+      "Map longitude": "Długość geograficzna mapy",
+      "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
+      "Quote form shortcode": "Shortcode formularza ofertowego",
+      "Create a form in Contact Form 7 and paste its shortcode here.": "Utwórz formularz w Contact Form 7 i wklej tutaj jego shortcode.",
+      "Dark colour (header text, dark sections)": "Kolor ciemny (tekst nagłówka, ciemne sekcje)",
+      "Accent colour (photo frames)": "Kolor akcentu (ramki zdjęć)"
+    }
+  }
+}

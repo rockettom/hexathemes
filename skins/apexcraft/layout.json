@@ -1,0 +1,1448 @@
+{
+ "version": 2,
+ "root": [
+  {
+   "id": "c_006",
+   "type": "container",
+   "props": {
+    "tag": "header",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "18px 20px"
+   },
+   "children": [
+    {
+     "id": "c_005",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_004",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "justify": "between",
+        "align": "center",
+        "wrap": true,
+        "gap": "16px"
+       },
+       "children": [
+        {
+         "id": "w_001",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "{{short_name}}",
+          "tag": "h3",
+          "align": "left"
+         },
+         "$unless": "logo"
+        },
+        {
+         "id": "c_logo",
+         "type": "container",
+         "$if": "logo",
+         "props": {
+          "max_width": "200px"
+         },
+         "children": [
+          {
+           "id": "w_logo",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{logo}}",
+            "size": "medium",
+            "alt": "{{company_name}}",
+            "url": "",
+            "new_tab": false,
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "w_002",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"#services\">Services</a> &nbsp;·&nbsp; <a href=\"#about\">About</a> &nbsp;·&nbsp; <a href=\"#reviews\">Reviews</a> &nbsp;·&nbsp; <a href=\"#contact\">Contact</a></p>",
+          "align": "left"
+         }
+        },
+        {
+         "id": "w_003",
+         "type": "widget",
+         "widget": "hxb/button",
+         "data": {
+          "text": "{{cta_text}}",
+          "url": "#contact",
+          "style": "primary",
+          "size": "s"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "name": "Header"
+  },
+  {
+   "id": "c_019",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "96px 20px"
+   },
+   "children": [
+    {
+     "id": "c_018",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_017",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_014",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "20px",
+          "grow": 1,
+          "basis": "440px",
+          "font_weight": "semibold"
+         },
+         "children": [
+          {
+           "id": "w_007",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5.0",
+            "caption": "Rated 5.0 by 240+ local homeowners",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_008",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{hero_title}}",
+            "tag": "h1",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_009",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hero_text}}</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "c_012",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "wrap": true,
+            "gap": "12px"
+           },
+           "children": [
+            {
+             "id": "w_010",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Get a Free Estimate",
+              "url": "#contact",
+              "style": "primary",
+              "size": "l"
+             }
+            },
+            {
+             "id": "w_011",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Call {{phone}}",
+              "url": "{{phone_href}}",
+              "style": "outline",
+              "size": "l"
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_013",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Licensed & Insured",
+              "icon": "shield"
+             },
+             {
+              "text": "Same-Day Response",
+              "icon": "clock"
+             },
+             {
+              "text": "5-Year Workmanship Warranty",
+              "icon": "check"
+             }
+            ]
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_016",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "380px",
+          "radius": "16px",
+          "min_height": "340px",
+          "bg_grad_from": "#1e293b",
+          "bg_grad_to": "{{color_accent}}",
+          "bg_grad_angle": 135,
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_015",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{hero_image}}",
+            "size": "large",
+            "alt": "Our team at work on a home renovation project",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "name": "Hero"
+  },
+  {
+   "id": "c_022",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f8fafc",
+    "text_color": "{{color_dark}}",
+    "padding": "48px 20px"
+   },
+   "children": [
+    {
+     "id": "c_021",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "w_020",
+       "type": "widget",
+       "widget": "hxb/stats",
+       "data": {
+        "columns": "4",
+        "items": [
+         {
+          "number": "15+",
+          "label": "Years Experience"
+         },
+         {
+          "number": "1,400+",
+          "label": "Projects Completed"
+         },
+         {
+          "number": "4.9/5",
+          "label": "Average Rating"
+         },
+         {
+          "number": "5-Year",
+          "label": "Service Guarantee"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "name": "Key numbers"
+  },
+  {
+   "id": "c_058",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "80px 20px",
+    "html_id": "services"
+   },
+   "children": [
+    {
+     "id": "c_057",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_055",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "12px",
+        "max_width": "760px",
+        "margin": "0 auto",
+        "font_weight": "semibold"
+       },
+       "children": [
+        {
+         "id": "w_053",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Our Core Services",
+          "tag": "h2",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_054",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>Everything your home needs, handled by one trusted local team.</p>",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_056",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "24px"
+       },
+       "children": [
+        {
+         "id": "c_027",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#f8fafc",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_023",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "star",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_024",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Kitchen & Bath Remodeling",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_025",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Full design-and-build remodels with fixed pricing and a clear schedule.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_026",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Get Quote",
+            "url": "#contact",
+            "style": "outline",
+            "size": "s"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_032",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#f8fafc",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_028",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "bolt",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_029",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Electrical Repairs & Upgrades",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_030",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Panels, lighting, outlets and EV chargers installed safely to code.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_031",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Get Quote",
+            "url": "#contact",
+            "style": "outline",
+            "size": "s"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_037",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#f8fafc",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_033",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "shield",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_034",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Plumbing & Leak Repair",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_035",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Fast diagnosis and lasting fixes for leaks, drains and water heaters.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_036",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Get Quote",
+            "url": "#contact",
+            "style": "outline",
+            "size": "s"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_042",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#f8fafc",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_038",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "clock",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_039",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "HVAC & Solar Installation",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_040",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Efficient heating, cooling and rooftop solar, sized for your home.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_041",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Get Quote",
+            "url": "#contact",
+            "style": "outline",
+            "size": "s"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_047",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#f8fafc",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_043",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "pin",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_044",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Roofing & Exterior Repair",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_045",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Roof repair, gutters, siding and decks that stand up to the weather.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_046",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Get Quote",
+            "url": "#contact",
+            "style": "outline",
+            "size": "s"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_052",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#f8fafc",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0"
+         },
+         "children": [
+          {
+           "id": "w_048",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "heart",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_049",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Painting & Finishing",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_050",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Clean, careful interior and exterior painting with premium materials.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_051",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Get Quote",
+            "url": "#contact",
+            "style": "outline",
+            "size": "s"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "name": "Services"
+  },
+  {
+   "id": "c_068",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "80px 20px",
+    "html_id": "about"
+   },
+   "children": [
+    {
+     "id": "c_067",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_066",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_060",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "380px",
+          "radius": "16px",
+          "min_height": "340px",
+          "bg_grad_from": "{{color_accent}}",
+          "bg_grad_to": "#1e293b",
+          "bg_grad_angle": 135,
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_059",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{about_image}}",
+            "size": "large",
+            "alt": "Project manager reviewing plans with a homeowner",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_065",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "440px"
+         },
+         "children": [
+          {
+           "id": "w_061",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Transparent Pricing. Clean Worksite. Zero Surprises.",
+            "tag": "h2",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_062",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>We explain every step, put the price in writing before work begins and treat your home like our own. When we say we'll be there, we are.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_063",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": true,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Fixed written quotes, no hidden fees"
+             },
+             {
+              "text": "Background-checked, uniformed technicians"
+             },
+             {
+              "text": "Daily clean-up and a final walkthrough"
+             },
+             {
+              "text": "Warranty on every job we complete"
+             }
+            ]
+           }
+          },
+          {
+           "id": "w_064",
+           "type": "widget",
+           "widget": "hxb/notice",
+           "data": {
+            "type": "info",
+            "title": "Free On-Site Consultation",
+            "text": "<p>No obligation. Written quote within 24 hours.</p>"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "name": "Why choose us"
+  },
+  {
+   "id": "c_083",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f8fafc",
+    "text_color": "{{color_dark}}",
+    "padding": "80px 20px",
+    "html_id": "reviews"
+   },
+   "children": [
+    {
+     "id": "c_082",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_080",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "12px",
+        "max_width": "760px",
+        "margin": "0 auto",
+        "font_weight": "semibold"
+       },
+       "children": [
+        {
+         "id": "w_078",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "What Our Clients Say",
+          "tag": "h2",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_079",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>Real feedback from homeowners we have worked with.</p>",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_081",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "24px"
+       },
+       "children": [
+        {
+         "id": "c_071",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_069",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5.0",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_070",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>The crew finished our kitchen a week early and left the house spotless. Sample review: replace with your own.</p>",
+            "author": "Sample Customer, Your City",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_074",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_072",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5.0",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_073",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>Clear quote, no surprises, and the electrician explained everything. Sample review: replace with your own.</p>",
+            "author": "Sample Customer, Your City",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_077",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "radius": "12px",
+          "padding": "28px",
+          "border_width": "1px",
+          "border_style": "solid",
+          "border_color": "#e2e8f0",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_075",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5.0",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_076",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>Fast response to a burst pipe on a Sunday. Sample review: replace with your own.</p>",
+            "author": "Sample Customer, Your City",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "name": "Reviews"
+  },
+  {
+   "id": "c_094",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "80px 20px",
+    "html_id": "contact"
+   },
+   "children": [
+    {
+     "id": "c_093",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_092",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "gap": "40px",
+        "align": "start"
+       },
+       "children": [
+        {
+         "id": "c_087",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "380px"
+         },
+         "children": [
+          {
+           "id": "w_084",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Get in Touch",
+            "tag": "h2",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_085",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "phone",
+            "items": [
+             {
+              "text": "{{phone}}",
+              "icon": "phone"
+             },
+             {
+              "text": "{{email}}",
+              "icon": "mail"
+             },
+             {
+              "text": "{{address}}",
+              "icon": "pin"
+             },
+             {
+              "text": "{{hours}}",
+              "icon": "clock"
+             }
+            ]
+           }
+          },
+          {
+           "id": "w_086",
+           "type": "widget",
+           "widget": "hxb/map",
+           "data": {
+            "provider": "osm",
+            "address": "{{address}}",
+            "lat": "{{map_lat}}",
+            "lon": "{{map_lon}}",
+            "zoom": "14",
+            "height": "m",
+            "title": "Our location"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_091",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "grow": 1,
+          "basis": "380px",
+          "bg_color": "#f8fafc",
+          "radius": "12px",
+          "padding": "32px"
+         },
+         "children": [
+          {
+           "id": "w_088",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Request Your Free Estimate",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_089",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Tell us about your project and we will reply within one business day.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_090",
+           "type": "widget",
+           "widget": "hxb/shortcode",
+           "data": {
+            "code": "{{form_shortcode}}"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "name": "Contact"
+  },
+  {
+   "id": "c_108",
+   "type": "container",
+   "props": {
+    "tag": "footer",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "56px 20px 28px"
+   },
+   "children": [
+    {
+     "id": "c_107",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_104",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "32px"
+       },
+       "children": [
+        {
+         "id": "c_097",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_095",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{company_name}}",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_096",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Licensed, insured and locally owned. Quality home improvement you can rely on.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_100",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_098",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Quick links",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_099",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"#services\">Services</a><br><a href=\"#about\">About</a><br><a href=\"#reviews\">Reviews</a><br><a href=\"#contact\">Contact</a></p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_103",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_101",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Service hours",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_102",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hours}}<br>Sun: Emergency calls only</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "columns": 1
+        }
+       }
+      },
+      {
+       "id": "w_106",
+       "type": "widget",
+       "widget": "hxb/divider",
+       "data": {
+        "line": "solid",
+        "weight": "1",
+        "width": "full",
+        "color": "muted",
+        "align": "center"
+       }
+      },
+      {
+       "id": "w_105",
+       "type": "widget",
+       "widget": "hxb/text",
+       "data": {
+        "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
+        "align": "center"
+       }
+      }
+     ]
+    }
+   ],
+   "name": "Footer"
+  }
+ ]
+}

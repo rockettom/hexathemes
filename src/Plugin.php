@@ -1,0 +1,28 @@
+<?php
+namespace HexaThemes;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Boot: admin screens only, and only while HexaBuilder is available.
+ */
+final class Plugin {
+
+	public static function boot(): void {
+		if ( ! is_admin() ) {
+			return;
+		}
+		add_action( 'admin_notices', array( self::class, 'dependency_notice' ) );
+		if ( Bridge::available() ) {
+			Screen::init();
+		}
+	}
+
+	public static function dependency_notice(): void {
+		$problem = Bridge::problem();
+		if ( '' === $problem || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+		echo '<div class="notice notice-error"><p><strong>HexaThemes:</strong> ' . esc_html( $problem ) . '</p></div>';
+	}
+}

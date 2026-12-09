@@ -1,0 +1,172 @@
+<?php
+namespace HexaThemes;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * One skin package: a folder with skin.json (manifest) and layout.json (layout tree with {{tokens}}).
+ */
+final class Skin {
+
+	public const FIELD_TYPES = array( 'text', 'textarea', 'email', 'url', 'color', 'image' );
+
+	public string $slug = '';
+	public string $dir  = '';
+	/** @var array<string,mixed> */
+	public array $manifest = array();
+
+	public static function from_dir( string $dir ): ?Skin {
+		$dir  = untrailingslashit( $dir );
+		$file = $dir . '/skin.json';
+		if ( ! is_readable( $file ) || ! is_readable( $dir . '/layout.json' ) ) {
+			return null;
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+		$data = json_decode( (string) file_get_contents( $file ), true );
+		if ( ! is_array( $data ) || ! isset( $data['slug'], $data['name'] ) || 1 !== preg_match( '/^[a-z0-9-]{1,40}$/', (string) $data['slug'] ) ) {
+			return null;
+		}
+		$skin           = new self();
+		$skin->slug     = (string) $data['slug'];
+		$skin->dir      = $dir;
+		$skin->manifest = $data;
+		return $skin;
+	}
+
+	/** Translate a manifest string with the skin's own "translations" map (keyed by locale, e.g. pl_PL, or language, e.g. pl). */
+	public function t( string $text ): string {
+		$map    = (array) ( $this->manifest['translations'] ?? array() );
+		$locale = determine_locale();
+		foreach ( array( $locale, substr( $locale, 0, 2 ) ) as $key ) {
+			if ( isset( $map[ $key ][ $text ] ) && is_string( $map[ $key ][ $text ] ) ) {
+				return $map[ $key ][ $text ];
+			}
+		}
+		return $text;
+	}
+
+	public function name(): string {
+		return $this->t( (string) $this->manifest['name'] );
+	}
+
+	public function description(): string {
+		return $this->t( (string) ( $this->manifest['description'] ?? '' ) );
+	}
+
+	public function version(): string {
+		return (string) ( $this->manifest['version'] ?? '1.0.0' );
+	}
+
+	/** 'pro' for skins that need an active HexaThemes PRO licence. */
+	public function tier(): string {
+		return 'pro' === ( $this->manifest['tier'] ?? '' ) ? 'pro' : 'free';
+	}
+
+	public function template(): string {
+		return 'wide' === ( $this->manifest['template'] ?? '' ) ? 'wide' : 'canvas';
+	}
+
+	/** @return array<int,array<string,string>> id => label list */
+	public function groups(): array {
+		$out = array();
+		foreach ( (array) ( $this->manifest['groups'] ?? array() ) as $g ) {
+			if ( is_array( $g ) && isset( $g['id'], $g['label'] ) ) {
+				$out[] = array( 'id' => (string) $g['id'], 'label' => $this->t( (string) $g['label'] ) );
+			}
+		}
+		return $out ? $out : array( array( 'id' => 'general', 'label' => 'General' ) );
+	}
+
+	/** @return array<string,array<string,string>> key => normalized field */
+	public function fields(): array {
+		$groups = array_column( $this->groups(), 'id' );
+		$out    = array();
+		foreach ( (array) ( $this->manifest['fields'] ?? array() ) as $f ) {
+			if ( ! is_array( $f ) || ! isset( $f['key'], $f['type'] ) || 1 !== preg_match( '/^[a-z0-9_]{1,32}$/', (string) $f['key'] ) || ! in_array( $f['type'], self::FIELD_TYPES, true ) ) {
+				continue;
+			}
+			$out[ (string) $f['key'] ] = array(
+				'key'     => (string) $f['key'],
+				'type'    => (string) $f['type'],
+				'group'   => in_array( $f['group'] ?? '', $groups, true ) ? (string) $f['group'] : $groups[0],
+				'label'   => $this->t( (string) ( $f['label'] ?? $f['key'] ) ),
+				'help'    => $this->t( (string) ( $f['help'] ?? '' ) ),
+				'default' => (string) ( $f['default'] ?? '' ),
+			);
+		}
+		return $out;
+	}
+
+	/** @return array<string,string> */
+	public function defaults(): array {
+		return array_map( static fn( $f ) => $f['default'], $this->fields() );
+	}
+
+	/**
+	 * Required / recommended plugins.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	public function requirements(): array {
+		$out = array();
+		foreach ( (array) ( $this->manifest['requires'] ?? array() ) as $r ) {
+			if ( ! is_array( $r ) || empty( $r['name'] ) || empty( $r['file'] ) || 1 !== preg_match( '#^[a-z0-9_.-]+/[a-z0-9_.-]+\.php$#i', (string) $r['file'] ) ) {
+				continue;
+			}
+			$slug  = isset( $r['slug'] ) && 1 === preg_match( '/^[a-z0-9-]{1,60}$/', (string) $r['slug'] ) ? (string) $r['slug'] : '';
+			$out[] = array(
+				'name'     => (string) $r['name'],
+				'slug'     => $slug,
+				'file'     => (string) $r['file'],
+				'reason'   => $this->t( (string) ( $r['reason'] ?? '' ) ),
+				'required' => ! isset( $r['required'] ) || (bool) $r['required'],
+			);
+		}
+		return $out;
+	}
+
+	/** @return array<string,mixed>|null */
+	public function layout(): ?array {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+		$data = json_decode( (string) file_get_contents( $this->dir . '/layout.json' ), true );
+		return is_array( $data ) ? $data : null;
+	}
+
+	/**
+	 * Clean user input against the field definitions; missing values fall back to the defaults.
+	 *
+	 * @param array<string,mixed> $input Raw values (unslashed).
+	 * @return array<string,string>
+	 */
+	public function sanitize_values( array $input ): array {
+		$out = $this->defaults();
+		foreach ( $this->fields() as $key => $f ) {
+			if ( ! array_key_exists( $key, $input ) ) {
+				continue;
+			}
+			$v = is_scalar( $input[ $key ] ) ? (string) $input[ $key ] : '';
+			switch ( $f['type'] ) {
+				case 'email':
+					$v = sanitize_email( $v );
+					break;
+				case 'url':
+					$v = esc_url_raw( $v );
+					break;
+				case 'color':
+					$v = 1 === preg_match( '/^#[0-9a-fA-F]{6}$/', trim( $v ) ) ? strtolower( trim( $v ) ) : $f['default'];
+					break;
+				case 'image':
+					$id = absint( $v );
+					$v  = ( $id && 'attachment' === get_post_type( $id ) && wp_attachment_is_image( $id ) ) ? (string) $id : '';
+					break;
+				case 'textarea':
+					$v = trim( sanitize_textarea_field( $v ) );
+					break;
+				default:
+					$v = trim( sanitize_text_field( $v ) );
+			}
+			$out[ $key ] = $v;
+		}
+		return $out;
+	}
+}

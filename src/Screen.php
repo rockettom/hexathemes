@@ -1,0 +1,384 @@
+<?php
+namespace HexaThemes;
+
+defined( 'ABSPATH' ) || exit;
+
+
+/**
+ * Admin screen "Skins": gallery with import, and a customization panel for every imported skin.
+ *
+ * An imported skin is a normal page (Canvas template) built from the skin layout. The page remembers which skin
+ * and which values it was generated from (post meta _hexathemes_skin), so the panel can regenerate it after the
+ * logo, texts, contact data or colours change.
+ */
+final class Screen {
+
+	public const CAP  = 'manage_options';
+	public const PAGE = 'hexathemes';
+	public const META = '_hexathemes_skin';
+
+	public static function init(): void {
+		add_action( 'admin_menu', array( self::class, 'register' ), 20 );
+		add_action( 'admin_post_hexathemes_import', array( self::class, 'handle_import' ) );
+		add_action( 'admin_post_hexathemes_apply', array( self::class, 'handle_apply' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
+	}
+
+	public static function register(): void {
+		add_submenu_page( Bridge::PARENT_MENU, __( 'Skins', 'hexathemes' ), __( 'Skins', 'hexathemes' ), self::CAP, self::PAGE, array( self::class, 'render' ) );
+	}
+
+	public static function assets( $hook ): void {
+		if ( false === strpos( (string) $hook, self::PAGE ) ) {
+			return;
+		}
+		wp_enqueue_media();
+		wp_enqueue_style( 'hexathemes', HEXATHEMES_URL . 'assets/admin/skins.css', array(), HEXATHEMES_VERSION );
+		wp_enqueue_script( 'hexathemes', HEXATHEMES_URL . 'assets/admin/skins.js', array( 'jquery' ), HEXATHEMES_VERSION, true );
+		wp_localize_script(
+			'hexathemes',
+			'hexathemesL10n',
+			array(
+				'choose' => __( 'Choose image', 'hexathemes' ),
+				'use'    => __( 'Use this image', 'hexathemes' ),
+			)
+		);
+	}
+
+	/** @return array{slug:string,values:array<string,string>,hash:string,version:string}|null */
+	private static function meta( int $post_id ): ?array {
+		$m = get_post_meta( $post_id, self::META, true );
+		if ( ! is_array( $m ) || empty( $m['slug'] ) ) {
+			return null;
+		}
+		return array(
+			'slug'    => (string) $m['slug'],
+			'values'  => is_array( $m['values'] ?? null ) ? array_map( 'strval', $m['values'] ) : array(),
+			'hash'    => (string) ( $m['hash'] ?? '' ),
+			'version' => (string) ( $m['version'] ?? '' ),
+		);
+	}
+
+	private static function tree_hash( int $post_id ): string {
+		return md5( (string) wp_json_encode( Bridge::load( $post_id ) ) );
+	}
+
+	private static function url( array $args = array() ): string {
+		return add_query_arg( array_merge( array( 'page' => self::PAGE ), $args ), admin_url( 'admin.php' ) );
+	}
+
+	/** @return array<int,\WP_Post> */
+	private static function instances(): array {
+		return get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'meta_key'       => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small, admin only.
+				'posts_per_page' => 100,
+				'no_found_rows'  => true,
+			)
+		);
+	}
+
+	// ---------------------------------------------------------------- actions
+
+	public static function handle_import(): void {
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexathemes' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'hexathemes_import' );
+		$slug = isset( $_POST['skin'] ) ? sanitize_key( wp_unslash( $_POST['skin'] ) ) : '';
+		$skin = Registry::get( $slug );
+		if ( ! $skin ) {
+			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'nokskin' ) ) );
+			exit;
+		}
+		if ( Requirements::unmet( $skin ) ) {
+			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'requires' ) ) );
+			exit;
+		}
+		if ( ! License::allows( $skin ) ) {
+			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'license' ) ) );
+			exit;
+		}
+		$values = $skin->defaults();
+		$tree   = Builder::build( $skin, $values );
+		$id     = $tree ? wp_insert_post(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'draft',
+				'post_title'  => $skin->name(),
+			),
+			true
+		) : 0;
+		if ( ! $tree || is_wp_error( $id ) || ! $id ) {
+			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'failed' ) ) );
+			exit;
+		}
+		self::save_page( (int) $id, $skin, $tree, $values );
+		wp_safe_redirect( self::url( array( 'skin' => (int) $id, 'hexathemes_msg' => 'imported' ) ) );
+		exit;
+	}
+
+	public static function handle_apply(): void {
+		$id = isset( $_POST['post'] ) ? absint( $_POST['post'] ) : 0;
+		if ( ! current_user_can( self::CAP ) || ! $id || ! current_user_can( 'edit_post', $id ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexathemes' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'hexathemes_apply_' . $id );
+		$meta = self::meta( $id );
+		$skin = $meta ? Registry::get( $meta['slug'] ) : null;
+		if ( ! $meta || ! $skin ) {
+			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'nokskin' ) ) );
+			exit;
+		}
+		if ( ! License::allows( $skin ) ) {
+			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'license' ) ) );
+			exit;
+		}
+		// The page was changed in the builder after the skin generated it: ask before overwriting.
+		$edited = '' !== $meta['hash'] && self::tree_hash( $id ) !== $meta['hash'];
+		if ( $edited && empty( $_POST['hexathemes_overwrite'] ) ) {
+			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'edited' ) ) );
+			exit;
+		}
+		$raw    = isset( $_POST['hexathemes_skin'] ) && is_array( $_POST['hexathemes_skin'] ) ? map_deep( wp_unslash( $_POST['hexathemes_skin'] ), 'strval' ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field type below.
+		$values = $skin->sanitize_values( $raw );
+		$tree   = Builder::build( $skin, $values );
+		if ( ! $tree ) {
+			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'failed' ) ) );
+			exit;
+		}
+		wp_save_post_revision( $id ); // a way back if the result is not what was expected.
+		self::save_page( $id, $skin, $tree, $values );
+		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'saved' ) ) );
+		exit;
+	}
+
+	/**
+	 * @param array<string,mixed>  $tree   Layout tree.
+	 * @param array<string,string> $values Values it was built from.
+	 */
+	private static function save_page( int $id, Skin $skin, array $tree, array $values ): void {
+		Bridge::save( $id, $tree, $skin->template() );
+		update_post_meta(
+			$id,
+			self::META,
+			array(
+				'slug'    => $skin->slug,
+				'version' => $skin->version(),
+				'values'  => $values,
+				'hash'    => self::tree_hash( $id ),
+			)
+		);
+	}
+
+	// ---------------------------------------------------------------- views
+
+	public static function render(): void {
+		if ( ! current_user_can( self::CAP ) ) {
+			return;
+		}
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only display parameters.
+		$post_id = isset( $_GET['skin'] ) ? absint( $_GET['skin'] ) : 0;
+		$msg     = isset( $_GET['hexathemes_msg'] ) ? sanitize_key( wp_unslash( $_GET['hexathemes_msg'] ) ) : '';
+		// phpcs:enable
+		echo '<div class="wrap hexathemes"><h1>' . esc_html__( 'HexaThemes - Skins', 'hexathemes' ) . '</h1>';
+		self::notice( $msg );
+		if ( $post_id && self::meta( $post_id ) && current_user_can( 'edit_post', $post_id ) ) {
+			self::render_panel( $post_id );
+		} else {
+			self::render_gallery();
+		}
+		echo '</div>';
+	}
+
+	private static function notice( string $msg ): void {
+		$map = array(
+			'imported' => array( 'success', __( 'Skin imported as a draft page. Customize it below, then publish it from the page editor.', 'hexathemes' ) ),
+			'saved'    => array( 'success', __( 'Skin updated.', 'hexathemes' ) ),
+			'license'  => array( 'error', __( 'This skin needs an active HexaThemes PRO licence.', 'hexathemes' ) ),
+			'requires' => array( 'error', __( 'Install and activate the required plugins first.', 'hexathemes' ) ),
+			'failed'   => array( 'error', __( 'The skin could not be built.', 'hexathemes' ) ),
+			'nokskin'  => array( 'error', __( 'This skin is not available.', 'hexathemes' ) ),
+			'edited'   => array( 'warning', __( 'This page was changed in the builder after the skin generated it. Tick the confirmation box to overwrite those changes.', 'hexathemes' ) ),
+		);
+		if ( isset( $map[ $msg ] ) ) {
+			printf( '<div class="notice notice-%1$s"><p>%2$s</p></div>', esc_attr( $map[ $msg ][0] ), esc_html( $map[ $msg ][1] ) );
+		}
+	}
+
+	/** @param array<string,mixed> $req Requirement. */
+	private static function requirement_line( array $req ): void {
+		$status = Requirements::status( $req );
+		$labels = array(
+			Requirements::ACTIVE   => __( 'Active', 'hexathemes' ),
+			Requirements::INACTIVE => __( 'Installed, not active', 'hexathemes' ),
+			Requirements::MISSING  => __( 'Not installed', 'hexathemes' ),
+		);
+		echo '<li class="hxt-req hxt-req--' . esc_attr( $status ) . '"><strong>' . esc_html( (string) $req['name'] ) . '</strong> ';
+		echo '<span class="hxt-badge">' . esc_html( $labels[ $status ] ) . '</span> ';
+		echo esc_html( $req['required'] ? __( '(required)', 'hexathemes' ) : __( '(recommended)', 'hexathemes' ) );
+		if ( '' !== $req['reason'] ) {
+			echo '<br><span class="description">' . esc_html( (string) $req['reason'] ) . '</span>';
+		}
+		$url = Requirements::action_url( $req );
+		if ( '' !== $url ) {
+			$text = Requirements::INACTIVE === $status ? __( 'Activate', 'hexathemes' ) : __( 'Install', 'hexathemes' );
+			echo ' <a class="button button-small" href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>';
+		}
+		echo '</li>';
+	}
+
+	/** PRO build only: one line with the licence state. */
+	private static function licence_line(): void {
+		if ( ! License::is_premium_build() ) {
+			return;
+		}
+		$st     = License::status();
+		$labels = array(
+			'active'  => __( 'Licence: active.', 'hexathemes' ),
+			'grace'   => __( 'Licence: expired, in the grace period. Renew it soon to keep importing and changing PRO skins.', 'hexathemes' ),
+			'expired' => __( 'Licence: expired. PRO skins cannot be imported or changed; pages already made from them are not affected.', 'hexathemes' ),
+			'none'    => __( 'Licence: none. Free skins work; activate a licence to use PRO skins.', 'hexathemes' ),
+		);
+		echo '<p class="hxt-licence hxt-licence--' . esc_attr( $st['state'] ) . '">' . esc_html( $labels[ $st['state'] ] ) . ' <a href="' . esc_url( License::account_url() ) . '">' . esc_html__( 'Manage licence', 'hexathemes' ) . '</a></p>';
+	}
+
+	private static function render_gallery(): void {
+		$skins = Registry::all();
+		self::licence_line();
+		echo '<h2>' . esc_html__( 'Available skins', 'hexathemes' ) . '</h2>';
+		echo '<p class="description">' . esc_html__( 'A skin is a ready-made page. Import it, then change the logo, texts, contact details and colours here, or fine-tune it in the builder.', 'hexathemes' ) . '</p>';
+		if ( ! $skins ) {
+			echo '<p>' . esc_html__( 'No skins are installed.', 'hexathemes' ) . '</p>';
+		}
+		echo '<div class="hxt-grid">';
+		foreach ( $skins as $skin ) {
+			$unmet   = Requirements::unmet( $skin );
+			$locked  = ! License::allows( $skin );
+			echo '<div class="hxt-card"><h3>' . esc_html( $skin->name() ) . ' <small>v' . esc_html( $skin->version() ) . '</small>' . ( 'pro' === $skin->tier() ? ' <span class="hxt-badge hxt-badge--pro">PRO</span>' : '' ) . '</h3>';
+			echo '<p>' . esc_html( $skin->description() ) . '</p>';
+			if ( $skin->requirements() ) {
+				echo '<h4>' . esc_html__( 'Required plugins', 'hexathemes' ) . '</h4><ul class="hxt-reqs">';
+				foreach ( $skin->requirements() as $req ) {
+					self::requirement_line( $req );
+				}
+				echo '</ul>';
+			}
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '">';
+			wp_nonce_field( 'hexathemes_import' );
+			echo '<button class="button button-primary" type="submit"' . ( $unmet || $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button>';
+			if ( $locked ) {
+				echo ' <span class="description">' . esc_html__( 'Needs an active HexaThemes PRO licence.', 'hexathemes' ) . '</span>';
+				if ( '' !== License::account_url() ) {
+					echo ' <a href="' . esc_url( License::account_url() ) . '">' . esc_html__( 'Licence', 'hexathemes' ) . '</a>';
+				}
+			} elseif ( $unmet ) {
+				echo ' <span class="description">' . esc_html__( 'Install and activate the required plugins to import this skin.', 'hexathemes' ) . '</span>';
+			}
+			echo '</form></div>';
+		}
+		echo '</div>';
+
+		$items = self::instances();
+		echo '<h2>' . esc_html__( 'Imported skins', 'hexathemes' ) . '</h2>';
+		if ( ! $items ) {
+			echo '<p>' . esc_html__( 'Nothing imported yet.', 'hexathemes' ) . '</p>';
+			return;
+		}
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Page', 'hexathemes' ) . '</th><th>' . esc_html__( 'Skin', 'hexathemes' ) . '</th><th>' . esc_html__( 'Status', 'hexathemes' ) . '</th><th></th></tr></thead><tbody>';
+		foreach ( $items as $p ) {
+			$meta = self::meta( $p->ID );
+			$skin = $meta ? Registry::get( $meta['slug'] ) : null;
+			$warn = '';
+			if ( $skin && Requirements::unmet( $skin ) ) {
+				$warn = ' <span class="hxt-badge hxt-badge--warn">' . esc_html__( 'Required plugin missing', 'hexathemes' ) . '</span>';
+			}
+			echo '<tr><td>' . esc_html( get_the_title( $p ) ) . '</td><td>' . esc_html( $skin ? $skin->name() : ( $meta['slug'] ?? '' ) ) . $warn . '</td><td>' . esc_html( get_post_status_object( $p->post_status )->label ?? $p->post_status ) . '</td><td>';
+			if ( $skin ) {
+				echo '<a class="button" href="' . esc_url( self::url( array( 'skin' => $p->ID ) ) ) . '">' . esc_html__( 'Customize', 'hexathemes' ) . '</a> ';
+			}
+			echo '<a class="button" href="' . esc_url( Bridge::editor_url( $p->ID ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a></td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	private static function render_panel( int $post_id ): void {
+		$meta = self::meta( $post_id );
+		$skin = $meta ? Registry::get( $meta['slug'] ) : null;
+		echo '<p><a href="' . esc_url( self::url() ) . '">&larr; ' . esc_html__( 'All skins', 'hexathemes' ) . '</a></p>';
+		if ( ! $meta || ! $skin ) {
+			echo '<p>' . esc_html__( 'The skin used by this page is no longer installed.', 'hexathemes' ) . '</p>';
+			return;
+		}
+		$values = array_merge( $skin->defaults(), $meta['values'] );
+		$edited = '' !== $meta['hash'] && self::tree_hash( $post_id ) !== $meta['hash'];
+		echo '<h2>' . esc_html( get_the_title( $post_id ) ) . ' <small>- ' . esc_html( $skin->name() ) . '</small></h2>';
+		echo '<p><a class="button" href="' . esc_url( Bridge::editor_url( $post_id ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a> ';
+		echo '<a class="button" href="' . esc_url( (string) get_edit_post_link( $post_id ) ) . '">' . esc_html__( 'Page settings', 'hexathemes' ) . '</a> ';
+		echo '<a class="button" href="' . esc_url( (string) get_preview_post_link( $post_id ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a></p>';
+
+		if ( $skin->requirements() ) {
+			echo '<div class="hxt-card"><h4>' . esc_html__( 'Required plugins', 'hexathemes' ) . '</h4><ul class="hxt-reqs">';
+			foreach ( $skin->requirements() as $req ) {
+				self::requirement_line( $req );
+			}
+			echo '</ul></div>';
+		}
+
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<input type="hidden" name="action" value="hexathemes_apply"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
+		wp_nonce_field( 'hexathemes_apply_' . $post_id );
+		$fields = $skin->fields();
+		foreach ( $skin->groups() as $group ) {
+			$in_group = array_filter( $fields, static fn( $f ) => $f['group'] === $group['id'] );
+			if ( ! $in_group ) {
+				continue;
+			}
+			echo '<h3>' . esc_html( $group['label'] ) . '</h3><table class="form-table" role="presentation">';
+			foreach ( $in_group as $f ) {
+				echo '<tr><th scope="row"><label for="hexathemes-f-' . esc_attr( $f['key'] ) . '">' . esc_html( $f['label'] ) . '</label></th><td>';
+				self::field( $f, (string) ( $values[ $f['key'] ] ?? '' ) );
+				if ( '' !== $f['help'] ) {
+					echo '<p class="description">' . esc_html( $f['help'] ) . '</p>';
+				}
+				echo '</td></tr>';
+			}
+			echo '</table>';
+		}
+		if ( $edited ) {
+			echo '<div class="notice notice-warning inline"><p><label><input type="checkbox" name="hexathemes_overwrite" value="1"> ' . esc_html__( 'This page was changed in the builder. Saving here regenerates it from the skin and overwrites those changes (a revision is kept).', 'hexathemes' ) . '</label></p></div>';
+		}
+		$locked = ! License::allows( $skin );
+		if ( $locked ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'This skin needs an active HexaThemes PRO licence to be changed here. You can still edit the page in the builder.', 'hexathemes' ) . '</p></div>';
+		}
+		echo '<p><button class="button button-primary" type="submit"' . ( $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Save and update the page', 'hexathemes' ) . '</button></p></form>';
+	}
+
+	/** @param array<string,string> $f Field definition. */
+	private static function field( array $f, string $value ): void {
+		$name = 'hexathemes_skin[' . $f['key'] . ']';
+		$id   = 'hexathemes-f-' . $f['key'];
+		switch ( $f['type'] ) {
+			case 'textarea':
+				echo '<textarea class="large-text" rows="3" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $value ) . '</textarea>';
+				break;
+			case 'color':
+				echo '<input type="color" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+				break;
+			case 'image':
+				$src = $value ? wp_get_attachment_image_url( (int) $value, 'thumbnail' ) : '';
+				echo '<div class="hxt-media"><input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+				echo '<img class="hxt-media__preview" alt="" src="' . esc_url( (string) $src ) . '"' . ( $src ? '' : ' hidden' ) . '> ';
+				echo '<button type="button" class="button hxt-media__pick">' . esc_html__( 'Choose image', 'hexathemes' ) . '</button> ';
+				echo '<button type="button" class="button-link hxt-media__clear"' . ( $src ? '' : ' hidden' ) . '>' . esc_html__( 'Remove', 'hexathemes' ) . '</button></div>';
+				break;
+			default:
+				$type = 'email' === $f['type'] ? 'email' : ( 'url' === $f['type'] ? 'url' : 'text' );
+				echo '<input class="regular-text" type="' . esc_attr( $type ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+		}
+	}
+}

@@ -1,0 +1,65 @@
+<?php
+namespace HexaThemes;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * The only place that talks to HexaBuilder (Free or PRO). If HexaBuilder's internals change, only this file does.
+ */
+final class Bridge {
+
+	public const MIN_VERSION = '1.6.0';
+	public const PARENT_MENU = 'hexa-settings';
+
+	/** HexaBuilder is active and recent enough. */
+	public static function available(): bool {
+		return defined( 'HEXA_VERSION' )
+			&& version_compare( (string) HEXA_VERSION, self::MIN_VERSION, '>=' )
+			&& class_exists( '\HexaBuilder\Builder\Storage' )
+			&& class_exists( '\HexaBuilder\Builder\Tree' );
+	}
+
+	/** Why HexaBuilder cannot be used, or an empty string when it can. */
+	public static function problem(): string {
+		if ( ! defined( 'HEXA_VERSION' ) ) {
+			return __( 'HexaThemes needs the HexaBuilder plugin (Free or PRO). Install and activate it first.', 'hexathemes' );
+		}
+		if ( ! self::available() ) {
+			/* translators: %s: minimum HexaBuilder version */
+			return sprintf( __( 'HexaThemes needs HexaBuilder %s or newer. Please update HexaBuilder.', 'hexathemes' ), self::MIN_VERSION );
+		}
+		return '';
+	}
+
+	/**
+	 * Store a layout tree in a page and switch the page to the given template.
+	 *
+	 * @param array<string,mixed> $tree Layout tree (version 2).
+	 * @return bool
+	 */
+	public static function save( int $post_id, array $tree, string $template ): bool {
+		$r = \HexaBuilder\Builder\Storage::save( $post_id, $tree, $template );
+		return ! is_wp_error( $r );
+	}
+
+	/** @return array<string,mixed>|null */
+	public static function load( int $post_id ): ?array {
+		return \HexaBuilder\Builder\Storage::load( $post_id );
+	}
+
+	public static function editor_url( int $post_id ): string {
+		return \HexaBuilder\Builder\Gutenberg_Bridge::editor_url( $post_id );
+	}
+
+	/**
+	 * Run a layout through HexaBuilder's own validator.
+	 *
+	 * @param array<string,mixed> $tree Tree.
+	 * @return array<int,string> Warnings.
+	 */
+	public static function warnings( array $tree ): array {
+		$w = array();
+		\HexaBuilder\Builder\Tree::sanitize( $tree, $w );
+		return $w;
+	}
+}
