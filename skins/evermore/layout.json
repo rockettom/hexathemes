@@ -1,0 +1,1813 @@
+{
+ "version": 2,
+ "root": [
+  {
+   "id": "c_001",
+   "type": "container",
+   "props": {
+    "tag": "header",
+    "bg_color": "#faf6f1",
+    "text_color": "{{color_dark}}",
+    "padding": "18px 20px"
+   },
+   "name": "Header",
+   "children": [
+    {
+     "id": "c_002",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto"
+     },
+     "children": [
+      {
+       "id": "c_003",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "justify": "between",
+        "align": "center",
+        "wrap": true,
+        "gap": "16px"
+       },
+       "children": [
+        {
+         "id": "w_004",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "{{short_name}}",
+          "tag": "h3",
+          "align": "left"
+         },
+         "$unless": "logo"
+        },
+        {
+         "id": "c_005",
+         "type": "container",
+         "props": {
+          "max_width": "200px"
+         },
+         "children": [
+          {
+           "id": "w_006",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{logo}}",
+            "size": "medium",
+            "alt": "{{company_name}}",
+            "url": "",
+            "new_tab": false,
+            "align": "left"
+           }
+          }
+         ],
+         "$if": "logo"
+        },
+        {
+         "id": "w_007",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"#services\">Services</a> &nbsp;·&nbsp; <a href=\"#packages\">Packages</a> &nbsp;·&nbsp; <a href=\"#stories\">Stories</a> &nbsp;·&nbsp; <a href=\"#contact\">Enquire</a></p>",
+          "align": "left"
+         },
+         "props": {
+          "hide_mobile": true
+         }
+        },
+        {
+         "id": "w_008",
+         "type": "widget",
+         "widget": "hxb/button",
+         "data": {
+          "text": "{{cta_text}}",
+          "url": "#contact",
+          "style": "primary",
+          "size": "s"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_009",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#faf6f1",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px"
+   },
+   "name": "Hero",
+   "children": [
+    {
+     "id": "c_010",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "48px"
+     },
+     "children": [
+      {
+       "id": "c_011",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "20px",
+        "max_width": "760px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_012",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>WEDDING &amp; EVENT PLANNING</p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_013",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "{{hero_title}}",
+          "tag": "h1",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_014",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>{{hero_text}}</p>",
+          "align": "center"
+         }
+        },
+        {
+         "id": "c_015",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "row",
+          "wrap": true,
+          "gap": "12px",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_016",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Plan your day with us",
+            "url": "#contact",
+            "style": "primary",
+            "size": "m"
+           }
+          },
+          {
+           "id": "w_017",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "See packages",
+            "url": "#packages",
+            "style": "outline",
+            "size": "m"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c_018",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "18px",
+        "align": "center"
+       },
+       "children": [
+        {
+         "id": "c_019",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_020",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{hero_image_2}}",
+            "size": "medium_large",
+            "alt": "Wedding bouquet",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "hero_image_2"
+          },
+          {
+           "id": "c_021",
+           "type": "container",
+           "props": {
+            "radius": "16px",
+            "min_height": "320px",
+            "bg_grad_from": "#d6c2ad",
+            "bg_grad_to": "{{color_dark}}",
+            "bg_grad_angle": 160
+           },
+           "children": [],
+           "$unless": "hero_image_2"
+          }
+         ]
+        },
+        {
+         "id": "c_022",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_023",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{hero_image}}",
+            "size": "medium_large",
+            "alt": "A couple on their wedding day",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "hero_image"
+          },
+          {
+           "id": "c_024",
+           "type": "container",
+           "props": {
+            "radius": "16px",
+            "min_height": "320px",
+            "bg_grad_from": "{{color_accent}}",
+            "bg_grad_to": "{{color_dark}}",
+            "bg_grad_angle": 160
+           },
+           "children": [],
+           "$unless": "hero_image"
+          }
+         ]
+        },
+        {
+         "id": "c_025",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_026",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{hero_image_3}}",
+            "size": "medium_large",
+            "alt": "Cutting the wedding cake",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "hero_image_3"
+          },
+          {
+           "id": "c_027",
+           "type": "container",
+           "props": {
+            "radius": "16px",
+            "min_height": "320px",
+            "bg_grad_from": "#d6c2ad",
+            "bg_grad_to": "{{color_dark}}",
+            "bg_grad_angle": 160
+           },
+           "children": [],
+           "$unless": "hero_image_3"
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_028",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "services"
+   },
+   "name": "Services",
+   "children": [
+    {
+     "id": "c_029",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "56px"
+     },
+     "children": [
+      {
+       "id": "c_030",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_031",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>What we do</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_032",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Every detail, taken care of",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_033",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_034",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_035",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{about_image}}",
+            "size": "large",
+            "alt": "Ceremony chairs ready for guests",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "about_image"
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         },
+         "$if": "about_image"
+        },
+        {
+         "id": "c_036",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center",
+          "radius": "18px",
+          "min_height": "360px",
+          "bg_grad_from": "{{color_accent}}",
+          "bg_grad_to": "{{color_dark}}",
+          "bg_grad_angle": 135
+         },
+         "children": [],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0,
+           "min_height": "240px"
+          }
+         },
+         "$unless": "about_image"
+        },
+        {
+         "id": "c_037",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "420px"
+         },
+         "children": [
+          {
+           "id": "w_038",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Full planning",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_039",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>From the first idea to the last dance: venue, suppliers, budget, schedule and design. You enjoy the engagement, we do the spreadsheets.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_040",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Venue search and visits",
+              "icon": "check"
+             },
+             {
+              "text": "Trusted photographers, florists and bands",
+              "icon": "check"
+             },
+             {
+              "text": "Budget and guest list tools",
+              "icon": "check"
+             }
+            ]
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      },
+      {
+       "id": "c_041",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_042",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "420px"
+         },
+         "children": [
+          {
+           "id": "w_043",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Day-of coordination",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_044",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Already planned everything? We take over a month before the day, confirm every supplier and run the schedule so you never have to look at your phone.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_045",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Timeline and supplier briefings",
+              "icon": "check"
+             },
+             {
+              "text": "Two coordinators on the day",
+              "icon": "check"
+             },
+             {
+              "text": "Rehearsal included",
+              "icon": "check"
+             }
+            ]
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_046",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_047",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{detail_image}}",
+            "size": "large",
+            "alt": "Wedding rings",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "detail_image"
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         },
+         "$if": "detail_image"
+        },
+        {
+         "id": "c_048",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center",
+          "radius": "18px",
+          "min_height": "360px",
+          "bg_grad_from": "{{color_dark}}",
+          "bg_grad_to": "{{color_accent}}",
+          "bg_grad_angle": 135
+         },
+         "children": [],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0,
+           "min_height": "240px"
+          }
+         },
+         "$unless": "detail_image"
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_049",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#faf6f1",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "packages"
+   },
+   "name": "Packages",
+   "children": [
+    {
+     "id": "c_050",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_051",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_052",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Packages</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_053",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Choose how much help you need",
+          "tag": "h2",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_054",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>Every wedding is different; these are starting points for our conversation.</p>",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_055",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "20px"
+       },
+       "children": [
+        {
+         "id": "c_056",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "16px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "36px 28px",
+          "radius": "4px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_057",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Coordination",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_058",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "from $1,900",
+            "tag": "h2",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_059",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Day-of coordination",
+              "icon": "check"
+             },
+             {
+              "text": "Supplier briefings",
+              "icon": "check"
+             },
+             {
+              "text": "Rehearsal",
+              "icon": "check"
+             }
+            ]
+           }
+          },
+          {
+           "id": "w_060",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Ask about this package",
+            "url": "#contact",
+            "style": "outline",
+            "size": "m"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_061",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "16px",
+          "bg_color": "{{color_accent}}",
+          "text_color": "#ffffff",
+          "padding": "36px 28px",
+          "radius": "4px",
+          "shadow": "md"
+         },
+         "children": [
+          {
+           "id": "w_062",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Most popular</strong></p>",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_063",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Partial planning",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_064",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "from $3,900",
+            "tag": "h2",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_065",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Everything in Coordination",
+              "icon": "check"
+             },
+             {
+              "text": "Venue and supplier search",
+              "icon": "check"
+             },
+             {
+              "text": "Design and styling plan",
+              "icon": "check"
+             }
+            ]
+           }
+          },
+          {
+           "id": "w_066",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Ask about this package",
+            "url": "#contact",
+            "style": "secondary",
+            "size": "m"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_067",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "16px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "36px 28px",
+          "radius": "4px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_068",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Full planning",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_069",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "from $6,900",
+            "tag": "h2",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_070",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Everything in Partial",
+              "icon": "check"
+             },
+             {
+              "text": "Unlimited meetings",
+              "icon": "check"
+             },
+             {
+              "text": "Guest travel and stay",
+              "icon": "check"
+             }
+            ]
+           }
+          },
+          {
+           "id": "w_071",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Ask about this package",
+            "url": "#contact",
+            "style": "outline",
+            "size": "m"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_072",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px"
+   },
+   "name": "Process",
+   "children": [
+    {
+     "id": "c_073",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_074",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "22px",
+        "max_width": "760px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "c_075",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px",
+          "max_width": "720px",
+          "margin": "0 auto"
+         },
+         "children": [
+          {
+           "id": "w_076",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>How we work</strong></p>",
+            "align": "center"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_077",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "From hello to happily ever after",
+            "tag": "h2",
+            "align": "center"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_078",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "row",
+          "gap": "24px",
+          "align": "start"
+         },
+         "children": [
+          {
+           "id": "w_079",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "I",
+            "tag": "h3",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "c_080",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "4px",
+            "grow": 1,
+            "basis": "240px"
+           },
+           "children": [
+            {
+             "id": "w_081",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Meet us",
+              "tag": "h3",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_082",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p>A relaxed first meeting, in person or online. Tell us about the day you imagine.</p>",
+              "align": "left"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "c_083",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "row",
+          "gap": "24px",
+          "align": "start"
+         },
+         "children": [
+          {
+           "id": "w_084",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "II",
+            "tag": "h3",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "c_085",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "4px",
+            "grow": 1,
+            "basis": "240px"
+           },
+           "children": [
+            {
+             "id": "w_086",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Plan together",
+              "tag": "h3",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_087",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p>We send a plan and budget, and book the venue and suppliers with you.</p>",
+              "align": "left"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "c_088",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "row",
+          "gap": "24px",
+          "align": "start"
+         },
+         "children": [
+          {
+           "id": "w_089",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "III",
+            "tag": "h3",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "c_090",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "4px",
+            "grow": 1,
+            "basis": "240px"
+           },
+           "children": [
+            {
+             "id": "w_091",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Fine-tune",
+              "tag": "h3",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_092",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p>Tastings, fittings and a detailed timeline for everyone involved.</p>",
+              "align": "left"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "c_093",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "row",
+          "gap": "24px",
+          "align": "start"
+         },
+         "children": [
+          {
+           "id": "w_094",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "IV",
+            "tag": "h3",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "c_095",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "4px",
+            "grow": 1,
+            "basis": "240px"
+           },
+           "children": [
+            {
+             "id": "w_096",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Celebrate",
+              "tag": "h3",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_097",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p>On the day we run everything behind the scenes. You just enjoy it.</p>",
+              "align": "left"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_098",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#faf6f1",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "gallery"
+   },
+   "name": "Gallery",
+   "children": [
+    {
+     "id": "c_099",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_100",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_101",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Moments</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_102",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Recent celebrations",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "w_103",
+       "type": "widget",
+       "widget": "hxb/gallery",
+       "data": {
+        "images": "{{gallery}}",
+        "columns": "4",
+        "columns_tablet": "2",
+        "columns_mobile": "2",
+        "gap": "s",
+        "ratio": "3x4",
+        "size": "medium",
+        "link": "lightbox",
+        "captions": false
+       },
+       "$if": "gallery"
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   },
+   "$if": "gallery"
+  },
+  {
+   "id": "c_104",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "88px 20px",
+    "html_id": "stories"
+   },
+   "name": "Stories",
+   "children": [
+    {
+     "id": "c_105",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_106",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_107",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Love notes</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_108",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "What our couples say",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_109",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 2,
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "w_110",
+         "type": "widget",
+         "widget": "hxb/quote",
+         "data": {
+          "text": "<p>They thought of everything, and we did not have to worry about a single thing on the day. Sample review: replace with your own.</p>",
+          "author": "Sample couple",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_111",
+         "type": "widget",
+         "widget": "hxb/quote",
+         "data": {
+          "text": "<p>Calm, kind and incredibly organised. Our guests still talk about the evening. Sample review.</p>",
+          "author": "Sample couple",
+          "align": "center"
+         }
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_112",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "contact"
+   },
+   "name": "Contact",
+   "children": [
+    {
+     "id": "c_113",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_114",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "22px",
+        "max_width": "680px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "c_115",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px",
+          "max_width": "720px",
+          "margin": "0 auto"
+         },
+         "children": [
+          {
+           "id": "w_116",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Enquire</strong></p>",
+            "align": "center"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_117",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Tell us about your day",
+            "tag": "h2",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_118",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Send us the date, place and number of guests; we will reply within two working days.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        },
+        {
+         "id": "w_119",
+         "type": "widget",
+         "widget": "hxb/shortcode",
+         "data": {
+          "code": "{{form_shortcode}}"
+         }
+        },
+        {
+         "id": "w_120",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"{{phone_href}}\">{{phone}}</a> &nbsp;·&nbsp; <a href=\"mailto:{{email}}\">{{email}}</a><br>{{address}}</p>",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_121",
+         "type": "widget",
+         "widget": "hxb/social",
+         "data": {
+          "items": [
+           {
+            "network": "instagram",
+            "link": "{{instagram_url}}"
+           },
+           {
+            "network": "facebook",
+            "link": "{{facebook_url}}"
+           },
+           {
+            "network": "tiktok",
+            "link": "{{tiktok_url}}"
+           }
+          ],
+          "style": "plain",
+          "colors": "mono",
+          "size": "m",
+          "align": "center",
+          "new_tab": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_122",
+   "type": "container",
+   "props": {
+    "tag": "footer",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "56px 20px 28px"
+   },
+   "name": "Footer",
+   "children": [
+    {
+     "id": "c_123",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "28px"
+     },
+     "children": [
+      {
+       "id": "c_124",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "32px"
+       },
+       "children": [
+        {
+         "id": "c_125",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_126",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{company_name}}",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_127",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Wedding and event planning with a personal touch.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_128",
+           "type": "widget",
+           "widget": "hxb/social",
+           "data": {
+            "items": [
+             {
+              "network": "instagram",
+              "link": "{{instagram_url}}"
+             },
+             {
+              "network": "facebook",
+              "link": "{{facebook_url}}"
+             },
+             {
+              "network": "tiktok",
+              "link": "{{tiktok_url}}"
+             }
+            ],
+            "style": "plain",
+            "colors": "mono",
+            "size": "m",
+            "align": "center",
+            "new_tab": true
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_129",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_130",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Quick links",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_131",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"#services\">Services</a><br><a href=\"#packages\">Packages</a><br><a href=\"#stories\">Stories</a><br><a href=\"#contact\">Enquire</a></p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_132",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_133",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Office hours",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_134",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hours}}</p><p>Meetings by appointment.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      },
+      {
+       "id": "w_135",
+       "type": "widget",
+       "widget": "hxb/divider",
+       "data": {
+        "line": "solid",
+        "weight": "1",
+        "width": "full",
+        "color": "muted",
+        "align": "center"
+       }
+      },
+      {
+       "id": "w_136",
+       "type": "widget",
+       "widget": "hxb/text",
+       "data": {
+        "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
+        "align": "center"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

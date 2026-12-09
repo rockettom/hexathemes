@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ HexaThemes is an add-on for the HexaBuilder page builder (the free or the PRO ed
 * Pages made from skins are normal HexaBuilder pages. You can fine-tune them in the builder at any time, and they keep working if you deactivate HexaThemes.
 * If you changed a page in the builder and then change its skin settings, HexaThemes asks before overwriting your changes and keeps a revision.
 
-HexaThemes does not contact any external server. Skins are bundled with the plugin.
+HexaThemes does not contact any external server. Skins and their sample photos are bundled with the plugin. The HexaThemes PRO box on the Skins screen only links to the checkout page; nothing is loaded from it until you click.
 
 Included skins (all built only with free HexaBuilder widgets):
 
@@ -30,6 +30,9 @@ Included skins (all built only with free HexaBuilder widgets):
 * **Velvet - Beauty Salon**: price list, gallery, reviews, online booking link, social media and map.
 * **Lumen - Creative Portfolio**: gallery, showreel video, about, services, testimonials and a contact form.
 * **Ledger - Accounting & Law Office**: services, how you work, key numbers, FAQ, contact details and map.
+* **Haven - Guesthouse & B&B**: rooms with prices, highlights, gallery, things to do nearby, a guest review and booking.
+* **Torque - Car Repair & Service**: price list, how it works, workshop photos, reviews, contact cards and map.
+* **Evermore - Weddings & Events**: services, packages, how you work, gallery, love notes and an enquiry form.
 
 Skins marked "needs Contact Form 7" use that plugin for their form; HexaThemes shows an Install button for it.
 
@@ -53,6 +56,11 @@ Pages you created from skins stay as they are. Only the Skins screen disappears.
 From StockSnap.io, under the CC0 licence: free for personal and commercial use, no attribution required. Each skin folder has a CREDITS.txt with the source of every photo. Replace them with your own photos whenever you like.
 
 == Changelog ==
+
+= 0.5.0 =
+* Three new free skins, each with its own layout: Haven (guesthouse, B&B), Torque (car repair) and Evermore (weddings and events), with CC0 sample photos.
+* Skins can use a chosen photo as a full-width background (Torque hero).
+* HexaThemes PRO box at the end of the skin list (hidden once a PRO licence is active).
 
 = 0.4.0 =
 * Sample photos: every skin comes with free (CC0) photos. Import "with sample photos" adds them to the media library once and fills the skin's image and gallery fields; "Clean skin" keeps colour panels instead.

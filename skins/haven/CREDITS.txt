@@ -1,0 +1,47 @@
+Sample photos in images/ come from StockSnap.io and are released under the CC0 licence
+(https://stocksnap.io/license): free for personal and commercial use, no attribution required.
+They were cropped and converted to WebP for this skin.
+
+images/hero.webp
+  Red house by a lake
+  https://stocksnap.io/photo/house-cottage-1ZNKBBEU4O
+
+images/about.webp
+  Room with a fireplace and lake view
+  https://stocksnap.io/photo/vacation-room-YHCYOQUUSM
+
+images/room-1.webp
+  Double room with a balcony
+  https://stocksnap.io/photo/hotel-bed-XVTMPEYKEE
+
+images/room-2.webp
+  Cosy bedroom with wooden walls
+  https://stocksnap.io/photo/bed-bedroom-NNZ04PGNFD
+
+images/room-3.webp
+  Room with a sofa and balcony
+  https://stocksnap.io/photo/room-interior-WKMVXACB6C
+
+images/gallery-1.webp
+  Balcony with a mountain view
+  https://stocksnap.io/photo/balcony-apartment-UM8CIPCXHR
+
+images/gallery-2.webp
+  Picnic by the lake
+  https://stocksnap.io/photo/picnic-wine-QRAL4FD36P
+
+images/gallery-3.webp
+  Lake in the mountains
+  https://stocksnap.io/photo/lake-landscape-XDKGOZGXVY
+
+images/gallery-4.webp
+  Breakfast with fruit and waffles
+  https://stocksnap.io/photo/breakfast-fruit-UHZV3F1OZH
+
+images/gallery-5.webp
+  Wooden cabin in the evening
+  https://stocksnap.io/photo/log-cabin-T0BHAFEFFR
+
+images/gallery-6.webp
+  Boats at a jetty
+  https://stocksnap.io/photo/boats-docks-E5687272AA

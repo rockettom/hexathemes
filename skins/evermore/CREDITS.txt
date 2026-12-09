@@ -1,0 +1,39 @@
+Sample photos in images/ come from StockSnap.io and are released under the CC0 licence
+(https://stocksnap.io/license): free for personal and commercial use, no attribution required.
+They were cropped and converted to WebP for this skin.
+
+images/hero.webp
+  Newlyweds on a bench at sunset
+  https://stocksnap.io/photo/marriage-wedding-JB4CPU0LCU
+
+images/hero-2.webp
+  Wedding bouquet on a chair
+  https://stocksnap.io/photo/weddingflowers-bouquet-KXCXWFPPXT
+
+images/hero-3.webp
+  Cutting the wedding cake
+  https://stocksnap.io/photo/cakecut-wedding-TLBIHPDMKL
+
+images/about.webp
+  Ceremony chairs with ribbons
+  https://stocksnap.io/photo/weddingchairs-wedding-SEQ6XOMRLL
+
+images/detail.webp
+  Wedding rings
+  https://stocksnap.io/photo/wedding-rings-C1ZAW5IMSC
+
+images/gallery-1.webp
+  Exchanging rings
+  https://stocksnap.io/photo/wedding-couple-YJHZWANTEG
+
+images/gallery-2.webp
+  Couple embracing in a park
+  https://stocksnap.io/photo/couple-wedding-MMHT9YFRTF
+
+images/gallery-3.webp
+  Bride holding flowers
+  https://stocksnap.io/photo/wedding-flowers-GJQGLWOMOY
+
+images/gallery-4.webp
+  Couple dancing in a garden
+  https://stocksnap.io/photo/bride-groom-ZSG4QPA1QE

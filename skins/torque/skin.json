@@ -1,0 +1,230 @@
+{
+ "slug": "torque",
+ "name": "Torque - Car Repair & Service",
+ "version": "1.0.0",
+ "description": "One-page website for a car repair shop or tyre service: price list, how it works, workshop photos, reviews, contact cards and map.",
+ "author": "HexaApp",
+ "template": "canvas",
+ "requires": [],
+ "groups": [
+  {
+   "id": "brand",
+   "label": "Brand"
+  },
+  {
+   "id": "hero",
+   "label": "Hero section"
+  },
+  {
+   "id": "content",
+   "label": "Photos and links"
+  },
+  {
+   "id": "contact",
+   "label": "Contact details"
+  },
+  {
+   "id": "style",
+   "label": "Colours"
+  }
+ ],
+ "fields": [
+  {
+   "key": "logo",
+   "type": "image",
+   "group": "brand",
+   "label": "Logo",
+   "help": "Leave empty to show the company name as a text logo."
+  },
+  {
+   "key": "short_name",
+   "type": "text",
+   "group": "brand",
+   "label": "Text logo",
+   "default": "TORQUE"
+  },
+  {
+   "key": "company_name",
+   "type": "text",
+   "group": "brand",
+   "label": "Company name",
+   "default": "Torque Auto Service"
+  },
+  {
+   "key": "cta_text",
+   "type": "text",
+   "group": "brand",
+   "label": "Header button text",
+   "default": "Book a Service"
+  },
+  {
+   "key": "hero_title",
+   "type": "text",
+   "group": "hero",
+   "label": "Main headline",
+   "default": "Car repairs done right, at a fair price"
+  },
+  {
+   "key": "hero_text",
+   "type": "textarea",
+   "group": "hero",
+   "label": "Intro text",
+   "default": "Servicing, brakes, diagnostics and air conditioning for all makes. A fixed price before we start and a 12-month warranty on every repair."
+  },
+  {
+   "key": "hero_image",
+   "type": "image",
+   "group": "hero",
+   "label": "Hero background photo"
+  },
+  {
+   "key": "about_image",
+   "type": "image",
+   "group": "hero",
+   "label": "\"Why us\" photo"
+  },
+  {
+   "key": "gallery",
+   "type": "gallery",
+   "group": "content",
+   "label": "Gallery photos",
+   "help": "Leave empty to hide the gallery section."
+  },
+  {
+   "key": "phone",
+   "type": "text",
+   "group": "contact",
+   "label": "Phone number",
+   "default": "(555) 880-2040"
+  },
+  {
+   "key": "email",
+   "type": "email",
+   "group": "contact",
+   "label": "Email address",
+   "default": "service@torque.example"
+  },
+  {
+   "key": "address",
+   "type": "text",
+   "group": "contact",
+   "label": "Address",
+   "default": "18 Industrial Road, Your City"
+  },
+  {
+   "key": "hours",
+   "type": "text",
+   "group": "contact",
+   "label": "Opening hours",
+   "default": "Mon-Fri 7:30-18:00, Sat 8:00-13:00"
+  },
+  {
+   "key": "map_lat",
+   "type": "text",
+   "group": "contact",
+   "label": "Map latitude",
+   "default": "52.2297",
+   "help": "Decimal degrees, e.g. 52.2297."
+  },
+  {
+   "key": "map_lon",
+   "type": "text",
+   "group": "contact",
+   "label": "Map longitude",
+   "default": "21.0122"
+  },
+  {
+   "key": "color_dark",
+   "type": "color",
+   "group": "style",
+   "label": "Dark colour (text, dark sections)",
+   "default": "#111827"
+  },
+  {
+   "key": "color_accent",
+   "type": "color",
+   "group": "style",
+   "label": "Accent colour (highlights, photo frames)",
+   "default": "#dc2626"
+  }
+ ],
+ "translations": {
+  "pl_PL": {
+   "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
+   "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
+   "Address": "Adres",
+   "Brand": "Marka",
+   "Classic car with an open engine": "Klasyczne auto z odkrytym silnikiem",
+   "Colours": "Kolory",
+   "Company name": "Nazwa firmy",
+   "Contact details": "Dane kontaktowe",
+   "Cylinder head of an engine": "Głowica silnika",
+   "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
+   "Decimal degrees, e.g. 52.2297.": "Stopnie dziesiętne, np. 52.2297.",
+   "Email address": "Adres e-mail",
+   "Engine valves close up": "Zawory silnika z bliska",
+   "Gallery photos": "Zdjęcia do galerii",
+   "Header button text": "Tekst przycisku w nagłówku",
+   "Hero background photo": "Zdjęcie w tle sekcji głównej",
+   "Hero section": "Sekcja główna",
+   "Intro text": "Tekst wprowadzający",
+   "Jump cables on a car battery": "Kable rozruchowe na akumulatorze",
+   "Leave empty to hide the gallery section.": "Zostaw puste, aby ukryć sekcję galerii.",
+   "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
+   "Logo": "Logo",
+   "Main headline": "Główny nagłówek",
+   "Map latitude": "Szerokość geograficzna mapy",
+   "Map longitude": "Długość geograficzna mapy",
+   "One-page website for a car repair shop or tyre service: price list, how it works, workshop photos, reviews, contact cards and map.": "Jednostronicowa strona dla warsztatu samochodowego lub serwisu opon: cennik, przebieg naprawy, zdjęcia warsztatu, opinie, karty kontaktowe i mapa.",
+   "Opening hours": "Godziny otwarcia",
+   "Phone number": "Numer telefonu",
+   "Photos and links": "Zdjęcia i linki",
+   "Red car after service": "Czerwone auto po serwisie",
+   "Socket wrench set": "Zestaw kluczy nasadowych",
+   "Spanners": "Klucze płaskie",
+   "Text logo": "Logo tekstowe",
+   "Torque - Car Repair & Service": "Torque - warsztat samochodowy",
+   "Tyre tread": "Bieżnik opony"
+  }
+ },
+ "samples": {
+  "hero_image": [
+   {
+    "file": "images/hero.webp",
+    "alt": "Classic car with an open engine"
+   }
+  ],
+  "about_image": [
+   {
+    "file": "images/about.webp",
+    "alt": "Socket wrench set"
+   }
+  ],
+  "gallery": [
+   {
+    "file": "images/gallery-1.webp",
+    "alt": "Engine valves close up"
+   },
+   {
+    "file": "images/gallery-2.webp",
+    "alt": "Jump cables on a car battery"
+   },
+   {
+    "file": "images/gallery-3.webp",
+    "alt": "Tyre tread"
+   },
+   {
+    "file": "images/gallery-4.webp",
+    "alt": "Spanners"
+   },
+   {
+    "file": "images/gallery-5.webp",
+    "alt": "Red car after service"
+   },
+   {
+    "file": "images/gallery-6.webp",
+    "alt": "Cylinder head of an engine"
+   }
+  ]
+ }
+}

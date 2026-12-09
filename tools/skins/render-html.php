@@ -16,13 +16,15 @@ $GLOBALS['hxt_att'] = array();
 function get_post_type( $id = null ) { return isset( $GLOBALS['hxt_att'][ (int) $id ] ) ? 'attachment' : false; }
 function get_post_meta( $id, $k = '', $s = false ) { return ''; }
 function wp_attachment_is_image( $id ) { return isset( $GLOBALS['hxt_att'][ (int) $id ] ); }
-function wp_get_attachment_image_url( $id ) { return isset( $GLOBALS['hxt_att'][ (int) $id ] ) ? 'file://' . $GLOBALS['hxt_att'][ (int) $id ] : ''; }
+// Background images must be http(s) URLs: serve / over HTTP (e.g. python3 -m http.server -d / 8765) and set HXT_IMG_BASE=http://127.0.0.1:8765.
+function hxt_img_url( $f ) { return ( getenv( 'HXT_IMG_BASE' ) ?: 'file://' ) . $f; }
+function wp_get_attachment_image_url( $id ) { return isset( $GLOBALS['hxt_att'][ (int) $id ] ) ? hxt_img_url( $GLOBALS['hxt_att'][ (int) $id ] ) : ''; }
 function wp_get_attachment_image( $id, $size = 'thumbnail', $icon = false, $attr = array() ) {
 	$f = $GLOBALS['hxt_att'][ (int) $id ] ?? '';
 	if ( '' === $f ) { return ''; }
 	list( $w, $h ) = getimagesize( $f );
 	$a = array_merge( array( 'alt' => '' ), (array) $attr );
-	$out = '<img src="file://' . htmlspecialchars( $f ) . '" width="' . $w . '" height="' . $h . '"';
+	$out = '<img src="' . htmlspecialchars( hxt_img_url( $f ) ) . '" width="' . $w . '" height="' . $h . '"';
 	foreach ( $a as $k => $v ) { $out .= ' ' . $k . '="' . htmlspecialchars( (string) $v ) . '"'; }
 	return $out . '>';
 }

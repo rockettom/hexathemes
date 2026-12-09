@@ -1,0 +1,286 @@
+{
+ "slug": "evermore",
+ "name": "Evermore - Weddings & Events",
+ "version": "1.0.0",
+ "description": "One-page website for a wedding planner or event agency: services, packages, how you work, gallery, love notes and an enquiry form.",
+ "author": "HexaApp",
+ "template": "canvas",
+ "requires": [
+  {
+   "name": "Contact Form 7",
+   "slug": "contact-form-7",
+   "file": "contact-form-7/wp-contact-form-7.php",
+   "required": true,
+   "reason": "Powers the enquiry form in the Enquire section."
+  }
+ ],
+ "groups": [
+  {
+   "id": "brand",
+   "label": "Brand"
+  },
+  {
+   "id": "hero",
+   "label": "Hero section"
+  },
+  {
+   "id": "content",
+   "label": "Photos and links"
+  },
+  {
+   "id": "contact",
+   "label": "Contact details"
+  },
+  {
+   "id": "style",
+   "label": "Colours"
+  }
+ ],
+ "fields": [
+  {
+   "key": "logo",
+   "type": "image",
+   "group": "brand",
+   "label": "Logo",
+   "help": "Leave empty to show the company name as a text logo."
+  },
+  {
+   "key": "short_name",
+   "type": "text",
+   "group": "brand",
+   "label": "Text logo",
+   "default": "Evermore"
+  },
+  {
+   "key": "company_name",
+   "type": "text",
+   "group": "brand",
+   "label": "Company name",
+   "default": "Evermore Weddings & Events"
+  },
+  {
+   "key": "cta_text",
+   "type": "text",
+   "group": "brand",
+   "label": "Header button text",
+   "default": "Enquire"
+  },
+  {
+   "key": "hero_title",
+   "type": "text",
+   "group": "hero",
+   "label": "Main headline",
+   "default": "Your day, beautifully planned"
+  },
+  {
+   "key": "hero_text",
+   "type": "textarea",
+   "group": "hero",
+   "label": "Intro text",
+   "default": "Wedding and event planning for couples who want to enjoy every moment: we take care of the venue, suppliers and schedule."
+  },
+  {
+   "key": "hero_image",
+   "type": "image",
+   "group": "hero",
+   "label": "Main photo (centre)"
+  },
+  {
+   "key": "hero_image_2",
+   "type": "image",
+   "group": "hero",
+   "label": "Photo on the left"
+  },
+  {
+   "key": "hero_image_3",
+   "type": "image",
+   "group": "hero",
+   "label": "Photo on the right"
+  },
+  {
+   "key": "about_image",
+   "type": "image",
+   "group": "content",
+   "label": "\"Full planning\" photo"
+  },
+  {
+   "key": "detail_image",
+   "type": "image",
+   "group": "content",
+   "label": "\"Day-of coordination\" photo"
+  },
+  {
+   "key": "gallery",
+   "type": "gallery",
+   "group": "content",
+   "label": "Gallery photos",
+   "help": "Leave empty to hide the gallery section."
+  },
+  {
+   "key": "instagram_url",
+   "type": "url",
+   "group": "content",
+   "label": "Instagram profile URL",
+   "help": "Leave a link empty to hide that icon."
+  },
+  {
+   "key": "facebook_url",
+   "type": "url",
+   "group": "content",
+   "label": "Facebook page URL"
+  },
+  {
+   "key": "tiktok_url",
+   "type": "url",
+   "group": "content",
+   "label": "TikTok profile URL"
+  },
+  {
+   "key": "phone",
+   "type": "text",
+   "group": "contact",
+   "label": "Phone number",
+   "default": "(555) 260-1414"
+  },
+  {
+   "key": "email",
+   "type": "email",
+   "group": "contact",
+   "label": "Email address",
+   "default": "hello@evermore.example"
+  },
+  {
+   "key": "address",
+   "type": "text",
+   "group": "contact",
+   "label": "Address",
+   "default": "12 Garden Row, Your City"
+  },
+  {
+   "key": "hours",
+   "type": "text",
+   "group": "contact",
+   "label": "Opening hours",
+   "default": "Mon-Fri 10:00-18:00"
+  },
+  {
+   "key": "form_shortcode",
+   "type": "textarea",
+   "group": "contact",
+   "label": "Enquiry form shortcode",
+   "default": "[contact-form-7 id=\"1\" title=\"Wedding enquiry\"]",
+   "help": "Create a form in Contact Form 7 and paste its shortcode here."
+  },
+  {
+   "key": "color_dark",
+   "type": "color",
+   "group": "style",
+   "label": "Dark colour (text, dark sections)",
+   "default": "#3b2f2f"
+  },
+  {
+   "key": "color_accent",
+   "type": "color",
+   "group": "style",
+   "label": "Accent colour (highlights, photo frames)",
+   "default": "#a47551"
+  }
+ ],
+ "translations": {
+  "pl_PL": {
+   "\"Day-of coordination\" photo": "Zdjęcie przy „Koordynacji w dniu ślubu”",
+   "\"Full planning\" photo": "Zdjęcie przy „Pełnej organizacji”",
+   "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
+   "Address": "Adres",
+   "Brand": "Marka",
+   "Bride holding flowers": "Panna młoda z kwiatami",
+   "Ceremony chairs with ribbons": "Krzesła na ceremonię ze wstążkami",
+   "Colours": "Kolory",
+   "Company name": "Nazwa firmy",
+   "Contact details": "Dane kontaktowe",
+   "Couple dancing in a garden": "Para tańcząca w ogrodzie",
+   "Couple embracing in a park": "Para w objęciach w parku",
+   "Create a form in Contact Form 7 and paste its shortcode here.": "Utwórz formularz w Contact Form 7 i wklej tutaj jego shortcode.",
+   "Cutting the wedding cake": "Krojenie tortu weselnego",
+   "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
+   "Email address": "Adres e-mail",
+   "Enquiry form shortcode": "Shortcode formularza zapytania",
+   "Evermore - Weddings & Events": "Evermore - wesela i eventy",
+   "Exchanging rings": "Wymiana obrączek",
+   "Facebook page URL": "Adres strony na Facebooku",
+   "Gallery photos": "Zdjęcia do galerii",
+   "Header button text": "Tekst przycisku w nagłówku",
+   "Hero section": "Sekcja główna",
+   "Instagram profile URL": "Adres profilu na Instagramie",
+   "Intro text": "Tekst wprowadzający",
+   "Leave a link empty to hide that icon.": "Zostaw link pusty, aby ukryć tę ikonę.",
+   "Leave empty to hide the gallery section.": "Zostaw puste, aby ukryć sekcję galerii.",
+   "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
+   "Logo": "Logo",
+   "Main headline": "Główny nagłówek",
+   "Main photo (centre)": "Główne zdjęcie (środek)",
+   "Newlyweds on a bench at sunset": "Nowożeńcy na ławce o zachodzie słońca",
+   "One-page website for a wedding planner or event agency: services, packages, how you work, gallery, love notes and an enquiry form.": "Jednostronicowa strona dla organizatora wesel lub agencji eventowej: usługi, pakiety, sposób pracy, galeria, opinie par i formularz zapytania.",
+   "Opening hours": "Godziny otwarcia",
+   "Phone number": "Numer telefonu",
+   "Photo on the left": "Zdjęcie po lewej",
+   "Photo on the right": "Zdjęcie po prawej",
+   "Photos and links": "Zdjęcia i linki",
+   "Powers the enquiry form in the Enquire section.": "Obsługuje formularz zapytania w sekcji „Zapytaj”.",
+   "Text logo": "Logo tekstowe",
+   "TikTok profile URL": "Adres profilu na TikToku",
+   "Wedding bouquet on a chair": "Bukiet ślubny na krześle",
+   "Wedding rings": "Obrączki"
+  }
+ },
+ "samples": {
+  "hero_image": [
+   {
+    "file": "images/hero.webp",
+    "alt": "Newlyweds on a bench at sunset"
+   }
+  ],
+  "hero_image_2": [
+   {
+    "file": "images/hero-2.webp",
+    "alt": "Wedding bouquet on a chair"
+   }
+  ],
+  "hero_image_3": [
+   {
+    "file": "images/hero-3.webp",
+    "alt": "Cutting the wedding cake"
+   }
+  ],
+  "about_image": [
+   {
+    "file": "images/about.webp",
+    "alt": "Ceremony chairs with ribbons"
+   }
+  ],
+  "detail_image": [
+   {
+    "file": "images/detail.webp",
+    "alt": "Wedding rings"
+   }
+  ],
+  "gallery": [
+   {
+    "file": "images/gallery-1.webp",
+    "alt": "Exchanging rings"
+   },
+   {
+    "file": "images/gallery-2.webp",
+    "alt": "Couple embracing in a park"
+   },
+   {
+    "file": "images/gallery-3.webp",
+    "alt": "Bride holding flowers"
+   },
+   {
+    "file": "images/gallery-4.webp",
+    "alt": "Couple dancing in a garden"
+   }
+  ]
+ }
+}

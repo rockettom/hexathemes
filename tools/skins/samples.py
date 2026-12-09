@@ -58,11 +58,79 @@ SAMPLES = {
     "ledger": {
         "about_image": [("about", "business-meeting_SSKSJIBMMP", "Advisors in a meeting")],
     },
+    "haven": {
+        "hero_image": [("hero", "house-cottage_1ZNKBBEU4O", "Red house by a lake")],
+        "about_image": [("about", "vacation-room_YHCYOQUUSM", "Room with a fireplace and lake view")],
+        "room1_photo": [("room-1", "hotel-bed_XVTMPEYKEE", "Double room with a balcony")],
+        "room2_photo": [("room-2", "bed-bedroom_NNZ04PGNFD", "Cosy bedroom with wooden walls")],
+        "room3_photo": [("room-3", "room-interior_WKMVXACB6C", "Room with a sofa and balcony")],
+        "gallery": [
+            ("gallery-1", "balcony-apartment_UM8CIPCXHR", "Balcony with a mountain view"),
+            ("gallery-2", "picnic-wine_QRAL4FD36P", "Picnic by the lake"),
+            ("gallery-3", "lake-landscape_XDKGOZGXVY", "Lake in the mountains"),
+            ("gallery-4", "breakfast-fruit_UHZV3F1OZH", "Breakfast with fruit and waffles"),
+            ("gallery-5", "log-cabin_T0BHAFEFFR", "Wooden cabin in the evening"),
+            ("gallery-6", "boats-docks_E5687272AA", "Boats at a jetty"),
+        ],
+    },
+    "torque": {
+        "hero_image": [("hero", "car-classic_NPWDQMBSP2", "Classic car with an open engine")],
+        "about_image": [("about", "wrench-sockets_M07SV6AMBD", "Socket wrench set")],
+        "gallery": [
+            ("gallery-1", "engine-block_739D74EEB8", "Engine valves close up"),
+            ("gallery-2", "jumpercables-battery_T7T37KWY8G", "Jump cables on a car battery"),
+            ("gallery-3", "tire-thread_MUVDMYQQXF", "Tyre tread"),
+            ("gallery-4", "wrench-tools_F91K0WLE2D", "Spanners"),
+            ("gallery-5", "car-vehicle_ZDGON8V7J3", "Red car after service"),
+            ("gallery-6", "engine-automotive_41DBNYWJEJ", "Cylinder head of an engine"),
+        ],
+    },
+    "evermore": {
+        "hero_image": [("hero", "marriage-wedding_JB4CPU0LCU", "Newlyweds on a bench at sunset")],
+        "hero_image_2": [("hero-2", "weddingflowers-bouquet_KXCXWFPPXT", "Wedding bouquet on a chair")],
+        "hero_image_3": [("hero-3", "cakecut-wedding_TLBIHPDMKL", "Cutting the wedding cake")],
+        "about_image": [("about", "weddingchairs-wedding_SEQ6XOMRLL", "Ceremony chairs with ribbons")],
+        "detail_image": [("detail", "wedding-rings_C1ZAW5IMSC", "Wedding rings")],
+        "gallery": [
+            ("gallery-1", "wedding-couple_YJHZWANTEG", "Exchanging rings"),
+            ("gallery-2", "couple-wedding_MMHT9YFRTF", "Couple embracing in a park"),
+            ("gallery-3", "wedding-flowers_GJQGLWOMOY", "Bride holding flowers"),
+            ("gallery-4", "bride-groom_ZSG4QPA1QE", "Couple dancing in a garden"),
+        ],
+    },
 }
 
 
 # Polish alt texts (added to the skin's translations map).
 PL = {
+    'Red house by a lake': 'Czerwony dom nad jeziorem',
+    'Room with a fireplace and lake view': 'Pokój z kominkiem i widokiem na jezioro',
+    'Double room with a balcony': 'Pokój dwuosobowy z balkonem',
+    'Cosy bedroom with wooden walls': 'Przytulna sypialnia z drewnianymi ścianami',
+    'Room with a sofa and balcony': 'Pokój z sofą i balkonem',
+    'Balcony with a mountain view': 'Balkon z widokiem na góry',
+    'Picnic by the lake': 'Piknik nad jeziorem',
+    'Lake in the mountains': 'Jezioro w górach',
+    'Breakfast with fruit and waffles': 'Śniadanie z owocami i goframi',
+    'Wooden cabin in the evening': 'Drewniany domek wieczorem',
+    'Boats at a jetty': 'Łodzie przy pomoście',
+    'Classic car with an open engine': 'Klasyczne auto z odkrytym silnikiem',
+    'Socket wrench set': 'Zestaw kluczy nasadowych',
+    'Engine valves close up': 'Zawory silnika z bliska',
+    'Jump cables on a car battery': 'Kable rozruchowe na akumulatorze',
+    'Tyre tread': 'Bieżnik opony',
+    'Spanners': 'Klucze płaskie',
+    'Red car after service': 'Czerwone auto po serwisie',
+    'Cylinder head of an engine': 'Głowica silnika',
+    'Newlyweds on a bench at sunset': 'Nowożeńcy na ławce o zachodzie słońca',
+    'Wedding bouquet on a chair': 'Bukiet ślubny na krześle',
+    'Cutting the wedding cake': 'Krojenie tortu weselnego',
+    'Ceremony chairs with ribbons': 'Krzesła na ceremonię ze wstążkami',
+    'Wedding rings': 'Obrączki',
+    'Exchanging rings': 'Wymiana obrączek',
+    'Couple embracing in a park': 'Para w objęciach w parku',
+    'Bride holding flowers': 'Panna młoda z kwiatami',
+    'Couple dancing in a garden': 'Para tańcząca w ogrodzie',
     'Construction worker on site': 'Pracownik budowlany na budowie',
     'Finished kitchen interior': 'Wykończone wnętrze kuchni',
     'Wood-fired pizzas and red wine': 'Pizza z pieca opalanego drewnem i czerwone wino',
@@ -108,7 +176,7 @@ def main(repo, src=None):
             entries = []
             for key, sid, alt in items:
                 rel = f"images/{key}.webp"
-                if src:
+                if src and os.path.isfile(os.path.join(src, slug, f"{key}.webp")):
                     os.makedirs(os.path.join(d, "images"), exist_ok=True)
                     shutil.copyfile(os.path.join(src, slug, f"{key}.webp"), os.path.join(d, rel))
                 assert os.path.isfile(os.path.join(d, rel)), rel

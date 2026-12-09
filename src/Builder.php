@@ -8,6 +8,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Tokens: {{key}} is replaced by the field value. Escaping depends on where the token sits: inside a string that
  * contains HTML the value is HTML-escaped; a string that is only the token gets the raw value (image ids, colours).
+ * Built-in tokens: {{year}}, {{phone_href}} and {{<image field>_url}} (full-size image URL, for backgrounds).
  * Nodes may carry "$if": "key" / "$unless": "key" to appear only when that value is not empty / empty.
  */
 final class Builder {
@@ -24,6 +25,13 @@ final class Builder {
 		$values               = array_merge( $skin->defaults(), $values );
 		$values['year']       = gmdate( 'Y' );
 		$values['phone_href'] = 'tel:' . preg_replace( '/[^0-9+]/', '', (string) ( $values['phone'] ?? '' ) );
+		// {{<image field>_url}}: full-size URL of a chosen image, for container backgrounds (e.g. a full-width hero).
+		foreach ( $skin->fields() as $key => $f ) {
+			if ( 'image' === $f['type'] ) {
+				$id                     = absint( $values[ $key ] ?? 0 );
+				$values[ $key . '_url' ] = $id ? (string) wp_get_attachment_image_url( $id, 'full' ) : '';
+			}
+		}
 		$root                 = array();
 		foreach ( $layout['root'] as $node ) {
 			$n = self::node( $node, $values );

@@ -1,0 +1,35 @@
+Sample photos in images/ come from StockSnap.io and are released under the CC0 licence
+(https://stocksnap.io/license): free for personal and commercial use, no attribution required.
+They were cropped and converted to WebP for this skin.
+
+images/hero.webp
+  Classic car with an open engine
+  https://stocksnap.io/photo/car-classic-NPWDQMBSP2
+
+images/about.webp
+  Socket wrench set
+  https://stocksnap.io/photo/wrench-sockets-M07SV6AMBD
+
+images/gallery-1.webp
+  Engine valves close up
+  https://stocksnap.io/photo/engine-block-739D74EEB8
+
+images/gallery-2.webp
+  Jump cables on a car battery
+  https://stocksnap.io/photo/jumpercables-battery-T7T37KWY8G
+
+images/gallery-3.webp
+  Tyre tread
+  https://stocksnap.io/photo/tire-thread-MUVDMYQQXF
+
+images/gallery-4.webp
+  Spanners
+  https://stocksnap.io/photo/wrench-tools-F91K0WLE2D
+
+images/gallery-5.webp
+  Red car after service
+  https://stocksnap.io/photo/car-vehicle-ZDGON8V7J3
+
+images/gallery-6.webp
+  Cylinder head of an engine
+  https://stocksnap.io/photo/engine-automotive-41DBNYWJEJ

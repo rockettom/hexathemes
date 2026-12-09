@@ -1,0 +1,1927 @@
+{
+ "version": 2,
+ "root": [
+  {
+   "id": "c_001",
+   "type": "container",
+   "props": {
+    "tag": "header",
+    "bg_color": "#f7f3ec",
+    "text_color": "{{color_dark}}",
+    "padding": "18px 20px"
+   },
+   "name": "Header",
+   "children": [
+    {
+     "id": "c_002",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto"
+     },
+     "children": [
+      {
+       "id": "c_003",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "justify": "between",
+        "align": "center",
+        "wrap": true,
+        "gap": "16px"
+       },
+       "children": [
+        {
+         "id": "w_004",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "{{short_name}}",
+          "tag": "h3",
+          "align": "left"
+         },
+         "$unless": "logo"
+        },
+        {
+         "id": "c_005",
+         "type": "container",
+         "props": {
+          "max_width": "200px"
+         },
+         "children": [
+          {
+           "id": "w_006",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{logo}}",
+            "size": "medium",
+            "alt": "{{company_name}}",
+            "url": "",
+            "new_tab": false,
+            "align": "left"
+           }
+          }
+         ],
+         "$if": "logo"
+        },
+        {
+         "id": "w_007",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"#rooms\">Rooms</a> &nbsp;·&nbsp; <a href=\"#about\">The house</a> &nbsp;·&nbsp; <a href=\"#area\">Around us</a> &nbsp;·&nbsp; <a href=\"#book\">Book</a></p>",
+          "align": "left"
+         },
+         "props": {
+          "hide_mobile": true
+         }
+        },
+        {
+         "id": "w_008",
+         "type": "widget",
+         "widget": "hxb/button",
+         "data": {
+          "text": "{{cta_text}}",
+          "url": "#book",
+          "style": "primary",
+          "size": "s"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_009",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f7f3ec",
+    "text_color": "{{color_dark}}",
+    "padding": "40px 20px 72px"
+   },
+   "name": "Hero",
+   "children": [
+    {
+     "id": "c_010",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "0"
+     },
+     "children": [
+      {
+       "id": "c_011",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "32px"
+       },
+       "children": [
+        {
+         "id": "c_012",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "560px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_013",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{hero_image}}",
+            "size": "large",
+            "alt": "Our guesthouse",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "hero_image"
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         },
+         "$if": "hero_image"
+        },
+        {
+         "id": "c_014",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "560px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center",
+          "radius": "18px",
+          "min_height": "460px",
+          "bg_grad_from": "{{color_dark}}",
+          "bg_grad_to": "{{color_accent}}",
+          "bg_grad_angle": 135
+         },
+         "children": [],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0,
+           "min_height": "240px"
+          }
+         },
+         "$unless": "hero_image"
+        },
+        {
+         "id": "c_015",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "16px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "32px",
+          "radius": "14px",
+          "shadow": "sm",
+          "grow": 1,
+          "basis": "340px"
+         },
+         "children": [
+          {
+           "id": "w_016",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Guesthouse · B&amp;B</strong></p>",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_017",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{hero_title}}",
+            "tag": "h1",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_018",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hero_text}}</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_019",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Check-in from 3 pm, check-out by 11 am",
+              "icon": "clock"
+             },
+             {
+              "text": "Home-made breakfast included",
+              "icon": "heart"
+             },
+             {
+              "text": "{{address}}",
+              "icon": "pin"
+             }
+            ]
+           }
+          },
+          {
+           "id": "c_020",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "row",
+            "wrap": true,
+            "gap": "12px",
+            "justify": "start"
+           },
+           "children": [
+            {
+             "id": "w_021",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Check availability",
+              "url": "{{booking_url}}",
+              "style": "primary",
+              "size": "m"
+             },
+             "$if": "booking_url"
+            },
+            {
+             "id": "w_022",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Book: {{phone}}",
+              "url": "{{phone_href}}",
+              "style": "primary",
+              "size": "m"
+             },
+             "$unless": "booking_url"
+            },
+            {
+             "id": "w_023",
+             "type": "widget",
+             "widget": "hxb/button",
+             "data": {
+              "text": "Email us",
+              "url": "mailto:{{email}}",
+              "style": "outline",
+              "size": "m"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "24px 16px 48px"
+    }
+   }
+  },
+  {
+   "id": "c_024",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "56px 20px"
+   },
+   "name": "Highlights",
+   "children": [
+    {
+     "id": "c_025",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_026",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 4,
+        "gap": "28px"
+       },
+       "children": [
+        {
+         "id": "c_027",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_028",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "pin",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_029",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "200 m to the lake",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_030",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>A short walk through the garden to the beach and jetty.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_031",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_032",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "heart",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_033",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Breakfast included",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_034",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Fresh bread, eggs from the farm next door and home-made jam.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_035",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_036",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "shield",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_037",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Free parking",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_038",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Safe parking on site, with a charger for electric cars.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_039",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_040",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "star",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_041",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Pets welcome",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_042",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Dogs are welcome in two of our rooms; just let us know.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_043",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f7f3ec",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "about"
+   },
+   "name": "About",
+   "children": [
+    {
+     "id": "c_044",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_045",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "center",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_046",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "420px"
+         },
+         "children": [
+          {
+           "id": "c_047",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "10px",
+            "max_width": "720px"
+           },
+           "children": [
+            {
+             "id": "w_048",
+             "type": "widget",
+             "widget": "hxb/text",
+             "data": {
+              "content": "<p><strong>The house</strong></p>",
+              "align": "left"
+             },
+             "props": {
+              "text_color": "{{color_accent}}"
+             }
+            },
+            {
+             "id": "w_049",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "A quiet place to slow down",
+              "tag": "h2",
+              "align": "left"
+             }
+            }
+           ]
+          },
+          {
+           "id": "w_050",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Our family has looked after this house for three generations. We kept the old beams and the tiled stove, and added everything you need for a comfortable stay: good beds, fast Wi-Fi and a garden that is yours to enjoy.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_051",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>We want you to feel at home from the moment you arrive.</p>",
+            "author": "The hosts",
+            "align": "left"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_052",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_053",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{about_image}}",
+            "size": "large",
+            "alt": "Our living room with a fireplace",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "about_image"
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         },
+         "$if": "about_image"
+        },
+        {
+         "id": "c_054",
+         "type": "container",
+         "props": {
+          "grow": 1,
+          "basis": "400px",
+          "display": "flex",
+          "direction": "column",
+          "justify": "center",
+          "radius": "18px",
+          "min_height": "380px",
+          "bg_grad_from": "{{color_accent}}",
+          "bg_grad_to": "{{color_dark}}",
+          "bg_grad_angle": 135
+         },
+         "children": [],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0,
+           "min_height": "240px"
+          }
+         },
+         "$unless": "about_image"
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_055",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "88px 20px",
+    "html_id": "rooms"
+   },
+   "name": "Rooms",
+   "children": [
+    {
+     "id": "c_056",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_057",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_058",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Rooms</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_059",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Choose your room",
+          "tag": "h2",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_060",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>All rooms have a private bathroom, Wi-Fi, towels and bed linen.</p>",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_061",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "28px"
+       },
+       "children": [
+        {
+         "id": "c_062",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "16px 16px 24px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_063",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{room1_photo}}",
+            "size": "medium_large",
+            "alt": "{{room1_name}}",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "room1_photo"
+          },
+          {
+           "id": "c_064",
+           "type": "container",
+           "props": {
+            "radius": "10px",
+            "min_height": "200px",
+            "bg_grad_from": "{{color_accent}}",
+            "bg_grad_to": "#78350f",
+            "bg_grad_angle": 150
+           },
+           "children": [],
+           "$unless": "room1_photo"
+          },
+          {
+           "id": "w_065",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{room1_name}}",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_066",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Our largest room, with a balcony overlooking the lake.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_067",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "King-size bed",
+              "icon": "check"
+             },
+             {
+              "text": "Balcony",
+              "icon": "check"
+             },
+             {
+              "text": "Up to 3 guests",
+              "icon": "check"
+             }
+            ]
+           }
+          },
+          {
+           "id": "w_068",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>{{room1_price}}</strong></p>",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_069",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "16px 16px 24px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_070",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{room2_photo}}",
+            "size": "medium_large",
+            "alt": "{{room2_name}}",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "room2_photo"
+          },
+          {
+           "id": "c_071",
+           "type": "container",
+           "props": {
+            "radius": "10px",
+            "min_height": "200px",
+            "bg_grad_from": "{{color_accent}}",
+            "bg_grad_to": "#78350f",
+            "bg_grad_angle": 150
+           },
+           "children": [],
+           "$unless": "room2_photo"
+          },
+          {
+           "id": "w_072",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{room2_name}}",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_073",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Cosy and bright, under the old wooden beams.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_074",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Double bed",
+              "icon": "check"
+             },
+             {
+              "text": "Garden view",
+              "icon": "check"
+             },
+             {
+              "text": "Up to 2 guests",
+              "icon": "check"
+             }
+            ]
+           }
+          },
+          {
+           "id": "w_075",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>{{room2_price}}</strong></p>",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_076",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "14px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "16px 16px 24px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_077",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{room3_photo}}",
+            "size": "medium_large",
+            "alt": "{{room3_name}}",
+            "url": "",
+            "new_tab": false,
+            "align": "center"
+           },
+           "$if": "room3_photo"
+          },
+          {
+           "id": "c_078",
+           "type": "container",
+           "props": {
+            "radius": "10px",
+            "min_height": "200px",
+            "bg_grad_from": "{{color_accent}}",
+            "bg_grad_to": "#78350f",
+            "bg_grad_angle": 150
+           },
+           "children": [],
+           "$unless": "room3_photo"
+          },
+          {
+           "id": "w_079",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{room3_name}}",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_080",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Two connected rooms, ideal for families with children.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_081",
+           "type": "widget",
+           "widget": "hxb/icon-list",
+           "data": {
+            "same_icon": false,
+            "icon": "check",
+            "items": [
+             {
+              "text": "Double + 2 single beds",
+              "icon": "check"
+             },
+             {
+              "text": "Kitchenette",
+              "icon": "check"
+             },
+             {
+              "text": "Up to 4 guests",
+              "icon": "check"
+             }
+            ]
+           }
+          },
+          {
+           "id": "w_082",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>{{room3_price}}</strong></p>",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_083",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px"
+   },
+   "name": "Gallery",
+   "children": [
+    {
+     "id": "c_084",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_085",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_086",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Gallery</strong></p>",
+          "align": "center"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_087",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Life at the house",
+          "tag": "h2",
+          "align": "center"
+         }
+        }
+       ]
+      },
+      {
+       "id": "w_088",
+       "type": "widget",
+       "widget": "hxb/gallery",
+       "data": {
+        "images": "{{gallery}}",
+        "columns": "3",
+        "columns_tablet": "2",
+        "columns_mobile": "2",
+        "gap": "s",
+        "ratio": "1x1",
+        "size": "medium",
+        "link": "lightbox",
+        "captions": false
+       },
+       "$if": "gallery"
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   },
+   "$if": "gallery"
+  },
+  {
+   "id": "c_089",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#f7f3ec",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "area"
+   },
+   "name": "Around us",
+   "children": [
+    {
+     "id": "c_090",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_091",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "10px",
+        "max_width": "720px"
+       },
+       "children": [
+        {
+         "id": "w_092",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><strong>Around us</strong></p>",
+          "align": "left"
+         },
+         "props": {
+          "text_color": "{{color_accent}}"
+         }
+        },
+        {
+         "id": "w_093",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Things to do nearby",
+          "tag": "h2",
+          "align": "left"
+         }
+        }
+       ]
+      },
+      {
+       "id": "c_094",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "32px"
+       },
+       "children": [
+        {
+         "id": "c_095",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "6px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_096",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>200 m</strong></p>",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_097",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Lake beach",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_098",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Swimming, kayaks and the best sunsets in the area.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_099",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "6px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_100",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>1 km</strong></p>",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_101",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Forest trails",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_102",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Marked walking and cycling routes of every length.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_103",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "6px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_104",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>8 km</strong></p>",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_105",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Old town",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_106",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Market square, museums and small cafes.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_107",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "80px 20px"
+   },
+   "name": "Review",
+   "children": [
+    {
+     "id": "c_108",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_109",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "20px",
+        "max_width": "760px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_110",
+         "type": "widget",
+         "widget": "hxb/rating",
+         "data": {
+          "value": "5",
+          "caption": "Rated 9.6 by our guests",
+          "size": "m",
+          "color": "gold",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_111",
+         "type": "widget",
+         "widget": "hxb/quote",
+         "data": {
+          "text": "<p>Wonderful hosts, a spotless room and the best breakfast we have had on holiday. We are already planning to come back. Sample review: replace with your own.</p>",
+          "author": "Sample guest",
+          "align": "center"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_112",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "{{color_accent}}",
+    "text_color": "#ffffff",
+    "padding": "72px 20px",
+    "html_id": "book"
+   },
+   "name": "Book",
+   "children": [
+    {
+     "id": "c_113",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_114",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "column",
+        "gap": "18px",
+        "max_width": "680px",
+        "margin": "0 auto"
+       },
+       "children": [
+        {
+         "id": "w_115",
+         "type": "widget",
+         "widget": "hxb/heading",
+         "data": {
+          "text": "Plan your stay",
+          "tag": "h2",
+          "align": "center"
+         }
+        },
+        {
+         "id": "w_116",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p>Write or call us with your dates; we usually answer within a few hours.</p>",
+          "align": "center"
+         }
+        },
+        {
+         "id": "c_117",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "row",
+          "wrap": true,
+          "gap": "12px",
+          "justify": "center"
+         },
+         "children": [
+          {
+           "id": "w_118",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Check availability",
+            "url": "{{booking_url}}",
+            "style": "secondary",
+            "size": "m"
+           },
+           "$if": "booking_url"
+          },
+          {
+           "id": "w_119",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Book: {{phone}}",
+            "url": "{{phone_href}}",
+            "style": "secondary",
+            "size": "m"
+           },
+           "$unless": "booking_url"
+          },
+          {
+           "id": "w_120",
+           "type": "widget",
+           "widget": "hxb/button",
+           "data": {
+            "text": "Email us",
+            "url": "mailto:{{email}}",
+            "style": "outline",
+            "size": "m"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_121",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "88px 20px",
+    "html_id": "contact"
+   },
+   "name": "Contact",
+   "children": [
+    {
+     "id": "c_122",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "32px"
+     },
+     "children": [
+      {
+       "id": "c_123",
+       "type": "container",
+       "props": {
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "start",
+        "gap": "48px"
+       },
+       "children": [
+        {
+         "id": "c_124",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "460px"
+         },
+         "children": [
+          {
+           "id": "w_125",
+           "type": "widget",
+           "widget": "hxb/map",
+           "data": {
+            "provider": "osm",
+            "address": "{{address}}",
+            "lat": "{{map_lat}}",
+            "lon": "{{map_lon}}",
+            "zoom": "15",
+            "height": "m",
+            "title": "Our guesthouse"
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        },
+        {
+         "id": "c_126",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "18px",
+          "grow": 1,
+          "basis": "340px"
+         },
+         "children": [
+          {
+           "id": "w_127",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "How to find us",
+            "tag": "h2",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_128",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Phone:</strong> <a href=\"{{phone_href}}\">{{phone}}</a></p><p><strong>Email:</strong> <a href=\"mailto:{{email}}\">{{email}}</a></p><p><strong>Address:</strong> {{address}}</p><p><strong>Opening hours:</strong> {{hours}}</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_129",
+           "type": "widget",
+           "widget": "hxb/social",
+           "data": {
+            "items": [
+             {
+              "network": "instagram",
+              "link": "{{instagram_url}}"
+             },
+             {
+              "network": "facebook",
+              "link": "{{facebook_url}}"
+             }
+            ],
+            "style": "circle",
+            "colors": "mono",
+            "size": "m",
+            "align": "left",
+            "new_tab": true
+           }
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
+        }
+       ],
+       "responsive": {
+        "mobile": {
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "56px 18px"
+    }
+   }
+  },
+  {
+   "id": "c_130",
+   "type": "container",
+   "props": {
+    "tag": "footer",
+    "bg_color": "{{color_dark}}",
+    "text_color": "#ffffff",
+    "padding": "56px 20px 28px"
+   },
+   "name": "Footer",
+   "children": [
+    {
+     "id": "c_131",
+     "type": "container",
+     "props": {
+      "max_width": "1140px",
+      "margin": "0 auto",
+      "display": "flex",
+      "direction": "column",
+      "gap": "28px"
+     },
+     "children": [
+      {
+       "id": "c_132",
+       "type": "container",
+       "props": {
+        "display": "grid",
+        "columns": 3,
+        "gap": "32px"
+       },
+       "children": [
+        {
+         "id": "c_133",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_134",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "{{company_name}}",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_135",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>A family-run guesthouse by the lake. Rooms, breakfast and a garden to relax in.</p>",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_136",
+           "type": "widget",
+           "widget": "hxb/social",
+           "data": {
+            "items": [
+             {
+              "network": "instagram",
+              "link": "{{instagram_url}}"
+             },
+             {
+              "network": "facebook",
+              "link": "{{facebook_url}}"
+             }
+            ],
+            "style": "circle",
+            "colors": "mono",
+            "size": "m",
+            "align": "left",
+            "new_tab": true
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_137",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_138",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Quick links",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_139",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><a href=\"#rooms\">Rooms</a><br><a href=\"#about\">The house</a><br><a href=\"#area\">Around us</a><br><a href=\"#book\">Book</a></p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_140",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "10px"
+         },
+         "children": [
+          {
+           "id": "w_141",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Reception",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_142",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>{{hours}}</p>",
+            "align": "left"
+           }
+          }
+         ]
+        }
+       ],
+       "responsive": {
+        "tablet": {
+         "columns": 2
+        },
+        "mobile": {
+         "columns": 1
+        }
+       }
+      },
+      {
+       "id": "w_143",
+       "type": "widget",
+       "widget": "hxb/divider",
+       "data": {
+        "line": "solid",
+        "weight": "1",
+        "width": "full",
+        "color": "muted",
+        "align": "center"
+       }
+      },
+      {
+       "id": "w_144",
+       "type": "widget",
+       "widget": "hxb/text",
+       "data": {
+        "content": "<p>© {{year}} {{company_name}}. All rights reserved.</p>",
+        "align": "center"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -464,6 +464,11 @@ for fn in (emberoak, vitalis, velvet, lumen, ledger):
     fn()
     print("ok", fn.__name__)
 
+import skins_more  # noqa: E402
+for fn in (skins_more.haven, skins_more.torque, skins_more.evermore):
+    fn(out, ALL_GROUPS)
+    print("ok", fn.__name__)
+
 # Sample photos (samples.py) live in skin.json too: put them back after rewriting the manifests.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import samples  # noqa: E402

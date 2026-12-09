@@ -48,7 +48,7 @@ def colours(dark, accent):
 
 GROUPS = {
     "brand": "Brand", "hero": "Hero section", "content": "Photos and links", "team": "Team",
-    "contact": "Contact details", "style": "Colours",
+    "contact": "Contact details", "style": "Colours", "rooms": "Rooms",
 }
 
 CF7 = {
@@ -57,7 +57,7 @@ CF7 = {
 
 PL = {
     "Brand": "Marka", "Hero section": "Sekcja główna", "Photos and links": "Zdjęcia i linki", "Team": "Zespół",
-    "Contact details": "Dane kontaktowe", "Colours": "Kolory",
+    "Contact details": "Dane kontaktowe", "Colours": "Kolory", "Rooms": "Pokoje",
     "Logo": "Logo", "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
     "Text logo": "Logo tekstowe", "Company name": "Nazwa firmy", "Header button text": "Tekst przycisku w nagłówku",
     "Main headline": "Główny nagłówek", "Intro text": "Tekst wprowadzający", "Hero photo": "Zdjęcie w sekcji głównej",
