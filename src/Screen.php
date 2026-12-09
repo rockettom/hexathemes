@@ -315,6 +315,7 @@ final class Screen {
 			}
 			echo '</form></div>';
 		}
+		Upsell::render();
 		echo '</div>';
 		self::render_samples();
 
