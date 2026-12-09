@@ -3,8 +3,8 @@ Contributors: tmzaappl
 Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
-Requires PHP: 7.4
-Stable tag: 0.1.0
+Requires PHP: 8.3
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,10 @@ Yes. Skins that need PRO widgets will say so; the bundled skin uses only free wi
 Pages you created from skins stay as they are. Only the Skins screen disappears.
 
 == Changelog ==
+
+= 0.1.1 =
+* Requires PHP 8.3 or newer (shows a notice and stays inactive on older PHP).
+* Fix: the Skins screen now loads its stylesheet and script (wrong file paths in 0.1.0).
 
 = 0.1.0 =
 * First release: skins screen, import, per-skin customization panel, required-plugin checks, ApexCraft skin.

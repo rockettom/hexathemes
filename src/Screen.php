@@ -33,8 +33,8 @@ final class Screen {
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_style( 'hexathemes', HEXATHEMES_URL . 'assets/admin/skins.css', array(), HEXATHEMES_VERSION );
-		wp_enqueue_script( 'hexathemes', HEXATHEMES_URL . 'assets/admin/skins.js', array( 'jquery' ), HEXATHEMES_VERSION, true );
+		wp_enqueue_style( 'hexathemes', HEXATHEMES_URL . 'assets/hexathemes.css', array(), HEXATHEMES_VERSION );
+		wp_enqueue_script( 'hexathemes', HEXATHEMES_URL . 'assets/hexathemes.js', array( 'jquery' ), HEXATHEMES_VERSION, true );
 		wp_localize_script(
 			'hexathemes',
 			'hexathemesL10n',
