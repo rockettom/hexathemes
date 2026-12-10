@@ -144,6 +144,9 @@ def check_skin(root, rel, catalog, fonts):
 
     for r in skin.get('requires', []):
         for k in ('name', 'slug', 'file'):
+            # PRO plugins are not on wp.org (no slug: no install link, only activation)
+            if k == 'slug' and '-pro/' in str(r.get('file', '')):
+                continue
             if not r.get(k):
                 p(f'requires entry without "{k}": {r!r}'[:200])
 

@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.10.4
+Stable tag: 0.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,9 @@ Every skin has its own font pair, bundled with the plugin and served from your o
 Google Maps, found by the address from the skin panel. To protect your visitors' privacy (GDPR), the map loads only after the visitor clicks "Show map"; until then nothing is sent to Google. The "Open in Google Maps" link works without loading the map.
 
 == Changelog ==
+
+= 0.11.0 =
+* New: WooCommerce shop skins. A shop skin sets the header, footer, product page and shop page of the whole site, and can add sample products with photos.
 
 = 0.10.4 =
 * Change: HexaThemes moved to a new Freemius product (ID 48392, plan 85578).

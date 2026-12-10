@@ -228,7 +228,7 @@ def contact_lines(show_email=True):
 OVERRIDES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "overrides")
 
 
-def write(path, root):
+def write(path, root, start=1):
     """Write a skin's layout.json. A version saved by hand in WordPress (tools/skins/overrides/<slug>.json,
     from "Save as the skin's version" / "Download layout.json") wins over the generated one."""
     slug = os.path.basename(os.path.dirname(os.path.abspath(path)))
@@ -242,7 +242,7 @@ def write(path, root):
         print("override", slug)
         return
     root = json.loads(json.dumps(root))
-    counter = itertools.count(1)
+    counter = itertools.count(start)
 
     def renum(n):
         n["id"] = ("c_" if n["type"] == "container" else "w_") + f"{next(counter):03d}"
