@@ -38,7 +38,7 @@ final class Skins {
 
 	public static function handle_save(): void {
 		$skin = self::check( 'hexathemes_studio_save_' );
-		$in   = isset( $_POST['studio'] ) && is_array( $_POST['studio'] ) ? wp_unslash( $_POST['studio'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below, key by key.
+		$in   = isset( $_POST['studio'] ) && is_array( $_POST['studio'] ) ? wp_unslash( $_POST['studio'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verified in self::check() above; sanitized below, key by key.
 		$text = static fn( $k ) => sanitize_text_field( (string) ( $in[ $k ] ?? '' ) );
 		$area = static fn( $k ) => sanitize_textarea_field( (string) ( $in[ $k ] ?? '' ) );
 		$p    = array(

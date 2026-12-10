@@ -422,7 +422,7 @@ final class Screen {
 			if ( $skin && Requirements::unmet( $skin ) ) {
 				$warn = ' <span class="hxt-badge hxt-badge--warn">' . esc_html__( 'Required plugin missing', 'hexathemes' ) . '</span>';
 			}
-			echo '<tr><td>' . esc_html( get_the_title( $p ) ) . '</td><td>' . esc_html( $skin ? $skin->name() : ( $meta['slug'] ?? '' ) ) . $warn . '</td><td>' . esc_html( get_post_status_object( $p->post_status )->label ?? $p->post_status ) . '</td><td>';
+			echo '<tr><td>' . esc_html( get_the_title( $p ) ) . '</td><td>' . esc_html( $skin ? $skin->name() : ( $meta['slug'] ?? '' ) ) . $warn . '</td><td>' . esc_html( get_post_status_object( $p->post_status )->label ?? $p->post_status ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $warn is built only from escaped strings above.
 			if ( $skin ) {
 				echo '<a class="button" href="' . esc_url( self::url( array( 'skin' => $p->ID ) ) ) . '">' . esc_html__( 'Customize', 'hexathemes' ) . '</a> ';
 			}
