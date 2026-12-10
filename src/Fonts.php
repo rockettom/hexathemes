@@ -267,7 +267,9 @@ final class Fonts {
 			. 'body.hxt-shop .hxa-shop__media{border-radius:' . $r . '}'
 			. 'body.hxt-shop .hxa-shop__title{font-size:1.0625rem;font-weight:600}'
 			. 'body.hxt-shop .hxa-shop__price{color:var(--hxt-dark)}'
-			. 'body.hxt-shop .hxa-shop__price ins{color:var(--hxt-accent)}';
+			. 'body.hxt-shop .hxa-shop__price ins{color:var(--hxt-accent)}'
+			. 'body.hxt-shop :is(.hxa-shop__btn,.single_add_to_cart_button,.hxa-mini-cart__btn,.woocommerce a.button.alt,.woocommerce button.button.alt){background:var(--hxt-accent);color:#fff;border-radius:' . ( $type['form_radius'] ?? '8px' ) . ';border:0;text-transform:' . ( $type['button_case'] ?? 'none' ) . '}'
+			. 'body.hxt-shop :is(.hxa-shop__btn,.single_add_to_cart_button):hover{filter:brightness(.92)}';
 	}
 
 	/**
