@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Upsell {
 
-	public const PRODUCT_ID = 48070;
+	public const PRODUCT_ID = 48392;
 
 	/** Freemius plan id of the PRO plan (Freemius dashboard > Plans). 0 = not set yet. */
-	public const PLAN_ID = 0;
+	public const PLAN_ID = 85578;
 
 	/**
 	 * Master switch for the tile. Off until the first PRO skins are released and PLAN_ID is set:
