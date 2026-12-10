@@ -23,7 +23,7 @@ FIELD_TYPES = {'text', 'textarea', 'image', 'gallery', 'color', 'url', 'number',
 # Built-in tokens, see src/Builder.php values().
 BUILTIN_TOKENS = {'year', 'phone_href', 'home_url', 'logo_href', 'address_q', 'color_accent_light'}
 # Extra token in the parts of a shop skin: the id of the navigation menu made for the skin.
-PART_TOKENS = {'menu_id'}
+PART_TOKENS = {'menu_id', 'page_home'}
 PART_TYPES = {'header', 'footer', 'shop_product', 'shop_archive'}
 # HexaAddOns PRO widgets (Header & footer and WooCommerce modules); PRO skins only.
 HXA_WIDGETS = {'hxa/products', 'hxa/product', 'hxa/product-categories', 'hxa/mini-cart', 'hxa/product-gallery',
@@ -151,7 +151,7 @@ def check_skin(root, rel, catalog, fonts):
                 p(f'requires entry without "{k}": {r!r}'[:200])
 
     # Layout.
-    known = set(fields) | BUILTIN_TOKENS | {k + '_url' for k, f in fields.items() if f.get('type') == 'image'}
+    known = set(fields) | BUILTIN_TOKENS | {'page_' + pg.get('slug', '').replace('-', '_') for pg in skin.get('pages', [])} | {k + '_url' for k, f in fields.items() if f.get('type') == 'image'}
     if layout.get('version') != 2 or not isinstance(layout.get('root'), list) or not layout['root']:
         p('layout.json must have "version": 2 and a non-empty "root" list')
     ids = set()

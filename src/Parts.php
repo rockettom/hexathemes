@@ -51,6 +51,10 @@ final class Parts {
 		$pages = Pages::ensure( $skin, $page_id );
 		$menu  = Shop::menu( $skin, $page_id, absint( $known['menu'] ?? 0 ), $pages );
 		$values['menu_id'] = (string) $menu;
+		foreach ( $pages as $slug => $pid ) {
+			$values[ 'page_' . str_replace( '-', '_', $slug ) ] = (string) get_permalink( $pid ); // {{page_<slug>}}: link to another page of the skin.
+		}
+		$values['page_home'] = home_url( '/' );
 		Pages::fill( $skin, $values, $pages );
 		$out   = array( 'menu' => $menu );
 		foreach ( $defs as $def ) {
