@@ -22,6 +22,12 @@ import sys
 FIELD_TYPES = {'text', 'textarea', 'image', 'gallery', 'color', 'url', 'number', 'select', 'email', 'tel'}
 # Built-in tokens, see src/Builder.php values().
 BUILTIN_TOKENS = {'year', 'phone_href', 'home_url', 'logo_href', 'address_q', 'color_accent_light'}
+# Extra token in the parts of a shop skin: the id of the navigation menu made for the skin.
+PART_TOKENS = {'menu_id'}
+PART_TYPES = {'header', 'footer', 'shop_product', 'shop_archive'}
+# HexaAddOns PRO widgets (Header & footer and WooCommerce modules); PRO skins only.
+HXA_WIDGETS = {'hxa/products', 'hxa/product', 'hxa/product-categories', 'hxa/mini-cart', 'hxa/product-gallery',
+               'hxa/product-details', 'hxa/shop-products', 'hxa/nav-menu', 'hxa/site-logo'}
 TOKEN = re.compile(r'\{\{([a-z0-9_]+)\}\}')
 LAYOUT_TOKEN_CHARS = re.compile(r'\{\{(?![a-z0-9_]+\}\})')  # "{{" that does not start a valid token
 
@@ -165,7 +171,10 @@ def check_skin(root, rel, catalog, fonts):
             wid = node.get('widget', '')
             if catalog:
                 allowed = catalog[0]['free'] | (catalog[0]['pro'] if tier == 'pro' else set())
-                if wid not in allowed:
+                if wid in HXA_WIDGETS:
+                    if tier != 'pro':
+                        p(f'{where} ({nid}): HexaAddOns widget "{wid}" in a Free skin')
+                elif wid not in allowed:
                     where_from = 'HexaBuilder' if tier == 'pro' else 'HexaBuilder Free'
                     if tier == 'pro' and not catalog[0]['pro']:
                         w(f'{where} ({nid}): cannot check "{wid}" (no PRO widgets in --builder)')
@@ -187,11 +196,54 @@ def check_skin(root, rel, catalog, fonts):
 
     walk(layout.get('root', []), visit)
 
+    # Parts of a shop skin (header, footer, shop templates): same rules, own node ids, one more token.
+    if skin.get('kind') == 'shop' and tier != 'pro':
+        p('a shop skin needs HexaAddOns PRO and must be a PRO skin')
+    seen_types = set()
+    for part in skin.get('parts', []):
+        ptype, pfile = part.get('type'), part.get('file', '')
+        if ptype not in PART_TYPES or ptype in seen_types:
+            p(f'parts: unknown or repeated type "{ptype}"')
+        seen_types.add(ptype)
+        if not re.fullmatch(r'parts/[a-z0-9-]{1,40}\.json', pfile):
+            p(f'parts: bad file name "{pfile}"')
+            continue
+        part_layout = load_json(os.path.join(folder, pfile), problems)
+        if not isinstance(part_layout, dict) or part_layout.get('version') != 2 or not isinstance(part_layout.get('root'), list) or not part_layout['root']:
+            p(f'{pfile}: must have "version": 2 and a non-empty "root" list')
+            continue
+        known |= PART_TOKENS
+        ids.clear()
+        walk(part_layout['root'], visit, pfile)
+
+    # Sample shop (skin.json "demo"): every photo exists and is credited.
+    demo = skin.get('demo') or {}
+    demo_files = set()
+    for c in demo.get('categories', []):
+        if c.get('image'):
+            demo_files.add(os.path.normpath(c['image']))
+    for pr in demo.get('products', []):
+        if pr.get('image'):
+            demo_files.add(os.path.normpath(pr['image']))
+        for g in pr.get('gallery', []):
+            demo_files.add(os.path.normpath(g.get('file', '')))
+        if not pr.get('slug') or not pr.get('name'):
+            p(f'demo: product without slug or name: {pr!r}'[:160])
+    for file in sorted(demo_files):
+        if not re.fullmatch(r'images/[a-z0-9-]{1,60}\.(webp|jpg|jpeg|png)', file) or not os.path.isfile(os.path.join(folder, file)):
+            p(f'demo: missing or bad image {file}')
+    credits = os.path.join(folder, 'CREDITS.txt')
+    if demo_files and os.path.isfile(credits):
+        text = open(credits, encoding='utf-8').read()
+        for file in sorted(demo_files):
+            if file not in text:
+                p(f'demo: {file} is not in CREDITS.txt')
+
     # Files.
     if not any(os.path.isfile(os.path.join(folder, 'thumbnail.' + e)) for e in ('webp', 'jpg', 'png')):
         p('no thumbnail (thumbnail.webp / .jpg / .png)')
     samples = skin.get('samples', {})
-    used = set()
+    used = set(demo_files)
     for key, items in samples.items():
         if key not in fields or fields[key].get('type') not in ('image', 'gallery'):
             p(f'samples: "{key}" is not an image or gallery field')

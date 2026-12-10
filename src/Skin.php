@@ -244,9 +244,54 @@ final class Skin {
 		return is_array( $data ) ? $data : null;
 	}
 
-	/** One page with sections and a menu linking to them (the only kind for now). */
+	/** "onepage": one page with sections and a menu linking to them. "shop": a WooCommerce shop (home page, header, footer, shop templates). */
 	public function page_type(): string {
-		return 'onepage';
+		return 'shop' === ( $this->manifest['kind'] ?? '' ) ? 'shop' : 'onepage';
+	}
+
+	/**
+	 * Extra layouts a skin brings besides its page (skin.json "parts"): the site's header and footer
+	 * (HexaAddOns > Header & footer) and the product and shop page templates (HexaAddOns > Shop templates).
+	 *
+	 * @return array<int,array{type:string,file:string,name:string,sticky:string}>
+	 */
+	public function parts(): array {
+		$out = array();
+		foreach ( (array) ( $this->manifest['parts'] ?? array() ) as $p ) {
+			if ( ! is_array( $p ) || ! in_array( $p['type'] ?? '', Parts::TYPES, true ) || 1 !== preg_match( '#^parts/[a-z0-9-]{1,40}\.json$#', (string) ( $p['file'] ?? '' ) ) || ! is_readable( $this->dir . '/' . $p['file'] ) ) {
+				continue;
+			}
+			$out[ (string) $p['type'] ] = array(
+				'type'   => (string) $p['type'],
+				'file'   => (string) $p['file'],
+				'name'   => $this->t( (string) ( $p['name'] ?? $p['type'] ) ),
+				'sticky' => in_array( $p['sticky'] ?? '', array( 'sticky', 'shrink' ), true ) ? (string) $p['sticky'] : 'no',
+			);
+		}
+		return array_values( $out );
+	}
+
+	/** @return array<string,mixed>|null Layout of one part file (same tokens as layout.json). */
+	public function part_layout( string $file ): ?array {
+		if ( 1 !== preg_match( '#^parts/[a-z0-9-]{1,40}\.json$#', $file ) || ! is_readable( $this->dir . '/' . $file ) ) {
+			return null;
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+		$data = json_decode( (string) file_get_contents( $this->dir . '/' . $file ), true );
+		return is_array( $data ) && isset( $data['root'] ) && is_array( $data['root'] ) ? $data : null;
+	}
+
+	/**
+	 * Sample shop content (skin.json "demo"): product categories and products with the skin's photos.
+	 *
+	 * @return array{categories:array<int,array<string,mixed>>,products:array<int,array<string,mixed>>}
+	 */
+	public function demo(): array {
+		$d = $this->manifest['demo'] ?? null;
+		return is_array( $d ) && ! empty( $d['products'] ) ? array(
+			'categories' => array_values( (array) ( $d['categories'] ?? array() ) ),
+			'products'   => array_values( (array) $d['products'] ),
+		) : array( 'categories' => array(), 'products' => array() );
 	}
 
 	/** Where the site keeps its own version of a skin's layout (uploads/hexathemes/layouts/<slug>.json). */

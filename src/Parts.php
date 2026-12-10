@@ -1,0 +1,124 @@
+<?php
+namespace HexaThemes;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * The extra layouts of a shop skin (skin.json "parts"): the site's header and footer and the product and shop page
+ * templates. They are HexaBuilder layouts stored by HexaAddOns PRO (Header & footer, Shop templates), built from
+ * parts/<name>.json with the same {{tokens}} and panel values as the skin's page, and refreshed whenever the page
+ * is regenerated. Which of them belong to which skin page is kept in the page's meta (self::META).
+ */
+final class Parts {
+
+	/** Part types and the HexaAddOns post types that hold them. */
+	public const TYPES = array( 'header', 'footer', 'shop_product', 'shop_archive' );
+
+	public const META = '_hexathemes_parts'; // on the skin page: type => post id, plus "menu" => nav menu id.
+	public const MARK = '_hexathemes_part';  // on a part post: slug of the skin that made it.
+
+	private const CPT = array(
+		'header'       => 'hexa_site_part',
+		'footer'       => 'hexa_site_part',
+		'shop_product' => 'hexa_shop_template',
+		'shop_archive' => 'hexa_shop_template',
+	);
+
+	/** Why this skin's parts cannot be created here, or an empty string. */
+	public static function problem( Skin $skin ): string {
+		foreach ( $skin->parts() as $p ) {
+			if ( ! post_type_exists( self::CPT[ $p['type'] ] ) ) {
+				return 'hexa_site_part' === self::CPT[ $p['type'] ]
+					? __( 'Switch on the "Header, footer & menu" module in HexaBuilder > HexaAddOns first.', 'hexathemes' )
+					: __( 'Switch on the "WooCommerce" module in HexaBuilder > HexaAddOns first (WooCommerce must be active).', 'hexathemes' );
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Create or refresh the parts of a skin page.
+	 *
+	 * @param array<string,string> $values Panel values.
+	 */
+	public static function sync( Skin $skin, array $values, int $page_id ): void {
+		$defs = $skin->parts();
+		if ( ! $defs || '' !== self::problem( $skin ) ) {
+			return;
+		}
+		$known = get_post_meta( $page_id, self::META, true );
+		$known = is_array( $known ) ? $known : array();
+		$menu  = Shop::menu( $skin, $page_id, absint( $known['menu'] ?? 0 ) );
+		$values['menu_id'] = (string) $menu;
+		$out   = array( 'menu' => $menu );
+		foreach ( $defs as $def ) {
+			$tree = Builder::build_layout( $skin->part_layout( $def['file'] ), $skin, $values );
+			if ( ! $tree ) {
+				continue;
+			}
+			$id = absint( $known[ $def['type'] ] ?? 0 );
+			if ( ! $id || ! get_post( $id ) || 'trash' === get_post_status( $id ) ) {
+				$id = (int) wp_insert_post(
+					array(
+						'post_type'   => self::CPT[ $def['type'] ],
+						'post_status' => 'publish',
+						/* translators: 1: skin name, 2: part name (Header, Footer, ...) */
+						'post_title'  => sprintf( __( '%1$s: %2$s', 'hexathemes' ), $skin->name(), $def['name'] ),
+					)
+				);
+			}
+			if ( ! $id ) {
+				continue;
+			}
+			update_post_meta( $id, self::MARK, $skin->slug );
+			self::meta( $id, $def );
+			Bridge::save( $id, $tree, 'default' );
+			$out[ $def['type'] ] = $id;
+		}
+		update_post_meta( $page_id, self::META, $out );
+	}
+
+	/** The rules HexaAddOns reads: where a header or footer shows, which shop pages a template is for. */
+	private static function meta( int $id, array $def ): void {
+		switch ( $def['type'] ) {
+			case 'header':
+				update_post_meta( $id, '_hxa_part_type', 'header' );
+				update_post_meta( $id, '_hxa_part_where', 'entire' );
+				update_post_meta( $id, '_hxa_part_sticky', $def['sticky'] );
+				break;
+			case 'footer':
+				update_post_meta( $id, '_hxa_part_type', 'footer' );
+				update_post_meta( $id, '_hxa_part_where', 'entire' );
+				break;
+			case 'shop_product':
+				update_post_meta( $id, '_hxa_shop_type', 'product' );
+				update_post_meta( $id, '_hxa_shop_cats', '' );
+				break;
+			case 'shop_archive':
+				update_post_meta( $id, '_hxa_shop_type', 'archive' );
+				update_post_meta( $id, '_hxa_shop_cats', '' );
+				break;
+		}
+	}
+
+	/** @return array<int,int> Post ids of the parts of a skin page. */
+	public static function ids( int $page_id ): array {
+		$known = get_post_meta( $page_id, self::META, true );
+		$ids   = array();
+		foreach ( is_array( $known ) ? $known : array() as $type => $id ) {
+			if ( 'menu' !== $type && absint( $id ) ) {
+				$ids[] = absint( $id );
+			}
+		}
+		return $ids;
+	}
+
+	/** Move the parts of a skin page to the trash (the site goes back to the theme's header, footer and shop pages). */
+	public static function trash( int $page_id ): void {
+		foreach ( self::ids( $page_id ) as $id ) {
+			if ( '' !== (string) get_post_meta( $id, self::MARK, true ) ) {
+				wp_trash_post( $id );
+			}
+		}
+	}
+}

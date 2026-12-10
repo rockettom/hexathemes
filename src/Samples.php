@@ -76,7 +76,7 @@ final class Samples {
 	}
 
 	/** The media library copy of one sample photo, added on first use. 0 when it cannot be added. */
-	private static function attachment( Skin $skin, string $file, string $alt ): int {
+	public static function attachment( Skin $skin, string $file, string $alt ): int {
 		$tag   = $skin->slug . '/' . $file;
 		$found = get_posts(
 			array(
@@ -179,6 +179,11 @@ final class Samples {
 				continue;
 			}
 			if ( $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value = %s LIMIT 1", (string) $id ) ) ) {
+				continue;
+			}
+			// Sample shop: product galleries and product category pictures.
+			if ( $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key = '_product_image_gallery' AND FIND_IN_SET(%s, meta_value) LIMIT 1", (string) $id ) )
+				|| $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->termmeta} WHERE meta_key = 'thumbnail_id' AND meta_value = %s LIMIT 1", (string) $id ) ) ) {
 				continue;
 			}
 			$out[] = $id;

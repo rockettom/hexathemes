@@ -19,7 +19,17 @@ final class Builder {
 	 * @return array<string,mixed>|null
 	 */
 	public static function build( Skin $skin, array $values ): ?array {
-		$layout = $skin->layout();
+		return self::build_layout( $skin->layout(), $skin, $values );
+	}
+
+	/**
+	 * Any layout of a skin (the page, or one of its parts) with the tokens filled in.
+	 *
+	 * @param array<string,mixed>|null $layout Layout (root nodes).
+	 * @param array<string,string>     $values Sanitized values.
+	 * @return array<string,mixed>|null
+	 */
+	public static function build_layout( ?array $layout, Skin $skin, array $values ): ?array {
 		if ( ! $layout || ! isset( $layout['root'] ) || ! is_array( $layout['root'] ) ) {
 			return null;
 		}

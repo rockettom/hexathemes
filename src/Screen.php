@@ -26,6 +26,7 @@ final class Screen {
 		add_action( 'admin_post_hexathemes_version_download', array( self::class, 'handle_version_download' ) );
 		add_action( 'admin_post_hexathemes_version_reset', array( self::class, 'handle_version_reset' ) );
 		add_action( 'admin_post_hexathemes_trash', array( self::class, 'handle_trash' ) );
+		add_action( 'admin_post_hexathemes_demo_delete', array( self::class, 'handle_demo_delete' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
 
@@ -108,6 +109,10 @@ final class Screen {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'license' ) ) );
 			exit;
 		}
+		if ( '' !== Parts::problem( $skin ) ) {
+			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'modules' ) ) );
+			exit;
+		}
 		$values = $skin->defaults();
 		$images = isset( $_POST['hexathemes_images'] ) ? sanitize_key( wp_unslash( $_POST['hexathemes_images'] ) ) : 'sample';
 		if ( 'none' !== $images ) {
@@ -127,7 +132,15 @@ final class Screen {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'failed' ) ) );
 			exit;
 		}
+		if ( 'shop' === $skin->page_type() ) {
+			// Sample products first (the menu links to their categories), then the header, footer and shop templates.
+			if ( ! empty( $_POST['hexathemes_demo'] ) ) {
+				Demo::import( $skin );
+			}
+			Shop::activate( (int) $id );
+		}
 		self::save_page( (int) $id, $skin, $tree, $values );
+		Parts::sync( $skin, $values, (int) $id );
 		wp_safe_redirect( self::url( array( 'skin' => (int) $id, 'hexathemes_msg' => 'imported' ) ) );
 		exit;
 	}
@@ -163,6 +176,7 @@ final class Screen {
 		}
 		wp_save_post_revision( $id ); // a way back if the result is not what was expected.
 		self::save_page( $id, $skin, $tree, $values );
+		Parts::sync( $skin, $values, $id );
 		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'saved' ) ) );
 		exit;
 	}
@@ -198,6 +212,17 @@ final class Screen {
 		return array( $id, $meta, $skin, $tree );
 	}
 
+	/** Delete the sample products and categories a shop skin added. */
+	public static function handle_demo_delete(): void {
+		if ( ! current_user_can( self::CAP ) || ! current_user_can( 'delete_products' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexathemes' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'hexathemes_demo_delete' );
+		Demo::delete();
+		wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'demo_deleted' ) ) );
+		exit;
+	}
+
 	/** Delete an imported skin page: it goes to the trash (Pages > Trash can restore it). */
 	public static function handle_trash(): void {
 		$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
@@ -206,6 +231,9 @@ final class Screen {
 		}
 		check_admin_referer( 'hexathemes_trash_' . $id );
 		$ok = self::meta( $id ) && wp_trash_post( $id );
+		if ( $ok ) {
+			Parts::trash( $id );
+		}
 		wp_safe_redirect( self::url( array( 'hexathemes_msg' => $ok ? 'trashed' : 'failed' ) ) );
 		exit;
 	}
@@ -294,6 +322,8 @@ final class Screen {
 			'imported' => array( 'success', __( 'Skin imported as a draft page. Customize it below, then publish it from the page editor.', 'hexathemes' ) ),
 			'saved'    => array( 'success', __( 'Skin updated.', 'hexathemes' ) ),
 			'license'  => array( 'error', __( 'This skin needs an active HexaThemes PRO licence.', 'hexathemes' ) ),
+			'modules'  => array( 'error', __( 'This skin needs HexaAddOns modules that are switched off. Open HexaBuilder > HexaAddOns and switch on "Header, footer & menu" and "WooCommerce".', 'hexathemes' ) ),
+			'demo_deleted' => array( 'success', __( 'The sample products and categories were deleted.', 'hexathemes' ) ),
 			'requires' => array( 'error', __( 'Install and activate the required plugins first.', 'hexathemes' ) ),
 			'failed'   => array( 'error', __( 'The skin could not be built.', 'hexathemes' ) ),
 			'nokskin'  => array( 'error', __( 'This skin is not available.', 'hexathemes' ) ),
@@ -392,6 +422,12 @@ final class Screen {
 				echo '<label><input type="radio" name="hexathemes_images" value="none"> ' . esc_html__( 'Clean skin (colour panels instead of photos)', 'hexathemes' ) . '</label>';
 				echo '</fieldset>';
 			}
+			if ( 'shop' === $skin->page_type() ) {
+				if ( Demo::has( $skin ) ) {
+					echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_demo" value="1" checked> ' . esc_html__( 'Add sample products and categories', 'hexathemes' ) . '</label></p>';
+				}
+				echo '<p class="description">' . esc_html__( 'A shop skin also sets the header and footer of the whole site and the product and shop pages. You can switch them off again under HexaBuilder > Header & footer and Shop templates, or by deleting the skin here.', 'hexathemes' ) . '</p>';
+			}
 			echo '<a class="button" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
 			echo '<button class="button button-primary" type="submit"' . ( $unmet || $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button>';
 			if ( $locked ) {
@@ -480,6 +516,10 @@ final class Screen {
 			echo '</ul></div>';
 		}
 
+		if ( 'shop' === $skin->page_type() ) {
+			self::shop_box( $post_id, $skin );
+		}
+
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="hexathemes_apply"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
 		wp_nonce_field( 'hexathemes_apply_' . $post_id );
@@ -512,6 +552,38 @@ final class Screen {
 		}
 		echo '<p><button class="button button-primary" type="submit"' . ( $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Save and update the page', 'hexathemes' ) . '</button></p></form>';
 		self::version_box( $post_id, $skin, $locked );
+	}
+
+	/** Shop skin: where its header, footer and shop templates are, front page hint, sample products. */
+	private static function shop_box( int $post_id, Skin $skin ): void {
+		echo '<div class="hxt-card"><h4>' . esc_html__( 'Shop', 'hexathemes' ) . '</h4><ul>';
+		$ids   = get_post_meta( $post_id, Parts::META, true );
+		$ids   = is_array( $ids ) ? $ids : array();
+		$names = array(
+			'header'       => __( 'Header (whole site)', 'hexathemes' ),
+			'footer'       => __( 'Footer (whole site)', 'hexathemes' ),
+			'shop_product' => __( 'Product page template', 'hexathemes' ),
+			'shop_archive' => __( 'Shop and category pages template', 'hexathemes' ),
+		);
+		foreach ( $names as $type => $label ) {
+			$id = absint( $ids[ $type ] ?? 0 );
+			if ( $id && get_post( $id ) && 'trash' !== get_post_status( $id ) ) {
+				echo '<li>' . esc_html( $label ) . ': <a href="' . esc_url( Bridge::editor_url( $id ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a></li>';
+			}
+		}
+		echo '</ul>';
+		if ( (int) get_option( 'page_on_front' ) !== $post_id ) {
+			echo '<p>' . esc_html__( 'Publish this page and make it your front page: Settings > Reading > A static page.', 'hexathemes' ) . ' <a href="' . esc_url( admin_url( 'options-reading.php' ) ) . '">' . esc_html__( 'Open the setting', 'hexathemes' ) . '</a></p>';
+		}
+		$n = Demo::count();
+		if ( $n['products'] && current_user_can( 'delete_products' ) ) {
+			/* translators: %d: number of sample products */
+			echo '<p>' . esc_html( sprintf( _n( 'The shop holds %d sample product from a skin.', 'The shop holds %d sample products from a skin.', $n['products'], 'hexathemes' ), $n['products'] ) ) . '</p>';
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="hexathemes_demo_delete">';
+			wp_nonce_field( 'hexathemes_demo_delete' );
+			echo '<button class="button" type="submit" onclick="return confirm(' . esc_attr( (string) wp_json_encode( __( 'Delete the sample products, their reviews and the sample categories? Your own products stay.', 'hexathemes' ) ) ) . ');">' . esc_html__( 'Delete the sample products', 'hexathemes' ) . '</button></form>';
+		}
+		echo '</div>';
 	}
 
 	/** "Save as the skin's version": the page as edited in the builder becomes the skin (on this site, and as a file for the package). */

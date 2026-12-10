@@ -23,8 +23,11 @@ final class Fonts {
 
 	private static ?Skin $skin = null;
 
+	/** Skin page whose settings dress the request: the page itself, or for a shop skin the shop's home page. */
+	private static int $ctx = 0;
+
 	/** Keys of the type scale a skin may set in skin.json ("type"). */
-	public const TYPE_KEYS = array( 'h1', 'h2', 'h3', 'body', 'nav', 'button', 'logo', 'heading_weight', 'heading_case', 'heading_tracking', 'button_case', 'form_radius', 'form_fill', 'form_border' );
+	public const TYPE_KEYS = array( 'h1', 'h2', 'h3', 'body', 'nav', 'button', 'logo', 'heading_weight', 'heading_case', 'heading_tracking', 'button_case', 'form_radius', 'form_fill', 'form_border', 'card_radius' );
 
 	/** Default type scale: large headings, compact body text and menu (the theme's own sizes are often the other way round). */
 	public const TYPE = array(
@@ -88,14 +91,17 @@ final class Fonts {
 	}
 
 	public static function detect(): void {
-		if ( ! is_singular( 'page' ) ) {
-			return;
+		$id         = is_singular( 'page' ) ? (int) get_queried_object_id() : 0;
+		self::$skin = $id ? self::skin_of( $id ) : null;
+		if ( ! self::$skin ) {
+			// A shop skin also dresses the site header, footer, product and shop pages around it.
+			$id         = Shop::page();
+			self::$skin = $id ? self::skin_of( $id ) : null;
 		}
-		$id         = (int) get_queried_object_id();
-		self::$skin = self::skin_of( $id );
 		if ( ! self::$skin ) {
 			return;
 		}
+		self::$ctx = $id;
 		self::$pair = self::for_post( $id );
 		if ( self::$pair ) {
 			add_action( 'wp_head', array( self::class, 'preload' ), 2 );
@@ -141,7 +147,7 @@ final class Fonts {
 		}
 		wp_register_style( 'hexathemes-skin', false, array(), HEXATHEMES_VERSION );
 		wp_enqueue_style( 'hexathemes-skin' );
-		wp_add_inline_style( 'hexathemes-skin', $faces . self::colour_css( (int) get_queried_object_id() ) . self::type_css( self::$skin ? self::$skin->type() : array() ) . self::css( self::$pair ) );
+		wp_add_inline_style( 'hexathemes-skin', $faces . self::colour_css( self::$ctx ) . self::type_css( self::$skin ? self::$skin->type() : array() ) . self::css( self::$pair ) . ( self::$skin && 'shop' === self::$skin->page_type() ? self::shop_css( self::$skin->type() ) : '' ) );
 		// The mobile menu is a <details> element: close it after a link in it is followed.
 		wp_register_script( 'hexathemes-skin', false, array(), HEXATHEMES_VERSION, array( 'in_footer' => true ) );
 		wp_enqueue_script( 'hexathemes-skin' );
@@ -251,6 +257,20 @@ final class Fonts {
 	}
 
 	/**
+	 * Shop skins: HexaAddOns shop widgets, the cart form and WooCommerce notices follow the skin's colours and shape.
+	 *
+	 * @param array<string,string> $type Skin type scale ("card_radius", "shop_*").
+	 */
+	public static function shop_css( array $type ): string {
+		$r = $type['card_radius'] ?? '10px';
+		return 'body.hxt-shop{--hxb-color-primary:var(--hxt-accent);--hxa-shop-accent:var(--hxt-accent)}'
+			. 'body.hxt-shop .hxa-shop__media{border-radius:' . $r . '}'
+			. 'body.hxt-shop .hxa-shop__title{font-size:1.0625rem;font-weight:600}'
+			. 'body.hxt-shop .hxa-shop__price{color:var(--hxt-dark)}'
+			. 'body.hxt-shop .hxa-shop__price ins{color:var(--hxt-accent)}';
+	}
+
+	/**
 	 * Rules that apply the pair to the whole skin page.
 	 *
 	 * @param array{heading?:string,body?:string} $pair Font ids.
@@ -276,6 +296,9 @@ final class Fonts {
 	 */
 	public static function body_class( array $classes ): array {
 		$classes[] = 'hxt-skin';
+		if ( self::$skin && 'shop' === self::$skin->page_type() ) {
+			$classes[] = 'hxt-shop';
+		}
 		if ( self::$pair ) {
 			$classes[] = 'hxt-fonts';
 		}
