@@ -5,6 +5,7 @@ Usage: python3 tools/build-zip.py [output-folder]
 
 - PRO build (a freemius/ folder exists): hexathemes-pro-<version>.zip, top folder "hexathemes-pro".
 - Free build (no freemius/ folder):       hexathemes-<version>.zip, top folder "hexathemes".
+- The PRO build leaves out uninstall.php (Freemius requires the after_uninstall hook instead).
 - The Free build leaves out languages/ (WordPress.org delivers translations) and every PRO file.
 Development files (tools, tests, git files, README.md) are left out.
 The finished ZIP is opened again and checked: a Free ZIP that contains any PRO or licensing file is deleted
@@ -49,6 +50,9 @@ with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(files):
             if (f in SKIP_FILES or f.startswith('.git')) and rel == '.':
                 continue
+            # Freemius refuses a PRO package with uninstall.php: there the after_uninstall hook does the cleanup.
+            if rel == '.' and pro and f == 'uninstall.php':
+                continue
             p = os.path.join(d, f)
             z.write(p, os.path.join(top, os.path.relpath(p, ROOT)))
 
@@ -63,6 +67,8 @@ else:
         problems.append('freemius SDK missing')
     if not any(n.startswith(top + '/src/Licensing/') for n in names):
         problems.append('src/Licensing missing')
+    if f'{top}/uninstall.php' in names:
+        problems.append('uninstall.php in a PRO package (Freemius: use after_uninstall)')
 problems += [n for n in names if re.search(r'(^|/)(tests|tools|node_modules)/', n)]
 if problems:
     os.remove(target)
