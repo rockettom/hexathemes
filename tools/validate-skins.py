@@ -200,8 +200,10 @@ def check_skin(root, rel, catalog, fonts):
     walk(layout.get('root', []), visit)
 
     # Parts of a shop skin (header, footer, shop templates): same rules, own node ids, one more token.
-    if skin.get('kind') == 'shop' and tier != 'pro':
-        p('a shop skin needs HexaAddOns PRO and must be a PRO skin')
+    if skin.get('kind') in ('shop', 'site') and tier != 'pro':
+        p('a shop or multi-page skin needs HexaAddOns PRO and must be a PRO skin')
+    main_ids = set(ids)
+    part_ids = set()
     seen_types = set()
     for part in skin.get('parts', []):
         ptype, pfile = part.get('type'), part.get('file', '')
@@ -218,6 +220,33 @@ def check_skin(root, rel, catalog, fonts):
         known |= PART_TOKENS
         ids.clear()
         walk(part_layout['root'], visit, pfile)
+        part_ids |= set(ids)
+
+
+    # Other pages of a multi-page skin: same rules; node ids must not repeat in the home page or the header and footer
+    # (HexaBuilder's CSS classes are made from the ids and are shared on one page).
+    page_slugs = set()
+    for page in skin.get('pages', []):
+        pslug, pfile = page.get('slug', ''), page.get('file', '')
+        if not re.fullmatch(r'[a-z0-9-]{1,40}', pslug) or pslug in page_slugs:
+            p(f'pages: bad or repeated slug "{pslug}"')
+        page_slugs.add(pslug)
+        if not re.fullmatch(r'pages/[a-z0-9-]{1,40}\.json', pfile):
+            p(f'pages: bad file name "{pfile}"')
+            continue
+        page_layout = load_json(os.path.join(folder, pfile), problems)
+        if not isinstance(page_layout, dict) or page_layout.get('version') != 2 or not isinstance(page_layout.get('root'), list) or not page_layout['root']:
+            p(f'{pfile}: must have "version": 2 and a non-empty "root" list')
+            continue
+        known |= PART_TOKENS
+        ids.clear()
+        walk(page_layout['root'], visit, pfile)
+        clash = ids & (part_ids | main_ids)
+        if clash:
+            p(f'{pfile}: node ids also used in the home page or header/footer: {sorted(clash)[:3]}')
+    clash = main_ids & part_ids
+    if clash:
+        p(f'layout.json and parts share node ids: {sorted(clash)[:3]}')
 
     # Sample shop (skin.json "demo"): every photo exists and is credited.
     demo = skin.get('demo') or {}

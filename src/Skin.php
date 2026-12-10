@@ -246,7 +246,8 @@ final class Skin {
 
 	/** "onepage": one page with sections and a menu linking to them. "shop": a WooCommerce shop (home page, header, footer, shop templates). */
 	public function page_type(): string {
-		return 'shop' === ( $this->manifest['kind'] ?? '' ) ? 'shop' : 'onepage';
+		$kind = (string) ( $this->manifest['kind'] ?? '' );
+		return in_array( $kind, array( 'shop', 'site' ), true ) ? $kind : 'onepage';
 	}
 
 	/**
@@ -271,9 +272,29 @@ final class Skin {
 		return array_values( $out );
 	}
 
+	/**
+	 * The other pages of a multi-page ("site") skin: skin.json "pages", each {slug, title, file: pages/<name>.json}.
+	 *
+	 * @return array<int,array{slug:string,title:string,file:string}>
+	 */
+	public function pages(): array {
+		$out = array();
+		foreach ( (array) ( $this->manifest['pages'] ?? array() ) as $p ) {
+			if ( ! is_array( $p ) || 1 !== preg_match( '#^[a-z0-9-]{1,40}$#', (string) ( $p['slug'] ?? '' ) ) || 1 !== preg_match( '#^pages/[a-z0-9-]{1,40}\.json$#', (string) ( $p['file'] ?? '' ) ) || ! is_readable( $this->dir . '/' . $p['file'] ) ) {
+				continue;
+			}
+			$out[ (string) $p['slug'] ] = array(
+				'slug'  => (string) $p['slug'],
+				'title' => $this->t( (string) ( $p['title'] ?? $p['slug'] ) ),
+				'file'  => (string) $p['file'],
+			);
+		}
+		return array_values( $out );
+	}
+
 	/** @return array<string,mixed>|null Layout of one part file (same tokens as layout.json). */
 	public function part_layout( string $file ): ?array {
-		if ( 1 !== preg_match( '#^parts/[a-z0-9-]{1,40}\.json$#', $file ) || ! is_readable( $this->dir . '/' . $file ) ) {
+		if ( 1 !== preg_match( '#^(parts|pages)/[a-z0-9-]{1,40}\.json$#', $file ) || ! is_readable( $this->dir . '/' . $file ) ) {
 			return null;
 		}
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.

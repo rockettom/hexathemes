@@ -48,8 +48,10 @@ final class Parts {
 		}
 		$known = get_post_meta( $page_id, self::META, true );
 		$known = is_array( $known ) ? $known : array();
-		$menu  = Shop::menu( $skin, $page_id, absint( $known['menu'] ?? 0 ) );
+		$pages = Pages::ensure( $skin, $page_id );
+		$menu  = Shop::menu( $skin, $page_id, absint( $known['menu'] ?? 0 ), $pages );
 		$values['menu_id'] = (string) $menu;
+		Pages::fill( $skin, $values, $pages );
 		$out   = array( 'menu' => $menu );
 		foreach ( $defs as $def ) {
 			$tree = Builder::build_layout( $skin->part_layout( $def['file'] ), $skin, $values );

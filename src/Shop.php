@@ -14,7 +14,7 @@ final class Shop {
 	/** Skin page that dresses the whole site, or 0. */
 	public static function page(): int {
 		$id = absint( get_option( self::OPTION, 0 ) );
-		return $id && 'trash' !== get_post_status( $id ) && 'shop' === ( self::skin( $id )?->page_type() ?? '' ) ? $id : 0;
+		return $id && 'trash' !== get_post_status( $id ) && in_array( self::skin( $id )?->page_type() ?? '', array( 'shop', 'site' ), true ) ? $id : 0;
 	}
 
 	public static function skin( int $page_id ): ?Skin {
@@ -31,7 +31,7 @@ final class Shop {
 	 *
 	 * @param int $known Menu of an earlier import.
 	 */
-	public static function menu( Skin $skin, int $page_id, int $known = 0 ): int {
+	public static function menu( Skin $skin, int $page_id, int $known = 0, array $pages = array() ): int {
 		$items = (array) ( $skin->manifest['menu'] ?? array() );
 		if ( ! $items || ! function_exists( 'wp_create_nav_menu' ) ) {
 			return 0;
@@ -51,17 +51,18 @@ final class Shop {
 		foreach ( (array) wp_get_nav_menu_items( $menu ) as $old ) {
 			wp_delete_post( $old->ID, true );
 		}
-		self::add_items( $skin, $menu, $items, 0 );
+		self::add_items( $skin, $menu, $items, 0, $pages );
 		return $menu;
 	}
 
-	/** @param array<int,mixed> $items Menu entries: label, to, optional children. */
-	private static function add_items( Skin $skin, int $menu, array $items, int $parent ): void {
+	/** @param array<int,mixed>    $items Menu entries: label, to, optional children.
+	 * @param array<string,int> $pages Page slug => post id. */
+	private static function add_items( Skin $skin, int $menu, array $items, int $parent, array $pages ): void {
 		foreach ( $items as $item ) {
 			if ( ! is_array( $item ) || empty( $item['label'] ) ) {
 				continue;
 			}
-			$url = self::url( (string) ( $item['to'] ?? '' ) );
+			$url = self::url( (string) ( $item['to'] ?? '' ), $pages );
 			if ( '' === $url ) {
 				continue;
 			}
@@ -77,13 +78,17 @@ final class Shop {
 				)
 			);
 			if ( ! is_wp_error( $id ) && ! empty( $item['children'] ) && is_array( $item['children'] ) ) {
-				self::add_items( $skin, $menu, $item['children'], (int) $id );
+				self::add_items( $skin, $menu, $item['children'], (int) $id, $pages );
 			}
 		}
 	}
 
-	/** home, home#anchor, shop, cart, checkout, account, cat:<slug>, or a URL. */
-	private static function url( string $to ): string {
+	/** page:<slug> (another page of the skin), home, home#anchor, shop, cart, checkout, account, cat:<slug>, or a URL. */
+	private static function url( string $to, array $pages = array() ): string {
+		if ( str_starts_with( $to, 'page:' ) ) {
+			$id = absint( $pages[ substr( $to, 5 ) ] ?? 0 );
+			return $id ? (string) get_permalink( $id ) : '';
+		}
 		if ( 'home' === $to || str_starts_with( $to, 'home#' ) ) {
 			return home_url( '/' . ( str_contains( $to, '#' ) ? '#' . substr( $to, 5 ) : '' ) );
 		}

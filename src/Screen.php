@@ -132,7 +132,7 @@ final class Screen {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'failed' ) ) );
 			exit;
 		}
-		if ( 'shop' === $skin->page_type() ) {
+		if ( 'onepage' !== $skin->page_type() ) {
 			// Sample products first (the menu links to their categories), then the header, footer and shop templates.
 			if ( ! empty( $_POST['hexathemes_demo'] ) ) {
 				Demo::import( $skin );
@@ -233,6 +233,7 @@ final class Screen {
 		$ok = self::meta( $id ) && wp_trash_post( $id );
 		if ( $ok ) {
 			Parts::trash( $id );
+			Pages::trash( $id );
 		}
 		wp_safe_redirect( self::url( array( 'hexathemes_msg' => $ok ? 'trashed' : 'failed' ) ) );
 		exit;
@@ -422,11 +423,11 @@ final class Screen {
 				echo '<label><input type="radio" name="hexathemes_images" value="none"> ' . esc_html__( 'Clean skin (colour panels instead of photos)', 'hexathemes' ) . '</label>';
 				echo '</fieldset>';
 			}
-			if ( 'shop' === $skin->page_type() ) {
+			if ( 'onepage' !== $skin->page_type() ) {
 				if ( Demo::has( $skin ) ) {
 					echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_demo" value="1" checked> ' . esc_html__( 'Add sample products and categories', 'hexathemes' ) . '</label></p>';
 				}
-				echo '<p class="description">' . esc_html__( 'A shop skin also sets the header and footer of the whole site and the product and shop pages. You can switch them off again under HexaBuilder > Header & footer and Shop templates, or by deleting the skin here.', 'hexathemes' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'This skin also sets the header and footer of the whole site, and adds its other pages and a menu. You can switch them off again under HexaBuilder > Header & footer, or by deleting the skin here.', 'hexathemes' ) . '</p>';
 			}
 			echo '<a class="button" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
 			echo '<button class="button button-primary" type="submit"' . ( $unmet || $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button>';
@@ -516,7 +517,7 @@ final class Screen {
 			echo '</ul></div>';
 		}
 
-		if ( 'shop' === $skin->page_type() ) {
+		if ( 'onepage' !== $skin->page_type() ) {
 			self::shop_box( $post_id, $skin );
 		}
 
@@ -556,7 +557,8 @@ final class Screen {
 
 	/** Shop skin: where its header, footer and shop templates are, front page hint, sample products. */
 	private static function shop_box( int $post_id, Skin $skin ): void {
-		echo '<div class="hxt-card"><h4>' . esc_html__( 'Shop', 'hexathemes' ) . '</h4><ul>';
+		echo '<div class="hxt-card"><h4>' . esc_html( 'shop' === $skin->page_type() ? __( 'Shop', 'hexathemes' ) : __( 'Site', 'hexathemes' ) ) . '</h4><ul>';
+		$have = array_column( $skin->parts(), 'type' );
 		$ids   = get_post_meta( $post_id, Parts::META, true );
 		$ids   = is_array( $ids ) ? $ids : array();
 		$names = array(
@@ -566,9 +568,15 @@ final class Screen {
 			'shop_archive' => __( 'Shop and category pages template', 'hexathemes' ),
 		);
 		foreach ( $names as $type => $label ) {
-			$id = absint( $ids[ $type ] ?? 0 );
+			$id = in_array( $type, $have, true ) ? absint( $ids[ $type ] ?? 0 ) : 0;
 			if ( $id && get_post( $id ) && 'trash' !== get_post_status( $id ) ) {
 				echo '<li>' . esc_html( $label ) . ': <a href="' . esc_url( Bridge::editor_url( $id ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a></li>';
+			}
+		}
+		foreach ( $skin->pages() as $def ) {
+			$id = Pages::ids( $post_id )[ $def['slug'] ] ?? 0;
+			if ( $id && 'trash' !== get_post_status( $id ) ) {
+				echo '<li>' . esc_html( $def['title'] ) . ' (' . esc_html( get_post_status( $id ) ) . '): <a href="' . esc_url( Bridge::editor_url( $id ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a></li>';
 			}
 		}
 		echo '</ul>';
