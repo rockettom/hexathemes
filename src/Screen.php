@@ -140,7 +140,7 @@ final class Screen {
 			Shop::activate( (int) $id );
 		}
 		self::save_page( (int) $id, $skin, $tree, $values );
-		Parts::sync( $skin, $values, (int) $id );
+		self::refresh_links( $skin, $values, (int) $id, Parts::sync( $skin, $values, (int) $id ) );
 		wp_safe_redirect( self::url( array( 'skin' => (int) $id, 'hexathemes_msg' => 'imported' ) ) );
 		exit;
 	}
@@ -176,7 +176,7 @@ final class Screen {
 		}
 		wp_save_post_revision( $id ); // a way back if the result is not what was expected.
 		self::save_page( $id, $skin, $tree, $values );
-		Parts::sync( $skin, $values, $id );
+		self::refresh_links( $skin, $values, $id, Parts::sync( $skin, $values, $id ) );
 		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'saved' ) ) );
 		exit;
 	}
@@ -282,6 +282,17 @@ final class Screen {
 		wp_delete_file( Skin::own_layout_file( $skin->slug ) );
 		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'reset' ) ) );
 		exit;
+	}
+
+	/** The home page links to the skin's other pages: rebuild it once their addresses are known. */
+	private static function refresh_links( Skin $skin, array $values, int $id, array $extra ): void {
+		if ( ! $extra ) {
+			return;
+		}
+		$tree = Builder::build( $skin, $values + $extra );
+		if ( $tree ) {
+			self::save_page( $id, $skin, $tree, $values );
+		}
 	}
 
 	private static function save_page( int $id, Skin $skin, array $tree, array $values ): void {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy the bundled skin fonts (WOFF2, latin + latin-ext only) from extracted Fontsource npm packages.
 
-Usage: python3 -I tools/fonts/build-fonts.py <folder with extracted packages>
+Usage: python3 -I tools/fonts/build-fonts.py <folder with extracted packages> [font id ...]
 Each package is expected at <folder>/fontsource[-variable]-<id>-<ver>/package (npm pack + tar).
 Writes fonts/<id>/*.woff2, fonts/<id>/font.css (@font-face rules), fonts/<id>/OFL.txt and fonts/fonts.json.
 """
@@ -22,7 +22,12 @@ FONTS = {
     "source-sans-3": ("Source Sans 3", SANS, None), "lora": ("Lora", SERIF, None), "oswald": ("Oswald", COND, None),
     "playfair-display": ("Playfair Display", SERIF, None),
     "barlow": ("Barlow", SANS, [400, 600, 700]), "lato": ("Lato", SANS, [400, 700]),
+    "newsreader": ("Newsreader", SERIF, None), "public-sans": ("Public Sans", SANS, None), "sora": ("Sora", SANS, None),
+    "albert-sans": ("Albert Sans", SANS, None), "bricolage-grotesque": ("Bricolage Grotesque", SANS, None),
+    "libre-franklin": ("Libre Franklin", SANS, None), "epilogue": ("Epilogue", SANS, None), "literata": ("Literata", SERIF, None),
 }
+# Optional: ids after the folder build only those fonts and keep the others in fonts.json as they are.
+ONLY = set(sys.argv[2:])
 SUBSETS = ["latin-ext", "latin"]
 
 # Metric-matched fallback (no layout shift when the web font arrives): the local system font is scaled with size-adjust
@@ -55,8 +60,13 @@ def fallback_face(name, font_file, kind):
             % (name, FALLBACK[kind][1], adj * 100, m["asc"] / adj * 100, m["desc"] / adj * 100, m["gap"] / adj * 100))
 
 out_all = {}
+if ONLY:
+    with open(os.path.join(ROOT, "fonts", "fonts.json"), encoding="utf-8") as fh:
+        out_all = json.load(fh)
 os.makedirs(os.path.join(ROOT, "fonts"), exist_ok=True)
 for fid, (name, fallback, weights) in FONTS.items():
+    if ONLY and fid not in ONLY:
+        continue
     pkg = [d for d in os.listdir(SRC) if re.fullmatch(r"fontsource(-variable)?-%s-[0-9.]+" % re.escape(fid), d)]
     assert len(pkg) == 1, (fid, pkg)
     base = os.path.join(SRC, pkg[0], "package")

@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.12.0
+* New: multi-page "site" skins. A site skin adds several pages (about, services, contact...), a header, a footer and a menu that links to them.
+* PRO: four company skins, Meridian (consulting), Helix (IT), Foundry (industry) and Atlas (architecture). None is a one-pager, each has its own fonts and a different mix of HexaBuilder PRO widgets.
+
 ## 0.11.0
 * New: WooCommerce shop skins. A shop skin sets the header, footer, product page and shop page of the whole site, and can add sample products with photos.
 

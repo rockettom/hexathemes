@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,8 +63,13 @@ Google Maps, found by the address from the skin panel. To protect your visitors'
 
 == Changelog ==
 
+= 0.12.0 =
+* New: multi-page "site" skins. A site skin adds several pages (about, services, contact...), a header, a footer and a menu that links to them.
+* PRO: four company skins, Meridian (consulting), Helix (IT), Foundry (industry) and Atlas (architecture). None is a one-pager, each has its own fonts and a different mix of HexaBuilder PRO widgets.
+
 = 0.11.0 =
 * New: WooCommerce shop skins. A shop skin sets the header, footer, product page and shop page of the whole site, and can add sample products with photos.
+* PRO: two shop skins, Verdant (plants) and Roast (coffee), built with HexaBuilder PRO and HexaAddOns PRO widgets.
 
 = 0.10.4 =
 * Change: HexaThemes moved to a new Freemius product (ID 48392, plan 85578).

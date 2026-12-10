@@ -106,6 +106,12 @@ TYPE = {
     "haven": {"form_radius": "10px", "h1": "clamp(2.5rem, 1.6rem + 3vw, 4rem)", "heading_weight": "600", "heading_tracking": "-0.01em", "logo": "1.9rem"},
     "torque": {"form_radius": "4px", "button_case": "uppercase", "h1": "clamp(2.9rem, 1.6rem + 4.4vw, 5.25rem)", "h2": "clamp(2.2rem, 1.6rem + 2.2vw, 3.25rem)", "h3": "clamp(1.3rem, 1.2rem + .5vw, 1.6rem)",
                "heading_weight": "600", "heading_case": "uppercase", "heading_tracking": "0.01em", "logo": "1.9rem", "button": "1.0625rem"},
+    "verdant": {"form_radius": "12px", "form_fill": "#f3f7ee", "form_border": "#cfdcc6", "card_radius": "14px", "h1": "clamp(2.5rem, 1.6rem + 3vw, 4rem)", "heading_weight": "600", "heading_tracking": "-0.01em", "logo": "1.8rem"},
+    "roast": {"form_radius": "2px", "form_fill": "#fbf8f3", "form_border": "#d9c9b6", "card_radius": "2px", "button_case": "uppercase", "h1": "clamp(2.6rem, 1.6rem + 3.6vw, 4.4rem)", "h2": "clamp(2rem, 1.5rem + 2vw, 3rem)", "heading_weight": "600", "heading_tracking": "0", "logo": "2rem"},
+    "meridian": {"form_radius": "4px", "form_fill": "#faf8f3", "form_border": "#ddd5c4", "card_radius": "4px", "h1": "clamp(2.5rem, 1.6rem + 3vw, 4rem)", "h2": "clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem)", "heading_weight": "500", "heading_tracking": "-0.01em", "logo": "1.7rem"},
+    "helix": {"form_radius": "14px", "form_fill": "#f6f4fd", "form_border": "#d9d2f3", "card_radius": "16px", "h1": "clamp(2.6rem, 1.6rem + 3.4vw, 4.4rem)", "heading_weight": "700", "heading_tracking": "-0.03em", "logo": "1.6rem"},
+    "foundry": {"form_radius": "0px", "form_fill": "#f5f7f9", "form_border": "#c5ced6", "card_radius": "0px", "button_case": "uppercase", "h1": "clamp(2.7rem, 1.6rem + 3.8vw, 4.6rem)", "heading_weight": "700", "heading_tracking": "-0.02em", "logo": "1.7rem"},
+    "atlas": {"form_radius": "0px", "form_fill": "#faf7f1", "form_border": "#d9d0c0", "card_radius": "0px", "h1": "clamp(2.8rem, 1.7rem + 3.8vw, 4.8rem)", "h2": "clamp(2rem, 1.5rem + 2vw, 3.1rem)", "heading_weight": "500", "heading_tracking": "-0.025em", "logo": "1.8rem"},
     "evermore": {"form_radius": "0px", "form_fill": "#faf6f1", "form_border": "#e7dccf", "button_case": "uppercase", "h1": "clamp(2.8rem, 1.7rem + 3.8vw, 4.75rem)", "h2": "clamp(2.2rem, 1.6rem + 2vw, 3.25rem)", "heading_weight": "500", "heading_tracking": "0", "logo": "2.1rem"},
 }
 
@@ -133,6 +139,9 @@ FONT_PAIRS = {
     "apexcraft": ("manrope", "inter"), "emberoak": ("fraunces", "dm-sans"), "vitalis": ("figtree", "nunito-sans"),
     "velvet": ("cormorant-garamond", "jost"), "lumen": ("space-grotesk", "inter"), "ledger": ("source-serif-4", "source-sans-3"),
     "haven": ("lora", "nunito-sans"), "torque": ("oswald", "barlow"), "evermore": ("playfair-display", "lato"),
+    "verdant": ("lora", "figtree"), "roast": ("playfair-display", "jost"),
+    "meridian": ("newsreader", "public-sans"), "helix": ("sora", "albert-sans"),
+    "foundry": ("bricolage-grotesque", "libre-franklin"), "atlas": ("epilogue", "literata"),
 }
 
 

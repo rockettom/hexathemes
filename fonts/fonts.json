@@ -128,5 +128,69 @@
    "latin-700.woff2"
   ],
   "bytes": 57784
+ },
+ "newsreader": {
+  "name": "Newsreader",
+  "family": "'Newsreader HXT','Newsreader HXT Fallback',Georgia,'Times New Roman',serif",
+  "preload": [
+   "latin.woff2"
+  ],
+  "bytes": 94328
+ },
+ "public-sans": {
+  "name": "Public Sans",
+  "family": "'Public Sans HXT','Public Sans HXT Fallback',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif",
+  "preload": [
+   "latin.woff2"
+  ],
+  "bytes": 45304
+ },
+ "sora": {
+  "name": "Sora",
+  "family": "'Sora HXT','Sora HXT Fallback',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif",
+  "preload": [
+   "latin.woff2"
+  ],
+  "bytes": 49200
+ },
+ "albert-sans": {
+  "name": "Albert Sans",
+  "family": "'Albert Sans HXT','Albert Sans HXT Fallback',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif",
+  "preload": [
+   "latin.woff2"
+  ],
+  "bytes": 55392
+ },
+ "bricolage-grotesque": {
+  "name": "Bricolage Grotesque",
+  "family": "'Bricolage Grotesque HXT','Bricolage Grotesque HXT Fallback',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif",
+  "preload": [
+   "latin.woff2"
+  ],
+  "bytes": 60012
+ },
+ "libre-franklin": {
+  "name": "Libre Franklin",
+  "family": "'Libre Franklin HXT','Libre Franklin HXT Fallback',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif",
+  "preload": [
+   "latin.woff2"
+  ],
+  "bytes": 54984
+ },
+ "epilogue": {
+  "name": "Epilogue",
+  "family": "'Epilogue HXT','Epilogue HXT Fallback',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif",
+  "preload": [
+   "latin.woff2"
+  ],
+  "bytes": 68416
+ },
+ "literata": {
+  "name": "Literata",
+  "family": "'Literata HXT','Literata HXT Fallback',Georgia,'Times New Roman',serif",
+  "preload": [
+   "latin.woff2"
+  ],
+  "bytes": 95152
  }
 }

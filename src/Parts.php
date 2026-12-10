@@ -40,11 +40,12 @@ final class Parts {
 	 * Create or refresh the parts of a skin page.
 	 *
 	 * @param array<string,string> $values Panel values.
+	 * @return array<string,string> Extra tokens for the skin's home page (page links).
 	 */
-	public static function sync( Skin $skin, array $values, int $page_id ): void {
+	public static function sync( Skin $skin, array $values, int $page_id ): array {
 		$defs = $skin->parts();
 		if ( ! $defs || '' !== self::problem( $skin ) ) {
-			return;
+			return array();
 		}
 		$known = get_post_meta( $page_id, self::META, true );
 		$known = is_array( $known ) ? $known : array();
@@ -82,6 +83,7 @@ final class Parts {
 			$out[ $def['type'] ] = $id;
 		}
 		update_post_meta( $page_id, self::META, $out );
+		return array_diff_key( $values, array_flip( array_keys( (array) $skin->defaults() ) ) ); // the extra tokens: menu_id, page_<slug>.
 	}
 
 	/** The rules HexaAddOns reads: where a header or footer shows, which shop pages a template is for. */
