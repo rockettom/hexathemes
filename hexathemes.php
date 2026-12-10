@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       HexaThemes
- * Plugin URI:        https://hexaapp.org/hexathemes/
+ * Plugin URI:        https://hexaapp.org/
  * Description:       Ready-made website skins for the HexaBuilder page builder: import a complete page, then change the logo, texts, contact details and colours from one simple panel.
  * Version:           0.11.0
  * Requires at least: 7.0

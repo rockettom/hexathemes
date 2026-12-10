@@ -1,0 +1,97 @@
+# HexaThemes - changelog
+
+Same list as in readme.txt, newest first.
+
+## 0.10.4
+* Change: HexaThemes moved to a new Freemius product (ID 48392, plan 85578).
+
+## 0.10.3
+* Change: the "HexaThemes PRO" tile is hidden until the first PRO skins are available.
+
+## 0.10.2
+* PRO: the HexaThemes logo on the licence activation screen.
+
+## 0.10.1
+* Imported skins: a Delete button moves the page to the trash (it can be restored from Pages > Trash).
+* PRO: the licence page is called "HexaThemes licence" and sits right under the HexaBuilder licence.
+
+## 0.10.0
+* The skin studio moved out of HexaThemes into a separate private tool. HexaThemes offers the hexathemes_skin_manifest and hexathemes_skin_layout filters for it.
+
+## 0.9.0
+* Skin studio (for skin authors, on development sites only): name and description, Free or PRO, page template, page type, required / recommended / optional plugins, fonts, type scale, default panel content, order and visibility of the sections. Settings apply on the site at once and download as one file for the plugin repository.
+* Plugins of a skin can be required, recommended or optional.
+* A skin marked PRO is left out of the Free package automatically.
+
+## 0.8.0
+* Save as the skin's version: improve a skin page in HexaBuilder, then save it as the skin. New imports and previews of that skin on the site use it; panel texts, photos and colours stay editable, hand-made changes are kept.
+* Download layout.json of an edited skin page, to ship it in the plugin package (tools/skins/overrides/).
+* Use the version from the plugin again (removes the site's saved version).
+
+## 0.7.4
+* Accessible contrast in every skin: slightly darker default accent colours (Vitalis, Velvet, Lumen, Ledger, Torque, Evermore) so text and buttons pass WCAG AA.
+* Accent text, outline buttons and stats numbers on dark sections use a lighter accent, computed from the skin's colours (new token {{color_accent_light}}).
+* Correct heading order in Ledger and Haven.
+* The hero photo of a skin page loads at once with high priority (no lazy loading), for a faster Largest Contentful Paint.
+* Refreshed thumbnails.
+
+## 0.7.3
+* No layout shift when the skin fonts load: every font has a metric-matched local fallback (size-adjust and ascent/descent overrides).
+* Font rules are inlined in the page (no extra render-blocking stylesheet requests) and the Latin files of both fonts are preloaded.
+
+## 0.7.2
+* PRO box: the "Get HexaThemes PRO" and "I have a licence" buttons have equal width and sit side by side, or one under the other on narrow cards.
+
+## 0.7.1
+* Phone menu: every skin header has a drop-down "Menu" button on phones (the desktop menu was hidden there with no replacement).
+* Contact Form 7 forms match each skin: fields, labels, button, rounded corners, focus, errors and messages in the skin's colours. The preview's sample form looks the same.
+* Social icons are a little larger.
+
+## 0.7.0
+* Every skin has its own header and footer design (top info strip, centred logo, split menu, floating card, bold phone bar, call-to-action band, big statement footer and more).
+* New type scale: larger headings, more compact body text and menu, slightly larger buttons; each skin has its own scale and heading style.
+* Logo: the image logo has a width setting (in px) and a link; the text logo is larger and links to the home page.
+* Maps use Google Maps by address (still loaded only after a click). The map latitude and longitude fields are gone.
+* Demo pages use more free HexaBuilder widgets: statistics, notices, ratings, social icons, galleries and video in every skin.
+* New field type for skins: number.
+
+## 0.6.2
+* Skins with a contact form (ApexCraft, Vitalis, Lumen, Evermore) use an existing Contact Form 7 form of the site in the preview and on import, instead of a placeholder that showed an error.
+* Without any form, the preview shows a sample form (it sends nothing) and the skin panel says how to add one. HexaThemes never creates forms itself.
+
+## 0.6.1
+* Skin thumbnails are refreshed after an update (no more old thumbnails from the browser or page cache).
+
+## 0.6.0
+* Every skin now has its own font pair, bundled with the plugin (WOFF2, SIL Open Font License, no Google requests). Loaded only on skin pages, with font-display: swap and the heading font preloaded.
+* New "Fonts" option in the skin panel: the skin's fonts or the theme's fonts.
+* New field type for skins: select.
+
+## 0.5.0
+* Three new free skins, each with its own layout: Haven (guesthouse, B&B), Torque (car repair) and Evermore (weddings and events), with CC0 sample photos.
+* Skins can use a chosen photo as a full-width background (Torque hero).
+* HexaThemes PRO box at the end of the skin list (hidden once a PRO licence is active).
+
+## 0.4.0
+* Sample photos: every skin comes with free (CC0) photos. Import "with sample photos" adds them to the media library once and fills the skin's image and gallery fields; "Clean skin" keeps colour panels instead.
+* Photos are small WebP files (about 0.8 MB for all skins together); WordPress makes the usual sizes and srcset for them.
+* The preview shows the skin with its photos.
+* Skins screen: button to delete sample photos that no page uses any more (also done on uninstall).
+* Lighter WebP thumbnails.
+
+## 0.3.0
+* Every skin has a thumbnail on the Skins screen.
+* Preview: see the whole skin with sample content, rendered by HexaBuilder and your theme, before importing it. The preview has an Import button.
+* Preview pages are hidden from the Pages list and removed on uninstall.
+
+## 0.2.0
+* Five new free skins: Ember & Oak (restaurant), Vitalis (clinic), Velvet (beauty salon), Lumen (portfolio), Ledger (accounting and law office).
+* New skin panel field: gallery (choose several images at once).
+
+## 0.1.1
+* Requires PHP 8.3 or newer (shows a notice and stays inactive on older PHP).
+* Free and PRO copies can no longer run at the same time; the Free copy is switched off when PRO is active.
+* Fix: the Skins screen now loads its stylesheet and script (wrong file paths in 0.1.0).
+
+## 0.1.0
+* First release: skins screen, import, per-skin customization panel, required-plugin checks, ApexCraft skin.

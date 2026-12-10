@@ -2,7 +2,7 @@
 Contributors: tmzaappl
 Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
 Stable tag: 0.11.0
 License: GPLv2 or later
