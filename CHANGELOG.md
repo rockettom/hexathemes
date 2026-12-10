@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.11.0
+* New: WooCommerce shop skins. A shop skin sets the header, footer, product page and shop page of the whole site, and can add sample products with photos.
+
 ## 0.10.4
 * Change: HexaThemes moved to a new Freemius product (ID 48392, plan 85578).
 
