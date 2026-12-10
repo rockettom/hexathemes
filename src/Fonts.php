@@ -147,7 +147,7 @@ final class Fonts {
 		}
 		wp_register_style( 'hexathemes-skin', false, array(), HEXATHEMES_VERSION );
 		wp_enqueue_style( 'hexathemes-skin' );
-		wp_add_inline_style( 'hexathemes-skin', $faces . self::colour_css( self::$ctx ) . self::type_css( self::$skin ? self::$skin->type() : array() ) . self::css( self::$pair ) . ( self::$skin && 'shop' === self::$skin->page_type() ? self::shop_css( self::$skin->type() ) : '' ) );
+		wp_add_inline_style( 'hexathemes-skin', $faces . self::colour_css( self::$ctx ) . self::type_css( self::$skin ? self::$skin->type() : array() ) . self::css( self::$pair ) . ( self::$skin && 'shop' === self::$skin->page_type() ? self::shop_css( self::$skin->type() ) : '' ) . ( self::$skin && 'site' === self::$skin->page_type() ? 'body.hxt-skin{--hxb-color-primary:var(--hxt-accent)}' : '' ) );
 		// The mobile menu is a <details> element: close it after a link in it is followed.
 		wp_register_script( 'hexathemes-skin', false, array(), HEXATHEMES_VERSION, array( 'in_footer' => true ) );
 		wp_enqueue_script( 'hexathemes-skin' );
