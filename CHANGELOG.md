@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.12.1
+* Fix: the preview of a shop or site skin shows its own header, footer and menu (before, it showed the header of the skin applied last).
+
 ## 0.12.0
 * New: multi-page "site" skins. A site skin adds several pages (about, services, contact...), a header, a footer and a menu that links to them.
 * PRO: four company skins, Meridian (consulting), Helix (IT), Foundry (industry) and Atlas (architecture). None is a one-pager, each has its own fonts and a different mix of HexaBuilder PRO widgets.

@@ -32,8 +32,13 @@ final class Preview {
 		check_admin_referer( 'hexathemes_preview' );
 		$slug = isset( $_GET['skin'] ) ? sanitize_key( wp_unslash( $_GET['skin'] ) ) : '';
 		$skin = Registry::get( $slug );
-		$tree = $skin ? Builder::build( $skin, Forms::fill( $skin, Samples::fill( $skin, $skin->defaults() ), true ) ) : null;
-		$id   = $skin && $tree ? self::page_for( $skin ) : 0;
+		$vals = $skin ? Forms::fill( $skin, Samples::fill( $skin, $skin->defaults() ), true ) : array();
+		$id   = $skin ? self::page_for( $skin ) : 0;
+		if ( $skin && $id && 'onepage' !== $skin->page_type() ) { // shop and site skins: own header, footer and menu on the preview page.
+			$vals += Parts::sync( $skin, $vals, $id, true );
+		}
+		$tree = $skin ? Builder::build( $skin, $vals ) : null;
+		$id   = $skin && $tree ? $id : 0;
 		if ( ! $skin || ! $tree || ! $id || ! Bridge::save( $id, $tree, $skin->template() ) ) {
 			wp_die( esc_html__( 'The preview could not be created.', 'hexathemes' ) );
 		}
@@ -121,6 +126,9 @@ final class Preview {
 			)
 		);
 		foreach ( $ids as $id ) {
+			foreach ( Parts::ids( (int) $id ) as $part ) {
+				wp_delete_post( $part, true );
+			}
 			wp_delete_post( (int) $id, true );
 		}
 	}

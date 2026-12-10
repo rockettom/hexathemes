@@ -42,23 +42,29 @@ final class Parts {
 	 * @param array<string,string> $values Panel values.
 	 * @return array<string,string> Extra tokens for the skin's home page (page links).
 	 */
-	public static function sync( Skin $skin, array $values, int $page_id ): array {
+	public static function sync( Skin $skin, array $values, int $page_id, bool $preview = false ): array {
 		$defs = $skin->parts();
 		if ( ! $defs || '' !== self::problem( $skin ) ) {
 			return array();
 		}
 		$known = get_post_meta( $page_id, self::META, true );
 		$known = is_array( $known ) ? $known : array();
-		$pages = Pages::ensure( $skin, $page_id );
+		// A preview has no other pages yet: the menu and the page links all point to the preview page itself.
+		$pages = $preview ? array_fill_keys( array_column( $skin->pages(), 'slug' ), $page_id ) : Pages::ensure( $skin, $page_id );
 		$menu  = Shop::menu( $skin, $page_id, absint( $known['menu'] ?? 0 ), $pages );
 		$values['menu_id'] = (string) $menu;
 		foreach ( $pages as $slug => $pid ) {
 			$values[ 'page_' . str_replace( '-', '_', $slug ) ] = (string) get_permalink( $pid ); // {{page_<slug>}}: link to another page of the skin.
 		}
 		$values['page_home'] = home_url( '/' );
-		Pages::fill( $skin, $values, $pages );
-		$out   = array( 'menu' => $menu );
+		if ( ! $preview ) {
+			Pages::fill( $skin, $values, $pages );
+		}
+		$out = array( 'menu' => $menu );
 		foreach ( $defs as $def ) {
+			if ( $preview && ! in_array( $def['type'], array( 'header', 'footer' ), true ) ) {
+				continue;
+			}
 			$tree = Builder::build_layout( $skin->part_layout( $def['file'] ), $skin, $values );
 			if ( ! $tree ) {
 				continue;
@@ -70,7 +76,7 @@ final class Parts {
 						'post_type'   => self::CPT[ $def['type'] ],
 						'post_status' => 'publish',
 						/* translators: 1: skin name, 2: part name (Header, Footer, ...) */
-						'post_title'  => sprintf( __( '%1$s: %2$s', 'hexathemes' ), $skin->name(), $def['name'] ),
+						'post_title'  => sprintf( __( '%1$s: %2$s', 'hexathemes' ), $skin->name(), $def['name'] ) . ( $preview ? ' (preview)' : '' ),
 					)
 				);
 			}
@@ -79,6 +85,10 @@ final class Parts {
 			}
 			update_post_meta( $id, self::MARK, $skin->slug );
 			self::meta( $id, $def );
+			if ( $preview ) { // shown on the preview page only, whatever header the site uses.
+				update_post_meta( $id, '_hxa_part_where', 'ids' );
+				update_post_meta( $id, '_hxa_part_only', (string) $page_id );
+			}
 			Bridge::save( $id, $tree, 'default' );
 			$out[ $def['type'] ] = $id;
 		}
