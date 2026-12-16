@@ -1,9 +1,9 @@
 # HexaThemes
 
-Gotowe skórki stron (układy) dla HexaBuildera. Wtyczka-dodatek: nie zmienia buildera, instaluje się obok niego (HexaBuilder Free lub PRO, 1.8.0+).
+Gotowe skórki stron (układy) dla HexaBuildera. Wtyczka-dodatek: nie zmienia buildera, instaluje się obok niego (HexaBuilder Free lub PRO, 1.6.0+).
 
 ## Wymagania
-- WordPress 7.0+, PHP 8.3+, HexaBuilder 1.8.0+ (Free albo PRO). Skórki z formularzem kontaktowym wymagają Contact Form 7 (skórka deklaruje to w `skin.json`, `requires`).
+- WordPress 7.0+, PHP 8.3+, HexaBuilder 1.6.0+ (Free albo PRO). Skórki z formularzem kontaktowym wymagają Contact Form 7 (skórka deklaruje to w `skin.json`, `requires`).
 
 ## Repozytoria
 - `rockettom/hexathemes` (publiczne) - Free, gałąź `main`.

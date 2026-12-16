@@ -2,6 +2,12 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.12.2
+* Fix: on pages made from one-page skins, primary buttons and other HexaBuilder accents use the skin's accent colour, as in the thumbnails and the preview (before, they used the site's HexaBuilder colour).
+* Fix: the check for unused sample photos passes the preview page IDs to the database as prepared values.
+* Uninstall also removes the remembered shop page setting (the page itself is kept).
+* Readme: external services, screenshots, WordPress.org contributor.
+
 ## 0.12.1
 * Fix: the preview of a shop or site skin shows its own header, footer and menu (before, it showed the header of the skin applied last).
 
@@ -13,7 +19,7 @@ Same list as in readme.txt, newest first.
 * New: WooCommerce shop skins. A shop skin sets the header, footer, product page and shop page of the whole site, and can add sample products with photos.
 
 ## 0.10.4
-* Change: HexaThemes moved to a new Freemius product (ID 48392, plan 85578).
+* PRO: licensing moved to a new store product.
 
 ## 0.10.3
 * Change: the "HexaThemes PRO" tile is hidden until the first PRO skins are available.

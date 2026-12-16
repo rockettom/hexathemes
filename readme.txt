@@ -1,14 +1,14 @@
 === HexaThemes ===
-Contributors: tmzaappl
+Contributors: hexaapp
 Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.12.1
+Stable tag: 0.12.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Ready-made website skins for the HexaBuilder page builder. Import a complete page, then change the logo, texts, contact details and colours from one simple panel.
+Ready-made website skins for the HexaBuilder page builder. Import a page, then change the logo, texts and colours in one simple panel.
 
 == Description ==
 
@@ -20,7 +20,9 @@ HexaThemes is an add-on for the HexaBuilder page builder (the free or the PRO ed
 * Pages made from skins are normal HexaBuilder pages. You can fine-tune them in the builder at any time, and they keep working if you deactivate HexaThemes.
 * If you changed a page in the builder and then change its skin settings, HexaThemes asks before overwriting your changes and keeps a revision.
 
-HexaThemes does not contact any external server. Skins and their sample photos are bundled with the plugin. The HexaThemes PRO box on the Skins screen only links to the checkout page; nothing is loaded from it until you click.
+HexaThemes does not contact any external server by itself. Skins, sample photos and fonts are bundled with the plugin. See "External services" below for the map that a few skins show.
+
+Everything described here, and every skin listed below, is free and fully working. There are no locked features, trial periods or licence keys in this plugin. A separate HexaThemes PRO plugin with more skins (built on HexaBuilder PRO widgets) is available from [hexaapp.org](https://hexaapp.org/); it is never needed for the free skins.
 
 Included skins (all built only with free HexaBuilder widgets):
 
@@ -61,7 +63,34 @@ Every skin has its own font pair, bundled with the plugin and served from your o
 = Which map do the skins use? =
 Google Maps, found by the address from the skin panel. To protect your visitors' privacy (GDPR), the map loads only after the visitor clicks "Show map"; until then nothing is sent to Google. The "Open in Google Maps" link works without loading the map.
 
+== Screenshots ==
+
+1. The Skins screen: every skin as a thumbnail, with its required plugins.
+2. A skin page made in one click (Ember & Oak, restaurant).
+3. The skin panel: logo, texts, contact details, photos, fonts and colours.
+
+== External services ==
+
+HexaThemes itself sends no data to any external service. Two things in the skins can connect to third parties, and only when a visitor or an administrator acts:
+
+* **Google Maps** (some skins have a map section, shown by the HexaBuilder map widget). The map is not loaded with the page. Only when a visitor clicks "Show map" does their browser load the Google Maps embed for the address entered in the skin panel; Google then receives the visitor's IP address and browser data. The "Open in Google Maps" link only opens google.com/maps in a new tab. Google terms: https://policies.google.com/terms , privacy policy: https://policies.google.com/privacy .
+* **WordPress.org** (only in wp-admin). When a skin needs another plugin, such as Contact Form 7, the Install button uses the standard WordPress plugin installer, which downloads that plugin from WordPress.org. WordPress.org privacy policy: https://wordpress.org/about/privacy/ .
+
+Social media links in the skins (Facebook, Instagram and others) are plain links; nothing is loaded from those sites.
+
+== Upgrade Notice ==
+
+= 0.12.2 =
+Small fixes for the WordPress.org release: safer database query, cleaner uninstall.
+
 == Changelog ==
+
+= 0.12.2 =
+* Fix: on pages made from one-page skins, primary buttons and other HexaBuilder accents use the skin's accent colour, as in the thumbnails and the preview (before, they used the site's HexaBuilder colour).
+* Fix: the check for unused sample photos passes the preview page IDs to the database as prepared values.
+* Uninstall also removes the remembered shop page setting (the page itself is kept).
+* Readme: external services, screenshots, WordPress.org contributor.
+
 
 = 0.12.1 =
 * Fix: the preview of a shop or site skin shows its own header, footer and menu (before, it showed the header of the skin applied last).
@@ -75,7 +104,7 @@ Google Maps, found by the address from the skin panel. To protect your visitors'
 * PRO: two shop skins, Verdant (plants) and Roast (coffee), built with HexaBuilder PRO and HexaAddOns PRO widgets.
 
 = 0.10.4 =
-* Change: HexaThemes moved to a new Freemius product (ID 48392, plan 85578).
+* PRO: licensing moved to a new store product.
 
 = 0.10.3 =
 * Change: the "HexaThemes PRO" tile is hidden until the first PRO skins are available.
