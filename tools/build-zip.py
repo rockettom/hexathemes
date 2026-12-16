@@ -15,7 +15,7 @@ import os, re, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(ROOT)
-SKIP_DIRS = {'tests', 'tools', 'node_modules', '.git', '.github', 'hexastudio'}
+SKIP_DIRS = {'tests', 'tools', 'node_modules', '.git', '.github', '.wordpress-org', 'hexastudio'}
 SKIP_FILES = {'.gitignore', '.gitattributes', 'README.md', '.DS_Store'}
 PRO_ONLY = re.compile(r'(^|/)(freemius/|skins-pro/|src/Licensing/)')
 
@@ -69,7 +69,7 @@ else:
         problems.append('src/Licensing missing')
     if f'{top}/uninstall.php' in names:
         problems.append('uninstall.php in a PRO package (Freemius: use after_uninstall)')
-problems += [n for n in names if re.search(r'(^|/)(tests|tools|node_modules)/', n)]
+problems += [n for n in names if re.search(r'(^|/)(tests|tools|node_modules|\.wordpress-org|\.github)/', n)]
 if problems:
     os.remove(target)
     sys.exit('Package check FAILED, ZIP deleted:\n  ' + '\n  '.join(problems[:20]))

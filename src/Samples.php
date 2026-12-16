@@ -162,7 +162,6 @@ final class Samples {
 			}
 		}
 		$previews = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", self::PREVIEW_META ) ) );
-		$skip     = $previews ? ' AND ID NOT IN (' . implode( ',', $previews ) . ')' : '';
 		$out      = array();
 		foreach ( $all as $id ) {
 			if ( isset( $used[ $id ] ) ) {
@@ -170,19 +169,25 @@ final class Samples {
 			}
 			$file = (string) get_post_meta( $id, '_wp_attached_file', true );
 			$stem = '' !== $file ? pathinfo( $file, PATHINFO_FILENAME ) : '';
-			if ( '' !== $stem && $wpdb->get_var(
-				$wpdb->prepare(
-					"SELECT ID FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','attachment') AND post_status <> 'auto-draft' AND post_content LIKE %s{$skip} LIMIT 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $skip holds integers only.
-					'%' . $wpdb->esc_like( $stem ) . '%'
+			// Pages that mention the file; hidden preview pages do not count as "used" (enough rows are read to skip them all).
+			$users = '' === $stem ? array() : array_map(
+				'intval',
+				$wpdb->get_col(
+					$wpdb->prepare(
+						"SELECT ID FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','attachment') AND post_status <> 'auto-draft' AND post_content LIKE %s LIMIT %d",
+						'%' . $wpdb->esc_like( $stem ) . '%',
+						count( $previews ) + 1
+					)
 				)
-			) ) {
+			);
+			if ( array_diff( $users, $previews ) ) {
 				continue;
 			}
 			if ( $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value = %s LIMIT 1", (string) $id ) ) ) {
 				continue;
 			}
 			// Sample shop: product galleries and product category pictures.
-			if ( $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key = '_product_image_gallery' AND FIND_IN_SET(%s, meta_value) LIMIT 1", (string) $id ) )
+			if ( $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key = '_product_image_gallery' AND CONCAT( ',', meta_value, ',' ) LIKE %s LIMIT 1", '%,' . (int) $id . ',%' ) )
 				|| $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->termmeta} WHERE meta_key = 'thumbnail_id' AND meta_value = %s LIMIT 1", (string) $id ) ) ) {
 				continue;
 			}
