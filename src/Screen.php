@@ -120,6 +120,11 @@ final class Screen {
 		}
 		$values = Forms::fill( $skin, $values, false );
 		$tree = Builder::build( $skin, $values );
+		// HexaBuilder PRO refuses to save PRO widgets without an active licence: stop before anything is created.
+		if ( $tree && Builder::locked( $skin, $values ) ) {
+			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'locked' ) ) );
+			exit;
+		}
 		$id   = $tree ? wp_insert_post(
 			array(
 				'post_type'   => 'page',
@@ -175,7 +180,10 @@ final class Screen {
 			exit;
 		}
 		wp_save_post_revision( $id ); // a way back if the result is not what was expected.
-		self::save_page( $id, $skin, $tree, $values );
+		if ( ! self::save_page( $id, $skin, $tree, $values ) ) {
+			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'locked' ) ) );
+			exit;
+		}
 		self::refresh_links( $skin, $values, $id, Parts::sync( $skin, $values, $id ) );
 		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'saved' ) ) );
 		exit;
@@ -295,8 +303,18 @@ final class Screen {
 		}
 	}
 
-	private static function save_page( int $id, Skin $skin, array $tree, array $values ): void {
-		Bridge::save( $id, $tree, $skin->template() );
+	/**
+	 * Store the page; false when HexaBuilder refused the layout (the page then stays as it was).
+	 *
+	 * @param int                  $id     Page ID.
+	 * @param Skin                 $skin   Skin.
+	 * @param array<string,mixed>  $tree   Layout tree.
+	 * @param array<string,string> $values Values it was built from.
+	 */
+	private static function save_page( int $id, Skin $skin, array $tree, array $values ): bool {
+		if ( ! Bridge::save( $id, $tree, $skin->template() ) ) {
+			return false;
+		}
 		update_post_meta(
 			$id,
 			self::META,
@@ -307,6 +325,7 @@ final class Screen {
 				'hash'    => self::tree_hash( $id ),
 			)
 		);
+		return true;
 	}
 
 	// ---------------------------------------------------------------- views
@@ -339,6 +358,7 @@ final class Screen {
 			'requires' => array( 'error', __( 'Install and activate the required plugins first.', 'hexathemes' ) ),
 			'failed'   => array( 'error', __( 'The skin could not be built.', 'hexathemes' ) ),
 			'nokskin'  => array( 'error', __( 'This skin is not available.', 'hexathemes' ) ),
+			'locked'   => array( 'error', __( 'HexaBuilder did not save the page: the skin uses PRO widgets that need an active HexaBuilder PRO licence (shop skins also an active HexaAddOns PRO licence). Activate the licence and try again.', 'hexathemes' ) ),
 			'cleaned'  => array( 'success', __( 'Unused sample photos deleted from the media library.', 'hexathemes' ) ),
 			'version'  => array( 'success', __( 'Saved as this skin\'s version: new imports and previews of the skin on this site now use it. Download the file to put it into the plugin package.', 'hexathemes' ) ),
 			'version_img' => array( 'warning', __( 'Saved as this skin\'s version. Note: images added by hand in the builder point to this site\'s media library; on another site they stay empty until replaced. Images chosen in the skin panel are fine.', 'hexathemes' ) ),

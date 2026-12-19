@@ -42,6 +42,22 @@ final class Bridge {
 		return ! is_wp_error( $r );
 	}
 
+	/**
+	 * PRO widgets of a new layout that the current licences do not allow to add (HexaBuilder PRO refuses
+	 * to save such a layout). Empty with HexaBuilder Free, or when every licence the layout needs is active.
+	 *
+	 * @param array<string,mixed> $tree Layout tree (version 2).
+	 * @return string[] Widget IDs.
+	 */
+	public static function locked( array $tree ): array {
+		if ( ! class_exists( '\HexaBuilder\Licensing\License_Guard' ) ) {
+			return array();
+		}
+		$warnings = array();
+		$clean    = \HexaBuilder\Builder\Tree::sanitize( $tree, $warnings );
+		return array_values( \HexaBuilder\Licensing\License_Guard::violations( $clean, null ) );
+	}
+
 	/** @return array<string,mixed>|null */
 	public static function load( int $post_id ): ?array {
 		return \HexaBuilder\Builder\Storage::load( $post_id );

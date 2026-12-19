@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.12.3
+* Fix: when HexaBuilder PRO (or HexaAddOns PRO for shop skins) has no active licence, importing or previewing a skin with PRO widgets stops with a clear message. Before, the import said "imported" but left an empty page, and the preview ended with a bare error.
+
 ## 0.12.2
 * Fix: on pages made from one-page skins, primary buttons and other HexaBuilder accents use the skin's accent colour, as in the thumbnails and the preview (before, they used the site's HexaBuilder colour).
 * Fix: the check for unused sample photos passes the preview page IDs to the database as prepared values.

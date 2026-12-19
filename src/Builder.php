@@ -23,6 +23,26 @@ final class Builder {
 	}
 
 	/**
+	 * PRO widgets in everything a skin creates (the page, its header/footer/shop parts and its other pages)
+	 * that the current licences do not allow to add. HexaBuilder PRO would refuse to save those layouts.
+	 *
+	 * @param Skin                 $skin   Skin.
+	 * @param array<string,string> $values Panel values.
+	 * @return string[] Widget IDs.
+	 */
+	public static function locked( Skin $skin, array $values ): array {
+		$trees = array( self::build( $skin, $values ) );
+		foreach ( array_merge( $skin->parts(), $skin->pages() ) as $def ) {
+			$trees[] = self::build_layout( $skin->part_layout( (string) $def['file'] ), $skin, $values );
+		}
+		$out = array();
+		foreach ( array_filter( $trees ) as $tree ) {
+			$out = array_merge( $out, Bridge::locked( $tree ) );
+		}
+		return array_values( array_unique( $out ) );
+	}
+
+	/**
 	 * Any layout of a skin (the page, or one of its parts) with the tokens filled in.
 	 *
 	 * @param array<string,mixed>|null $layout Layout (root nodes).
