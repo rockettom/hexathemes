@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.12.2
+Stable tag: 0.12.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,10 +80,16 @@ Social media links in the skins (Facebook, Instagram and others) are plain links
 
 == Upgrade Notice ==
 
+= 0.12.3 =
+Clear message instead of an empty page when a skin needs a PRO licence that is not active.
+
 = 0.12.2 =
 Small fixes for the WordPress.org release: safer database query, cleaner uninstall.
 
 == Changelog ==
+
+= 0.12.3 =
+* Fix: when HexaBuilder PRO (or HexaAddOns PRO for shop skins) has no active licence, importing or previewing a skin with PRO widgets stops with a clear message. Before, the import said "imported" but left an empty page, and the preview ended with a bare error.
 
 = 0.12.2 =
 * Fix: on pages made from one-page skins, primary buttons and other HexaBuilder accents use the skin's accent colour, as in the thumbnails and the preview (before, they used the site's HexaBuilder colour).

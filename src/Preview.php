@@ -38,6 +38,16 @@ final class Preview {
 			$vals += Parts::sync( $skin, $vals, $id, true );
 		}
 		$tree = $skin ? Builder::build( $skin, $vals ) : null;
+		if ( $tree && Builder::locked( $skin, $vals ) ) {
+			wp_die(
+				esc_html__( 'HexaBuilder did not save the page: the skin uses PRO widgets that need an active HexaBuilder PRO licence (shop skins also an active HexaAddOns PRO licence). Activate the licence and try again.', 'hexathemes' ),
+				'',
+				array(
+					'response'  => 403,
+					'back_link' => true,
+				)
+			);
+		}
 		$id   = $skin && $tree ? $id : 0;
 		if ( ! $skin || ! $tree || ! $id || ! Bridge::save( $id, $tree, $skin->template() ) ) {
 			wp_die( esc_html__( 'The preview could not be created.', 'hexathemes' ) );
