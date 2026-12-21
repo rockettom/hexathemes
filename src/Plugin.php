@@ -24,8 +24,13 @@ final class Plugin {
 	}
 
 	public static function dependency_notice(): void {
+		// Only on the Plugins screen, where the missing or outdated HexaBuilder can be fixed.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'plugins' !== $screen->id || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
 		$problem = Bridge::problem();
-		if ( '' === $problem || ! current_user_can( 'activate_plugins' ) ) {
+		if ( '' === $problem ) {
 			return;
 		}
 		echo '<div class="notice notice-error"><p><strong>HexaThemes:</strong> ' . esc_html( $problem ) . '</p></div>';

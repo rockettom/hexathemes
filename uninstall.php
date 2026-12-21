@@ -20,3 +20,6 @@ delete_post_meta_by_key( '_hexathemes_skin' );
 
 // The shop page remembered by shop skins (the page itself is kept).
 delete_option( 'hexathemes_shop_page' );
+
+// The site's own saved versions of skin layouts ("Save as the skin's version").
+delete_option( 'hexathemes_layouts' );

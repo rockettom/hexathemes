@@ -259,10 +259,10 @@ final class Screen {
 			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'failed' ) ) );
 			exit;
 		}
-		$file = Skin::own_layout_file( $skin->slug );
-		wp_mkdir_p( dirname( $file ) );
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- own file in uploads.
-		file_put_contents( $file, wp_json_encode( $out['layout'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n" );
+		if ( ! Skin::save_own_layout( $skin->slug, $out['layout'] ) ) {
+			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'failed' ) ) );
+			exit;
+		}
 		// The page now is the skin: panel changes no longer count as overwriting builder edits.
 		$meta['hash'] = self::tree_hash( $id );
 		update_post_meta( $id, self::META, $meta );
@@ -287,7 +287,7 @@ final class Screen {
 	/** Go back to the skin layout from the plugin package. */
 	public static function handle_version_reset(): void {
 		list( $id, , $skin ) = self::version_target( 'hexathemes_version_reset_' );
-		wp_delete_file( Skin::own_layout_file( $skin->slug ) );
+		Skin::delete_own_layout( $skin->slug );
 		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'reset' ) ) );
 		exit;
 	}

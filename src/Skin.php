@@ -228,9 +228,11 @@ final class Skin {
 	/** @return array<string,mixed>|null */
 	public function layout(): ?array {
 		// The site's own saved version of the skin (Screen: "Save as the skin's version") wins over the packaged one.
-		$file = $this->has_own_layout() ? self::own_layout_file( $this->slug ) : $this->dir . '/layout.json';
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
-		$data = json_decode( (string) file_get_contents( $file ), true );
+		$data = self::own_layout( $this->slug );
+		if ( null === $data ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file from the plugin package.
+			$data = json_decode( (string) file_get_contents( $this->dir . '/layout.json' ), true );
+		}
 		if ( is_array( $data ) && $this->filtered ) {
 			/**
 			 * Layout (layout.json) of a skin, e.g. sections reordered by a skin authoring tool (HexaStudio).
@@ -315,13 +317,44 @@ final class Skin {
 		) : array( 'categories' => array(), 'products' => array() );
 	}
 
-	/** Where the site keeps its own version of a skin's layout (uploads/hexathemes/layouts/<slug>.json). */
-	public static function own_layout_file( string $slug ): string {
-		return trailingslashit( wp_upload_dir( null, false )['basedir'] ) . 'hexathemes/layouts/' . sanitize_key( $slug ) . '.json';
+	/** Option holding the site's own saved versions of skin layouts (slug => layout), not autoloaded. */
+	public const OWN_LAYOUTS = 'hexathemes_layouts';
+
+	/** @return array<string,array<string,mixed>> */
+	private static function own_layouts(): array {
+		$all = get_option( self::OWN_LAYOUTS, array() );
+		return is_array( $all ) ? $all : array();
+	}
+
+	/**
+	 * The site's own saved version of a skin's layout, or null when the site uses the one from the plugin.
+	 *
+	 * @return array<string,mixed>|null
+	 */
+	public static function own_layout( string $slug ): ?array {
+		$layout = self::own_layouts()[ sanitize_key( $slug ) ] ?? null;
+		return is_array( $layout ) ? $layout : null;
+	}
+
+	/** @param array<string,mixed> $layout */
+	public static function save_own_layout( string $slug, array $layout ): bool {
+		$all                          = self::own_layouts();
+		$all[ sanitize_key( $slug ) ] = $layout;
+		return update_option( self::OWN_LAYOUTS, $all, false ) || self::own_layout( $slug ) === $layout;
+	}
+
+	public static function delete_own_layout( string $slug ): void {
+		$all = self::own_layouts();
+		unset( $all[ sanitize_key( $slug ) ] );
+		if ( $all ) {
+			update_option( self::OWN_LAYOUTS, $all, false );
+		} else {
+			delete_option( self::OWN_LAYOUTS );
+		}
 	}
 
 	public function has_own_layout(): bool {
-		return is_readable( self::own_layout_file( $this->slug ) );
+		return null !== self::own_layout( $this->slug );
 	}
 
 	/**
