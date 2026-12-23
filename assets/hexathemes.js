@@ -58,3 +58,62 @@
 		$( this ).prop( 'hidden', true );
 	} );
 }( jQuery ) );
+
+/* Gallery filters and the tabs of the skin settings. Without JavaScript everything is simply visible. */
+( function () {
+	'use strict';
+	var all = function ( sel, root ) {
+		return Array.prototype.slice.call( ( root || document ).querySelectorAll( sel ) );
+	};
+
+	var filters = document.querySelector( '.hxt-filters' );
+	if ( filters ) {
+		filters.hidden = false;
+		filters.addEventListener( 'click', function ( e ) {
+			var btn = e.target.closest( 'button' );
+			if ( ! btn ) return;
+			all( 'button', filters ).forEach( function ( b ) { b.setAttribute( 'aria-pressed', String( b === btn ) ); } );
+			all( '.hxt-card--skin' ).forEach( function ( c ) {
+				var kinds = String( c.dataset.kinds || '' ).split( ' ' );
+				c.hidden = !! btn.dataset.kind && kinds.indexOf( btn.dataset.kind ) === -1;
+			} );
+		} );
+	}
+
+	var nav = document.querySelector( '.hxt-tabs' );
+	if ( ! nav ) return;
+	var wrap = nav.parentNode;
+	var form = wrap.querySelector( '.hxt-form' );
+	var tabs = all( 'button', nav );
+	var open = function ( id ) {
+		tabs.forEach( function ( t ) {
+			if ( t.dataset.tab === id ) t.setAttribute( 'aria-current', 'true' );
+			else t.removeAttribute( 'aria-current' );
+		} );
+		all( 'section[data-panel]', wrap ).forEach( function ( s ) { s.hidden = s.dataset.panel !== id; } );
+		form.hidden = ! form.querySelector( 'section[data-panel]:not([hidden])' );
+		try {
+			window.sessionStorage.setItem( 'hxt-tab', id ); // Saving reloads the page: come back to the same tab.
+		} catch ( err ) {
+			return;
+		}
+	};
+	var wanted = '';
+	try {
+		wanted = window.sessionStorage.getItem( 'hxt-tab' ) || '';
+	} catch ( err ) {
+		wanted = '';
+	}
+	nav.hidden = false;
+	wrap.classList.add( 'hxt-tabbed' );
+	open( tabs.some( function ( t ) { return t.dataset.tab === wanted; } ) ? wanted : tabs[ 0 ].dataset.tab );
+	nav.addEventListener( 'click', function ( e ) {
+		var btn = e.target.closest( 'button' );
+		if ( btn ) open( btn.dataset.tab );
+	} );
+	// A wrong value on a hidden tab would block saving without a word: open that tab first.
+	form.addEventListener( 'invalid', function ( e ) {
+		var section = e.target.closest( 'section[data-panel]' );
+		if ( section && section.hidden ) open( section.dataset.panel );
+	}, true );
+}() );

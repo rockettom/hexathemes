@@ -2,6 +2,14 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.13.0
+* New: HexaThemes has its own menu in WordPress: Skins and Skin settings.
+* New: the skin in use is shown under Appearance > Themes, with a button to its settings.
+* New: button "Set as the front page" for a page made from a skin.
+* New: skin settings are split into tabs and the save button is always in sight; the gallery has filters and shows your own skins first.
+* Fix: the editor shows the skin's fonts and button colours, the same as on the page.
+* New logo, banners and screenshots.
+
 ## 0.12.3
 * Fix: when HexaBuilder PRO (or HexaAddOns PRO for shop skins) has no active licence, importing or previewing a skin with PRO widgets stops with a clear message. Before, the import said "imported" but left an empty page, and the preview ended with a bare error.
 

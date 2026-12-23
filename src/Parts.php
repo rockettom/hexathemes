@@ -29,8 +29,8 @@ final class Parts {
 		foreach ( $skin->parts() as $p ) {
 			if ( ! post_type_exists( self::CPT[ $p['type'] ] ) ) {
 				return 'hexa_site_part' === self::CPT[ $p['type'] ]
-					? __( 'Switch on the "Header, footer & menu" module in HexaBuilder > HexaAddOns first.', 'hexathemes' )
-					: __( 'Switch on the "WooCommerce" module in HexaBuilder > HexaAddOns first (WooCommerce must be active).', 'hexathemes' );
+					? __( 'Switch on the "Header, footer & menu" module in HexaAddOns > Modules first.', 'hexathemes' )
+					: __( 'Switch on the "WooCommerce" module in HexaAddOns > Modules first (WooCommerce must be active).', 'hexathemes' );
 			}
 		}
 		return '';
