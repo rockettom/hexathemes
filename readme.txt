@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.14.0
+Stable tag: 0.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,12 @@ Clear message instead of an empty page when a skin needs a PRO licence that is n
 Small fixes for the WordPress.org release: safer database query, cleaner uninstall.
 
 == Changelog ==
+
+= 0.15.0 =
+* New: skins use HexaAddOns when it is active: price lists, forms, moving strips, animated headlines, PDF files, audio, share buttons, chat, cookie banner and a notice bar. Without HexaAddOns every skin still works and shows simpler sections.
+* New: when a skin page is published, the add-on settings for the whole site (chat, cookie banner, notice bar) take the skin's colours and contact details. Settings you have changed yourself are never replaced.
+* Fix: subpages of two skins no longer share one address, so the menu always opens the right page.
+* Fix: no white strip above the footer and no sideways scrolling on phones.
 
 = 0.14.0 =
 * New: skins are imported in Polish on Polish sites: texts, menus, addresses of subpages and forms.

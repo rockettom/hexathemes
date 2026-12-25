@@ -542,7 +542,7 @@ final class Screen {
 			}
 			if ( 'onepage' !== $skin->page_type() ) {
 				if ( Demo::has( $skin ) || Entries::has( $skin ) ) {
-					echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_demo" value="1" checked> ' . esc_html( 'shop' === $skin->page_type() ? __( 'Add sample products and categories', 'hexathemes' ) : __( 'Add sample entries (posts, events). They are published at once; one button deletes them again.', 'hexathemes' ) ) . '</label></p>';
+					echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_demo" value="1" checked> ' . esc_html( 'shop' === $skin->page_type() ? __( 'Add sample products, posts and events', 'hexathemes' ) : __( 'Add sample entries (posts, events). They are published at once; one button deletes them again.', 'hexathemes' ) ) . '</label></p>';
 				}
 				echo '<p class="description">' . esc_html__( 'This skin also brings a header and footer for the whole site, its other pages and a menu. The site changes only when you publish the skin page; you can switch them off again under HexaAddOns > Templates, or by deleting the skin here.', 'hexathemes' ) . '</p>';
 			}

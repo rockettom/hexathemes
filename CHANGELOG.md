@@ -2,6 +2,12 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.15.0
+* New: skins use HexaAddOns when it is active: price lists, forms, moving strips, animated headlines, PDF files, audio, share buttons, chat, cookie banner and a notice bar. Without HexaAddOns every skin still works and shows simpler sections.
+* New: when a skin page is published, the add-on settings for the whole site (chat, cookie banner, notice bar) take the skin's colours and contact details. Settings you have changed yourself are never replaced.
+* Fix: subpages of two skins no longer share one address, so the menu always opens the right page.
+* Fix: no white strip above the footer and no sideways scrolling on phones.
+
 ## 0.14.0
 * New: skins are imported in Polish on Polish sites: texts, menus, addresses of subpages and forms.
 * New: on phones the header is one bar with the logo and the menu.

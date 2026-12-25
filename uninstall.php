@@ -17,6 +17,7 @@ require_once __DIR__ . '/src/Samples.php';
 \HexaThemes\Samples::delete_unused();
 
 delete_post_meta_by_key( '_hexathemes_skin' );
+delete_post_meta_by_key( '_hexathemes_extras' );
 
 // The shop page remembered by shop skins (the page itself is kept).
 delete_option( 'hexathemes_shop_page' );
