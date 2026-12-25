@@ -278,6 +278,8 @@ final class Fonts {
 			. $b . '{overflow-x:clip}' . $b . ' .hxa-site-footer{margin-block-start:0}'
 			// Titles of add-ons that are headings: the size of the skin's headings.
 			. $b . ' :is(h1.hxa-hl,h1.hxa-pf,h1.hxa-arch__title){font-size:' . $t['h1'] . '}'
+			// The light side of a flip box in a tint of the skin.
+			. $b . ' .hxa-flip--c-light{background:color-mix(in srgb,var(--hxt-accent,#2563eb) 9%,#fff);color:var(--hxt-dark,#1f2937)}'
 			// Long changing words must not make a phone page wider.
 			. $b . ' .hxa-hl{overflow-x:clip}'
 			. $b . ' .hxt-on-dark.hxa-hl{--hxa-hl-c:var(--hxt-accent-light)}' . $b . ' .hxt-on-dark.hxa-prices{--hxa-price-c:var(--hxt-accent-light)}'
