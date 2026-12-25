@@ -55,6 +55,9 @@ jobs:
           find . -name '*.php' -not -path './_hexabuilder/*' -not -path './freemius/*' -print0 \
             | xargs -0 -n1 -P4 php -l > /dev/null
 
+      - name: Static checks
+        run: _hexabuilder/tests/ci/analyse.sh .
+
       # PRO skins need HexaBuilder PRO and a licence, so here they are only validated above.
       - name: Every Free skin in a browser
         run: |
