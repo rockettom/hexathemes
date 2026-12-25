@@ -14,6 +14,8 @@ final class Skin {
 	public string $dir  = '';
 	/** @var array<string,mixed> */
 	public array $manifest = array();
+	/** Language of the texts put on pages (a locale); empty on pages made before 0.14.0, which keep their English layout. */
+	public string $lang = '';
 	/** Manifest and layout pass through the hexathemes_skin_* filters. */
 	public bool $filtered = true;
 
@@ -60,6 +62,56 @@ final class Skin {
 			}
 		}
 		return $text;
+	}
+
+	/** The same skin with its sample texts in the given language (the language of the site, not of the person in wp-admin). */
+	public function in( string $locale ): Skin {
+		$skin       = clone $this;
+		$skin->lang = $locale;
+		return $skin;
+	}
+
+	/**
+	 * Sample texts of the skin in its content language: content/<locale>.json, English text => translation,
+	 * plus the "translations" map of skin.json (page titles, menu, photos, sample products).
+	 *
+	 * @return array<string,string>
+	 */
+	private function content_map(): array {
+		static $cache = array();
+		if ( 1 !== preg_match( '/^[a-z]{2,3}(_[A-Z]{2})?/', $this->lang, $m ) ) {
+			return array();
+		}
+		$key = $this->dir . '|' . $m[0];
+		if ( ! isset( $cache[ $key ] ) ) {
+			$file = $this->dir . '/content/' . $m[0] . '.json';
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+			$data          = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array();
+			$cache[ $key ] = ( is_array( $data ) ? $data : array() ) + (array) ( $this->manifest['translations'][ $m[0] ] ?? array() );
+		}
+		return $cache[ $key ];
+	}
+
+	/** Text that lands on the site (menu, page titles, sample products, photos): in the content language. */
+	public function content( string $text ): string {
+		if ( '' === $this->lang ) {
+			return $this->t( $text );
+		}
+		$v = $this->content_map()[ $text ] ?? $text;
+		return is_string( $v ) ? $v : $text;
+	}
+
+	/**
+	 * A packaged layout with its texts in the content language.
+	 *
+	 * @param mixed $v Layout, node or value.
+	 * @return mixed
+	 */
+	private function translated( $v ) {
+		if ( is_array( $v ) ) {
+			return array_map( array( $this, 'translated' ), $v );
+		}
+		return is_string( $v ) && '' !== $this->lang ? $this->content( $v ) : $v;
 	}
 
 	public function name(): string {
@@ -136,7 +188,7 @@ final class Skin {
 				'group'   => in_array( $f['group'] ?? '', $groups, true ) ? (string) $f['group'] : $groups[0],
 				'label'   => $this->t( (string) ( $f['label'] ?? $f['key'] ) ),
 				'help'    => $this->t( (string) ( $f['help'] ?? '' ) ),
-				'default' => (string) ( $f['default'] ?? '' ),
+				'default' => '' !== $this->lang && in_array( $f['type'], array( 'text', 'textarea' ), true ) && ! in_array( $f['key'], array( 'short_name', 'company_name' ), true ) ? $this->content( (string) ( $f['default'] ?? '' ) ) : (string) ( $f['default'] ?? '' ),
 				'options' => 'select' === $f['type'] ? $this->options( $f ) : array(),
 				'min'     => (int) ( $f['min'] ?? 0 ),
 				'max'     => (int) ( $f['max'] ?? 9999 ),
@@ -232,6 +284,7 @@ final class Skin {
 		if ( null === $data ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file from the plugin package.
 			$data = json_decode( (string) file_get_contents( $this->dir . '/layout.json' ), true );
+			$data = is_array( $data ) ? $this->translated( $data ) : $data;
 		}
 		if ( is_array( $data ) && $this->filtered ) {
 			/**
@@ -287,7 +340,7 @@ final class Skin {
 			}
 			$out[ (string) $p['slug'] ] = array(
 				'slug'  => (string) $p['slug'],
-				'title' => $this->t( (string) ( $p['title'] ?? $p['slug'] ) ),
+				'title' => $this->content( (string) ( $p['title'] ?? $p['slug'] ) ),
 				'file'  => (string) $p['file'],
 			);
 		}
@@ -301,7 +354,7 @@ final class Skin {
 		}
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
 		$data = json_decode( (string) file_get_contents( $this->dir . '/' . $file ), true );
-		return is_array( $data ) && isset( $data['root'] ) && is_array( $data['root'] ) ? $data : null;
+		return is_array( $data ) && isset( $data['root'] ) && is_array( $data['root'] ) ? $this->translated( $data ) : null;
 	}
 
 	/**

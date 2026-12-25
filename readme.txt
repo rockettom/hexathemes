@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.13.1
+Stable tag: 0.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,13 @@ Clear message instead of an empty page when a skin needs a PRO licence that is n
 Small fixes for the WordPress.org release: safer database query, cleaner uninstall.
 
 == Changelog ==
+
+= 0.14.0 =
+* New: skins are imported in Polish on Polish sites: texts, menus, addresses of subpages and forms.
+* New: on phones the header is one bar with the logo and the menu.
+* New: publishing the home page of a multi-page skin also publishes its subpages.
+* Improved: every skin has exactly one main heading (H1).
+* Improved: the skin preview hides notices and sample parts that do not belong to it.
 
 = 0.13.1 =
 * Fix: Links in text on dark sections are readable with themes that set their own link colour (e.g. Ipsum).

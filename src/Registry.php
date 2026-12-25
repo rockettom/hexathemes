@@ -34,7 +34,9 @@ final class Registry {
 		return $skins;
 	}
 
-	public static function get( string $slug ): ?Skin {
-		return self::all()[ $slug ] ?? null;
+	/** @param string $lang Language of the texts the skin puts on pages (Skin::$lang). */
+	public static function get( string $slug, string $lang = '' ): ?Skin {
+		$skin = self::all()[ $slug ] ?? null;
+		return $skin && '' !== $lang ? $skin->in( $lang ) : $skin;
 	}
 }

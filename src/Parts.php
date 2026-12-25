@@ -35,6 +35,11 @@ final class Parts {
 			return;
 		}
 		Shop::activate( $post->ID );
+		foreach ( Pages::ids( $post->ID ) as $sub ) { // the menu links to them.
+			if ( 'draft' === get_post_status( $sub ) ) {
+				wp_publish_post( $sub );
+			}
+		}
 		$known = get_post_meta( $post->ID, self::META, true );
 		foreach ( $skin->parts() as $def ) {
 			$id = absint( is_array( $known ) ? ( $known[ $def['type'] ] ?? 0 ) : 0 );

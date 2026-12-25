@@ -34,3 +34,6 @@
 .hxt-save{position:sticky;bottom:0;z-index:5;padding:10px 0;border-top:1px solid #dcdcde;background:#f0f0f1}
 .hxt-save p{margin:4px 0}.hxt-save .notice{margin:4px 0 8px}
 @media (max-width:782px){.hxt-mine thead{display:none}.hxt-mine,.hxt-mine tbody,.hxt-mine tr,.hxt-mine td{display:block}.hxt-mine td:empty{display:none}.hxt-mine .button{margin:0 4px 6px 0}}
+.hxt-mine td:last-child{white-space:nowrap}
+.hxt-delete,.hxt-delete:visited{display:inline-block;margin-left:18px;line-height:30px;color:#b32d2e}
+.hxt-delete:hover,.hxt-delete:focus{color:#8a2424}

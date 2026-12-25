@@ -92,6 +92,7 @@ final class Screen {
 			'values'  => is_array( $m['values'] ?? null ) ? array_map( 'strval', $m['values'] ) : array(),
 			'hash'    => (string) ( $m['hash'] ?? '' ),
 			'version' => (string) ( $m['version'] ?? '' ),
+			'lang'    => (string) ( $m['lang'] ?? '' ),
 		);
 	}
 
@@ -124,7 +125,7 @@ final class Screen {
 		}
 		check_admin_referer( 'hexathemes_import' );
 		$slug = isset( $_POST['skin'] ) ? sanitize_key( wp_unslash( $_POST['skin'] ) ) : '';
-		$skin = Registry::get( $slug );
+		$skin = Registry::get( $slug, get_locale() ); // the sample texts come in the language of the site.
 		if ( ! $skin ) {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'nokskin' ) ) );
 			exit;
@@ -185,7 +186,7 @@ final class Screen {
 		}
 		check_admin_referer( 'hexathemes_apply_' . $id );
 		$meta = self::meta( $id );
-		$skin = $meta ? Registry::get( $meta['slug'] ) : null;
+		$skin = $meta ? Registry::get( $meta['slug'], $meta['lang'] ) : null;
 		if ( ! $meta || ! $skin ) {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'nokskin' ) ) );
 			exit;
@@ -239,7 +240,7 @@ final class Screen {
 		}
 		check_admin_referer( $nonce . $id );
 		$meta = self::meta( $id );
-		$skin = $meta ? Registry::get( $meta['slug'] ) : null;
+		$skin = $meta ? Registry::get( $meta['slug'], $meta['lang'] ) : null;
 		$tree = Bridge::load( $id );
 		if ( ! $meta || ! $skin || ! is_array( $tree ) ) {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'nokskin' ) ) );
@@ -374,6 +375,7 @@ final class Screen {
 				'version' => $skin->version(),
 				'values'  => $values,
 				'hash'    => self::tree_hash( $id ),
+				'lang'    => $skin->lang,
 			)
 		);
 		return true;
@@ -583,7 +585,7 @@ final class Screen {
 		echo '<table class="widefat striped hxt-mine"><thead><tr><th>' . esc_html__( 'Page', 'hexathemes' ) . '</th><th>' . esc_html__( 'Skin', 'hexathemes' ) . '</th><th>' . esc_html__( 'Status', 'hexathemes' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( $items as $p ) {
 			$meta = self::meta( $p->ID );
-			$skin = $meta ? Registry::get( $meta['slug'] ) : null;
+			$skin = $meta ? Registry::get( $meta['slug'], $meta['lang'] ) : null;
 			$warn = '';
 			if ( $skin && Requirements::unmet( $skin ) ) {
 				$warn = ' <span class="hxt-badge hxt-badge--warn">' . esc_html__( 'Required plugin missing', 'hexathemes' ) . '</span>';
@@ -600,7 +602,7 @@ final class Screen {
 				$del     = wp_nonce_url( add_query_arg( array( 'action' => 'hexathemes_trash', 'post' => $p->ID ), admin_url( 'admin-post.php' ) ), 'hexathemes_trash_' . $p->ID );
 				/* translators: %s: page title */
 				$confirm = sprintf( __( 'Move the page "%s" to the trash? You can restore it from Pages > Trash.', 'hexathemes' ), get_the_title( $p ) );
-				echo '<a class="button button-link-delete" href="' . esc_url( $del ) . '" onclick="return confirm(' . esc_attr( (string) wp_json_encode( $confirm ) ) . ');">' . esc_html__( 'Delete', 'hexathemes' ) . '</a>';
+				echo '<a class="hxt-delete" href="' . esc_url( $del ) . '" onclick="return confirm(' . esc_attr( (string) wp_json_encode( $confirm ) ) . ');">' . esc_html__( 'Delete', 'hexathemes' ) . '</a>';
 			}
 			echo '</td></tr>';
 		}
@@ -628,7 +630,7 @@ final class Screen {
 
 	private static function render_panel( int $post_id ): void {
 		$meta = self::meta( $post_id );
-		$skin = $meta ? Registry::get( $meta['slug'] ) : null;
+		$skin = $meta ? Registry::get( $meta['slug'], $meta['lang'] ) : null;
 		echo '<p><a href="' . esc_url( self::url() ) . '">&larr; ' . esc_html__( 'All skins', 'hexathemes' ) . '</a></p>';
 		if ( ! $meta || ! $skin ) {
 			echo '<p>' . esc_html__( 'The skin used by this page is no longer installed.', 'hexathemes' ) . '</p>';

@@ -19,6 +19,7 @@ final class Preview {
 		add_action( 'admin_post_hexathemes_preview', array( self::class, 'handle' ) );
 		add_action( 'pre_get_posts', array( self::class, 'hide_from_lists' ) );
 		add_action( 'wp_footer', array( self::class, 'bar' ) );
+		add_filter( 'wp_count_posts', array( self::class, 'count' ), 10, 2 );
 	}
 
 	public static function url( Skin $skin ): string {
@@ -31,7 +32,7 @@ final class Preview {
 		}
 		check_admin_referer( 'hexathemes_preview' );
 		$slug = isset( $_GET['skin'] ) ? sanitize_key( wp_unslash( $_GET['skin'] ) ) : '';
-		$skin = Registry::get( $slug );
+		$skin = Registry::get( $slug, get_locale() );
 		$vals = $skin ? Forms::fill( $skin, Samples::fill( $skin, $skin->defaults() ), true ) : array();
 		$id   = $skin ? self::page_for( $skin ) : 0;
 		if ( $skin && $id && 'onepage' !== $skin->page_type() ) { // shop and site skins: own header, footer and menu on the preview page.
@@ -86,9 +87,45 @@ final class Preview {
 		return is_wp_error( $id ) ? 0 : (int) $id;
 	}
 
-	/** Keep preview pages out of the admin Pages list. */
+	/** Lists of HexaAddOns PRO that hold the headers, footers and shop templates of skins. */
+	private const PART_LISTS = array( 'hexa_site_part', 'hexa_shop_template' );
+
+	/** @return int[] Headers, footers and templates made only for previews. */
+	private static function part_ids(): array {
+		static $ids = null;
+		if ( null === $ids ) {
+			$ids = array();
+			foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'meta_key' => self::META, 'fields' => 'ids', 'numberposts' => 100 ) ) as $page ) { // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one admin list, a page per skin.
+				$ids = array_merge( $ids, Parts::ids( (int) $page ) );
+			}
+		}
+		return $ids;
+	}
+
+	/** The numbers above those lists ("All (4)") leave out the preview parts too. */
+	public static function count( $counts, $type ) {
+		if ( is_admin() && is_object( $counts ) && in_array( $type, self::PART_LISTS, true ) ) {
+			$counts = clone $counts;
+			foreach ( self::part_ids() as $id ) {
+				$status = get_post_type( $id ) === $type ? (string) get_post_status( $id ) : '';
+				if ( ! empty( $counts->$status ) ) {
+					--$counts->$status;
+				}
+			}
+		}
+		return $counts;
+	}
+
+	/** Keep preview pages out of the admin Pages list, and their headers and footers out of the lists of templates. */
 	public static function hide_from_lists( $query ): void {
-		if ( ! is_admin() || ! $query instanceof \WP_Query || ! $query->is_main_query() || 'page' !== $query->get( 'post_type' ) ) {
+		if ( ! is_admin() || ! $query instanceof \WP_Query || ! $query->is_main_query() ) {
+			return;
+		}
+		if ( in_array( $query->get( 'post_type' ), self::PART_LISTS, true ) ) {
+			$query->set( 'post__not_in', array_merge( (array) $query->get( 'post__not_in' ), self::part_ids() ) ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- one admin list.
+			return;
+		}
+		if ( 'page' !== $query->get( 'post_type' ) ) {
 			return;
 		}
 		$meta   = (array) $query->get( 'meta_query' );

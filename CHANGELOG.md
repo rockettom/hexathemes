@@ -2,6 +2,13 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.14.0
+* New: skins are imported in Polish on Polish sites: texts, menus, addresses of subpages and forms.
+* New: on phones the header is one bar with the logo and the menu.
+* New: publishing the home page of a multi-page skin also publishes its subpages.
+* Improved: every skin has exactly one main heading (H1).
+* Improved: the skin preview hides notices and sample parts that do not belong to it.
+
 ## 0.13.1
 * Fix: Links in text on dark sections are readable with themes that set their own link colour (e.g. Ipsum).
 * Fix: Importing a multi-page or shop skin no longer changes the header, footer and shop pages of the site at once: that happens when you publish the skin page.

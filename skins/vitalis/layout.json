@@ -20,7 +20,8 @@
       "margin": "0 auto",
       "display": "flex",
       "direction": "column",
-      "gap": "0"
+      "gap": "0",
+      "hide_mobile": true
      },
      "children": [
       {
@@ -132,32 +133,85 @@
      "id": "c_011",
      "type": "container",
      "props": {
+      "css_class": "hxt-mbar",
       "bg_color": "#f0fdfa",
       "text_color": "{{color_dark}}",
-      "padding": "0 18px 14px",
+      "padding": "12px 18px",
       "hide_desktop": true,
       "hide_tablet": true
      },
+     "name": "Phone header",
      "children": [
       {
-       "id": "w_012",
-       "type": "widget",
-       "widget": "hxb/text",
-       "data": {
-        "content": "<details class=\"hxt-burger\"><summary>Menu</summary><nav><a href=\"#services\">Services</a><a href=\"#team\">Team</a><a href=\"#visit\">Your visit</a><a href=\"#contact\">Book</a></nav></details>",
-        "align": "left"
-       },
+       "id": "c_012",
+       "type": "container",
        "props": {
-        "hide_desktop": true,
-        "hide_tablet": true
-       }
+        "display": "flex",
+        "direction": "row",
+        "justify": "between",
+        "align": "center",
+        "gap": "16px"
+       },
+       "children": [
+        {
+         "id": "w_013",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"{{logo_href}}\">{{short_name}}</a></p>",
+          "align": "left"
+         },
+         "props": {
+          "css_class": "hxt-logo"
+         },
+         "$unless": "logo"
+        },
+        {
+         "id": "c_014",
+         "type": "container",
+         "props": {
+          "width": "{{logo_width}}px",
+          "max_width": "100%"
+         },
+         "children": [
+          {
+           "id": "w_015",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{logo}}",
+            "size": "medium",
+            "alt": "{{company_name}}",
+            "url": "{{logo_href}}",
+            "new_tab": false,
+            "align": "left"
+           }
+          }
+         ],
+         "$if": "logo"
+        },
+        {
+         "id": "w_016",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<details class=\"hxt-burger\"><summary>Menu</summary><nav><a href=\"#services\">Services</a><a href=\"#team\">Team</a><a href=\"#visit\">Your visit</a><a href=\"#contact\">Book</a><a class=\"hxt-burger__cta\" href=\"#contact\">{{cta_text}}</a></nav></details>",
+          "align": "left"
+         }
+        }
+       ]
       }
      ]
     }
-   ]
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "0"
+    }
+   }
   },
   {
-   "id": "c_013",
+   "id": "c_017",
    "type": "container",
    "props": {
     "tag": "section",
@@ -168,7 +222,7 @@
    "name": "Hero",
    "children": [
     {
-     "id": "c_014",
+     "id": "c_018",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -179,7 +233,7 @@
      },
      "children": [
       {
-       "id": "c_015",
+       "id": "c_019",
        "type": "container",
        "props": {
         "display": "flex",
@@ -190,7 +244,7 @@
        },
        "children": [
         {
-         "id": "c_016",
+         "id": "c_020",
          "type": "container",
          "props": {
           "display": "flex",
@@ -201,7 +255,7 @@
          },
          "children": [
           {
-           "id": "w_017",
+           "id": "w_021",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -211,7 +265,7 @@
            }
           },
           {
-           "id": "w_018",
+           "id": "w_022",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -220,7 +274,7 @@
            }
           },
           {
-           "id": "c_019",
+           "id": "c_023",
            "type": "container",
            "props": {
             "display": "flex",
@@ -230,7 +284,7 @@
            },
            "children": [
             {
-             "id": "w_020",
+             "id": "w_024",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -241,7 +295,7 @@
              }
             },
             {
-             "id": "w_021",
+             "id": "w_025",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -254,7 +308,7 @@
            ]
           },
           {
-           "id": "w_022",
+           "id": "w_026",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -285,7 +339,7 @@
          }
         },
         {
-         "id": "c_023",
+         "id": "c_027",
          "type": "container",
          "props": {
           "grow": 1,
@@ -296,7 +350,7 @@
          },
          "children": [
           {
-           "id": "w_024",
+           "id": "w_028",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -319,7 +373,7 @@
          "$if": "hero_image"
         },
         {
-         "id": "c_025",
+         "id": "c_029",
          "type": "container",
          "props": {
           "grow": 1,
@@ -362,7 +416,7 @@
    }
   },
   {
-   "id": "c_026",
+   "id": "c_030",
    "type": "container",
    "props": {
     "tag": "section",
@@ -373,7 +427,7 @@
    "name": "Key numbers",
    "children": [
     {
-     "id": "c_027",
+     "id": "c_031",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -384,7 +438,7 @@
      },
      "children": [
       {
-       "id": "w_028",
+       "id": "w_032",
        "type": "widget",
        "widget": "hxb/stats",
        "data": {
@@ -422,7 +476,7 @@
    }
   },
   {
-   "id": "c_029",
+   "id": "c_033",
    "type": "container",
    "props": {
     "tag": "section",
@@ -434,7 +488,7 @@
    "name": "Services",
    "children": [
     {
-     "id": "c_030",
+     "id": "c_034",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -445,7 +499,7 @@
      },
      "children": [
       {
-       "id": "c_031",
+       "id": "c_035",
        "type": "container",
        "props": {
         "display": "flex",
@@ -456,7 +510,7 @@
        },
        "children": [
         {
-         "id": "w_032",
+         "id": "w_036",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -468,7 +522,7 @@
          }
         },
         {
-         "id": "w_033",
+         "id": "w_037",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -478,7 +532,7 @@
          }
         },
         {
-         "id": "w_034",
+         "id": "w_038",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -489,7 +543,7 @@
        ]
       },
       {
-       "id": "c_035",
+       "id": "c_039",
        "type": "container",
        "props": {
         "display": "grid",
@@ -497,53 +551,6 @@
         "gap": "24px"
        },
        "children": [
-        {
-         "id": "c_036",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "12px",
-          "bg_color": "#ffffff",
-          "text_color": "{{color_dark}}",
-          "padding": "28px",
-          "radius": "14px",
-          "shadow": "sm"
-         },
-         "children": [
-          {
-           "id": "w_037",
-           "type": "widget",
-           "widget": "hxb/icon",
-           "data": {
-            "icon": "heart",
-            "size": "l",
-            "style": "circle",
-            "color": "primary",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_038",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Physiotherapy",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_039",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>Individual treatment plans for back pain, injuries and post-operative recovery.</p>",
-            "align": "left"
-           }
-          }
-         ]
-        },
         {
          "id": "c_040",
          "type": "container",
@@ -563,7 +570,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "bolt",
+            "icon": "heart",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -575,7 +582,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Sports rehabilitation",
+            "text": "Physiotherapy",
             "tag": "h3",
             "align": "left"
            }
@@ -585,7 +592,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Get back to training safely with exercises tailored to your sport.</p>",
+            "content": "<p>Individual treatment plans for back pain, injuries and post-operative recovery.</p>",
             "align": "left"
            }
           }
@@ -610,7 +617,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "plus",
+            "icon": "bolt",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -622,7 +629,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Manual therapy",
+            "text": "Sports rehabilitation",
             "tag": "h3",
             "align": "left"
            }
@@ -632,7 +639,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Hands-on techniques that relieve pain and restore movement.</p>",
+            "content": "<p>Get back to training safely with exercises tailored to your sport.</p>",
             "align": "left"
            }
           }
@@ -657,7 +664,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "star",
+            "icon": "plus",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -669,7 +676,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Massage",
+            "text": "Manual therapy",
             "tag": "h3",
             "align": "left"
            }
@@ -679,7 +686,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Therapeutic and relaxing massage to release tension and speed up healing.</p>",
+            "content": "<p>Hands-on techniques that relieve pain and restore movement.</p>",
             "align": "left"
            }
           }
@@ -704,7 +711,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "shield",
+            "icon": "star",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -716,7 +723,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Posture & prevention",
+            "text": "Massage",
             "tag": "h3",
             "align": "left"
            }
@@ -726,7 +733,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Assessment and simple daily habits that keep problems from coming back.</p>",
+            "content": "<p>Therapeutic and relaxing massage to release tension and speed up healing.</p>",
             "align": "left"
            }
           }
@@ -751,7 +758,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "check",
+            "icon": "shield",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -763,13 +770,60 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Consultations",
+            "text": "Posture & prevention",
             "tag": "h3",
             "align": "left"
            }
           },
           {
            "id": "w_059",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Assessment and simple daily habits that keep problems from coming back.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_060",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_061",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "check",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_062",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Consultations",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_063",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -799,7 +853,7 @@
    }
   },
   {
-   "id": "c_060",
+   "id": "c_064",
    "type": "container",
    "props": {
     "tag": "section",
@@ -811,7 +865,7 @@
    "name": "Team",
    "children": [
     {
-     "id": "c_061",
+     "id": "c_065",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -822,7 +876,7 @@
      },
      "children": [
       {
-       "id": "c_062",
+       "id": "c_066",
        "type": "container",
        "props": {
         "display": "flex",
@@ -833,7 +887,7 @@
        },
        "children": [
         {
-         "id": "w_063",
+         "id": "w_067",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -845,7 +899,7 @@
          }
         },
         {
-         "id": "w_064",
+         "id": "w_068",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -857,7 +911,7 @@
        ]
       },
       {
-       "id": "c_065",
+       "id": "c_069",
        "type": "container",
        "props": {
         "display": "grid",
@@ -866,7 +920,7 @@
        },
        "children": [
         {
-         "id": "c_066",
+         "id": "c_070",
          "type": "container",
          "props": {
           "display": "flex",
@@ -880,7 +934,7 @@
          },
          "children": [
           {
-           "id": "w_067",
+           "id": "w_071",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -894,7 +948,7 @@
            "$if": "team1_photo"
           },
           {
-           "id": "c_068",
+           "id": "c_072",
            "type": "container",
            "props": {
             "radius": "12px",
@@ -907,7 +961,7 @@
            "$unless": "team1_photo"
           },
           {
-           "id": "w_069",
+           "id": "w_073",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -917,7 +971,7 @@
            }
           },
           {
-           "id": "w_070",
+           "id": "w_074",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -928,7 +982,7 @@
          ]
         },
         {
-         "id": "c_071",
+         "id": "c_075",
          "type": "container",
          "props": {
           "display": "flex",
@@ -942,7 +996,7 @@
          },
          "children": [
           {
-           "id": "w_072",
+           "id": "w_076",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -956,7 +1010,7 @@
            "$if": "team2_photo"
           },
           {
-           "id": "c_073",
+           "id": "c_077",
            "type": "container",
            "props": {
             "radius": "12px",
@@ -969,7 +1023,7 @@
            "$unless": "team2_photo"
           },
           {
-           "id": "w_074",
+           "id": "w_078",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -979,7 +1033,7 @@
            }
           },
           {
-           "id": "w_075",
+           "id": "w_079",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -990,7 +1044,7 @@
          ]
         },
         {
-         "id": "c_076",
+         "id": "c_080",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1004,7 +1058,7 @@
          },
          "children": [
           {
-           "id": "w_077",
+           "id": "w_081",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -1018,7 +1072,7 @@
            "$if": "team3_photo"
           },
           {
-           "id": "c_078",
+           "id": "c_082",
            "type": "container",
            "props": {
             "radius": "12px",
@@ -1031,7 +1085,7 @@
            "$unless": "team3_photo"
           },
           {
-           "id": "w_079",
+           "id": "w_083",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1041,7 +1095,7 @@
            }
           },
           {
-           "id": "w_080",
+           "id": "w_084",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1071,7 +1125,7 @@
    }
   },
   {
-   "id": "c_081",
+   "id": "c_085",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1083,7 +1137,7 @@
    "name": "Your visit",
    "children": [
     {
-     "id": "c_082",
+     "id": "c_086",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1094,7 +1148,7 @@
      },
      "children": [
       {
-       "id": "c_083",
+       "id": "c_087",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1105,7 +1159,7 @@
        },
        "children": [
         {
-         "id": "w_084",
+         "id": "w_088",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1117,7 +1171,7 @@
          }
         },
         {
-         "id": "w_085",
+         "id": "w_089",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1129,7 +1183,7 @@
        ]
       },
       {
-       "id": "c_086",
+       "id": "c_090",
        "type": "container",
        "props": {
         "display": "grid",
@@ -1137,49 +1191,6 @@
         "gap": "24px"
        },
        "children": [
-        {
-         "id": "c_087",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "8px"
-         },
-         "children": [
-          {
-           "id": "w_088",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "01",
-            "tag": "h3",
-            "align": "left"
-           },
-           "props": {
-            "text_color": "{{color_accent}}"
-           }
-          },
-          {
-           "id": "w_089",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Book",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_090",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>Choose a time online or call us. Most patients are seen the same week.</p>",
-            "align": "left"
-           }
-          }
-         ]
-        },
         {
          "id": "c_091",
          "type": "container",
@@ -1194,7 +1205,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "02",
+            "text": "01",
             "tag": "h3",
             "align": "left"
            },
@@ -1207,7 +1218,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Consultation",
+            "text": "Book",
             "tag": "h3",
             "align": "left"
            }
@@ -1217,7 +1228,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>We listen, examine and explain what is going on, in plain language.</p>",
+            "content": "<p>Choose a time online or call us. Most patients are seen the same week.</p>",
             "align": "left"
            }
           }
@@ -1237,7 +1248,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "03",
+            "text": "02",
             "tag": "h3",
             "align": "left"
            },
@@ -1250,7 +1261,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Treatment",
+            "text": "Consultation",
             "tag": "h3",
             "align": "left"
            }
@@ -1260,7 +1271,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>Sessions follow a written plan, adjusted as you improve.</p>",
+            "content": "<p>We listen, examine and explain what is going on, in plain language.</p>",
             "align": "left"
            }
           }
@@ -1280,7 +1291,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "04",
+            "text": "03",
             "tag": "h3",
             "align": "left"
            },
@@ -1293,13 +1304,56 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Follow-up",
+            "text": "Treatment",
             "tag": "h3",
             "align": "left"
            }
           },
           {
            "id": "w_102",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>Sessions follow a written plan, adjusted as you improve.</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_103",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px"
+         },
+         "children": [
+          {
+           "id": "w_104",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "04",
+            "tag": "h3",
+            "align": "left"
+           },
+           "props": {
+            "text_color": "{{color_accent}}"
+           }
+          },
+          {
+           "id": "w_105",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Follow-up",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_106",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1320,7 +1374,7 @@
        }
       },
       {
-       "id": "w_103",
+       "id": "w_107",
        "type": "widget",
        "widget": "hxb/notice",
        "data": {
@@ -1330,7 +1384,7 @@
        }
       },
       {
-       "id": "c_104",
+       "id": "c_108",
        "type": "container",
        "props": {
         "max_width": "860px",
@@ -1339,7 +1393,7 @@
        },
        "children": [
         {
-         "id": "w_105",
+         "id": "w_109",
          "type": "widget",
          "widget": "hxb/video",
          "data": {
@@ -1365,7 +1419,7 @@
    }
   },
   {
-   "id": "c_106",
+   "id": "c_110",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1376,7 +1430,7 @@
    "name": "Gallery",
    "children": [
     {
-     "id": "c_107",
+     "id": "c_111",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1387,7 +1441,7 @@
      },
      "children": [
       {
-       "id": "c_108",
+       "id": "c_112",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1398,7 +1452,7 @@
        },
        "children": [
         {
-         "id": "w_109",
+         "id": "w_113",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1410,7 +1464,7 @@
          }
         },
         {
-         "id": "w_110",
+         "id": "w_114",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1422,7 +1476,7 @@
        ]
       },
       {
-       "id": "w_111",
+       "id": "w_115",
        "type": "widget",
        "widget": "hxb/gallery",
        "data": {
@@ -1449,7 +1503,7 @@
    "$if": "gallery"
   },
   {
-   "id": "c_112",
+   "id": "c_116",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1461,7 +1515,7 @@
    "name": "Reviews",
    "children": [
     {
-     "id": "c_113",
+     "id": "c_117",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1472,7 +1526,7 @@
      },
      "children": [
       {
-       "id": "c_114",
+       "id": "c_118",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1483,7 +1537,7 @@
        },
        "children": [
         {
-         "id": "w_115",
+         "id": "w_119",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1495,7 +1549,7 @@
          }
         },
         {
-         "id": "w_116",
+         "id": "w_120",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1507,7 +1561,7 @@
        ]
       },
       {
-       "id": "c_117",
+       "id": "c_121",
        "type": "container",
        "props": {
         "display": "grid",
@@ -1516,7 +1570,7 @@
        },
        "children": [
         {
-         "id": "c_118",
+         "id": "c_122",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1530,7 +1584,7 @@
          },
          "children": [
           {
-           "id": "w_119",
+           "id": "w_123",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1542,7 +1596,7 @@
            }
           },
           {
-           "id": "w_120",
+           "id": "w_124",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1554,7 +1608,7 @@
          ]
         },
         {
-         "id": "c_121",
+         "id": "c_125",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1568,7 +1622,7 @@
          },
          "children": [
           {
-           "id": "w_122",
+           "id": "w_126",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1580,7 +1634,7 @@
            }
           },
           {
-           "id": "w_123",
+           "id": "w_127",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1592,7 +1646,7 @@
          ]
         },
         {
-         "id": "c_124",
+         "id": "c_128",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1606,7 +1660,7 @@
          },
          "children": [
           {
-           "id": "w_125",
+           "id": "w_129",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1618,7 +1672,7 @@
            }
           },
           {
-           "id": "w_126",
+           "id": "w_130",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1649,7 +1703,7 @@
    }
   },
   {
-   "id": "c_127",
+   "id": "c_131",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1661,7 +1715,7 @@
    "name": "Contact",
    "children": [
     {
-     "id": "c_128",
+     "id": "c_132",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1672,7 +1726,7 @@
      },
      "children": [
       {
-       "id": "c_129",
+       "id": "c_133",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1683,7 +1737,7 @@
        },
        "children": [
         {
-         "id": "c_130",
+         "id": "c_134",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1694,7 +1748,7 @@
          },
          "children": [
           {
-           "id": "c_131",
+           "id": "c_135",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1704,7 +1758,7 @@
            },
            "children": [
             {
-             "id": "w_132",
+             "id": "w_136",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1716,7 +1770,7 @@
              }
             },
             {
-             "id": "w_133",
+             "id": "w_137",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1726,7 +1780,7 @@
              }
             },
             {
-             "id": "w_134",
+             "id": "w_138",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1737,7 +1791,7 @@
            ]
           },
           {
-           "id": "w_135",
+           "id": "w_139",
            "type": "widget",
            "widget": "hxb/shortcode",
            "data": {
@@ -1753,7 +1807,7 @@
          }
         },
         {
-         "id": "c_136",
+         "id": "c_140",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1764,7 +1818,7 @@
          },
          "children": [
           {
-           "id": "c_137",
+           "id": "c_141",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1778,7 +1832,7 @@
            },
            "children": [
             {
-             "id": "w_138",
+             "id": "w_142",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1788,7 +1842,7 @@
              }
             },
             {
-             "id": "w_139",
+             "id": "w_143",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1797,7 +1851,7 @@
              }
             },
             {
-             "id": "w_140",
+             "id": "w_144",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1810,7 +1864,7 @@
            ]
           },
           {
-           "id": "w_141",
+           "id": "w_145",
            "type": "widget",
            "widget": "hxb/map",
            "data": {
@@ -1850,7 +1904,7 @@
    }
   },
   {
-   "id": "c_142",
+   "id": "c_146",
    "type": "container",
    "props": {
     "tag": "footer"
@@ -1858,7 +1912,7 @@
    "name": "Footer",
    "children": [
     {
-     "id": "c_143",
+     "id": "c_147",
      "type": "container",
      "props": {
       "bg_color": "{{color_accent}}",
@@ -1867,7 +1921,7 @@
      },
      "children": [
       {
-       "id": "c_144",
+       "id": "c_148",
        "type": "container",
        "props": {
         "max_width": "1140px",
@@ -1878,7 +1932,7 @@
        },
        "children": [
         {
-         "id": "c_145",
+         "id": "c_149",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1890,7 +1944,7 @@
          },
          "children": [
           {
-           "id": "w_146",
+           "id": "w_150",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -1900,7 +1954,7 @@
            }
           },
           {
-           "id": "c_147",
+           "id": "c_151",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1912,7 +1966,7 @@
            },
            "children": [
             {
-             "id": "w_148",
+             "id": "w_152",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1923,7 +1977,7 @@
              }
             },
             {
-             "id": "w_149",
+             "id": "w_153",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1946,7 +2000,7 @@
      ]
     },
     {
-     "id": "c_150",
+     "id": "c_154",
      "type": "container",
      "props": {
       "bg_color": "{{color_dark}}",
@@ -1955,7 +2009,7 @@
      },
      "children": [
       {
-       "id": "c_151",
+       "id": "c_155",
        "type": "container",
        "props": {
         "max_width": "1140px",
@@ -1966,7 +2020,7 @@
        },
        "children": [
         {
-         "id": "c_152",
+         "id": "c_156",
          "type": "container",
          "props": {
           "display": "grid",
@@ -1975,7 +2029,7 @@
          },
          "children": [
           {
-           "id": "c_153",
+           "id": "c_157",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1984,7 +2038,7 @@
            },
            "children": [
             {
-             "id": "w_154",
+             "id": "w_158",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1997,7 +2051,7 @@
              "$unless": "logo"
             },
             {
-             "id": "c_155",
+             "id": "c_159",
              "type": "container",
              "props": {
               "width": "{{logo_width}}px",
@@ -2005,7 +2059,7 @@
              },
              "children": [
               {
-               "id": "w_156",
+               "id": "w_160",
                "type": "widget",
                "widget": "hxb/image",
                "data": {
@@ -2021,7 +2075,7 @@
              "$if": "logo"
             },
             {
-             "id": "w_157",
+             "id": "w_161",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -2030,7 +2084,7 @@
              }
             },
             {
-             "id": "w_158",
+             "id": "w_162",
              "type": "widget",
              "widget": "hxb/social",
              "data": {
@@ -2054,7 +2108,7 @@
            ]
           },
           {
-           "id": "c_159",
+           "id": "c_163",
            "type": "container",
            "props": {
             "display": "flex",
@@ -2063,7 +2117,7 @@
            },
            "children": [
             {
-             "id": "w_160",
+             "id": "w_164",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -2073,7 +2127,7 @@
              }
             },
             {
-             "id": "w_161",
+             "id": "w_165",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -2084,7 +2138,7 @@
            ]
           },
           {
-           "id": "c_162",
+           "id": "c_166",
            "type": "container",
            "props": {
             "display": "flex",
@@ -2093,7 +2147,7 @@
            },
            "children": [
             {
-             "id": "w_163",
+             "id": "w_167",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -2103,7 +2157,7 @@
              }
             },
             {
-             "id": "w_164",
+             "id": "w_168",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -2112,7 +2166,7 @@
              }
             },
             {
-             "id": "w_165",
+             "id": "w_169",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -2133,7 +2187,7 @@
          }
         },
         {
-         "id": "w_166",
+         "id": "w_170",
          "type": "widget",
          "widget": "hxb/divider",
          "data": {
@@ -2149,7 +2203,7 @@
          }
         },
         {
-         "id": "w_167",
+         "id": "w_171",
          "type": "widget",
          "widget": "hxb/text",
          "data": {

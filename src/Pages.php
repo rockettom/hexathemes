@@ -30,7 +30,7 @@ final class Pages {
 						'post_type'   => 'page',
 						'post_status' => 'draft',
 						'post_title'  => $def['title'],
-						'post_name'   => $def['slug'],
+						'post_name'   => sanitize_title( $def['title'], $def['slug'] ),
 					)
 				);
 			}
