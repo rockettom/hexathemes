@@ -57,7 +57,7 @@ for (const s of skins) {
   const form = page.locator(`form:has(input[name=skin][value="${s.slug}"])`);
   await Promise.all([page.waitForNavigation(), form.locator('button[type=submit]').click()]);
   const u = new URL(page.url());
-  if (u.searchParams.get('hexathemes_msg') !== 'imported') { problems.push(`${s.slug}: import result ${u.searchParams.get('hexathemes_msg')}`); out(`FAIL ${s.slug}`); continue; }
+  if (u.searchParams.get('hexathemes_msg') !== 'imported') { problems.push(`${s.slug}: import result ${u.searchParams.get('hexathemes_msg')}`); out(`FAIL ${s.slug}`); problems.slice(before).forEach(x => out('       ' + x)); continue; }
   const id = u.searchParams.get('skin');
   // panel save
   cur = s.slug + ' panel';
