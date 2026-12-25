@@ -276,6 +276,7 @@ final class Fonts {
 			. $b . ' .hxa-prices__label{white-space:normal}'
 			// The theme's space between blocks would show as a strip above the footer; a closed menu must not widen a phone page.
 			. $b . '{overflow-x:clip}' . $b . ' .hxa-site-footer{margin-block-start:0}'
+			. $b . ' .wp-block-post-excerpt{overflow-wrap:anywhere}'
 			// Titles of add-ons that are headings: the size of the skin's headings.
 			. $b . ' :is(h1.hxa-hl,h1.hxa-pf,h1.hxa-arch__title){font-size:' . $t['h1'] . '}'
 			// The light side of a flip box in a tint of the skin.
