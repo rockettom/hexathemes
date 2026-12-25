@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 final class Bridge {
 
 	public const MIN_VERSION = '1.6.0';
-	public const PARENT_MENU = 'hexa-settings';
+	public const PARENT_MENU = 'hexathemes'; // Our own top-level menu (Screen::register()).
 
 	/** HexaBuilder is active and recent enough. */
 	public static function available(): bool {

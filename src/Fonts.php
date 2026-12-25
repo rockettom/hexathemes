@@ -90,8 +90,8 @@ final class Fonts {
 		return 'theme' !== $mode ? $skin->fonts() : array();
 	}
 
-	public static function detect(): void {
-		$id         = is_singular( 'page' ) ? (int) get_queried_object_id() : 0;
+	/** Find the skin that dresses a page (0 = not a page) and remember it for this request. */
+	private static function use_for( int $id ): bool {
 		self::$skin = $id ? self::skin_of( $id ) : null;
 		if ( ! self::$skin ) {
 			// A shop skin also dresses the site header, footer, product and shop pages around it.
@@ -99,10 +99,51 @@ final class Fonts {
 			self::$skin = $id ? self::skin_of( $id ) : null;
 		}
 		if ( ! self::$skin ) {
+			return false;
+		}
+		self::$ctx  = $id;
+		self::$pair = self::for_post( $id );
+		return true;
+	}
+
+	/** The complete CSS of the skin found by use_for(). */
+	private static function skin_css(): string {
+		// @font-face rules inline (no extra render-blocking request), with absolute file URLs.
+		$faces = '';
+		foreach ( array_unique( array_values( self::$pair ) ) as $id ) {
+			$faces .= self::faces( $id );
+		}
+		$type = self::$skin ? self::$skin->type() : array();
+		// Primary / secondary HexaBuilder colours follow the skin's accent and dark colour, as in the thumbnails and the preview.
+		return $faces . self::colour_css( self::$ctx ) . self::type_css( $type ) . self::css( self::$pair ) . ( self::$skin && 'shop' === self::$skin->page_type() ? self::shop_css( $type ) : '' ) . 'body.hxt-skin{--hxb-color-primary:var(--hxt-accent);--hxb-color-secondary:var(--hxt-dark)}';
+	}
+
+	/**
+	 * The editor of HexaBuilder shows the page as visitors see it: the skin's fonts, sizes and colours are added to its preview.
+	 *
+	 * @param mixed $config Editor configuration.
+	 * @param mixed $post   Edited post.
+	 */
+	public static function editor_config( $config, $post ) {
+		if ( ! is_array( $config ) || ! $post instanceof \WP_Post || ! self::use_for( 'page' === $post->post_type ? $post->ID : 0 ) ) {
+			return $config;
+		}
+		$css = self::skin_css();
+		// The preview's <body> has no classes of ours. "html:root body" weighs as much as "body.hxt-skin", and more than the theme's rules.
+		$classes = array_filter( array( 'body.hxt-skin', self::$pair ? 'body.hxt-fonts' : '', 'shop' === self::$skin->page_type() ? 'body.hxt-shop' : '' ) );
+		$css     = str_replace( $classes, 'html:root body', $css );
+		$theme   = is_array( $config['themeCss'] ?? null ) ? $config['themeCss'] : array();
+		$config['themeCss'] = array(
+			'links'  => (array) ( $theme['links'] ?? array() ),
+			'inline' => (string) ( $theme['inline'] ?? '' ) . "\n" . $css,
+		);
+		return $config;
+	}
+
+	public static function detect(): void {
+		if ( ! self::use_for( is_singular( 'page' ) ? (int) get_queried_object_id() : 0 ) ) {
 			return;
 		}
-		self::$ctx = $id;
-		self::$pair = self::for_post( $id );
 		if ( self::$pair ) {
 			add_action( 'wp_head', array( self::class, 'preload' ), 2 );
 		}
@@ -140,15 +181,9 @@ final class Fonts {
 	}
 
 	public static function enqueue(): void {
-		// @font-face rules inline (no extra render-blocking request), with absolute file URLs.
-		$faces = '';
-		foreach ( array_unique( array_values( self::$pair ) ) as $id ) {
-			$faces .= self::faces( $id );
-		}
 		wp_register_style( 'hexathemes-skin', false, array(), HEXATHEMES_VERSION );
 		wp_enqueue_style( 'hexathemes-skin' );
-		// Primary / secondary HexaBuilder colours follow the skin's accent and dark colour, as in the thumbnails and the preview.
-		wp_add_inline_style( 'hexathemes-skin', $faces . self::colour_css( self::$ctx ) . self::type_css( self::$skin ? self::$skin->type() : array() ) . self::css( self::$pair ) . ( self::$skin && 'shop' === self::$skin->page_type() ? self::shop_css( self::$skin->type() ) : '' ) . 'body.hxt-skin{--hxb-color-primary:var(--hxt-accent);--hxb-color-secondary:var(--hxt-dark)}' );
+		wp_add_inline_style( 'hexathemes-skin', self::skin_css() );
 		// The mobile menu is a <details> element: close it after a link in it is followed.
 		wp_register_script( 'hexathemes-skin', false, array(), HEXATHEMES_VERSION, array( 'in_footer' => true ) );
 		wp_enqueue_script( 'hexathemes-skin' );

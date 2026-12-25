@@ -12,6 +12,7 @@ final class Plugin {
 		if ( Bridge::available() ) {
 			Preview::init(); // also on the front end: the bar on top of a skin preview.
 			Fonts::init();   // front end: the skin's bundled font pair.
+			add_filter( 'hexa_editor_config', array( Fonts::class, 'editor_config' ), 10, 2 ); // the same fonts and colours in the editor.
 			Forms::init();   // sample contact form shown in previews when the site has no CF7 form yet.
 		}
 		if ( ! is_admin() ) {
@@ -20,6 +21,7 @@ final class Plugin {
 		add_action( 'admin_notices', array( self::class, 'dependency_notice' ) );
 		if ( Bridge::available() ) {
 			Screen::init();
+			Theme_Tile::init();
 		}
 	}
 

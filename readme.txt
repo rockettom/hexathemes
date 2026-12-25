@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.12.4
+Stable tag: 0.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,7 +44,7 @@ Requires the HexaBuilder plugin, version 1.6.0 or newer.
 
 1. Install and activate HexaBuilder.
 2. Upload HexaThemes to `/wp-content/plugins/` and activate it.
-3. Open HexaBuilder > Skins, choose a skin and click "Import as a new page".
+3. Open HexaThemes > Skins, choose a skin and click "Import as a new page".
 
 == Frequently Asked Questions ==
 
@@ -65,9 +65,9 @@ Google Maps, found by the address from the skin panel. To protect your visitors'
 
 == Screenshots ==
 
-1. The Skins screen: every skin as a thumbnail, with its required plugins.
+1. The Skins screen: every skin as a thumbnail, with filters and its required plugins.
 2. A skin page made in one click (Ember & Oak, restaurant).
-3. The skin panel: logo, texts, contact details, photos, fonts and colours.
+3. The skin settings in tabs: logo, texts, contact details, photos, fonts and colours.
 
 == External services ==
 
@@ -87,6 +87,14 @@ Clear message instead of an empty page when a skin needs a PRO licence that is n
 Small fixes for the WordPress.org release: safer database query, cleaner uninstall.
 
 == Changelog ==
+
+= 0.13.0 =
+* New: HexaThemes has its own menu in WordPress: Skins and Skin settings.
+* New: the skin in use is shown under Appearance > Themes, with a button to its settings.
+* New: button "Set as the front page" for a page made from a skin.
+* New: skin settings are split into tabs and the save button is always in sight; the gallery has filters and shows your own skins first.
+* Fix: the editor shows the skin's fonts and button colours, the same as on the page.
+* New logo, banners and screenshots.
 
 = 0.12.4 =
 * Saved skin versions ("Save as the skin's version") are kept in the database instead of files in the uploads folder.

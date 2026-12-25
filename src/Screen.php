@@ -17,6 +17,9 @@ final class Screen {
 	public const PAGE = 'hexathemes';
 	public const META = '_hexathemes_skin';
 
+	/** Settings of the skin in use, whichever page it is. */
+	public const SETTINGS = 'hexathemes-settings';
+
 	public static function init(): void {
 		add_action( 'admin_menu', array( self::class, 'register' ), 20 );
 		add_action( 'admin_post_hexathemes_import', array( self::class, 'handle_import' ) );
@@ -26,16 +29,41 @@ final class Screen {
 		add_action( 'admin_post_hexathemes_version_download', array( self::class, 'handle_version_download' ) );
 		add_action( 'admin_post_hexathemes_version_reset', array( self::class, 'handle_version_reset' ) );
 		add_action( 'admin_post_hexathemes_trash', array( self::class, 'handle_trash' ) );
+		add_action( 'admin_post_hexathemes_front', array( self::class, 'handle_front' ) );
+		add_filter( 'submenu_file', array( self::class, 'submenu_file' ) );
 		add_action( 'admin_post_hexathemes_demo_delete', array( self::class, 'handle_demo_delete' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
 
 	public static function register(): void {
+		// Right after HexaBuilder (58), before HexaAddOns.
+		add_menu_page( 'HexaThemes', 'HexaThemes', self::CAP, Bridge::PARENT_MENU, array( self::class, 'render' ), 'dashicons-art', 58.99998 );
 		add_submenu_page( Bridge::PARENT_MENU, __( 'Skins', 'hexathemes' ), __( 'Skins', 'hexathemes' ), self::CAP, self::PAGE, array( self::class, 'render' ) );
+		add_submenu_page( Bridge::PARENT_MENU, __( 'Skin settings', 'hexathemes' ), __( 'Skin settings', 'hexathemes' ), self::CAP, self::SETTINGS, array( self::class, 'render' ) );
+	}
+
+	/** Highlight "Skin settings" also while the settings of a chosen skin page are open. */
+	public static function submenu_file( $file ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only marks the menu item.
+		return isset( $_GET['page'], $_GET['skin'] ) && self::PAGE === $_GET['page'] ? self::SETTINGS : $file;
+	}
+
+	public static function settings_url(): string {
+		return admin_url( 'admin.php?page=' . self::SETTINGS );
+	}
+
+	/** Page of the skin in use: the front page, else the page of the skin that dresses the whole site, else the newest imported one. 0 = none. */
+	public static function active(): int {
+		$front = 'page' === get_option( 'show_on_front' ) ? absint( get_option( 'page_on_front' ) ) : 0;
+		if ( $front && self::meta( $front ) && 'trash' !== get_post_status( $front ) ) {
+			return $front;
+		}
+		$site = Shop::page();
+		return $site ? $site : (int) ( self::instances( 1 )[0]->ID ?? 0 );
 	}
 
 	public static function assets( $hook ): void {
-		if ( false === strpos( (string) $hook, self::PAGE ) ) {
+		if ( ! in_array( (string) preg_replace( '/^.*_page_/', '', (string) $hook ), array( self::PAGE, self::SETTINGS ), true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -76,13 +104,13 @@ final class Screen {
 	}
 
 	/** @return array<int,\WP_Post> */
-	private static function instances(): array {
+	private static function instances( int $limit = 100 ): array {
 		return get_posts(
 			array(
 				'post_type'      => 'page',
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
 				'meta_key'       => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small, admin only.
-				'posts_per_page' => 100,
+				'posts_per_page' => $limit,
 				'no_found_rows'  => true,
 			)
 		);
@@ -247,6 +275,29 @@ final class Screen {
 		exit;
 	}
 
+	/** Make a skin page the front page of the site; a draft is published first. */
+	public static function handle_front(): void {
+		$id = isset( $_POST['post'] ) ? absint( $_POST['post'] ) : 0;
+		if ( ! current_user_can( self::CAP ) || ! $id || ! current_user_can( 'edit_post', $id ) || ! current_user_can( 'publish_pages' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexathemes' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'hexathemes_front_' . $id );
+		$ok = null !== self::meta( $id ) && 'trash' !== get_post_status( $id );
+		if ( $ok && 'publish' !== get_post_status( $id ) ) {
+			wp_publish_post( $id );
+			$ok = 'publish' === get_post_status( $id );
+		}
+		if ( $ok ) {
+			update_option( 'show_on_front', 'page' );
+			update_option( 'page_on_front', $id );
+			if ( (int) get_option( 'page_for_posts' ) === $id ) {
+				update_option( 'page_for_posts', 0 );
+			}
+		}
+		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => $ok ? 'front' : 'failed' ) ) );
+		exit;
+	}
+
 	/** Save the page, as edited in the builder, as the skin's own version on this site. */
 	public static function handle_version_save(): void {
 		list( $id, $meta, $skin, $tree ) = self::version_target( 'hexathemes_version_save_' );
@@ -337,11 +388,19 @@ final class Screen {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only display parameters.
 		$post_id = isset( $_GET['skin'] ) ? absint( $_GET['skin'] ) : 0;
 		$msg     = isset( $_GET['hexathemes_msg'] ) ? sanitize_key( wp_unslash( $_GET['hexathemes_msg'] ) ) : '';
+		$own     = isset( $_GET['page'] ) && self::SETTINGS === $_GET['page'];
 		// phpcs:enable
-		echo '<div class="wrap hexathemes"><h1>' . esc_html__( 'HexaThemes - Skins', 'hexathemes' ) . '</h1>';
+		if ( $own && ! $post_id ) {
+			$post_id = self::active();
+		}
+		$panel = $post_id && self::meta( $post_id ) && current_user_can( 'edit_post', $post_id );
+		echo '<div class="wrap hexathemes"><h1>' . esc_html( $panel || $own ? __( 'Skin settings', 'hexathemes' ) : __( 'Skins', 'hexathemes' ) ) . '</h1>';
 		self::notice( $msg );
-		if ( $post_id && self::meta( $post_id ) && current_user_can( 'edit_post', $post_id ) ) {
+		if ( $panel ) {
 			self::render_panel( $post_id );
+		} elseif ( $own ) {
+			echo '<p>' . esc_html__( 'No skin is in use yet. Import one and its logo, texts, contact details and colours will be here.', 'hexathemes' ) . '</p>';
+			echo '<p><a class="button button-primary" href="' . esc_url( self::url() ) . '">' . esc_html__( 'Choose a skin', 'hexathemes' ) . '</a></p>';
 		} else {
 			self::render_gallery();
 		}
@@ -353,7 +412,8 @@ final class Screen {
 			'imported' => array( 'success', __( 'Skin imported as a draft page. Customize it below, then publish it from the page editor.', 'hexathemes' ) ),
 			'saved'    => array( 'success', __( 'Skin updated.', 'hexathemes' ) ),
 			'license'  => array( 'error', __( 'This skin needs an active HexaThemes PRO licence.', 'hexathemes' ) ),
-			'modules'  => array( 'error', __( 'This skin needs HexaAddOns modules that are switched off. Open HexaBuilder > HexaAddOns and switch on "Header, footer & menu" and "WooCommerce".', 'hexathemes' ) ),
+			'modules'  => array( 'error', __( 'This skin needs HexaAddOns modules that are switched off. Open HexaAddOns > Modules and switch on "Header, footer & menu" and "WooCommerce".', 'hexathemes' ) ),
+			'front'    => array( 'success', __( 'This page is now the front page of the site.', 'hexathemes' ) ),
 			'demo_deleted' => array( 'success', __( 'The sample products and categories were deleted.', 'hexathemes' ) ),
 			'requires' => array( 'error', __( 'Install and activate the required plugins first.', 'hexathemes' ) ),
 			'failed'   => array( 'error', __( 'The skin could not be built.', 'hexathemes' ) ),
@@ -417,18 +477,20 @@ final class Screen {
 	private static function render_gallery(): void {
 		$skins = Registry::all();
 		self::licence_line();
+		self::render_instances();
 		echo '<h2>' . esc_html__( 'Available skins', 'hexathemes' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'A skin is a ready-made page. Import it, then change the logo, texts, contact details and colours here, or fine-tune it in the builder.', 'hexathemes' ) . '</p>';
 		if ( ! $skins ) {
 			echo '<p>' . esc_html__( 'No skins are installed.', 'hexathemes' ) . '</p>';
 		}
+		self::render_filters( $skins );
 		echo '<div class="hxt-grid">';
 		foreach ( $skins as $skin ) {
 			$unmet   = Requirements::unmet( $skin );
 			$locked  = ! License::allows( $skin );
 			$preview = Preview::url( $skin );
 			$thumb   = $skin->thumbnail_url();
-			echo '<div class="hxt-card hxt-card--skin">';
+			echo '<div class="hxt-card hxt-card--skin" data-kinds="' . esc_attr( implode( ' ', self::kinds( $skin ) ) ) . '">';
 			echo '<a class="hxt-thumb" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener" title="' . esc_attr__( 'Open a full preview in a new tab', 'hexathemes' ) . '">';
 			if ( '' !== $thumb ) {
 				echo '<img src="' . esc_url( $thumb ) . '" alt="' . esc_attr( sprintf( /* translators: %s: skin name */ __( 'Preview of the skin %s', 'hexathemes' ), $skin->name() ) ) . '" loading="lazy" width="640" height="480">';
@@ -438,13 +500,7 @@ final class Screen {
 			echo '<span class="hxt-thumb__hint">' . esc_html__( 'Preview', 'hexathemes' ) . '</span></a>';
 			echo '<h3>' . esc_html( $skin->name() ) . ' <small>v' . esc_html( $skin->version() ) . '</small>' . ( 'pro' === $skin->tier() ? ' <span class="hxt-badge hxt-badge--pro">PRO</span>' : '' ) . '</h3>';
 			echo '<p>' . esc_html( $skin->description() ) . '</p>';
-			if ( $skin->requirements() ) {
-				echo '<h4>' . esc_html__( 'Required plugins', 'hexathemes' ) . '</h4><ul class="hxt-reqs">';
-				foreach ( $skin->requirements() as $req ) {
-					self::requirement_line( $req );
-				}
-				echo '</ul>';
-			}
+			self::requirements( $skin );
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '">';
 			wp_nonce_field( 'hexathemes_import' );
@@ -458,7 +514,7 @@ final class Screen {
 				if ( Demo::has( $skin ) ) {
 					echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_demo" value="1" checked> ' . esc_html__( 'Add sample products and categories', 'hexathemes' ) . '</label></p>';
 				}
-				echo '<p class="description">' . esc_html__( 'This skin also sets the header and footer of the whole site, and adds its other pages and a menu. You can switch them off again under HexaBuilder > Header & footer, or by deleting the skin here.', 'hexathemes' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'This skin also sets the header and footer of the whole site, and adds its other pages and a menu. You can switch them off again under HexaAddOns > Templates, or by deleting the skin here.', 'hexathemes' ) . '</p>';
 			}
 			echo '<a class="button" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
 			echo '<button class="button button-primary" type="submit"' . ( $unmet || $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button>';
@@ -475,14 +531,56 @@ final class Screen {
 		Upsell::render();
 		echo '</div>';
 		self::render_samples();
+	}
 
-		$items = self::instances();
-		echo '<h2>' . esc_html__( 'Imported skins', 'hexathemes' ) . '</h2>';
-		if ( ! $items ) {
-			echo '<p>' . esc_html__( 'Nothing imported yet.', 'hexathemes' ) . '</p>';
+	/** @return string[] Filters of the gallery a skin belongs to. */
+	private static function kinds( Skin $skin ): array {
+		return array_values( array_filter( array( $skin->tier(), 'onepage' === $skin->page_type() ? '' : $skin->page_type() ) ) );
+	}
+
+	/** @param array<string,Skin> $skins Skins in the gallery. */
+	private static function render_filters( array $skins ): void {
+		$labels = array(
+			'free' => __( 'Free', 'hexathemes' ),
+			'pro'  => 'PRO',
+			'shop' => __( 'Shop', 'hexathemes' ),
+			'site' => __( 'Whole site', 'hexathemes' ),
+		);
+		$counts = array_count_values( array_merge( ...array_values( array_map( array( self::class, 'kinds' ), $skins ) ) ) );
+		if ( count( $counts ) < 2 ) {
 			return;
 		}
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Page', 'hexathemes' ) . '</th><th>' . esc_html__( 'Skin', 'hexathemes' ) . '</th><th>' . esc_html__( 'Status', 'hexathemes' ) . '</th><th></th></tr></thead><tbody>';
+		echo '<div class="hxt-filters" role="group" aria-label="' . esc_attr__( 'Show', 'hexathemes' ) . '" hidden><button type="button" data-kind="" aria-pressed="true">' . esc_html__( 'All', 'hexathemes' ) . ' <small>' . count( $skins ) . '</small></button>';
+		foreach ( $labels as $kind => $label ) {
+			if ( ! empty( $counts[ $kind ] ) ) {
+				echo '<button type="button" data-kind="' . esc_attr( $kind ) . '" aria-pressed="false">' . esc_html( $label ) . ' <small>' . (int) $counts[ $kind ] . '</small></button>';
+			}
+		}
+		echo '</div>';
+	}
+
+	/** Plugins a skin needs: one closed line when everything is ready, the open list when something is missing. */
+	private static function requirements( Skin $skin ): void {
+		if ( ! $skin->requirements() ) {
+			return;
+		}
+		$ready = ! Requirements::unmet( $skin );
+		echo '<details class="hxt-reqbox"' . ( $ready ? '' : ' open' ) . '><summary>' . esc_html( $ready ? __( 'Required plugins: ready', 'hexathemes' ) : __( 'Required plugins', 'hexathemes' ) ) . '</summary><ul class="hxt-reqs">';
+		foreach ( $skin->requirements() as $req ) {
+			self::requirement_line( $req );
+		}
+		echo '</ul></details>';
+	}
+
+	/** Pages made from skins, with their actions. */
+	private static function render_instances(): void {
+		$items = self::instances();
+		if ( ! $items ) {
+			return;
+		}
+		$front = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+		echo '<h2>' . esc_html__( 'Your skins', 'hexathemes' ) . '</h2>';
+		echo '<table class="widefat striped hxt-mine"><thead><tr><th>' . esc_html__( 'Page', 'hexathemes' ) . '</th><th>' . esc_html__( 'Skin', 'hexathemes' ) . '</th><th>' . esc_html__( 'Status', 'hexathemes' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( $items as $p ) {
 			$meta = self::meta( $p->ID );
 			$skin = $meta ? Registry::get( $meta['slug'] ) : null;
@@ -490,9 +588,12 @@ final class Screen {
 			if ( $skin && Requirements::unmet( $skin ) ) {
 				$warn = ' <span class="hxt-badge hxt-badge--warn">' . esc_html__( 'Required plugin missing', 'hexathemes' ) . '</span>';
 			}
+			if ( $front === $p->ID ) {
+				$warn .= ' <span class="hxt-badge hxt-badge--front">' . esc_html__( 'Front page', 'hexathemes' ) . '</span>';
+			}
 			echo '<tr><td>' . esc_html( get_the_title( $p ) ) . '</td><td>' . esc_html( $skin ? $skin->name() : ( $meta['slug'] ?? '' ) ) . $warn . '</td><td>' . esc_html( get_post_status_object( $p->post_status )->label ?? $p->post_status ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $warn is built only from escaped strings above.
 			if ( $skin ) {
-				echo '<a class="button" href="' . esc_url( self::url( array( 'skin' => $p->ID ) ) ) . '">' . esc_html__( 'Customize', 'hexathemes' ) . '</a> ';
+				echo '<a class="button button-primary" href="' . esc_url( self::url( array( 'skin' => $p->ID ) ) ) . '">' . esc_html__( 'Customize', 'hexathemes' ) . '</a> ';
 			}
 			echo '<a class="button" href="' . esc_url( Bridge::editor_url( $p->ID ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a> ';
 			if ( current_user_can( 'delete_post', $p->ID ) ) {
@@ -535,33 +636,30 @@ final class Screen {
 		}
 		$values = array_merge( $skin->defaults(), $meta['values'] );
 		$edited = '' !== $meta['hash'] && self::tree_hash( $post_id ) !== $meta['hash'];
-		echo '<h2>' . esc_html( get_the_title( $post_id ) ) . ' <small>- ' . esc_html( $skin->name() ) . '</small></h2>';
-		echo '<p><a class="button" href="' . esc_url( Bridge::editor_url( $post_id ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a> ';
+		$title  = get_the_title( $post_id );
+		$own    = (string) get_post_field( 'post_title', $post_id, 'raw' ) !== $skin->name(); // compared raw: the shown title has typographic dashes.
+		echo '<h2>' . esc_html( $title ) . ( $own ? ' <small>' . esc_html( $skin->name() ) . '</small>' : '' ) . '</h2>';
+		echo '<div class="hxt-actions"><a class="button" href="' . esc_url( Bridge::editor_url( $post_id ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a> ';
 		echo '<a class="button" href="' . esc_url( (string) get_edit_post_link( $post_id ) ) . '">' . esc_html__( 'Page settings', 'hexathemes' ) . '</a> ';
-		echo '<a class="button" href="' . esc_url( (string) get_preview_post_link( $post_id ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a></p>';
+		echo '<a class="button" href="' . esc_url( (string) get_preview_post_link( $post_id ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
+		self::front_button( $post_id );
+		echo '</div>';
 
-		if ( $skin->requirements() ) {
-			echo '<div class="hxt-card"><h4>' . esc_html__( 'Required plugins', 'hexathemes' ) . '</h4><ul class="hxt-reqs">';
-			foreach ( $skin->requirements() as $req ) {
-				self::requirement_line( $req );
-			}
-			echo '</ul></div>';
+		$fields = $skin->fields();
+		$groups = array_filter( $skin->groups(), static fn( $g ) => in_array( $g['id'], array_column( $fields, 'group' ), true ) );
+		// Tabs work with JavaScript; without it every part is shown one under another.
+		echo '<nav class="hxt-tabs" hidden aria-label="' . esc_attr__( 'Skin settings', 'hexathemes' ) . '">';
+		foreach ( $groups as $group ) {
+			echo '<button type="button" data-tab="' . esc_attr( $group['id'] ) . '">' . esc_html( $group['label'] ) . '</button>';
 		}
+		echo '<button type="button" data-tab="parts">' . esc_html__( 'Pages and plugins', 'hexathemes' ) . '</button><button type="button" data-tab="version">' . esc_html__( 'Skin version', 'hexathemes' ) . '</button></nav>';
 
-		if ( 'onepage' !== $skin->page_type() ) {
-			self::shop_box( $post_id, $skin );
-		}
-
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<form class="hxt-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="hexathemes_apply"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
 		wp_nonce_field( 'hexathemes_apply_' . $post_id );
-		$fields = $skin->fields();
-		foreach ( $skin->groups() as $group ) {
+		foreach ( $groups as $group ) {
 			$in_group = array_filter( $fields, static fn( $f ) => $f['group'] === $group['id'] );
-			if ( ! $in_group ) {
-				continue;
-			}
-			echo '<h3>' . esc_html( $group['label'] ) . '</h3><table class="form-table" role="presentation">';
+			echo '<section data-panel="' . esc_attr( $group['id'] ) . '"><h3>' . esc_html( $group['label'] ) . '</h3><table class="form-table" role="presentation">';
 			foreach ( $in_group as $f ) {
 				echo '<tr><th scope="row"><label for="hexathemes-f-' . esc_attr( $f['key'] ) . '">' . esc_html( $f['label'] ) . '</label></th><td>';
 				self::field( $f, (string) ( $values[ $f['key'] ] ?? '' ) );
@@ -573,8 +671,9 @@ final class Screen {
 				}
 				echo '</td></tr>';
 			}
-			echo '</table>';
+			echo '</table></section>';
 		}
+		echo '<div class="hxt-save">';
 		if ( $edited ) {
 			echo '<div class="notice notice-warning inline"><p><label><input type="checkbox" name="hexathemes_overwrite" value="1"> ' . esc_html__( 'This page was changed in the builder. Saving here regenerates it from the skin and overwrites those changes (a revision is kept).', 'hexathemes' ) . '</label></p></div>';
 		}
@@ -582,11 +681,40 @@ final class Screen {
 		if ( $locked ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'This skin needs an active HexaThemes PRO licence to be changed here. You can still edit the page in the builder.', 'hexathemes' ) . '</p></div>';
 		}
-		echo '<p><button class="button button-primary" type="submit"' . ( $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Save and update the page', 'hexathemes' ) . '</button></p></form>';
+		echo '<p><button class="button button-primary" type="submit"' . ( $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Save and update the page', 'hexathemes' ) . '</button></p></div></form>';
+
+		echo '<section data-panel="parts"><h3>' . esc_html__( 'Pages and plugins', 'hexathemes' ) . '</h3>';
+		if ( 'onepage' !== $skin->page_type() ) {
+			self::shop_box( $post_id, $skin );
+		}
+		if ( $skin->requirements() ) {
+			echo '<div class="hxt-card">';
+			self::requirements( $skin );
+			echo '</div>';
+		} elseif ( 'onepage' === $skin->page_type() ) {
+			echo '<p>' . esc_html__( 'This skin is a single page and needs no other plugins.', 'hexathemes' ) . '</p>';
+		}
+		echo '</section><section data-panel="version">';
 		self::version_box( $post_id, $skin, $locked );
+		echo '</section>';
 	}
 
-	/** Shop skin: where its header, footer and shop templates are, front page hint, sample products. */
+	/** "Set as the front page", or a note that it already is. */
+	private static function front_button( int $post_id ): void {
+		if ( 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $post_id ) {
+			echo '<span class="hxt-badge hxt-badge--front">' . esc_html__( 'Front page', 'hexathemes' ) . '</span>';
+			return;
+		}
+		if ( ! current_user_can( 'publish_pages' ) ) {
+			return;
+		}
+		$draft = 'publish' !== get_post_status( $post_id );
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="hexathemes_front"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
+		wp_nonce_field( 'hexathemes_front_' . $post_id );
+		echo '<button class="button button-primary" type="submit">' . esc_html( $draft ? __( 'Publish and set as the front page', 'hexathemes' ) : __( 'Set as the front page', 'hexathemes' ) ) . '</button></form>';
+	}
+
+	/** Shop skin: where its header, footer and shop templates are, sample products. */
 	private static function shop_box( int $post_id, Skin $skin ): void {
 		echo '<div class="hxt-card"><h4>' . esc_html( 'shop' === $skin->page_type() ? __( 'Shop', 'hexathemes' ) : __( 'Site', 'hexathemes' ) ) . '</h4><ul>';
 		$have = array_column( $skin->parts(), 'type' );
@@ -611,9 +739,6 @@ final class Screen {
 			}
 		}
 		echo '</ul>';
-		if ( (int) get_option( 'page_on_front' ) !== $post_id ) {
-			echo '<p>' . esc_html__( 'Publish this page and make it your front page: Settings > Reading > A static page.', 'hexathemes' ) . ' <a href="' . esc_url( admin_url( 'options-reading.php' ) ) . '">' . esc_html__( 'Open the setting', 'hexathemes' ) . '</a></p>';
-		}
 		$n = Demo::count();
 		if ( $n['products'] && current_user_can( 'delete_products' ) ) {
 			/* translators: %d: number of sample products */
