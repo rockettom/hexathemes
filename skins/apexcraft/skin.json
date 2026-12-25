@@ -1,7 +1,7 @@
 {
  "slug": "apexcraft",
  "name": "ApexCraft - Local Services",
- "version": "1.1.0",
+ "version": "1.2.0",
  "description": "One-page website for a local service business (renovation, electrical, plumbing, HVAC): hero, services, reviews, contact form and map.",
  "author": "HexaApp",
  "template": "canvas",

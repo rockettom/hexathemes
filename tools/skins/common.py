@@ -182,7 +182,7 @@ def manifest(path, slug, name, description, fields, groups, pl, requires=None, e
         fields = list(fields) + [font_field(slug, pl)]
     used = {x["group"] for x in fields}
     m = {
-        "slug": slug, "name": name, "version": "1.1.0", "description": description, "author": "HexaApp",
+        "slug": slug, "name": name, "version": "1.2.0", "description": description, "author": "HexaApp",
         "template": "canvas", "requires": requires or [],
         "groups": [{"id": g, "label": GROUPS[g]} for g in groups if g in used],
         "fields": fields,
