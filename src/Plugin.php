@@ -10,6 +10,7 @@ final class Plugin {
 
 	public static function boot(): void {
 		if ( Bridge::available() ) {
+			Parts::init();   // a published skin page brings its header, footer and shop templates.
 			Preview::init(); // also on the front end: the bar on top of a skin preview.
 			Fonts::init();   // front end: the skin's bundled font pair.
 			add_filter( 'hexa_editor_config', array( Fonts::class, 'editor_config' ), 10, 2 ); // the same fonts and colours in the editor.

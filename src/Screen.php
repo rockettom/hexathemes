@@ -170,7 +170,7 @@ final class Screen {
 			if ( ! empty( $_POST['hexathemes_demo'] ) ) {
 				Demo::import( $skin );
 			}
-			Shop::activate( (int) $id );
+			update_post_meta( (int) $id, Parts::WAIT, 1 ); // the site keeps its header, footer and shop pages until this page is published.
 		}
 		self::save_page( (int) $id, $skin, $tree, $values );
 		self::refresh_links( $skin, $values, (int) $id, Parts::sync( $skin, $values, (int) $id ) );
@@ -514,7 +514,7 @@ final class Screen {
 				if ( Demo::has( $skin ) ) {
 					echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_demo" value="1" checked> ' . esc_html__( 'Add sample products and categories', 'hexathemes' ) . '</label></p>';
 				}
-				echo '<p class="description">' . esc_html__( 'This skin also sets the header and footer of the whole site, and adds its other pages and a menu. You can switch them off again under HexaAddOns > Templates, or by deleting the skin here.', 'hexathemes' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'This skin also brings a header and footer for the whole site, its other pages and a menu. The site changes only when you publish the skin page; you can switch them off again under HexaAddOns > Templates, or by deleting the skin here.', 'hexathemes' ) . '</p>';
 			}
 			echo '<a class="button" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
 			echo '<button class="button button-primary" type="submit"' . ( $unmet || $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button>';
@@ -717,6 +717,9 @@ final class Screen {
 	/** Shop skin: where its header, footer and shop templates are, sample products. */
 	private static function shop_box( int $post_id, Skin $skin ): void {
 		echo '<div class="hxt-card"><h4>' . esc_html( 'shop' === $skin->page_type() ? __( 'Shop', 'hexathemes' ) : __( 'Site', 'hexathemes' ) ) . '</h4><ul>';
+		if ( get_post_meta( $post_id, Parts::WAIT, true ) ) {
+			echo '<li>' . esc_html__( 'The header, footer and templates below appear on the whole site once you publish this page.', 'hexathemes' ) . '</li>';
+		}
 		$have = array_column( $skin->parts(), 'type' );
 		$ids   = get_post_meta( $post_id, Parts::META, true );
 		$ids   = is_array( $ids ) ? $ids : array();

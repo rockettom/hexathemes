@@ -17,6 +17,36 @@ final class Parts {
 	public const META = '_hexathemes_parts'; // on the skin page: type => post id, plus "menu" => nav menu id.
 	public const MARK = '_hexathemes_part';  // on a part post: slug of the skin that made it.
 
+	public const HOME = '_hexathemes_home';  // on a part or subpage: the skin page it belongs to.
+	public const WAIT = '_hexathemes_wait';  // on a skin page: imported as a draft, the site still has its own header, footer and shop pages.
+
+	public static function init(): void {
+		add_action( 'transition_post_status', array( self::class, 'on_status' ), 10, 3 );
+	}
+
+	/** The skin page was published: from now on its header, footer and shop templates dress the whole site. */
+	public static function on_status( $new, $old, $post ): void {
+		if ( 'publish' !== $new || ! $post instanceof \WP_Post || ! get_post_meta( $post->ID, self::WAIT, true ) ) {
+			return;
+		}
+		delete_post_meta( $post->ID, self::WAIT );
+		$skin = Shop::skin( $post->ID );
+		if ( ! $skin ) {
+			return;
+		}
+		Shop::activate( $post->ID );
+		$known = get_post_meta( $post->ID, self::META, true );
+		foreach ( $skin->parts() as $def ) {
+			$id = absint( is_array( $known ) ? ( $known[ $def['type'] ] ?? 0 ) : 0 );
+			if ( ! $id || ! get_post( $id ) || 'trash' === get_post_status( $id ) ) {
+				continue;
+			}
+			delete_post_meta( $id, '_hxa_part_only' );
+			self::meta( $id, $def );
+			wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) ); // also clears the list of headers and templates HexaAddOns keeps.
+		}
+	}
+
 	private const CPT = array(
 		'header'       => 'hexa_site_part',
 		'footer'       => 'hexa_site_part',
@@ -60,7 +90,8 @@ final class Parts {
 		if ( ! $preview ) {
 			Pages::fill( $skin, $values, $pages );
 		}
-		$out = array( 'menu' => $menu );
+		$wait = ! $preview && get_post_meta( $page_id, self::WAIT, true );
+		$out  = array( 'menu' => $menu );
 		foreach ( $defs as $def ) {
 			if ( $preview && ! in_array( $def['type'], array( 'header', 'footer' ), true ) ) {
 				continue;
@@ -74,7 +105,7 @@ final class Parts {
 				$id = (int) wp_insert_post(
 					array(
 						'post_type'   => self::CPT[ $def['type'] ],
-						'post_status' => 'publish',
+						'post_status' => $wait && 'hexa_shop_template' === self::CPT[ $def['type'] ] ? 'draft' : 'publish',
 						/* translators: 1: skin name, 2: part name (Header, Footer, ...) */
 						'post_title'  => sprintf( __( '%1$s: %2$s', 'hexathemes' ), $skin->name(), $def['name'] ) . ( $preview ? ' (preview)' : '' ),
 					)
@@ -84,10 +115,11 @@ final class Parts {
 				continue;
 			}
 			update_post_meta( $id, self::MARK, $skin->slug );
+			update_post_meta( $id, self::HOME, $page_id );
 			self::meta( $id, $def );
-			if ( $preview ) { // shown on the preview page only, whatever header the site uses.
+			if ( $preview || $wait ) { // shown on the skin's own pages only, whatever header the site uses.
 				update_post_meta( $id, '_hxa_part_where', 'ids' );
-				update_post_meta( $id, '_hxa_part_only', (string) $page_id );
+				update_post_meta( $id, '_hxa_part_only', implode( ',', array_unique( array_merge( array( $page_id ), array_values( $pages ) ) ) ) );
 			}
 			Bridge::save( $id, $tree, 'default' );
 			$out[ $def['type'] ] = $id;

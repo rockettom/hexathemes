@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.13.0
+Stable tag: 0.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ Clear message instead of an empty page when a skin needs a PRO licence that is n
 Small fixes for the WordPress.org release: safer database query, cleaner uninstall.
 
 == Changelog ==
+
+= 0.13.1 =
+* Fix: Links in text on dark sections are readable with themes that set their own link colour (e.g. Ipsum).
+* Fix: Importing a multi-page or shop skin no longer changes the header, footer and shop pages of the site at once: that happens when you publish the skin page.
 
 = 0.13.0 =
 * New: HexaThemes has its own menu in WordPress: Skins and Skin settings.

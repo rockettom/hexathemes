@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.13.1
+* Fix: Links in text on dark sections are readable with themes that set their own link colour (e.g. Ipsum).
+* Fix: Importing a multi-page or shop skin no longer changes the header, footer and shop pages of the site at once: that happens when you publish the skin page.
+
 ## 0.13.0
 * New: HexaThemes has its own menu in WordPress: Skins and Skin settings.
 * New: the skin in use is shown under Appearance > Themes, with a button to its settings.
