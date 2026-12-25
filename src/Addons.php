@@ -75,6 +75,9 @@ final class Addons {
 		}
 		$known  = self::known( $page_id );
 		$values = Builder::values( array_merge( $skin->defaults(), $values ), $skin );
+		foreach ( Pages::ids( $page_id ) as $slug => $id ) {
+			$values[ 'page_' . str_replace( '-', '_', $slug ) ] = (string) get_permalink( $id );
+		}
 		foreach ( $skin->extras() as $slug => $settings ) {
 			$module = \HexaAddOns\Modules::get( $slug );
 			if ( ! $module || ! \HexaAddOns\Modules::enabled( $slug ) ) {

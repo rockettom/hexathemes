@@ -34,7 +34,7 @@ HXA_PRO = {'hxa/products', 'hxa/product', 'hxa/product-categories', 'hxa/mini-ca
            'hxa/shipping-bar', 'hxa/flip', 'hxa/lottie', 'hxa/events', 'hxa/event-details', 'hxa/pay', 'hxa/dark-switch'}
 # Modules that the skin only sets up for the whole site (skin.json "extras"), see src/Addons.php.
 EXTRAS_FREE = {'scroll', 'cookies', 'chat', 'notice'}
-EXTRAS_PRO = {'darkmode', 'sidecart'}
+EXTRAS_PRO = {'darkmode', 'sidecart', 'shoplists', 'blocker'}
 TOKEN = re.compile(r'\{\{([a-z0-9_]+)\}\}')
 LAYOUT_TOKEN_CHARS = re.compile(r'\{\{(?![a-z0-9_]+\}\})')  # "{{" that does not start a valid token
 

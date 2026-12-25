@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TEXT = set("""text content label title alt author role quote btn_text caption number suffix features period period_b label_a label_b bio
 end_text placeholder button date badge rows note before_label after_label more less link_text empty price price_b plans btn_texts
 before words marked after name labels submit_label success consent_text options form_name old b_title b_text button more_label first_step next_label back_label
-email_label name_label when all caption_text ask yes no
+email_label name_label when all caption_text ask yes no cond_field cond_value when_text
 """.split()) | {"name%d" % i for i in range(1, 9)}
 NAMES = {"short_name", "company_name", "form_shortcode", "phone"}
 BREAK = re.compile(r"(<[^>]*>|\n| \| | (?=Sample review: ))")
