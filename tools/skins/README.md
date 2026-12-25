@@ -5,10 +5,12 @@
   together with a check that `skins.py` output matches the committed skins.
 
 - `python3 tools/skins/skins.py .` regenerates the free skins (layout.json + skin.json) from `skins.py`.
-  Edit the Python source, not the JSON, for these five skins (emberoak, vitalis, velvet, lumen, ledger).
-- `php tools/skins/render-html.php <hexabuilder-folder> <out>` renders each skin to standalone HTML with
-  HexaBuilder's CSS. Screenshot each file at 1280x960 and save it as `skins/<slug>/thumbnail.webp` (640x480, quality ~72).
-  The render uses the sample photos, so thumbnails show the skins with photos.
+  Edit the Python source, not the JSON.
+- Thumbnails are screenshots of the imported skin on a test site with HexaAddOns (1280x960, sample photos on), saved as
+  `skins/<slug>/thumbnail.webp` (640x480, quality ~72). Set up the site with `tests/ci/make-site.sh` of HexaBuilder.
+  `php tools/skins/render-html.php <hexabuilder-folder> <out>` renders a skin to plain HTML, without add-ons.
+- HexaAddOns widgets (`hxa/*`) come from the helpers in `addons.py`. Every one of them needs a fallback for sites without
+  HexaAddOns, and every module used is listed in `"addons"` of skin.json. Site-wide settings of modules are in `"extras"`.
 - `python3 tools/skins/samples.py . [<cropped-webp-folder>]` adds the sample photos (`"samples"` in skin.json) and
   writes `skins/<slug>/CREDITS.txt`; with a folder it also copies `<folder>/<slug>/<key>.webp` to `skins/<slug>/images/`.
   `skins.py` runs it at the end. Only CC0 photos (StockSnap.io); keep each file small (WebP q~70, max 960px).
