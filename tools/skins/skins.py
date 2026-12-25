@@ -32,7 +32,7 @@ def emberoak():
         return f"<p><strong>{name}</strong> &nbsp;—&nbsp; {price}<br>{desc}</p>"
 
     def menu_card(title, icon, dishes):
-        return card([Icon(icon, "m"), H(title, "h3"), T("".join(dish(*d) for d in dishes))])
+        return card([Icon(icon, "m"), H(title, "h3"), Prices(dishes, "dots", tag="h4"), T("".join(dish(*d) for d in dishes), lacks="hxa/price-list")])
 
     social = Social([("instagram", "instagram_url"), ("facebook", "facebook_url")], "circle", "mono", "center")
     root = [
@@ -48,10 +48,12 @@ def emberoak():
             ], "460px", "20px"),
             *photo("hero_image", "Dishes from our seasonal menu", "#44403c", "{{color_accent}}", "420px"),
         ])], "{{color_dark}}", "#ffffff", padding="96px 20px"),
+        strip_band(["Wood-fired oven", "Fresh bread every morning", "Local farms", "Natural wines", "Specialty coffee"], "{{color_accent}}", "#ffffff", speed="60", sep="star"),
         section("Our story", [row([
             *photo("about_image", "Our chef preparing food in the open kitchen", "{{color_accent}}", "#78350f", "380px"),
             col([
                 intro("Our story", "Cooked with fire, served with heart"),
+                Rotate("Today from the oven:", ["sourdough bread", "roasted vegetables", "flatbread with rosemary", "baked cheesecake"], effect="fade", props={"font_size": "1.25rem"}),
                 T("<p>We opened our doors with a simple idea: honest food made from local ingredients, cooked over real wood and served without fuss. Our menu follows the seasons, our bread is baked every morning and our coffee is roasted a few streets away.</p>"),
                 IL([("check", "Local farmers and producers"), ("heart", "Vegetarian and gluten-free options every day"), ("star", "Fresh bread and pastries baked in-house")]),
                 Stats([("12", "Years by the fire"), ("600+", "Guest reviews"), ("40", "Seats in the back room")], "3"),
@@ -65,6 +67,7 @@ def emberoak():
                 menu_card("Mains", "bolt", [("Oak-grilled steak", "$29", "Hand-cut fries, herb butter, green salad"), ("Roasted cauliflower", "$19", "Tahini, pomegranate, toasted almonds"), ("Catch of the day", "$26", "Seasonal vegetables, lemon beurre blanc")]),
                 menu_card("Desserts & coffee", "heart", [("Burnt Basque cheesecake", "$8", "Seasonal fruit compote"), ("Chocolate fondant", "$9", "Vanilla ice cream"), ("Flat white or espresso", "$4", "Beans from our local roaster")]),
             ], 3),
+            Pdf("pdf_url", "Our menu", "full", "640"),
             Notice("Private dining and events", "Birthday, business dinner or small wedding? We host groups of up to 40 guests. Call us to plan your menu."),
         ], "#ffffff", "{{color_dark}}", "menu"),
         C([wrap([intro("Gallery", "A look inside", None, "center"), Gallery("gallery", "3", "4x3")])],
@@ -84,8 +87,14 @@ def emberoak():
                 T(contact_lines()),
                 C([Btn("Book a table", "{{phone_href}}"), Btn("Get directions", DIRECTIONS, "outline")],
                   {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
+                Map("Find us", "s", has="hxa/contact-form"),
             ], "380px"),
-            col([Map("Find us")], "460px"),
+            card([H("Ask for a table", "h3"), T("<p>Tell us the day, the time and the number of guests. We will confirm by phone or email.</p>"),
+                  Form(NAME_MAIL + [("Phone", "tel", "yes", "half"), ("Number of guests", "select", "yes", "half", "2\n3-4\n5-8\nMore than 8"),
+                                    ("Day and time", "text", "yes", "full", "", "e.g. Friday, 19:00"), ("Notes", "textarea", "no", "full")],
+                       "Send the request", "Table request", "Thank you! We will confirm your table shortly.")],
+                 grow=1, basis="420px") | {"$has": "hxa/contact-form"},
+            C([Map("Find us")], {"display": "flex", "direction": "column", "grow": 1, "basis": "460px"}, mobile={"basis": "100%", "grow": 0}, lacks="hxa/contact-form"),
         ], align="start")], light, "{{color_dark}}", "visit"),
         footer_centred("Seasonal food, wood-fired flavour and great coffee in the heart of the neighbourhood.",
                        "<p><strong>Opening hours</strong><br>{{hours}}<br>Kitchen closes 30 minutes before closing time.</p>", social),
@@ -94,7 +103,7 @@ def emberoak():
     write(os.path.join(d, "layout.json"), root)
     fields = (brand("Ember & Oak", "Ember & Oak Kitchen", "Book a Table", 200)
               + hero("Seasonal food from a wood-fired kitchen", "Fresh, local ingredients cooked over real fire. Breakfast, lunch and dinner, with specialty coffee all day.")
-              + [f("about_image", "image", "hero", "\"Our story\" photo"), gallery_field(), video_field()] + social_fields("instagram", "facebook")
+              + [f("about_image", "image", "hero", "\"Our story\" photo"), gallery_field(), video_field(), pdf_field("Menu as a PDF file")] + social_fields("instagram", "facebook")
               + contact("(555) 410-2290", "hello@emberoak.example", "48 Market Square, Your City", "Tue-Sun, 8:00-22:00")
               + colours("#1c1917", "#b45309"))
     manifest(os.path.join(d, "skin.json"), slug, "Ember & Oak - Restaurant & Cafe",
@@ -102,8 +111,8 @@ def emberoak():
              fields, ALL_GROUPS, {
                  "Ember & Oak - Restaurant & Cafe": "Ember & Oak - restauracja i kawiarnia",
                  "One-page website for a restaurant, bistro or cafe: menu with prices, story, gallery, guest reviews, opening hours and map.": "Jednostronicowa strona dla restauracji, bistro lub kawiarni: menu z cenami, historia lokalu, galeria, opinie gości, godziny otwarcia i mapa.",
-                 "\"Our story\" photo": "Zdjęcie w sekcji „Nasza historia”",
-             })
+                 "\"Our story\" photo": "Zdjęcie w sekcji „Nasza historia”", "Menu as a PDF file": "Menu w pliku PDF",
+             }, extras=extras("New season, new menu: come and taste it.", "See the menu", "#menu"))
 
 
 # =========================================================================
@@ -134,6 +143,7 @@ def vitalis():
                 H("{{hero_title}}", "h1"),
                 T("<p>{{hero_text}}</p>"),
                 C([Btn("Book a visit", "#contact"), call_btn()], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
+                Rotate("We help with", ["back pain", "sports injuries", "recovery after surgery", "headaches and tension"], effect="slide", props={"font_size": "1.25rem"}),
                 IL([("clock", "Appointments within the same week"), ("shield", "Certified, experienced specialists"), ("heart", "A calm, friendly place to get better")]),
             ], "460px", "20px"),
             *photo("hero_image", "Our clinic's treatment room", "{{color_accent}}", "{{color_dark}}", "420px"),
@@ -150,6 +160,11 @@ def vitalis():
                 service("shield", "Posture & prevention", "Assessment and simple daily habits that keep problems from coming back."),
                 service("check", "Consultations", "A thorough first visit with diagnosis and a clear treatment plan."),
             ], 3),
+            C([stack([H("Prices of visits", "h3", "center"),
+                      Prices([("First consultation", "$60", "50 minutes, with a written plan"), ("Physiotherapy session", "$45", "Individual work with a therapist"),
+                              ("Sports rehabilitation", "$50", "Exercises matched to your sport"), ("Therapeutic massage", "$40", "45 minutes")],
+                             "rows", "2", "Packages of 5 and 10 sessions cost less: ask at the reception.", "h4")], "20px")],
+              {"bg_color": light, "padding": "36px 32px", "radius": "18px"}, mobile={"padding": "28px 20px"}, has="hxa/price-list"),
         ], "#ffffff", "{{color_dark}}", "services"),
         section("Team", [
             intro("Our team", "Meet your specialists", None, "center"),
@@ -178,7 +193,10 @@ def vitalis():
             ], 3),
         ], light, "{{color_dark}}", "reviews"),
         section("Contact", [row([
-            col([intro("Book a visit", "Request an appointment", "Send the form and we will call you back to confirm a time."), Shortcode()], "460px"),
+            col([intro("Book a visit", "Request an appointment", "Send the form and we will call you back to confirm a time."),
+                 Shortcode(form=Form(NAME_MAIL + [("Phone", "tel", "yes", "half"), ("What do you need?", "select", "yes", "half", "Physiotherapy\nSports rehabilitation\nMassage\nConsultation"),
+                                                  ("Preferred days", "text", "no", "full"), ("Describe the problem in a few words", "textarea", "no", "full")],
+                                     "Request a visit", "Appointment request", "Thank you! We will call you to confirm the time."))], "460px"),
             col([card([H("Contact", "h3"), T(contact_lines()), call_btn("primary")]), Map("Our clinic")], "380px"),
         ], align="start")], "#ffffff", "{{color_dark}}", "contact"),
         footer_cta("Physiotherapy, rehabilitation and manual therapy. Caring for your health since day one.", nav,
@@ -208,7 +226,7 @@ def vitalis():
         pl[f"Specialist {i}: role"] = f"Specjalista {i}: funkcja"
     manifest(os.path.join(d, "skin.json"), slug, "Vitalis - Clinic & Physiotherapy",
              "One-page website for a clinic, physiotherapy or dental practice: services, team, visit steps, patient reviews and a booking form.",
-             fields, ALL_GROUPS, pl, [dict(CF7, reason="Powers the appointment request form in the Book section.")])
+             fields, ALL_GROUPS, pl, extras=extras(), requires=[dict(CF7, reason="Powers the appointment request form in the Book section.")])
 
 
 # =========================================================================
@@ -222,7 +240,7 @@ def velvet():
 
     def price_card(title, icon, items):
         rows = "".join(f"<p><strong>{a}</strong> &nbsp;—&nbsp; {b}</p>" for a, b in items)
-        return card([Icon(icon, "m"), H(title, "h3"), T(rows)])
+        return card([Icon(icon, "m"), H(title, "h3"), Prices(items, "dots", tag="h4"), T(rows, lacks="hxa/price-list")])
 
     def book_buttons(primary_style="primary"):
         return C([
@@ -240,6 +258,7 @@ def velvet():
                 T("<p><strong>Hair · Nails · Beauty</strong></p>", "center", props={"text_color": "{{color_accent}}"}),
                 H("{{hero_title}}", "h1", "center"),
                 T("<p>{{hero_text}}</p>", "center"),
+                Rotate("Today is a good day for", ["a new colour", "a fresh cut", "perfect nails", "an hour for yourself"], effect="blur", align="center", props={"font_size": "1.35rem"}),
                 book_buttons(),
                 Rating("4.9", "4.9 out of 5 from 350+ happy clients", "center"),
             ], "20px", max_width="760px", margin="0 auto"),
@@ -247,6 +266,7 @@ def velvet():
         ], light, "{{color_dark}}", padding="104px 20px", gap="48px"),
         section("Numbers", [Stats([("12", "Stylists and therapists"), ("350+", "Five-star reviews"), ("9", "Years in town"), ("100%", "Cruelty-free products")])],
                 "{{color_dark}}", "#ffffff", padding="44px 20px"),
+        strip_band(["Cut", "Colour", "Balayage", "Manicure", "Brows", "Make-up"], "#ffffff", "{{color_dark}}", "36px 0 0", size="xl", stroke=True, sep="none", gap="72", speed="100"),
         section("Prices", [
             intro("Price list", "Treatments and prices", "Prices are a guide; the final price depends on hair length and the products used.", "center"),
             grid([
@@ -275,8 +295,12 @@ def velvet():
         section("Visit", [row([
             col([intro("Visit us", "Book your appointment"), T(contact_lines()),
                  IL([("heart", "Coffee, tea and Wi-Fi while you wait"), ("check", "Card and contactless payments"), ("star", "Gift vouchers at the reception")]),
-                 book_buttons(), Video()], "380px"),
-            col([Map("Our salon")], "460px"),
+                 book_buttons(), Video(), Map("Our salon", "s", has="hxa/contact-form")], "380px"),
+            C([card([H("Ask about a free slot", "h3"), Form(
+                NAME_MAIL + [("Phone", "tel", "yes", "half"), ("Treatment", "select", "yes", "half", "Hair\nNails\nBrows and lashes\nMake-up"), ("When would you like to come?", "text", "no", "full")],
+                "Ask for a slot", "Salon booking", "Thank you! We will write back with free times.")], light)],
+              {"grow": 1, "basis": "420px"}, mobile={"basis": "100%", "grow": 0}, has="hxa/contact-form"),
+            C([Map("Our salon")], {"grow": 1, "basis": "460px"}, mobile={"basis": "100%", "grow": 0}, lacks="hxa/contact-form"),
         ], align="start")], "#ffffff", "{{color_dark}}", "visit"),
         footer_light(nav, social, light, "4.9 out of 5 from 350+ happy clients"),
     ]
@@ -295,7 +319,7 @@ def velvet():
                  "One-page website for a beauty or hair salon: price list, gallery of your work, reviews, online booking link, social media and map.": "Jednostronicowa strona dla salonu urody lub fryzjera: cennik, galeria realizacji, opinie, link do rezerwacji online, media społecznościowe i mapa.",
                  "Online booking link": "Link do rezerwacji online",
                  "Link to your booking system (e.g. Booksy). Leave empty to show a phone button instead.": "Link do systemu rezerwacji (np. Booksy). Zostaw puste, aby zamiast tego pokazać przycisk z telefonem.",
-             })
+             }, extras=extras("First visit? You get 15% off any treatment.", "Book now", "#visit"))
 
 
 # =========================================================================
@@ -314,6 +338,7 @@ def lumen():
             col([
                 T("<p><strong>{{role}}</strong></p>", props={"text_color": "{{color_accent}}"}),
                 H("{{hero_title}}", "h1"),
+                Rotate("I work with", ["portraits", "products", "brands", "events"], effect="type", color="text", props={"font_size": "1.5rem", "text_color": "{{color_accent}}"}),
                 T("<p>{{hero_text}}</p>"),
                 C([Btn("See my work", "#work", cond="gallery"), Btn("Get in touch", "#contact", "outline")], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
                 social,
@@ -323,6 +348,7 @@ def lumen():
         C([wrap([
             intro("Selected work", "Recent projects", "A few favourite projects. Click a picture to see it larger.", "center"),
             Gallery("gallery", "3", "4x3"),
+            Share(("linkedin", "facebook", "pinterest", "copy"), "Share my work", "plain", "center"),
         ])], {"tag": "section", "bg_color": "#ffffff", "text_color": "{{color_dark}}", "padding": "88px 20px", "html_id": "work"},
           name="Work", mobile={"padding": "56px 18px"}, cond="gallery"),
         C([wrap([intro("Showreel", "Watch my work in motion", None, "center"), C([Video()], {"max_width": "900px", "margin": "0 auto"})])],
@@ -337,6 +363,7 @@ def lumen():
                 Stats([("10+", "Years of experience"), ("250+", "Projects delivered"), ("90+", "Happy clients")], "3"),
             ], "460px"),
         ])], light, "{{color_dark}}", "about"),
+        strip_band(["Portraits", "Branding", "Editorial", "Products", "Campaigns"], "{{color_dark}}", "#ffffff", "30px 0", size="xl", sep="slash", speed="100"),
         section("Services", [
             intro("Services", "How I can help", None, "center"),
             grid([
@@ -344,13 +371,18 @@ def lumen():
                 card([Icon("bolt"), H("Branding & design", "h3"), T("<p>Logos, visual identities and print that make you stand out.</p>")]),
                 card([Icon("heart"), H("Social content", "h3"), T("<p>Photos and short videos ready for your channels, every month.</p>")]),
             ], 3),
+            C([Prices([("Portrait session", "from $180", "1.5 hours, 15 edited photos"), ("Product photos", "from $25", "Price for one product, white background"),
+                       ("Brand identity", "from $900", "Logo, colours, type and a short guide", "popular"), ("Monthly content", "from $450", "Photos and short videos every month")],
+                      "cards", "2")], {"width": "100%"}, has="hxa/price-list"),
             grid([
                 card([Rating("5", ""), Quote("Working together was effortless. The results exceeded what we imagined. Sample review: replace with your own.", "Sample client, Company")], light),
                 card([Rating("5", ""), Quote("Fast, creative and always on brief. Our new brand finally looks like us. Sample review.", "Sample client, Company")], light),
             ], 2),
         ], "#ffffff", "{{color_dark}}", "services"),
         section("Contact", [row([
-            col([intro("Contact", "Let's work together", "Tell me about your project and I will reply within one working day."), Shortcode()], "460px"),
+            col([intro("Contact", "Let's work together", "Tell me about your project and I will reply within one working day."),
+                 Shortcode(form=Form(NAME_MAIL + [("Type of project", "select", "yes", "half", "Photography\nBranding\nSocial content\nSomething else"), ("Budget", "select", "no", "half", "Up to $500\n$500-1500\nOver $1500\nNot sure yet"),
+                                                  ("Tell me about the project", "textarea", "yes", "full")], "Send the brief", "Project brief"))], "460px"),
             col([card([H("Direct contact", "h3"), T('<p><strong>Email:</strong> <a href="mailto:{{email}}">{{email}}</a></p><p><strong>Phone:</strong> <a href="{{phone_href}}">{{phone}}</a></p><p><strong>Based in:</strong> {{address}}</p>'), social], light),
                  Notice("Availability", "{{hours}}"), Map("Studio", "s")], "340px"),
         ], align="start")], "#ffffff", "{{color_dark}}", "contact"),
@@ -379,7 +411,7 @@ def lumen():
                  "Portrait photo": "Zdjęcie portretowe", "Your profession": "Twój zawód", "\"About me\" photo": "Zdjęcie w sekcji „O mnie”",
                  "About me text": "Tekst „O mnie”", "Showreel (YouTube or Vimeo link)": "Showreel (link do YouTube lub Vimeo)",
                  "Leave empty to hide the showreel section.": "Zostaw puste, aby ukryć sekcję showreel.", "Location": "Lokalizacja", "Availability": "Dostępność",
-             }, [dict(CF7, reason="Powers the contact form in the Contact section.")])
+             }, [dict(CF7, reason="Powers the contact form in the Contact section.")], extras(chat=False))
 
 
 # =========================================================================
@@ -407,6 +439,7 @@ def ledger():
             col([
                 H("{{hero_title}}", "h1"),
                 T("<p>{{hero_text}}</p>"),
+                Rotate("We take care of", ["your books", "your taxes", "your payroll", "your contracts"], effect="flip", color="text", props={"font_size": "1.35rem", "text_color": "{{color_accent}}"}),
                 C([Btn("Book a free consultation", "#contact"), Btn("Call {{phone}}", "{{phone_href}}", "outline")], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
             ], "520px", "22px"),
             col([card([
@@ -437,6 +470,13 @@ def ledger():
                 step("4", "Ongoing care", "A dedicated advisor and a monthly summary of your finances."),
             ], 4),
         ], "#ffffff", "{{color_dark}}", "process"),
+        C([wrap([
+            intro("Fees", "Fixed monthly packages", "The final price depends on the number of documents and employees."),
+            Prices([("Sole trader", "from $120", "Simplified books, returns and e-mail support"), ("Small company", "from $290", "Full accounting, payroll for up to 5 people", "most popular"),
+                    ("Growing company", "from $590", "Full accounting, payroll, legal advice and monthly reports"), "One-off services", ("Company registration", "$250"),
+                    ("Annual tax return", "from $80"), ("Contract review", "from $150", "Within two working days")], "rows", "1", "Net prices. Sample price list: replace with your own."),
+            Pdf("pdf_url", "Our offer", "link"),
+        ])], {"tag": "section", "bg_color": light, "text_color": "{{color_dark}}", "padding": "88px 20px", "html_id": "fees"}, name="Fees", mobile={"padding": "56px 18px"}, has="hxa/price-list"),
         section("Why us", [row([
             *photo("about_image", "Our advisors in the office", "{{color_dark}}", "{{color_accent}}", "380px"),
             col([
@@ -446,6 +486,7 @@ def ledger():
                 Video(),
             ], "440px"),
         ])], light, "{{color_dark}}", "about"),
+        strip_band(["Retail", "Construction", "IT companies", "Medical practices", "Transport", "Restaurants", "Foundations"], "{{color_dark}}", "#ffffff", speed="100", sep="line"),
         section("Clients", [
             intro("Clients", "What our clients say", None, "center"),
             grid([
@@ -469,8 +510,12 @@ def ledger():
         ], "#ffffff", "{{color_dark}}", "faq"),
         section("Contact", [row([
             col([intro("Contact", "Let's talk about your business"), T(contact_lines()),
-                 C([Btn("Call us", "{{phone_href}}"), Btn("Send an email", "mailto:{{email}}", "outline")], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}), social], "380px"),
-            col([Map("Our office")], "460px"),
+                 C([Btn("Call us", "{{phone_href}}"), Btn("Send an email", "mailto:{{email}}", "outline")], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}), social, Map("Our office", "s", has="hxa/contact-form")], "380px"),
+            C([card([H("Book a free consultation", "h3"), Form(
+                NAME_MAIL + [("Phone", "tel", "no", "half"), ("Company size", "select", "no", "half", "Sole trader\n1-5 people\n6-20 people\nMore than 20"),
+                             ("What do you need help with?", "textarea", "yes", "full")], "Ask for a call", "Consultation request", "Thank you! An advisor will write back within one working day.")],
+                    padding="32px")], {"grow": 1, "basis": "460px"}, mobile={"basis": "100%", "grow": 0}, has="hxa/contact-form"),
+            C([Map("Our office")], {"grow": 1, "basis": "460px"}, mobile={"basis": "100%", "grow": 0}, lacks="hxa/contact-form"),
         ], align="start")], light, "{{color_dark}}", "contact"),
         footer_corporate("Accounting, tax and legal services for small and medium-sized businesses.", nav,
                          ["Bookkeeping", "Tax returns", "Payroll & HR", "Legal advice", "Company setup"],
@@ -480,7 +525,7 @@ def ledger():
     write(os.path.join(d, "layout.json"), root)
     fields = (brand("Ledger & Co", "Ledger & Co Accounting and Law", "Free Consultation")
               + hero("Accounting and legal care for your business", "Bookkeeping, taxes, payroll and legal advice under one roof. Fixed monthly fees and one dedicated advisor who knows your company.")
-              + [f("about_image", "image", "hero", "\"Why us\" photo"), gallery_field(), video_field()]
+              + [f("about_image", "image", "hero", "\"Why us\" photo"), gallery_field(), video_field(), pdf_field("Offer as a PDF file")]
               + social_fields("linkedin", "facebook")
               + contact("(555) 600-7788", "office@ledger.example", "200 Commerce Street, Suite 4, Your City", "Mon-Fri, 8:00-17:00")
               + colours("#172554", "#986803"))
@@ -490,8 +535,8 @@ def ledger():
              fields, ALL_GROUPS, {
                  "Ledger - Accounting & Law Office": "Ledger - biuro rachunkowe i kancelaria",
                  "One-page website for an accounting, tax or law office: services, how you work, key numbers, FAQ, contact details and map.": "Jednostronicowa strona dla biura rachunkowego, doradcy podatkowego lub kancelarii: usługi, sposób pracy, liczby, FAQ, dane kontaktowe i mapa.",
-                 "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
-             })
+                 "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”", "Offer as a PDF file": "Oferta w pliku PDF",
+             }, extras=extras())
 
 
 for fn in (emberoak, vitalis, velvet, lumen, ledger):
@@ -512,6 +557,9 @@ samples.main(sys.argv[1] if len(sys.argv) > 1 else ".")
 # Skin studio settings from WordPress (tools/skins/overrides/<slug>.studio.json): last, over everything.
 import studio  # noqa: E402
 studio.apply(sys.argv[1] if len(sys.argv) > 1 else ".")
+
+# The list of add-ons each skin uses (addons.py), read from the finished layouts.
+import addons  # noqa: E402,F401
 
 # Sample texts in other languages (content.py): after everything that changes texts.
 import content  # noqa: E402,F401

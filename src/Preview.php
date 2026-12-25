@@ -88,7 +88,7 @@ final class Preview {
 	}
 
 	/** Lists of HexaAddOns PRO that hold the headers, footers and shop templates of skins. */
-	private const PART_LISTS = array( 'hexa_site_part', 'hexa_shop_template' );
+	private const PART_LISTS = array( 'hexa_site_part', 'hexa_shop_template', 'hexa_card' );
 
 	/** @return int[] Headers, footers and templates made only for previews. */
 	private static function part_ids(): array {
@@ -146,13 +146,19 @@ final class Preview {
 		if ( ! $skin ) {
 			return;
 		}
+		$off = count( Addons::missing( $skin ) );
 		$can = ! Requirements::unmet( $skin ) && License::allows( $skin );
 		echo '<div id="hexathemes-preview-bar" style="position:fixed;z-index:99999;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:calc(100% - 24px);box-sizing:border-box;padding:10px 14px;border-radius:12px;background:#1d2327;color:#fff;font:14px/1.4 -apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)">';
 		/* translators: %s: skin name */
-		echo '<span>' . esc_html( sprintf( __( 'Preview of the skin "%s" with sample content.', 'hexathemes' ), $skin->name() ) ) . '</span>';
+		echo '<span>' . esc_html( sprintf( __( 'Preview of the skin "%s" with sample content.', 'hexathemes' ), $skin->name() ) );
+		if ( $off ) {
+			/* translators: %d: number of add-ons */
+			echo '<br><small>' . esc_html( sprintf( _n( '%d add-on of the skin is off here, so the preview is simpler. Importing switches it on.', '%d add-ons of the skin are off here, so the preview is simpler. Importing switches them on.', $off, 'hexathemes' ), $off ) ) . '</small>';
+		}
+		echo '</span>';
 		if ( $can ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:0">';
-			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '"><input type="hidden" name="hexathemes_images" value="sample">';
+			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '"><input type="hidden" name="hexathemes_images" value="sample"><input type="hidden" name="hexathemes_addons" value="1">';
 			wp_nonce_field( 'hexathemes_import' );
 			echo '<button type="submit" style="cursor:pointer;border:0;border-radius:8px;padding:8px 14px;background:#2271b1;color:#fff;font:inherit;font-weight:600">' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button></form>';
 		}

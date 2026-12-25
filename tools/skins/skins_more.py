@@ -52,6 +52,7 @@ def haven(out, all_groups):
                 T("<p><strong>Guesthouse · B&amp;B</strong></p>", props={"text_color": "{{color_accent}}"}),
                 H("{{hero_title}}", "h1"),
                 T("<p>{{hero_text}}</p>"),
+                Rotate("Come for", ["a quiet weekend", "a week by the lake", "long breakfasts", "evening campfires"], effect="fade", props={"font_size": "1.2rem"}),
                 IL([("clock", "Check-in from 3 pm, check-out by 11 am"), ("heart", "Home-made breakfast included"), ("pin", "{{address}}")]),
                 book_btns(),
             ], gap="16px", padding="32px", grow=1, basis="340px"),
@@ -78,11 +79,15 @@ def haven(out, all_groups):
                 room(2, "Cosy and bright, under the old wooden beams.", ["Double bed", "Garden view", "Up to 2 guests"]),
                 room(3, "Two connected rooms, ideal for families with children.", ["Double + 2 single beds", "Kitchenette", "Up to 4 guests"]),
             ], 3, "28px"),
+            C([stack([H("Extras", "h3"), Prices([("Dinner from our kitchen", "$18", "Two courses, order by noon", "new"), ("Bike for a day", "$10"), ("Kayak for a day", "$15"), ("Dog in the room", "$8", "Bowl and bed included"),
+                                                 ("Early check-in", "$12", "From 11 am, if the room is free"), ("Sauna in the garden", "$25", "Two hours for up to 4 people")], "dots", "2", tag="h4")], "20px")],
+              {"bg_color": "#ffffff", "text_color": "{{color_dark}}", "padding": "32px", "radius": "14px"}, mobile={"padding": "24px 18px"}, has="hxa/price-list"),
             Notice("Longer stays", "Stay 7 nights or more and get 10% off. Just ask when you book."),
         ], "{{color_dark}}", "#ffffff", "rooms"),
         C([wrap([intro("Gallery", "Life at the house", None, "center"), Gallery("gallery", "3", "1x1")])],
           {"tag": "section", "bg_color": "#ffffff", "text_color": "{{color_dark}}", "padding": "88px 20px"},
           name="Gallery", mobile={"padding": "56px 18px"}, cond="gallery"),
+        strip_band(["Lake 200 m away", "Home-made breakfast", "Garden and campfire", "Pets welcome", "Free parking"], "{{color_accent}}", "#ffffff", speed="100", dir="right"),
         section("Around us", [
             intro("Around us", "Things to do nearby"),
             grid([
@@ -90,6 +95,7 @@ def haven(out, all_groups):
                 place("Forest trails", "1 km", "Marked walking and cycling routes of every length."),
                 place("Old town", "8 km", "Market square, museums and small cafes."),
             ], 3, "32px"),
+            Pdf("pdf_url", "Guide to the area", "page", "640"),
         ], light, "{{color_dark}}", "area"),
         section("Review", [stack([
             Rating("5", "Rated 9.6 by our guests", "center"),
@@ -99,10 +105,12 @@ def haven(out, all_groups):
             H("Plan your stay", "h2", "center"),
             T("<p>Write or call us with your dates; we usually answer within a few hours.</p>", "center"),
             book_btns("secondary", "center"),
+            card([Form([("Your name", "text", "yes", "half"), ("Your email", "email", "yes", "half"), ("Arrival and departure", "text", "yes", "half", "", "e.g. 12-15 June"), ("Guests", "select", "yes", "half", "1\n2\n3\n4 or more"),
+                        ("Your message", "textarea", "no", "full")], "Ask about free rooms", "Stay request", "Thank you! We will check the dates and write back soon.")], padding="28px") | {"$has": "hxa/contact-form"},
         ], "18px", max_width="680px", margin="0 auto")], "{{color_accent}}", "#ffffff", "book", padding="72px 20px"),
         section("Contact", [row([
             col([Map("Our guesthouse")], "460px"),
-            col([H("How to find us", "h2"), T(contact_lines()), social], "340px"),
+            col([H("How to find us", "h2"), T(contact_lines()), social, Share(("whatsapp", "facebook", "email", "copy"), "Send to a friend")], "340px"),
         ], align="start")], "#ffffff", "{{color_dark}}", "contact"),
         footer_split("A family-run guesthouse by the lake. Rooms, breakfast and a garden to relax in.",
                      ["Breakfast included", "Free parking and EV charger", "Pets welcome"], social),
@@ -116,13 +124,14 @@ def haven(out, all_groups):
               + hero("Your quiet home by the lake", "Six comfortable rooms in a family-run house, with a big garden, home-made breakfast and the lake just a short walk away.")
               + [f("about_image", "image", "hero", "\"The house\" photo")]
               + rooms
-              + [f("booking_url", "url", "content", "Online booking link", help_="Link to your booking page (e.g. Booking.com). Leave empty to show a phone button instead."), gallery_field(), video_field()]
+              + [f("booking_url", "url", "content", "Online booking link", help_="Link to your booking page (e.g. Booking.com). Leave empty to show a phone button instead."), gallery_field(), video_field(), pdf_field("Guide for guests as a PDF file")]
               + social_fields("instagram", "facebook")
               + contact("(555) 410-7780", "stay@haven.example", "3 Lakeside Lane, Your Village", "Every day, 8:00-21:00")
               + colours("#1f3a2e", "#c2410c"))
     pl = {
         "Haven - Guesthouse & B&B": "Haven - pensjonat i agroturystyka",
         "One-page website for a guesthouse, B&B or holiday home: rooms with prices, highlights, gallery, things to do nearby, a guest review and booking.": "Jednostronicowa strona dla pensjonatu, agroturystyki lub domu wakacyjnego: pokoje z cenami, atuty, galeria, atrakcje w okolicy, opinia gościa i rezerwacja.",
+        "Guide for guests as a PDF file": "Przewodnik dla gości w pliku PDF",
         "Rooms": "Pokoje", "\"The house\" photo": "Zdjęcie w sekcji „Dom”",
         "Online booking link": "Link do rezerwacji online",
         "Link to your booking page (e.g. Booking.com). Leave empty to show a phone button instead.": "Link do strony rezerwacji (np. Booking.com). Zostaw puste, aby zamiast tego pokazać przycisk z telefonem.",
@@ -133,7 +142,7 @@ def haven(out, all_groups):
         pl[f"Room {i}: price"] = f"Pokój {i}: cena"
     manifest(os.path.join(d, "skin.json"), slug, "Haven - Guesthouse & B&B",
              "One-page website for a guesthouse, B&B or holiday home: rooms with prices, highlights, gallery, things to do nearby, a guest review and booking.",
-             fields, ["brand", "hero", "rooms", "content", "contact", "style"], pl)
+             fields, ["brand", "hero", "rooms", "content", "contact", "style"], pl, extras=extras("Stay 7 nights, pay for 6: until the end of the season.", "Ask about dates", "#book"))
 
 
 # =========================================================================
@@ -151,6 +160,7 @@ def torque(out, all_groups):
             T("<p><strong>CAR SERVICE · REPAIRS · DIAGNOSTICS</strong></p>", props={"text_color": "{{color_accent}}"}),
             H("{{hero_title}}", "h1"),
             T("<p>{{hero_text}}</p>"),
+            Rotate("Trouble with", ["the brakes?", "the engine?", "the air conditioning?", "a warning light?"], effect="slide", color="text", props={"font_size": "1.5rem", "font_weight": "semibold"}),
             C([Btn("Book a service", "#contact"), _call_btn()], {"display": "flex", "direction": "row", "wrap": True, "gap": "12px"}),
             IL([("check", "Fixed price agreed before we start"), ("shield", "12-month warranty on parts and labour"), ("clock", "Most repairs done the same day")]),
         ], "20px", max_width="640px")])
@@ -182,6 +192,10 @@ def torque(out, all_groups):
                 "#1f2937", "#ffffff", padding="40px 20px"),
         section("Services", [
             intro("Services and prices", "Honest prices, no surprises", "Guide prices for a typical small car; we confirm the final price before any work starts."),
+            Prices(["Service", ("Oil and filter change", "from $69", "Engine oil to the maker's spec, new filter, service reset."), ("Air conditioning", "from $89", "Refill, leak test and cabin filter."), ("Timing belt", "from $390", "Belt, tensioner and water pump replaced as a set."),
+                    "Safety", ("Brakes", "from $119", "Pads, discs and brake fluid, with a free brake check."), ("Tyres", "from $59", "Fitting, balancing and seasonal storage."),
+                    "Checks", ("Diagnostics", "$49", "Computer diagnostics and a clear report of what we found."), ("Pre-purchase inspection", "$99", "A 100-point check before you buy a used car.", "popular"), ("MOT / roadworthiness prep", "from $45", "We check and fix what would fail the test.")],
+                   "dots", "2"),
             grid([
                 stack([svc("check", "Oil and filter change", "Engine oil to the maker's spec, new filter, service reset.", "from $69"),
                        svc("shield", "Brakes", "Pads, discs and brake fluid, with a free brake check.", "from $119"),
@@ -191,8 +205,9 @@ def torque(out, all_groups):
                        svc("heart", "Tyres", "Fitting, balancing and seasonal storage.", "from $59"),
                        svc("plus", "Pre-purchase inspection", "A 100-point check before you buy a used car.", "$99"),
                        svc("arrow", "MOT / roadworthiness prep", "We check and fix what would fail the test.", "from $45")], "0"),
-            ], 2, "48px"),
+            ], 2, "48px") | {"$lacks": "hxa/price-list"},
         ], "#ffffff", "{{color_dark}}", "services"),
+        strip_band(["Petrol", "Diesel", "Hybrid", "Electric", "Vans", "Classic cars"], "{{color_accent}}", "#ffffff", "14px 0", size="l", sep="slash", speed="40"),
         section("How it works", [
             intro("How it works", "Four steps to a fixed car", None, "center"),
             grid([
@@ -226,7 +241,11 @@ def torque(out, all_groups):
                 info("pin", "Visit us", "<p>{{address}}</p>"),
                 info("clock", "Opening hours", "<p>{{hours}}</p>"),
             ], 3),
-            Map("Our workshop"),
+            row([C([card([H("Send the details of your car", "h3"), Form(
+                [("Your name", "text", "yes", "half"), ("Phone", "tel", "yes", "half"), ("Make, model and year", "text", "yes", "half"), ("What do you need?", "select", "yes", "half", "Service\nBrakes\nDiagnostics\nTyres\nSomething else"),
+                 ("What is happening with the car?", "textarea", "no", "full")], "Book a visit", "Workshop booking", "Thank you! We will call you with a date and a price.")], padding="28px")],
+                {"grow": 1, "basis": "460px"}, mobile={"basis": "100%", "grow": 0}, has="hxa/contact-form"),
+                 col([Map("Our workshop")], "380px")], "28px", "stretch"),
         ], "{{color_dark}}", "#ffffff", "contact"),
         footer_hours("Independent car service and repairs. Fixed prices and a 12-month warranty.",
                      [("check", "Courtesy car on request"), ("shield", "12-month warranty on repairs")], social),
@@ -246,7 +265,7 @@ def torque(out, all_groups):
                  "One-page website for a car repair shop or tyre service: price list, how it works, workshop photos, reviews, contact cards and map.": "Jednostronicowa strona dla warsztatu samochodowego lub serwisu opon: cennik, przebieg naprawy, zdjęcia warsztatu, opinie, karty kontaktowe i mapa.",
                  "Hero background photo": "Zdjęcie w tle sekcji głównej",
                  "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
-             })
+             }, extras=extras("Winter check: brakes, battery and tyres in one visit.", "Book a visit"))
 
 
 # =========================================================================
@@ -291,6 +310,7 @@ def evermore(out, all_groups):
                 T("<p>WEDDING &amp; EVENT PLANNING</p>", "center", props={"text_color": "{{color_accent}}"}),
                 H("{{hero_title}}", "h1", "center"),
                 T("<p>{{hero_text}}</p>", "center"),
+                Rotate("Weddings", ["in the garden", "by the lake", "in the city", "in an old barn"], effect="fade", align="center", pause="3", props={"font_size": "1.5rem"}),
                 C([Btn("Plan your day with us", "#contact"), Btn("See packages", "#packages", "outline")],
                   {"display": "flex", "direction": "row", "wrap": True, "gap": "12px", "justify": "center"}),
             ], "20px", max_width="760px", margin="0 auto"),
@@ -316,6 +336,8 @@ def evermore(out, all_groups):
                 pkg("Partial planning", "from $3,900", ["Everything in Coordination", "Venue and supplier search", "Design and styling plan"], True),
                 pkg("Full planning", "from $6,900", ["Everything in Partial", "Unlimited meetings", "Guest travel and stay"]),
             ], 3, "20px"),
+            C([stack([H("Small extras", "h3", "center"), Prices([("Styling of the ceremony", "from $450"), ("Guest list and invitations", "$280"), ("Welcome dinner the evening before", "from $390"), ("Children's corner with a carer", "$220")], "dots", "2", tag="h4")], "18px")],
+              {"max_width": "900px", "margin": "0 auto", "width": "100%"}, has="hxa/price-list"),
             Notice("Planning a company event?", "We also organise company parties, anniversaries and conferences. Ask us for a custom quote."),
         ], cream, "{{color_dark}}", "packages"),
         section("Process", [stack([
@@ -328,6 +350,7 @@ def evermore(out, all_groups):
         C([wrap([intro("Moments", "Recent celebrations", None, "center"), Gallery("gallery", "4", "3x4")])],
           {"tag": "section", "bg_color": cream, "text_color": "{{color_dark}}", "padding": "88px 20px", "html_id": "gallery"},
           name="Gallery", mobile={"padding": "56px 18px"}, cond="gallery"),
+        strip_band(["Ceremony", "Flowers", "Music", "Dinner", "First dance", "Midnight cake"], cream, "{{color_accent}}", "8px 0 64px", size="xl", sep="star", speed="180", gap="72"),
         section("Stories", [
             intro("Love notes", "What our couples say", None, "center"),
             Rating("5", "Rated 5.0 by our couples", "center"),
@@ -336,11 +359,15 @@ def evermore(out, all_groups):
                 Quote("Calm, kind and incredibly organised. Our guests still talk about the evening. Sample review.", "Sample couple", "center"),
             ], 2, "48px"),
             C([Video()], {"max_width": "860px", "margin": "0 auto", "width": "100%"}, cond="video_url"),
+            C([Audio("audio_url", "Listen to one of the evenings", "dark")], {"max_width": "640px", "margin": "0 auto", "width": "100%"}, cond="audio_url"),
         ], "{{color_dark}}", "#ffffff", "stories"),
         section("Contact", [stack([
             intro("Enquire", "Tell us about your day", "Send us the date, place and number of guests; we will reply within two working days.", "center"),
-            Shortcode(),
+            Shortcode(form=Form([("Your names", "text", "yes", "half"), ("Your email", "email", "yes", "half"), ("Date of the wedding", "text", "no", "half"), ("Number of guests", "select", "no", "half", "Up to 40\n40-80\n80-150\nMore than 150"),
+                                 ("How can we help?", "select", "yes", "full", "Full planning\nPartial planning\nDay-of coordination\nCompany event"), ("Tell us about your day", "textarea", "no", "full")],
+                                "Send the enquiry", "Wedding enquiry", "Thank you! We will reply within two working days.")),
             T('<p><a href="{{phone_href}}">{{phone}}</a> &nbsp;·&nbsp; <a href="mailto:{{email}}">{{email}}</a><br>{{address}}</p>', "center"),
+            Share(("facebook", "pinterest", "whatsapp", "copy"), "Show your partner", "plain", "center"),
             Map("Our studio", "s"),
         ], "22px", max_width="680px", margin="0 auto")], "#ffffff", "{{color_dark}}", "contact"),
         footer_quote(nav, social, cream, "The best decision we made for our wedding was letting them plan it. Sample review: replace with your own.", "Sample couple"),
@@ -351,7 +378,7 @@ def evermore(out, all_groups):
               + hero("Your day, beautifully planned", "Wedding and event planning for couples who want to enjoy every moment: we take care of the venue, suppliers and schedule.", "Main photo (centre)")
               + [f("hero_image_2", "image", "hero", "Photo on the left"), f("hero_image_3", "image", "hero", "Photo on the right"),
                  f("about_image", "image", "content", "\"Full planning\" photo"), f("detail_image", "image", "content", "\"Day-of coordination\" photo"),
-                 gallery_field(), video_field()]
+                 gallery_field(), video_field(), f("audio_url", "url", "content", "Audio file (MP3 address)", help_="A recording from an event, e.g. from the media library. Leave empty to hide the player.")]
               + social_fields("instagram", "facebook", "tiktok")
               + (contact("(555) 260-1414", "hello@evermore.example", "12 Garden Row, Your City", "Mon-Fri 10:00-18:00"))
               + [form_field("Enquiry form shortcode", '[contact-form-7 id="1" title="Wedding enquiry"]')]
@@ -363,6 +390,8 @@ def evermore(out, all_groups):
                  "One-page website for a wedding planner or event agency: services, packages, how you work, gallery, love notes and an enquiry form.": "Jednostronicowa strona dla organizatora wesel lub agencji eventowej: usługi, pakiety, sposób pracy, galeria, opinie par i formularz zapytania.",
                  "Main photo (centre)": "Główne zdjęcie (środek)", "Photo on the left": "Zdjęcie po lewej", "Photo on the right": "Zdjęcie po prawej",
                  "\"Full planning\" photo": "Zdjęcie przy „Pełnej organizacji”", "\"Day-of coordination\" photo": "Zdjęcie przy „Koordynacji w dniu ślubu”",
+                 "Audio file (MP3 address)": "Plik dźwiękowy (adres MP3)",
+                 "A recording from an event, e.g. from the media library. Leave empty to hide the player.": "Nagranie z wydarzenia, np. z biblioteki mediów. Zostaw puste, aby ukryć odtwarzacz.",
                  "Enquiry form shortcode": "Shortcode formularza zapytania",
                  "Powers the enquiry form in the Enquire section.": "Obsługuje formularz zapytania w sekcji „Zapytaj”.",
-             }, [dict(CF7, reason="Powers the enquiry form in the Enquire section.")])
+             }, [dict(CF7, reason="Powers the enquiry form in the Enquire section.")], extras(chat=False))

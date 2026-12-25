@@ -1,7 +1,7 @@
 {
  "slug": "vitalis",
  "name": "Vitalis - Clinic & Physiotherapy",
- "version": "1.0.0",
+ "version": "1.2.0",
  "description": "One-page website for a clinic, physiotherapy or dental practice: services, team, visit steps, patient reviews and a booking form.",
  "author": "HexaApp",
  "template": "canvas",
@@ -11,6 +11,7 @@
    "slug": "contact-form-7",
    "file": "contact-form-7/wp-contact-form-7.php",
    "required": true,
+   "unless": "hxa/contact-form",
    "reason": "Powers the appointment request form in the Book section."
   }
  ],
@@ -231,7 +232,7 @@
    "group": "contact",
    "label": "Booking form shortcode",
    "default": "[contact-form-7 id=\"1\" title=\"Appointment request\"]",
-   "help": "Create a form in Contact Form 7 and paste its shortcode here."
+   "help": "Leave empty for the built-in form (HexaAddOns). To use another one, e.g. from Contact Form 7, paste its shortcode here."
   },
   {
    "key": "color_dark",
@@ -279,6 +280,27 @@
   "heading_tracking": "-0.02em",
   "button": "1.0625rem"
  },
+ "extras": {
+  "scroll": {
+   "top": true,
+   "ring": true,
+   "bg": "{{color_accent}}",
+   "color": "#ffffff"
+  },
+  "cookies": {
+   "enabled": true,
+   "color_btn": "{{color_accent}}",
+   "color_text": "{{color_dark}}",
+   "layout": "left"
+  },
+  "chat": {
+   "enabled": true,
+   "phone": "{{phone}}",
+   "email": "{{email}}",
+   "color": "{{color_accent}}",
+   "position": "right"
+  }
+ },
  "translations": {
   "pl_PL": {
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
@@ -289,7 +311,6 @@
    "Colours and fonts": "Kolory i czcionki",
    "Company name": "Nazwa firmy",
    "Contact details": "Dane kontaktowe",
-   "Create a form in Contact Form 7 and paste its shortcode here.": "Utwórz formularz w Contact Form 7 i wklej tutaj jego shortcode.",
    "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
    "Doctor during a consultation": "Lekarz podczas konsultacji",
    "Doctor talking with a patient": "Lekarz rozmawia z pacjentem",
@@ -302,6 +323,7 @@
    "Hero section": "Sekcja główna",
    "Instagram profile URL": "Adres profilu na Instagramie",
    "Intro text": "Tekst wprowadzający",
+   "Leave empty for the built-in form (HexaAddOns). To use another one, e.g. from Contact Form 7, paste its shortcode here.": "Zostaw puste, aby użyć wbudowanego formularza (HexaAddOns). Aby użyć innego, np. z Contact Form 7, wklej tutaj jego shortcode.",
    "Leave empty to hide the gallery section.": "Zostaw puste, aby ukryć sekcję galerii.",
    "Leave empty to hide the video.": "Zostaw puste, aby ukryć film.",
    "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
@@ -362,5 +384,13 @@
     "alt": "Doctor during a consultation"
    }
   ]
- }
+ },
+ "addons": [
+  "chat",
+  "cookies",
+  "forms",
+  "headline",
+  "pricelist",
+  "scroll"
+ ]
 }

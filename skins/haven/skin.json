@@ -1,7 +1,7 @@
 {
  "slug": "haven",
  "name": "Haven - Guesthouse & B&B",
- "version": "1.0.0",
+ "version": "1.2.0",
  "description": "One-page website for a guesthouse, B&B or holiday home: rooms with prices, highlights, gallery, things to do nearby, a guest review and booking.",
  "author": "HexaApp",
  "template": "canvas",
@@ -187,6 +187,13 @@
    "help": "Leave empty to hide the video."
   },
   {
+   "key": "pdf_url",
+   "type": "url",
+   "group": "content",
+   "label": "Guide for guests as a PDF file",
+   "help": "Address of a PDF file from the media library. Leave empty to hide it."
+  },
+  {
    "key": "instagram_url",
    "type": "url",
    "group": "content",
@@ -274,11 +281,44 @@
   "heading_tracking": "-0.01em",
   "logo": "1.9rem"
  },
+ "extras": {
+  "scroll": {
+   "top": true,
+   "ring": true,
+   "bg": "{{color_accent}}",
+   "color": "#ffffff"
+  },
+  "cookies": {
+   "enabled": true,
+   "color_btn": "{{color_accent}}",
+   "color_text": "{{color_dark}}",
+   "layout": "left"
+  },
+  "chat": {
+   "enabled": true,
+   "phone": "{{phone}}",
+   "email": "{{email}}",
+   "color": "{{color_accent}}",
+   "position": "right"
+  },
+  "notice": {
+   "enabled": true,
+   "text": "Stay 7 nights, pay for 6: until the end of the season.",
+   "button": "Ask about dates",
+   "link": "#book",
+   "bg": "{{color_dark}}",
+   "color": "#ffffff",
+   "btn_bg": "#ffffff",
+   "btn_text": "{{color_dark}}",
+   "close": true
+  }
+ },
  "translations": {
   "pl_PL": {
    "\"The house\" photo": "Zdjęcie w sekcji „Dom”",
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
    "Address": "Adres",
+   "Address of a PDF file from the media library. Leave empty to hide it.": "Adres pliku PDF z biblioteki mediów. Zostaw puste, aby go ukryć.",
    "Also used for the Google map and the directions link.": "Używany też na mapie Google i w linku do wyznaczenia trasy.",
    "Balcony with a mountain view": "Balkon z widokiem na góry",
    "Boats at a jetty": "Łodzie przy pomoście",
@@ -294,6 +334,7 @@
    "Facebook page URL": "Adres strony na Facebooku",
    "Fonts": "Czcionki",
    "Gallery photos": "Zdjęcia do galerii",
+   "Guide for guests as a PDF file": "Przewodnik dla gości w pliku PDF",
    "Haven - Guesthouse & B&B": "Haven - pensjonat i agroturystyka",
    "Header button text": "Tekst przycisku w nagłówku",
    "Hero photo": "Zdjęcie w sekcji głównej",
@@ -396,5 +437,17 @@
     "alt": "Boats at a jetty"
    }
   ]
- }
+ },
+ "addons": [
+  "chat",
+  "cookies",
+  "forms",
+  "headline",
+  "marquee",
+  "notice",
+  "pdf",
+  "pricelist",
+  "scroll",
+  "share"
+ ]
 }

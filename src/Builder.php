@@ -10,7 +10,9 @@ defined( 'ABSPATH' ) || exit;
  * contains HTML the value is HTML-escaped; a string that is only the token gets the raw value (image ids, colours).
  * Built-in tokens: {{year}}, {{phone_href}}, {{home_url}}, {{logo_href}} (logo link, or the home page),
  * {{address_q}} (the address, URL-encoded, for map links), {{color_accent_light}} (the accent, lightened to read on the dark colour) and {{<image field>_url}} (full-size image URL, for backgrounds).
- * Nodes may carry "$if": "key" / "$unless": "key" to appear only when that value is not empty / empty.
+ * Nodes may carry "$if": "key" / "$unless": "key" to appear only when that value is not empty / empty, and
+ * "$has": "hxa/..." / "$lacks": "hxa/..." to appear only when that widget is available / not available here
+ * (widgets of HexaAddOns, whose modules can be switched off).
  */
 final class Builder {
 
@@ -189,6 +191,23 @@ final class Builder {
 		return sprintf( '#%02x%02x%02x', (int) round( $r * 255 ), (int) round( $g * 255 ), (int) round( $b * 255 ) );
 	}
 
+	/** Keys that decide if a node appears. */
+	public const CONDITIONS = array( '$if', '$unless', '$has', '$lacks' );
+
+	/**
+	 * The conditions of a node leave it out with these values, on this site.
+	 *
+	 * @param array<string,mixed> $node   Node.
+	 * @param array<string,mixed> $values Values.
+	 */
+	public static function hidden( array $node, array $values ): bool {
+		$filled = static fn( string $k ): bool => '' !== trim( (string) ( $values[ (string) $node[ $k ] ] ?? '' ) );
+		return ( isset( $node['$if'] ) && ! $filled( '$if' ) )
+			|| ( isset( $node['$unless'] ) && $filled( '$unless' ) )
+			|| ( isset( $node['$has'] ) && ! Bridge::has_widget( (string) $node['$has'] ) )
+			|| ( isset( $node['$lacks'] ) && Bridge::has_widget( (string) $node['$lacks'] ) );
+	}
+
 	/**
 	 * @param mixed               $node   Node.
 	 * @param array<string,string> $values Values.
@@ -198,13 +217,12 @@ final class Builder {
 		if ( ! is_array( $node ) ) {
 			return null;
 		}
-		if ( isset( $node['$if'] ) && '' === trim( (string) ( $values[ $node['$if'] ] ?? '' ) ) ) {
+		if ( self::hidden( $node, $values ) ) {
 			return null;
 		}
-		if ( isset( $node['$unless'] ) && '' !== trim( (string) ( $values[ $node['$unless'] ] ?? '' ) ) ) {
-			return null;
+		foreach ( self::CONDITIONS as $key ) {
+			unset( $node[ $key ] );
 		}
-		unset( $node['$if'], $node['$unless'] );
 		if ( isset( $node['children'] ) && is_array( $node['children'] ) ) {
 			$kids = array();
 			foreach ( $node['children'] as $child ) {
@@ -215,7 +233,7 @@ final class Builder {
 			}
 			$node['children'] = $kids;
 		}
-		foreach ( array( 'props', 'data', 'responsive' ) as $key ) {
+		foreach ( array( 'props', 'data', 'responsive', 'animbg' ) as $key ) {
 			if ( isset( $node[ $key ] ) ) {
 				$node[ $key ] = self::subst( $node[ $key ], $values );
 			}

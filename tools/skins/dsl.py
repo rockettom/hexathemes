@@ -13,7 +13,15 @@ def _id(p):
     return f"{p}_{next(_ids):03d}"
 
 
-def C(children, props=None, name=None, mobile=None, tablet=None, cond=None, unless=None):
+def _when(n, cond=None, unless=None, has=None, lacks=None):
+    """Conditions of a node, see Builder::hidden() in PHP."""
+    for key, value in (("$if", cond), ("$unless", unless), ("$has", has), ("$lacks", lacks)):
+        if value:
+            n[key] = value
+    return n
+
+
+def C(children, props=None, name=None, mobile=None, tablet=None, cond=None, unless=None, has=None, lacks=None):
     n = {"id": _id("c"), "type": "container", "props": props or {}}
     if name:
         n["name"] = name
@@ -25,22 +33,14 @@ def C(children, props=None, name=None, mobile=None, tablet=None, cond=None, unle
         resp["mobile"] = mobile
     if resp:
         n["responsive"] = resp
-    if cond:
-        n["$if"] = cond
-    if unless:
-        n["$unless"] = unless
-    return n
+    return _when(n, cond, unless, has, lacks)
 
 
-def W(widget, data, props=None, cond=None, unless=None):
-    n = {"id": _id("w"), "type": "widget", "widget": "hxb/" + widget, "data": data}
+def W(widget, data, props=None, cond=None, unless=None, has=None, lacks=None):
+    n = {"id": _id("w"), "type": "widget", "widget": widget if "/" in widget else "hxb/" + widget, "data": data}
     if props:
         n["props"] = props
-    if cond:
-        n["$if"] = cond
-    if unless:
-        n["$unless"] = unless
-    return n
+    return _when(n, cond, unless, has, lacks)
 
 
 # ---- widgets -------------------------------------------------------------
@@ -104,8 +104,80 @@ def nav_text(nav, align="left", sep=" &nbsp;&nbsp; ", **props):
     return T(f"<p>{links}</p>", align, props={"css_class": "hxt-nav", **props})
 
 
-def Shortcode(field="form_shortcode", **kw):
-    return W("shortcode", {"code": "{{%s}}" % field}, **kw)
+def Shortcode(field="form_shortcode", form=None, **kw):
+    """The skin's form: the one of HexaAddOns when it is there, unless a shortcode (e.g. Contact Form 7) is set in the panel."""
+    if form is None:
+        form = Form()
+    forms = form if isinstance(form, list) else [form]
+    for n in forms:
+        n["$unless"] = field
+    return C(forms + [W("shortcode", {"code": "{{%s}}" % field}, cond=field, **kw)], {"width": "100%"})
+
+
+# ---- widgets of HexaAddOns (Free): left out on sites without them, see write() -------------------------------
+CONSENT = "I agree to the processing of my data to answer my message."
+NAME_MAIL = [("Your name", "text", "yes", "half"), ("Your email", "email", "yes", "half")]
+MESSAGE = ("Your message", "textarea", "yes", "full")
+
+
+def form_fields(fields):
+    """(label, type, required, width[, choices, one per line[, placeholder]])"""
+    return [{"label": f[0], "type": f[1], "required": f[2], "width": f[3], "options": f[4] if len(f) > 4 else "",
+             "placeholder": f[5] if len(f) > 5 else ""} for f in fields]
+
+
+def Form(fields=None, submit="Send message", name="Contact form", success="Thank you! Your message has been sent.", **kw):
+    return W("hxa/contact-form", {"form_name": name, "fields": form_fields(fields or NAME_MAIL + [MESSAGE]), "consent": True, "consent_text": CONSENT,
+                                  "submit_label": submit, "success": success}, **kw)
+
+
+def Prices(items, layout="dots", columns="1", note="", tag="h3", **kw):
+    """Price list: (name, price[, description[, labels[, old price]]]) or a string: the heading of a group."""
+    rows = []
+    for x in items:
+        if isinstance(x, str):
+            rows.append({"kind": "section", "name": x})
+            continue
+        x = tuple(x) + ("",) * (5 - len(x))
+        rows.append({"kind": "item", "name": x[0], "price": x[1], "text": x[2], "labels": x[3], "old": x[4]})
+    return W("hxa/price-list", {"items": rows, "layout": layout, "columns": columns, "tag": tag, "color": "primary", "note": note}, **kw)
+
+
+def Strip(texts, speed="60", size="m", sep="dot", stroke=False, dir="left", gap="48", **kw):
+    """Moving strip of short texts."""
+    return W("hxa/marquee", {"items": [{"text": t} for t in texts], "speed": speed, "size": size, "sep": sep, "stroke": stroke, "dir": dir, "gap": gap,
+                             "hover": True, "fade": True}, **kw)
+
+
+def strip_band(texts, bg, fg, padding="18px 0", **opts):
+    """The strip as a full-width band; the whole band is left out without the add-on."""
+    return C([Strip(texts, **opts)], {"tag": "section", "bg_color": bg, "text_color": fg, "padding": padding}, name="Moving strip", has="hxa/marquee")
+
+
+def Rotate(before, words, after="", effect="type", tag="p", align="left", color="primary", pause="2", **kw):
+    """Line with changing words."""
+    return W("hxa/headline", {"mode": "rotate", "before": before, "words": "\n".join(words), "after": after, "effect": effect, "pause": pause, "repeat": "loop",
+                              "color": color, "tag": tag, "align": align}, **kw)
+
+
+def Marked(before, marked, after="", shape="underline", tag="h2", align="left", color="primary", **kw):
+    """Heading with an animated mark on some words; a plain heading without the add-on."""
+    plain = " ".join(x for x in (before, marked, after) if x)
+    return [W("hxa/headline", {"mode": "highlight", "before": before, "marked": marked, "after": after, "shape": shape, "repeat": "once",
+                               "color": color, "tag": tag, "align": align}, **kw),
+            H(plain, tag, align, lacks="hxa/headline")]
+
+
+def Share(nets=("facebook", "whatsapp", "email", "copy"), label="Share", look="outline", align="left", shape="pill", show="icon", **kw):
+    return W("hxa/share", {"items": [{"network": n} for n in nets], "label": label, "look": look, "align": align, "shape": shape, "show": show, "size": "m", "place": "here"}, **kw)
+
+
+def Pdf(field, name, view="scroll", height="520", **kw):
+    return W("hxa/pdf", {"url": "{{%s}}" % field, "name": name, "view": view, "height": height, "load": "click", "download": True}, cond=field, **kw)
+
+
+def Audio(field, name, look="light", **kw):
+    return W("hxa/audio", {"source": "file", "url": "{{%s}}" % field, "name": name, "look": look, "remember": False}, cond=field, **kw)
 
 
 def Gallery(field="gallery", columns="3", ratio="1x1", **kw):
@@ -188,7 +260,7 @@ def intro(kicker, title, text=None, align="left"):
              H(title, "h2", align)]
     if text:
         items.append(T(f"<p>{text}</p>", align))
-    return stack(items, "10px", max_width="720px", **({"margin": "0 auto"} if align == "center" else {}))
+    return stack(items, "10px", max_width="720px", margin="0 auto" if align == "center" else "0 auto 0 0")
 
 
 def header(nav, cta_url="#contact", bg="#ffffff"):
@@ -251,9 +323,18 @@ def write(path, root, start=1):
     for n in root:
         renum(n)
     on_dark(root)
+    guard(root)
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"version": 2, "root": root}, f, ensure_ascii=False, indent=1)
         f.write("\n")
+
+
+def guard(nodes):
+    """Widgets of HexaAddOns appear only where their module is on."""
+    for n in nodes:
+        if n.get("widget", "").startswith("hxa/"):
+            n.setdefault("$has", n["widget"])
+        guard(n.get("children", []))
 
 
 def _is_dark(props):
@@ -286,5 +367,5 @@ def on_dark(nodes, dark=False):
             p["text_color"] = "{{color_accent_light}}"
         if n.get("widget") == "hxb/button" and n.get("data", {}).get("style") == "outline" and "text_color" not in p:
             n["props"] = dict(p, text_color="{{color_accent_light}}", border_color="{{color_accent_light}}")
-        if n.get("widget") == "hxb/stats":  # numbers take the builder's primary colour: Fonts::type_css lightens them here
+        if n.get("widget") in ("hxb/stats", "hxa/headline", "hxa/price-list", "hxa/loop", "hxa/reviews", "hxa/events"):  # numbers take the builder's primary colour: Fonts::type_css lightens them here
             n["props"] = dict(p, css_class=(p.get("css_class", "") + " hxt-on-dark").strip())

@@ -95,12 +95,9 @@ final class Export {
 		return $out;
 	}
 
-	/** The skin itself left this node out ($if/$unless against the panel values). */
+	/** The skin itself left this node out ($if/$unless against the panel values, $has/$lacks against the add-ons). */
 	private static function hidden( array $o, array $values ): bool {
-		if ( isset( $o['$if'] ) && '' === trim( (string) ( $values[ $o['$if'] ] ?? '' ) ) ) {
-			return true;
-		}
-		return isset( $o['$unless'] ) && '' !== trim( (string) ( $values[ $o['$unless'] ] ?? '' ) );
+		return Builder::hidden( $o, $values );
 	}
 
 	private static function node( array $n, array $index, array $values, array &$warnings ): array {
@@ -108,12 +105,12 @@ final class Export {
 		$o  = $index['orig'][ $id ] ?? null;
 		$e  = $index['exp'][ $id ] ?? array();
 		if ( $o ) {
-			foreach ( array( '$if', '$unless' ) as $k ) {
+			foreach ( Builder::CONDITIONS as $k ) {
 				if ( isset( $o[ $k ] ) ) {
 					$n[ $k ] = $o[ $k ];
 				}
 			}
-			foreach ( array( 'props', 'data', 'responsive' ) as $k ) {
+			foreach ( array( 'props', 'data', 'responsive', 'animbg' ) as $k ) {
 				if ( isset( $n[ $k ] ) && isset( $o[ $k ] ) ) {
 					$n[ $k ] = self::restore( $n[ $k ], $o[ $k ], $e[ $k ] ?? null, $values );
 				}

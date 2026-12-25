@@ -4,7 +4,7 @@ namespace HexaThemes;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Contact forms of skins that use Contact Form 7 (field "form_shortcode").
+ * Contact forms of skins: the form of HexaAddOns while that module is on, else Contact Form 7 (field "form_shortcode").
  *
  * The skin's default shortcode only points at a placeholder form. On import and in the preview it is replaced by an
  * existing Contact Form 7 form of the site (the oldest published one; CF7 creates "Contact form 1" on activation).
@@ -15,6 +15,7 @@ final class Forms {
 
 	public const FIELD     = 'form_shortcode';
 	public const SHORTCODE = 'hexathemes_sample_form';
+	public const WIDGET    = 'hxa/contact-form'; // HexaAddOns: works without Contact Form 7.
 
 	public static function init(): void {
 		add_shortcode( self::SHORTCODE, array( self::class, 'sample' ) );
@@ -76,6 +77,10 @@ final class Forms {
 		$value = (string) ( $values[ self::FIELD ] ?? '' );
 		if ( $value !== $fields[ self::FIELD ]['default'] && ! self::is_broken( $value ) ) {
 			return $values; // the user's own choice.
+		}
+		if ( Bridge::has_widget( self::WIDGET ) ) {
+			$values[ self::FIELD ] = ''; // the skin's own form (HexaAddOns) stands there instead.
+			return $values;
 		}
 		$forms                 = self::all();
 		$values[ self::FIELD ] = $forms ? self::shortcode_for( $forms[0] ) : ( $preview ? '[' . self::SHORTCODE . ']' : '' );

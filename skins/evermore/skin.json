@@ -1,7 +1,7 @@
 {
  "slug": "evermore",
  "name": "Evermore - Weddings & Events",
- "version": "1.0.0",
+ "version": "1.2.0",
  "description": "One-page website for a wedding planner or event agency: services, packages, how you work, gallery, love notes and an enquiry form.",
  "author": "HexaApp",
  "template": "canvas",
@@ -11,6 +11,7 @@
    "slug": "contact-form-7",
    "file": "contact-form-7/wp-contact-form-7.php",
    "required": true,
+   "unless": "hxa/contact-form",
    "reason": "Powers the enquiry form in the Enquire section."
   }
  ],
@@ -142,6 +143,13 @@
    "help": "Leave empty to hide the video."
   },
   {
+   "key": "audio_url",
+   "type": "url",
+   "group": "content",
+   "label": "Audio file (MP3 address)",
+   "help": "A recording from an event, e.g. from the media library. Leave empty to hide the player."
+  },
+  {
    "key": "instagram_url",
    "type": "url",
    "group": "content",
@@ -198,7 +206,7 @@
    "group": "contact",
    "label": "Enquiry form shortcode",
    "default": "[contact-form-7 id=\"1\" title=\"Wedding enquiry\"]",
-   "help": "Create a form in Contact Form 7 and paste its shortcode here."
+   "help": "Leave empty for the built-in form (HexaAddOns). To use another one, e.g. from Contact Form 7, paste its shortcode here."
   },
   {
    "key": "color_dark",
@@ -248,13 +256,29 @@
   "heading_tracking": "0",
   "logo": "2.1rem"
  },
+ "extras": {
+  "scroll": {
+   "top": true,
+   "ring": true,
+   "bg": "{{color_accent}}",
+   "color": "#ffffff"
+  },
+  "cookies": {
+   "enabled": true,
+   "color_btn": "{{color_accent}}",
+   "color_text": "{{color_dark}}",
+   "layout": "left"
+  }
+ },
  "translations": {
   "pl_PL": {
    "\"Day-of coordination\" photo": "Zdjęcie przy „Koordynacji w dniu ślubu”",
    "\"Full planning\" photo": "Zdjęcie przy „Pełnej organizacji”",
+   "A recording from an event, e.g. from the media library. Leave empty to hide the player.": "Nagranie z wydarzenia, np. z biblioteki mediów. Zostaw puste, aby ukryć odtwarzacz.",
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
    "Address": "Adres",
    "Also used for the Google map and the directions link.": "Używany też na mapie Google i w linku do wyznaczenia trasy.",
+   "Audio file (MP3 address)": "Plik dźwiękowy (adres MP3)",
    "Brand": "Marka",
    "Bride holding flowers": "Panna młoda z kwiatami",
    "Ceremony chairs with ribbons": "Krzesła na ceremonię ze wstążkami",
@@ -263,7 +287,6 @@
    "Contact details": "Dane kontaktowe",
    "Couple dancing in a garden": "Para tańcząca w ogrodzie",
    "Couple embracing in a park": "Para w objęciach w parku",
-   "Create a form in Contact Form 7 and paste its shortcode here.": "Utwórz formularz w Contact Form 7 i wklej tutaj jego shortcode.",
    "Cutting the wedding cake": "Krojenie tortu weselnego",
    "Dark colour (text, dark sections)": "Kolor ciemny (tekst, ciemne sekcje)",
    "Email address": "Adres e-mail",
@@ -277,6 +300,7 @@
    "Hero section": "Sekcja główna",
    "Instagram profile URL": "Adres profilu na Instagramie",
    "Intro text": "Tekst wprowadzający",
+   "Leave empty for the built-in form (HexaAddOns). To use another one, e.g. from Contact Form 7, paste its shortcode here.": "Zostaw puste, aby użyć wbudowanego formularza (HexaAddOns). Aby użyć innego, np. z Contact Form 7, wklej tutaj jego shortcode.",
    "Leave empty to hide the gallery section.": "Zostaw puste, aby ukryć sekcję galerii.",
    "Leave empty to hide the video.": "Zostaw puste, aby ukryć film.",
    "Leave empty to show the company name as a text logo.": "Zostaw puste, aby w miejscu logo wyświetlić nazwę firmy.",
@@ -355,5 +379,15 @@
     "alt": "Couple dancing in a garden"
    }
   ]
- }
+ },
+ "addons": [
+  "audio",
+  "cookies",
+  "forms",
+  "headline",
+  "marquee",
+  "pricelist",
+  "scroll",
+  "share"
+ ]
 }

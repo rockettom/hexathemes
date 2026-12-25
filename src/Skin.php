@@ -264,6 +264,9 @@ final class Skin {
 			if ( ! is_array( $r ) || empty( $r['name'] ) || empty( $r['file'] ) || 1 !== preg_match( '#^[a-z0-9_.-]+/[a-z0-9_.-]+\.php$#i', (string) $r['file'] ) ) {
 				continue;
 			}
+			if ( is_string( $r['unless'] ?? null ) && Bridge::has_widget( $r['unless'] ) ) {
+				continue; // e.g. Contact Form 7 while HexaAddOns provides the form.
+			}
 			$slug  = isset( $r['slug'] ) && 1 === preg_match( '/^[a-z0-9-]{1,60}$/', (string) $r['slug'] ) ? (string) $r['slug'] : '';
 			$out[] = array(
 				'name'     => (string) $r['name'],
@@ -275,6 +278,16 @@ final class Skin {
 			);
 		}
 		return $out;
+	}
+
+	/** @return string[] HexaAddOns modules the skin uses (skin.json "addons"). */
+	public function addons(): array {
+		return array_values( array_filter( (array) ( $this->manifest['addons'] ?? array() ), static fn( $s ) => is_string( $s ) && 1 === preg_match( '/^[a-z]{2,20}$/', $s ) ) );
+	}
+
+	/** @return array<string,array<string,mixed>> Site-wide settings of HexaAddOns modules (skin.json "extras"), see Addons. */
+	public function extras(): array {
+		return array_filter( (array) ( $this->manifest['extras'] ?? array() ), static fn( $v, $k ) => is_array( $v ) && 1 === preg_match( '/^[a-z]{2,20}$/', (string) $k ), ARRAY_FILTER_USE_BOTH );
 	}
 
 	/** @return array<string,mixed>|null */
@@ -309,7 +322,7 @@ final class Skin {
 	 * Extra layouts a skin brings besides its page (skin.json "parts"): the site's header and footer
 	 * (HexaAddOns > Header & footer) and the product and shop page templates (HexaAddOns > Shop templates).
 	 *
-	 * @return array<int,array{type:string,file:string,name:string,sticky:string}>
+	 * @return array<int,array{type:string,terms:string[],file:string,name:string,sticky:string}>
 	 */
 	public function parts(): array {
 		$out = array();
@@ -319,6 +332,7 @@ final class Skin {
 			}
 			$out[ (string) $p['type'] ] = array(
 				'type'   => (string) $p['type'],
+				'terms'  => array_values( array_filter( (array) ( $p['terms'] ?? array() ), 'is_string' ) ),
 				'file'   => (string) $p['file'],
 				'name'   => $this->t( (string) ( $p['name'] ?? $p['type'] ) ),
 				'sticky' => in_array( $p['sticky'] ?? '', array( 'sticky', 'shrink' ), true ) ? (string) $p['sticky'] : 'no',
@@ -355,6 +369,20 @@ final class Skin {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
 		$data = json_decode( (string) file_get_contents( $this->dir . '/' . $file ), true );
 		return is_array( $data ) && isset( $data['root'] ) && is_array( $data['root'] ) ? $this->translated( $data ) : null;
+	}
+
+	/**
+	 * Sample posts and events (skin.json "demo": post_categories, posts, events), see Entries.
+	 *
+	 * @return array{categories:array<int,mixed>,posts:array<int,mixed>,events:array<int,mixed>}
+	 */
+	public function entries(): array {
+		$d = (array) ( $this->manifest['demo'] ?? array() );
+		return array(
+			'categories' => array_values( (array) ( $d['post_categories'] ?? array() ) ),
+			'posts'      => array_values( (array) ( $d['posts'] ?? array() ) ),
+			'events'     => array_values( (array) ( $d['events'] ?? array() ) ),
+		);
 	}
 
 	/**

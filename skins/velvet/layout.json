@@ -318,7 +318,28 @@
          }
         },
         {
-         "id": "c_025",
+         "id": "w_025",
+         "type": "widget",
+         "widget": "hxa/headline",
+         "data": {
+          "mode": "rotate",
+          "before": "Today is a good day for",
+          "words": "a new colour\na fresh cut\nperfect nails\nan hour for yourself",
+          "after": "",
+          "effect": "blur",
+          "pause": "2",
+          "repeat": "loop",
+          "color": "primary",
+          "tag": "p",
+          "align": "center"
+         },
+         "props": {
+          "font_size": "1.35rem"
+         },
+         "$has": "hxa/headline"
+        },
+        {
+         "id": "c_026",
          "type": "container",
          "props": {
           "display": "flex",
@@ -329,7 +350,7 @@
          },
          "children": [
           {
-           "id": "w_026",
+           "id": "w_027",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -341,7 +362,7 @@
            "$if": "booking_url"
           },
           {
-           "id": "w_027",
+           "id": "w_028",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -353,7 +374,7 @@
            "$unless": "booking_url"
           },
           {
-           "id": "w_028",
+           "id": "w_029",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -366,7 +387,7 @@
          ]
         },
         {
-         "id": "w_029",
+         "id": "w_030",
          "type": "widget",
          "widget": "hxb/rating",
          "data": {
@@ -380,7 +401,7 @@
        ]
       },
       {
-       "id": "c_030",
+       "id": "c_031",
        "type": "container",
        "props": {
         "radius": "18px",
@@ -389,7 +410,7 @@
        },
        "children": [
         {
-         "id": "w_031",
+         "id": "w_032",
          "type": "widget",
          "widget": "hxb/image",
          "data": {
@@ -415,7 +436,7 @@
    }
   },
   {
-   "id": "c_032",
+   "id": "c_033",
    "type": "container",
    "props": {
     "tag": "section",
@@ -426,7 +447,7 @@
    "name": "Numbers",
    "children": [
     {
-     "id": "c_033",
+     "id": "c_034",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -437,7 +458,7 @@
      },
      "children": [
       {
-       "id": "w_034",
+       "id": "w_035",
        "type": "widget",
        "widget": "hxb/stats",
        "data": {
@@ -475,7 +496,57 @@
    }
   },
   {
-   "id": "c_035",
+   "id": "c_036",
+   "type": "container",
+   "props": {
+    "tag": "section",
+    "bg_color": "#ffffff",
+    "text_color": "{{color_dark}}",
+    "padding": "36px 0 0"
+   },
+   "name": "Moving strip",
+   "children": [
+    {
+     "id": "w_037",
+     "type": "widget",
+     "widget": "hxa/marquee",
+     "data": {
+      "items": [
+       {
+        "text": "Cut"
+       },
+       {
+        "text": "Colour"
+       },
+       {
+        "text": "Balayage"
+       },
+       {
+        "text": "Manicure"
+       },
+       {
+        "text": "Brows"
+       },
+       {
+        "text": "Make-up"
+       }
+      ],
+      "speed": "100",
+      "size": "xl",
+      "sep": "none",
+      "stroke": true,
+      "dir": "left",
+      "gap": "72",
+      "hover": true,
+      "fade": true
+     },
+     "$has": "hxa/marquee"
+    }
+   ],
+   "$has": "hxa/marquee"
+  },
+  {
+   "id": "c_038",
    "type": "container",
    "props": {
     "tag": "section",
@@ -487,7 +558,7 @@
    "name": "Prices",
    "children": [
     {
-     "id": "c_036",
+     "id": "c_039",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -498,7 +569,7 @@
      },
      "children": [
       {
-       "id": "c_037",
+       "id": "c_040",
        "type": "container",
        "props": {
         "display": "flex",
@@ -509,7 +580,7 @@
        },
        "children": [
         {
-         "id": "w_038",
+         "id": "w_041",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -521,7 +592,7 @@
          }
         },
         {
-         "id": "w_039",
+         "id": "w_042",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -531,7 +602,7 @@
          }
         },
         {
-         "id": "w_040",
+         "id": "w_043",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -542,7 +613,7 @@
        ]
       },
       {
-       "id": "c_041",
+       "id": "c_044",
        "type": "container",
        "props": {
         "display": "grid",
@@ -551,7 +622,7 @@
        },
        "children": [
         {
-         "id": "c_042",
+         "id": "c_045",
          "type": "container",
          "props": {
           "display": "flex",
@@ -565,7 +636,7 @@
          },
          "children": [
           {
-           "id": "w_043",
+           "id": "w_046",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -577,7 +648,7 @@
            }
           },
           {
-           "id": "w_044",
+           "id": "w_047",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -587,60 +658,61 @@
            }
           },
           {
-           "id": "w_045",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p><strong>Women's cut & style</strong> &nbsp;—&nbsp; from $55</p><p><strong>Men's cut</strong> &nbsp;—&nbsp; $30</p><p><strong>Colour, roots</strong> &nbsp;—&nbsp; from $70</p><p><strong>Balayage</strong> &nbsp;—&nbsp; from $160</p>",
-            "align": "left"
-           }
-          }
-         ]
-        },
-        {
-         "id": "c_046",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "12px",
-          "bg_color": "#ffffff",
-          "text_color": "{{color_dark}}",
-          "padding": "28px",
-          "radius": "14px",
-          "shadow": "sm"
-         },
-         "children": [
-          {
-           "id": "w_047",
-           "type": "widget",
-           "widget": "hxb/icon",
-           "data": {
-            "icon": "heart",
-            "size": "m",
-            "style": "circle",
-            "color": "primary",
-            "align": "left"
-           }
-          },
-          {
            "id": "w_048",
            "type": "widget",
-           "widget": "hxb/heading",
+           "widget": "hxa/price-list",
            "data": {
-            "text": "Nails",
-            "tag": "h3",
-            "align": "left"
-           }
+            "items": [
+             {
+              "kind": "item",
+              "name": "Women's cut & style",
+              "price": "from $55",
+              "text": "",
+              "labels": "",
+              "old": ""
+             },
+             {
+              "kind": "item",
+              "name": "Men's cut",
+              "price": "$30",
+              "text": "",
+              "labels": "",
+              "old": ""
+             },
+             {
+              "kind": "item",
+              "name": "Colour, roots",
+              "price": "from $70",
+              "text": "",
+              "labels": "",
+              "old": ""
+             },
+             {
+              "kind": "item",
+              "name": "Balayage",
+              "price": "from $160",
+              "text": "",
+              "labels": "",
+              "old": ""
+             }
+            ],
+            "layout": "dots",
+            "columns": "1",
+            "tag": "h4",
+            "color": "primary",
+            "note": ""
+           },
+           "$has": "hxa/price-list"
           },
           {
            "id": "w_049",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p><strong>Classic manicure</strong> &nbsp;—&nbsp; $30</p><p><strong>Gel manicure</strong> &nbsp;—&nbsp; $45</p><p><strong>Pedicure</strong> &nbsp;—&nbsp; $50</p><p><strong>Nail art</strong> &nbsp;—&nbsp; from $10</p>",
+            "content": "<p><strong>Women's cut & style</strong> &nbsp;—&nbsp; from $55</p><p><strong>Men's cut</strong> &nbsp;—&nbsp; $30</p><p><strong>Colour, roots</strong> &nbsp;—&nbsp; from $70</p><p><strong>Balayage</strong> &nbsp;—&nbsp; from $160</p>",
             "align": "left"
-           }
+           },
+           "$lacks": "hxa/price-list"
           }
          ]
         },
@@ -663,7 +735,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "bolt",
+            "icon": "heart",
             "size": "m",
             "style": "circle",
             "color": "primary",
@@ -675,7 +747,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Beauty",
+            "text": "Nails",
             "tag": "h3",
             "align": "left"
            }
@@ -683,11 +755,154 @@
           {
            "id": "w_053",
            "type": "widget",
+           "widget": "hxa/price-list",
+           "data": {
+            "items": [
+             {
+              "kind": "item",
+              "name": "Classic manicure",
+              "price": "$30",
+              "text": "",
+              "labels": "",
+              "old": ""
+             },
+             {
+              "kind": "item",
+              "name": "Gel manicure",
+              "price": "$45",
+              "text": "",
+              "labels": "",
+              "old": ""
+             },
+             {
+              "kind": "item",
+              "name": "Pedicure",
+              "price": "$50",
+              "text": "",
+              "labels": "",
+              "old": ""
+             },
+             {
+              "kind": "item",
+              "name": "Nail art",
+              "price": "from $10",
+              "text": "",
+              "labels": "",
+              "old": ""
+             }
+            ],
+            "layout": "dots",
+            "columns": "1",
+            "tag": "h4",
+            "color": "primary",
+            "note": ""
+           },
+           "$has": "hxa/price-list"
+          },
+          {
+           "id": "w_054",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Classic manicure</strong> &nbsp;—&nbsp; $30</p><p><strong>Gel manicure</strong> &nbsp;—&nbsp; $45</p><p><strong>Pedicure</strong> &nbsp;—&nbsp; $50</p><p><strong>Nail art</strong> &nbsp;—&nbsp; from $10</p>",
+            "align": "left"
+           },
+           "$lacks": "hxa/price-list"
+          }
+         ]
+        },
+        {
+         "id": "c_055",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_056",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "bolt",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_057",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Beauty",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_058",
+           "type": "widget",
+           "widget": "hxa/price-list",
+           "data": {
+            "items": [
+             {
+              "kind": "item",
+              "name": "Brow shaping & tint",
+              "price": "$25",
+              "text": "",
+              "labels": "",
+              "old": ""
+             },
+             {
+              "kind": "item",
+              "name": "Lash lift",
+              "price": "$60",
+              "text": "",
+              "labels": "",
+              "old": ""
+             },
+             {
+              "kind": "item",
+              "name": "Facial, 60 min",
+              "price": "$80",
+              "text": "",
+              "labels": "",
+              "old": ""
+             },
+             {
+              "kind": "item",
+              "name": "Make-up",
+              "price": "from $65",
+              "text": "",
+              "labels": "",
+              "old": ""
+             }
+            ],
+            "layout": "dots",
+            "columns": "1",
+            "tag": "h4",
+            "color": "primary",
+            "note": ""
+           },
+           "$has": "hxa/price-list"
+          },
+          {
+           "id": "w_059",
+           "type": "widget",
            "widget": "hxb/text",
            "data": {
             "content": "<p><strong>Brow shaping & tint</strong> &nbsp;—&nbsp; $25</p><p><strong>Lash lift</strong> &nbsp;—&nbsp; $60</p><p><strong>Facial, 60 min</strong> &nbsp;—&nbsp; $80</p><p><strong>Make-up</strong> &nbsp;—&nbsp; from $65</p>",
             "align": "left"
-           }
+           },
+           "$lacks": "hxa/price-list"
           }
          ]
         }
@@ -702,7 +917,7 @@
        }
       },
       {
-       "id": "w_054",
+       "id": "w_060",
        "type": "widget",
        "widget": "hxb/notice",
        "data": {
@@ -721,7 +936,7 @@
    }
   },
   {
-   "id": "c_055",
+   "id": "c_061",
    "type": "container",
    "props": {
     "tag": "section",
@@ -733,7 +948,7 @@
    "name": "Gallery",
    "children": [
     {
-     "id": "c_056",
+     "id": "c_062",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -744,7 +959,7 @@
      },
      "children": [
       {
-       "id": "c_057",
+       "id": "c_063",
        "type": "container",
        "props": {
         "display": "flex",
@@ -755,7 +970,7 @@
        },
        "children": [
         {
-         "id": "w_058",
+         "id": "w_064",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -767,7 +982,7 @@
          }
         },
         {
-         "id": "w_059",
+         "id": "w_065",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -779,7 +994,7 @@
        ]
       },
       {
-       "id": "w_060",
+       "id": "w_066",
        "type": "widget",
        "widget": "hxb/gallery",
        "data": {
@@ -806,7 +1021,7 @@
    "$if": "gallery"
   },
   {
-   "id": "c_061",
+   "id": "c_067",
    "type": "container",
    "props": {
     "tag": "section",
@@ -818,7 +1033,7 @@
    "name": "Why us",
    "children": [
     {
-     "id": "c_062",
+     "id": "c_068",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -829,7 +1044,7 @@
      },
      "children": [
       {
-       "id": "c_063",
+       "id": "c_069",
        "type": "container",
        "props": {
         "display": "grid",
@@ -838,7 +1053,7 @@
        },
        "children": [
         {
-         "id": "c_064",
+         "id": "c_070",
          "type": "container",
          "props": {
           "display": "flex",
@@ -847,7 +1062,7 @@
          },
          "children": [
           {
-           "id": "w_065",
+           "id": "w_071",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -859,7 +1074,7 @@
            }
           },
           {
-           "id": "w_066",
+           "id": "w_072",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -869,7 +1084,7 @@
            }
           },
           {
-           "id": "w_067",
+           "id": "w_073",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -880,7 +1095,7 @@
          ]
         },
         {
-         "id": "c_068",
+         "id": "c_074",
          "type": "container",
          "props": {
           "display": "flex",
@@ -889,7 +1104,7 @@
          },
          "children": [
           {
-           "id": "w_069",
+           "id": "w_075",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -901,7 +1116,7 @@
            }
           },
           {
-           "id": "w_070",
+           "id": "w_076",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -911,7 +1126,7 @@
            }
           },
           {
-           "id": "w_071",
+           "id": "w_077",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -922,7 +1137,7 @@
          ]
         },
         {
-         "id": "c_072",
+         "id": "c_078",
          "type": "container",
          "props": {
           "display": "flex",
@@ -931,7 +1146,7 @@
          },
          "children": [
           {
-           "id": "w_073",
+           "id": "w_079",
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
@@ -943,7 +1158,7 @@
            }
           },
           {
-           "id": "w_074",
+           "id": "w_080",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -953,7 +1168,7 @@
            }
           },
           {
-           "id": "w_075",
+           "id": "w_081",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -983,7 +1198,7 @@
    }
   },
   {
-   "id": "c_076",
+   "id": "c_082",
    "type": "container",
    "props": {
     "tag": "section",
@@ -995,7 +1210,7 @@
    "name": "Reviews",
    "children": [
     {
-     "id": "c_077",
+     "id": "c_083",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1006,7 +1221,7 @@
      },
      "children": [
       {
-       "id": "c_078",
+       "id": "c_084",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1017,7 +1232,7 @@
        },
        "children": [
         {
-         "id": "w_079",
+         "id": "w_085",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1029,7 +1244,7 @@
          }
         },
         {
-         "id": "w_080",
+         "id": "w_086",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -1041,7 +1256,7 @@
        ]
       },
       {
-       "id": "c_081",
+       "id": "c_087",
        "type": "container",
        "props": {
         "display": "grid",
@@ -1049,82 +1264,6 @@
         "gap": "24px"
        },
        "children": [
-        {
-         "id": "c_082",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "12px",
-          "bg_color": "#ffffff",
-          "text_color": "{{color_dark}}",
-          "padding": "28px",
-          "radius": "14px",
-          "shadow": "sm"
-         },
-         "children": [
-          {
-           "id": "w_083",
-           "type": "widget",
-           "widget": "hxb/rating",
-           "data": {
-            "value": "5",
-            "caption": "",
-            "size": "m",
-            "color": "gold",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_084",
-           "type": "widget",
-           "widget": "hxb/quote",
-           "data": {
-            "text": "<p>Best colour I have ever had, and the team made me feel so welcome. Sample review: replace with your own.</p>",
-            "author": "Sample client",
-            "align": "left"
-           }
-          }
-         ]
-        },
-        {
-         "id": "c_085",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "12px",
-          "bg_color": "#ffffff",
-          "text_color": "{{color_dark}}",
-          "padding": "28px",
-          "radius": "14px",
-          "shadow": "sm"
-         },
-         "children": [
-          {
-           "id": "w_086",
-           "type": "widget",
-           "widget": "hxb/rating",
-           "data": {
-            "value": "5",
-            "caption": "",
-            "size": "m",
-            "color": "gold",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_087",
-           "type": "widget",
-           "widget": "hxb/quote",
-           "data": {
-            "text": "<p>My gel nails lasted three weeks without a single chip. Booking again! Sample review.</p>",
-            "author": "Sample client",
-            "align": "left"
-           }
-          }
-         ]
-        },
         {
          "id": "c_088",
          "type": "container",
@@ -1156,6 +1295,82 @@
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
+            "text": "<p>Best colour I have ever had, and the team made me feel so welcome. Sample review: replace with your own.</p>",
+            "author": "Sample client",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_091",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_092",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_093",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
+            "text": "<p>My gel nails lasted three weeks without a single chip. Booking again! Sample review.</p>",
+            "author": "Sample client",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_094",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_095",
+           "type": "widget",
+           "widget": "hxb/rating",
+           "data": {
+            "value": "5",
+            "caption": "",
+            "size": "m",
+            "color": "gold",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_096",
+           "type": "widget",
+           "widget": "hxb/quote",
+           "data": {
             "text": "<p>Beautiful salon, lovely people and a perfect cut. Highly recommended. Sample review.</p>",
             "author": "Sample client",
             "align": "left"
@@ -1183,7 +1398,7 @@
    }
   },
   {
-   "id": "c_091",
+   "id": "c_097",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1195,7 +1410,7 @@
    "name": "Visit",
    "children": [
     {
-     "id": "c_092",
+     "id": "c_098",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1206,7 +1421,7 @@
      },
      "children": [
       {
-       "id": "c_093",
+       "id": "c_099",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1217,7 +1432,7 @@
        },
        "children": [
         {
-         "id": "c_094",
+         "id": "c_100",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1228,17 +1443,18 @@
          },
          "children": [
           {
-           "id": "c_095",
+           "id": "c_101",
            "type": "container",
            "props": {
             "display": "flex",
             "direction": "column",
             "gap": "10px",
-            "max_width": "720px"
+            "max_width": "720px",
+            "margin": "0 auto 0 0"
            },
            "children": [
             {
-             "id": "w_096",
+             "id": "w_102",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1250,7 +1466,7 @@
              }
             },
             {
-             "id": "w_097",
+             "id": "w_103",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1262,7 +1478,7 @@
            ]
           },
           {
-           "id": "w_098",
+           "id": "w_104",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1271,7 +1487,7 @@
            }
           },
           {
-           "id": "w_099",
+           "id": "w_105",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -1294,7 +1510,7 @@
            }
           },
           {
-           "id": "c_100",
+           "id": "c_106",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1305,7 +1521,7 @@
            },
            "children": [
             {
-             "id": "w_101",
+             "id": "w_107",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1317,7 +1533,7 @@
              "$if": "booking_url"
             },
             {
-             "id": "w_102",
+             "id": "w_108",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1329,7 +1545,7 @@
              "$unless": "booking_url"
             },
             {
-             "id": "w_103",
+             "id": "w_109",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1342,7 +1558,7 @@
            ]
           },
           {
-           "id": "w_104",
+           "id": "w_110",
            "type": "widget",
            "widget": "hxb/video",
            "data": {
@@ -1354,6 +1570,21 @@
             "ratio": "16x9"
            },
            "$if": "video_url"
+          },
+          {
+           "id": "w_111",
+           "type": "widget",
+           "widget": "hxb/map",
+           "data": {
+            "provider": "google",
+            "address": "{{address}}",
+            "lat": "",
+            "lon": "",
+            "zoom": "15",
+            "height": "s",
+            "title": "Our salon"
+           },
+           "$has": "hxa/contact-form"
           }
          ],
          "responsive": {
@@ -1364,18 +1595,113 @@
          }
         },
         {
-         "id": "c_105",
+         "id": "c_112",
          "type": "container",
          "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "18px",
+          "grow": 1,
+          "basis": "420px"
+         },
+         "children": [
+          {
+           "id": "c_113",
+           "type": "container",
+           "props": {
+            "display": "flex",
+            "direction": "column",
+            "gap": "12px",
+            "bg_color": "#fdf2f8",
+            "text_color": "{{color_dark}}",
+            "padding": "28px",
+            "radius": "14px",
+            "shadow": "sm"
+           },
+           "children": [
+            {
+             "id": "w_114",
+             "type": "widget",
+             "widget": "hxb/heading",
+             "data": {
+              "text": "Ask about a free slot",
+              "tag": "h3",
+              "align": "left"
+             }
+            },
+            {
+             "id": "w_115",
+             "type": "widget",
+             "widget": "hxa/contact-form",
+             "data": {
+              "form_name": "Salon booking",
+              "fields": [
+               {
+                "label": "Your name",
+                "type": "text",
+                "required": "yes",
+                "width": "half",
+                "options": "",
+                "placeholder": ""
+               },
+               {
+                "label": "Your email",
+                "type": "email",
+                "required": "yes",
+                "width": "half",
+                "options": "",
+                "placeholder": ""
+               },
+               {
+                "label": "Phone",
+                "type": "tel",
+                "required": "yes",
+                "width": "half",
+                "options": "",
+                "placeholder": ""
+               },
+               {
+                "label": "Treatment",
+                "type": "select",
+                "required": "yes",
+                "width": "half",
+                "options": "Hair\nNails\nBrows and lashes\nMake-up",
+                "placeholder": ""
+               },
+               {
+                "label": "When would you like to come?",
+                "type": "text",
+                "required": "no",
+                "width": "full",
+                "options": "",
+                "placeholder": ""
+               }
+              ],
+              "consent": true,
+              "consent_text": "I agree to the processing of my data to answer my message.",
+              "submit_label": "Ask for a slot",
+              "success": "Thank you! We will write back with free times."
+             },
+             "$has": "hxa/contact-form"
+            }
+           ]
+          }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         },
+         "$has": "hxa/contact-form"
+        },
+        {
+         "id": "c_116",
+         "type": "container",
+         "props": {
           "grow": 1,
           "basis": "460px"
          },
          "children": [
           {
-           "id": "w_106",
+           "id": "w_117",
            "type": "widget",
            "widget": "hxb/map",
            "data": {
@@ -1394,7 +1720,8 @@
            "basis": "100%",
            "grow": 0
           }
-         }
+         },
+         "$lacks": "hxa/contact-form"
         }
        ],
        "responsive": {
@@ -1415,7 +1742,7 @@
    }
   },
   {
-   "id": "c_107",
+   "id": "c_118",
    "type": "container",
    "props": {
     "tag": "footer",
@@ -1426,7 +1753,7 @@
    "name": "Footer",
    "children": [
     {
-     "id": "c_108",
+     "id": "c_119",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1437,7 +1764,7 @@
      },
      "children": [
       {
-       "id": "c_109",
+       "id": "c_120",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1446,7 +1773,7 @@
        },
        "children": [
         {
-         "id": "w_110",
+         "id": "w_121",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1459,7 +1786,7 @@
          "$unless": "logo"
         },
         {
-         "id": "c_111",
+         "id": "c_122",
          "type": "container",
          "props": {
           "width": "{{logo_width}}px",
@@ -1468,7 +1795,7 @@
          },
          "children": [
           {
-           "id": "w_112",
+           "id": "w_123",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -1484,7 +1811,7 @@
          "$if": "logo"
         },
         {
-         "id": "w_113",
+         "id": "w_124",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1496,7 +1823,7 @@
          }
         },
         {
-         "id": "w_114",
+         "id": "w_125",
          "type": "widget",
          "widget": "hxb/social",
          "data": {
@@ -1522,7 +1849,7 @@
          }
         },
         {
-         "id": "w_115",
+         "id": "w_126",
          "type": "widget",
          "widget": "hxb/rating",
          "data": {
@@ -1534,7 +1861,7 @@
          }
         },
         {
-         "id": "w_116",
+         "id": "w_127",
          "type": "widget",
          "widget": "hxb/divider",
          "data": {
@@ -1549,7 +1876,7 @@
          }
         },
         {
-         "id": "w_117",
+         "id": "w_128",
          "type": "widget",
          "widget": "hxb/text",
          "data": {

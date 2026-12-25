@@ -24,10 +24,17 @@ FIELD_TYPES = {'text', 'textarea', 'image', 'gallery', 'color', 'url', 'number',
 BUILTIN_TOKENS = {'year', 'phone_href', 'home_url', 'logo_href', 'address_q', 'color_accent_light'}
 # Extra token in the parts of a shop skin: the id of the navigation menu made for the skin.
 PART_TOKENS = {'menu_id', 'page_home'}
-PART_TYPES = {'header', 'footer', 'shop_product', 'shop_archive'}
-# HexaAddOns PRO widgets (Header & footer and WooCommerce modules); PRO skins only.
-HXA_WIDGETS = {'hxa/products', 'hxa/product', 'hxa/product-categories', 'hxa/mini-cart', 'hxa/product-gallery',
-               'hxa/product-details', 'hxa/shop-products', 'hxa/nav-menu', 'hxa/site-logo'}
+PART_TYPES = {'header', 'footer', 'shop_product', 'shop_archive', 'card', 'post_single', 'post_archive', 'not_found'}
+# HexaAddOns widgets. In a Free skin each one needs "$has" with its own id: the skin must also work without HexaAddOns.
+HXA_FREE = {'hxa/contact-form', 'hxa/headline', 'hxa/price-list', 'hxa/share', 'hxa/marquee', 'hxa/pdf', 'hxa/audio'}
+HXA_PRO = {'hxa/products', 'hxa/product', 'hxa/product-categories', 'hxa/mini-cart', 'hxa/product-gallery',
+           'hxa/product-details', 'hxa/shop-products', 'hxa/nav-menu', 'hxa/site-logo', 'hxa/form-pro', 'hxa/newsletter',
+           'hxa/loop', 'hxa/post-field', 'hxa/filters', 'hxa/live-search', 'hxa/archive-title', 'hxa/gallery', 'hxa/map',
+           'hxa/reviews', 'hxa/field', 'hxa/field-rows', 'hxa/wishlist', 'hxa/compare', 'hxa/shop-icon', 'hxa/product-actions',
+           'hxa/shipping-bar', 'hxa/flip', 'hxa/lottie', 'hxa/events', 'hxa/event-details', 'hxa/pay', 'hxa/dark-switch'}
+# Modules that the skin only sets up for the whole site (skin.json "extras"), see src/Addons.php.
+EXTRAS_FREE = {'scroll', 'cookies', 'chat', 'notice'}
+EXTRAS_PRO = {'darkmode', 'sidecart', 'shoplists', 'blocker'}
 TOKEN = re.compile(r'\{\{([a-z0-9_]+)\}\}')
 LAYOUT_TOKEN_CHARS = re.compile(r'\{\{(?![a-z0-9_]+\}\})')  # "{{" that does not start a valid token
 
@@ -152,6 +159,15 @@ def check_skin(root, rel, catalog, fonts):
 
     # Layout.
     known = set(fields) | BUILTIN_TOKENS | {'page_' + pg.get('slug', '').replace('-', '_') for pg in skin.get('pages', [])} | {k + '_url' for k, f in fields.items() if f.get('type') == 'image'}
+    # Sample entries and the loop card give more tokens, see src/Entries.php and src/Parts.php.
+    demo = skin.get('demo') or {}
+    for term in demo.get('post_categories', []):
+        key = str(term.get('slug', '')).replace('-', '_')
+        known |= {'term_' + key, 'term_url_' + key}
+    if demo.get('events'):
+        known.add('events_ready')
+    if any(part.get('type') == 'card' for part in skin.get('parts', [])):
+        known.add('card_id')
     if layout.get('version') != 2 or not isinstance(layout.get('root'), list) or not layout['root']:
         p('layout.json must have "version": 2 and a non-empty "root" list')
     ids = set()
@@ -170,13 +186,19 @@ def check_skin(root, rel, catalog, fonts):
         for cond in ('$if', '$unless'):
             if cond in node and node[cond] not in known:
                 p(f'{where} ({nid}): {cond} "{node[cond]}" is not a field')
+        for cond in ('$has', '$lacks'):
+            if cond in node and node[cond] not in HXA_FREE | HXA_PRO:
+                p(f'{where} ({nid}): {cond} "{node[cond]}" is not a HexaAddOns widget')
         if kind == 'widget':
             wid = node.get('widget', '')
             if catalog:
                 allowed = catalog[0]['free'] | (catalog[0]['pro'] if tier == 'pro' else set())
-                if wid in HXA_WIDGETS:
+                if wid in HXA_PRO:
                     if tier != 'pro':
-                        p(f'{where} ({nid}): HexaAddOns widget "{wid}" in a Free skin')
+                        p(f'{where} ({nid}): HexaAddOns PRO widget "{wid}" in a Free skin')
+                elif wid in HXA_FREE:
+                    if tier != 'pro' and node.get('$has') != wid:
+                        p(f'{where} ({nid}): "{wid}" without "$has" in a Free skin')
                 elif wid not in allowed:
                     where_from = 'HexaBuilder' if tier == 'pro' else 'HexaBuilder Free'
                     if tier == 'pro' and not catalog[0]['pro']:
@@ -249,8 +271,23 @@ def check_skin(root, rel, catalog, fonts):
         p(f'layout.json and parts share node ids: {sorted(clash)[:3]}')
 
     # Sample shop (skin.json "demo"): every photo exists and is credited.
-    demo = skin.get('demo') or {}
     demo_files = set()
+    entries = demo.get('posts', []) + demo.get('events', [])
+    for entry in entries:
+        if entry.get('image'):
+            demo_files.add(os.path.normpath(entry['image']))
+        if not entry.get('slug') or not entry.get('title'):
+            p(f'demo: entry without slug or title: {entry!r}'[:160])
+    terms = {t.get('slug') for t in demo.get('post_categories', [])}
+    for entry in demo.get('posts', []):
+        for cat in entry.get('cats', []):
+            if cat not in terms:
+                p(f'demo: post "{entry.get("slug")}" in an unknown category "{cat}"')
+    for key in skin.get('extras') or {}:
+        if key not in EXTRAS_FREE | (EXTRAS_PRO if tier == 'pro' else set()):
+            p(f'extras: "{key}" cannot be set up by a {tier} skin')
+    if not skin.get('addons'):
+        p('skin.json has no "addons" (run tools/skins/addons.py)')
     for c in demo.get('categories', []):
         if c.get('image'):
             demo_files.add(os.path.normpath(c['image']))
