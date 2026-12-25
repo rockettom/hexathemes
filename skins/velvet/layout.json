@@ -20,7 +20,8 @@
       "margin": "0 auto",
       "display": "flex",
       "direction": "column",
-      "gap": "0"
+      "gap": "0",
+      "hide_mobile": true
      },
      "children": [
       {
@@ -175,32 +176,85 @@
      "id": "c_013",
      "type": "container",
      "props": {
+      "css_class": "hxt-mbar",
       "bg_color": "#ffffff",
       "text_color": "{{color_dark}}",
-      "padding": "0 18px 14px",
+      "padding": "12px 18px",
       "hide_desktop": true,
       "hide_tablet": true
      },
+     "name": "Phone header",
      "children": [
       {
-       "id": "w_014",
-       "type": "widget",
-       "widget": "hxb/text",
-       "data": {
-        "content": "<details class=\"hxt-burger\"><summary>Menu</summary><nav><a href=\"#prices\">Prices</a><a href=\"#gallery\">Our work</a><a href=\"#reviews\">Reviews</a><a href=\"#visit\">Visit</a></nav></details>",
-        "align": "left"
-       },
+       "id": "c_014",
+       "type": "container",
        "props": {
-        "hide_desktop": true,
-        "hide_tablet": true
-       }
+        "display": "flex",
+        "direction": "row",
+        "justify": "between",
+        "align": "center",
+        "gap": "16px"
+       },
+       "children": [
+        {
+         "id": "w_015",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<p><a href=\"{{logo_href}}\">{{short_name}}</a></p>",
+          "align": "left"
+         },
+         "props": {
+          "css_class": "hxt-logo"
+         },
+         "$unless": "logo"
+        },
+        {
+         "id": "c_016",
+         "type": "container",
+         "props": {
+          "width": "{{logo_width}}px",
+          "max_width": "100%"
+         },
+         "children": [
+          {
+           "id": "w_017",
+           "type": "widget",
+           "widget": "hxb/image",
+           "data": {
+            "image": "{{logo}}",
+            "size": "medium",
+            "alt": "{{company_name}}",
+            "url": "{{logo_href}}",
+            "new_tab": false,
+            "align": "left"
+           }
+          }
+         ],
+         "$if": "logo"
+        },
+        {
+         "id": "w_018",
+         "type": "widget",
+         "widget": "hxb/text",
+         "data": {
+          "content": "<details class=\"hxt-burger\"><summary>Menu</summary><nav><a href=\"#prices\">Prices</a><a href=\"#gallery\">Our work</a><a href=\"#reviews\">Reviews</a><a href=\"#visit\">Visit</a><a class=\"hxt-burger__cta\" href=\"#visit\">{{cta_text}}</a></nav></details>",
+          "align": "left"
+         }
+        }
+       ]
       }
      ]
     }
-   ]
+   ],
+   "responsive": {
+    "mobile": {
+     "padding": "0"
+    }
+   }
   },
   {
-   "id": "c_015",
+   "id": "c_019",
    "type": "container",
    "props": {
     "tag": "section",
@@ -211,7 +265,7 @@
    "name": "Hero",
    "children": [
     {
-     "id": "c_016",
+     "id": "c_020",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -222,7 +276,7 @@
      },
      "children": [
       {
-       "id": "c_017",
+       "id": "c_021",
        "type": "container",
        "props": {
         "display": "flex",
@@ -233,7 +287,7 @@
        },
        "children": [
         {
-         "id": "w_018",
+         "id": "w_022",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -245,7 +299,7 @@
          }
         },
         {
-         "id": "w_019",
+         "id": "w_023",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -255,7 +309,7 @@
          }
         },
         {
-         "id": "w_020",
+         "id": "w_024",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -264,7 +318,7 @@
          }
         },
         {
-         "id": "c_021",
+         "id": "c_025",
          "type": "container",
          "props": {
           "display": "flex",
@@ -275,7 +329,7 @@
          },
          "children": [
           {
-           "id": "w_022",
+           "id": "w_026",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -287,7 +341,7 @@
            "$if": "booking_url"
           },
           {
-           "id": "w_023",
+           "id": "w_027",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -299,7 +353,7 @@
            "$unless": "booking_url"
           },
           {
-           "id": "w_024",
+           "id": "w_028",
            "type": "widget",
            "widget": "hxb/button",
            "data": {
@@ -312,7 +366,7 @@
          ]
         },
         {
-         "id": "w_025",
+         "id": "w_029",
          "type": "widget",
          "widget": "hxb/rating",
          "data": {
@@ -326,7 +380,7 @@
        ]
       },
       {
-       "id": "c_026",
+       "id": "c_030",
        "type": "container",
        "props": {
         "radius": "18px",
@@ -335,7 +389,7 @@
        },
        "children": [
         {
-         "id": "w_027",
+         "id": "w_031",
          "type": "widget",
          "widget": "hxb/image",
          "data": {
@@ -361,7 +415,7 @@
    }
   },
   {
-   "id": "c_028",
+   "id": "c_032",
    "type": "container",
    "props": {
     "tag": "section",
@@ -372,7 +426,7 @@
    "name": "Numbers",
    "children": [
     {
-     "id": "c_029",
+     "id": "c_033",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -383,7 +437,7 @@
      },
      "children": [
       {
-       "id": "w_030",
+       "id": "w_034",
        "type": "widget",
        "widget": "hxb/stats",
        "data": {
@@ -421,7 +475,7 @@
    }
   },
   {
-   "id": "c_031",
+   "id": "c_035",
    "type": "container",
    "props": {
     "tag": "section",
@@ -433,7 +487,7 @@
    "name": "Prices",
    "children": [
     {
-     "id": "c_032",
+     "id": "c_036",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -444,7 +498,7 @@
      },
      "children": [
       {
-       "id": "c_033",
+       "id": "c_037",
        "type": "container",
        "props": {
         "display": "flex",
@@ -455,7 +509,7 @@
        },
        "children": [
         {
-         "id": "w_034",
+         "id": "w_038",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -467,7 +521,7 @@
          }
         },
         {
-         "id": "w_035",
+         "id": "w_039",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -477,7 +531,7 @@
          }
         },
         {
-         "id": "w_036",
+         "id": "w_040",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -488,7 +542,7 @@
        ]
       },
       {
-       "id": "c_037",
+       "id": "c_041",
        "type": "container",
        "props": {
         "display": "grid",
@@ -496,53 +550,6 @@
         "gap": "24px"
        },
        "children": [
-        {
-         "id": "c_038",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "12px",
-          "bg_color": "#ffffff",
-          "text_color": "{{color_dark}}",
-          "padding": "28px",
-          "radius": "14px",
-          "shadow": "sm"
-         },
-         "children": [
-          {
-           "id": "w_039",
-           "type": "widget",
-           "widget": "hxb/icon",
-           "data": {
-            "icon": "star",
-            "size": "m",
-            "style": "circle",
-            "color": "primary",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_040",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Hair",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_041",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p><strong>Women's cut & style</strong> &nbsp;—&nbsp; from $55</p><p><strong>Men's cut</strong> &nbsp;—&nbsp; $30</p><p><strong>Colour, roots</strong> &nbsp;—&nbsp; from $70</p><p><strong>Balayage</strong> &nbsp;—&nbsp; from $160</p>",
-            "align": "left"
-           }
-          }
-         ]
-        },
         {
          "id": "c_042",
          "type": "container",
@@ -562,7 +569,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "heart",
+            "icon": "star",
             "size": "m",
             "style": "circle",
             "color": "primary",
@@ -574,7 +581,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Nails",
+            "text": "Hair",
             "tag": "h3",
             "align": "left"
            }
@@ -584,7 +591,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p><strong>Classic manicure</strong> &nbsp;—&nbsp; $30</p><p><strong>Gel manicure</strong> &nbsp;—&nbsp; $45</p><p><strong>Pedicure</strong> &nbsp;—&nbsp; $50</p><p><strong>Nail art</strong> &nbsp;—&nbsp; from $10</p>",
+            "content": "<p><strong>Women's cut & style</strong> &nbsp;—&nbsp; from $55</p><p><strong>Men's cut</strong> &nbsp;—&nbsp; $30</p><p><strong>Colour, roots</strong> &nbsp;—&nbsp; from $70</p><p><strong>Balayage</strong> &nbsp;—&nbsp; from $160</p>",
             "align": "left"
            }
           }
@@ -609,7 +616,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "bolt",
+            "icon": "heart",
             "size": "m",
             "style": "circle",
             "color": "primary",
@@ -621,13 +628,60 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Beauty",
+            "text": "Nails",
             "tag": "h3",
             "align": "left"
            }
           },
           {
            "id": "w_049",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p><strong>Classic manicure</strong> &nbsp;—&nbsp; $30</p><p><strong>Gel manicure</strong> &nbsp;—&nbsp; $45</p><p><strong>Pedicure</strong> &nbsp;—&nbsp; $50</p><p><strong>Nail art</strong> &nbsp;—&nbsp; from $10</p>",
+            "align": "left"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_050",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "bg_color": "#ffffff",
+          "text_color": "{{color_dark}}",
+          "padding": "28px",
+          "radius": "14px",
+          "shadow": "sm"
+         },
+         "children": [
+          {
+           "id": "w_051",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "bolt",
+            "size": "m",
+            "style": "circle",
+            "color": "primary",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_052",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "Beauty",
+            "tag": "h3",
+            "align": "left"
+           }
+          },
+          {
+           "id": "w_053",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -648,7 +702,7 @@
        }
       },
       {
-       "id": "w_050",
+       "id": "w_054",
        "type": "widget",
        "widget": "hxb/notice",
        "data": {
@@ -667,7 +721,7 @@
    }
   },
   {
-   "id": "c_051",
+   "id": "c_055",
    "type": "container",
    "props": {
     "tag": "section",
@@ -679,7 +733,7 @@
    "name": "Gallery",
    "children": [
     {
-     "id": "c_052",
+     "id": "c_056",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -690,7 +744,7 @@
      },
      "children": [
       {
-       "id": "c_053",
+       "id": "c_057",
        "type": "container",
        "props": {
         "display": "flex",
@@ -701,7 +755,7 @@
        },
        "children": [
         {
-         "id": "w_054",
+         "id": "w_058",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -713,7 +767,7 @@
          }
         },
         {
-         "id": "w_055",
+         "id": "w_059",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -725,7 +779,7 @@
        ]
       },
       {
-       "id": "w_056",
+       "id": "w_060",
        "type": "widget",
        "widget": "hxb/gallery",
        "data": {
@@ -752,7 +806,7 @@
    "$if": "gallery"
   },
   {
-   "id": "c_057",
+   "id": "c_061",
    "type": "container",
    "props": {
     "tag": "section",
@@ -764,7 +818,7 @@
    "name": "Why us",
    "children": [
     {
-     "id": "c_058",
+     "id": "c_062",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -775,7 +829,7 @@
      },
      "children": [
       {
-       "id": "c_059",
+       "id": "c_063",
        "type": "container",
        "props": {
         "display": "grid",
@@ -783,48 +837,6 @@
         "gap": "36px"
        },
        "children": [
-        {
-         "id": "c_060",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "16px"
-         },
-         "children": [
-          {
-           "id": "w_061",
-           "type": "widget",
-           "widget": "hxb/icon",
-           "data": {
-            "icon": "star",
-            "size": "l",
-            "style": "circle",
-            "color": "primary",
-            "align": "center"
-           }
-          },
-          {
-           "id": "w_062",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Experienced stylists",
-            "tag": "h3",
-            "align": "center"
-           }
-          },
-          {
-           "id": "w_063",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>Our team trains every season to bring you the latest cuts and techniques.</p>",
-            "align": "center"
-           }
-          }
-         ]
-        },
         {
          "id": "c_064",
          "type": "container",
@@ -839,7 +851,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "shield",
+            "icon": "star",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -851,7 +863,7 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "Premium products",
+            "text": "Experienced stylists",
             "tag": "h3",
             "align": "center"
            }
@@ -861,7 +873,7 @@
            "type": "widget",
            "widget": "hxb/text",
            "data": {
-            "content": "<p>We use professional, cruelty-free products that are kind to hair and skin.</p>",
+            "content": "<p>Our team trains every season to bring you the latest cuts and techniques.</p>",
             "align": "center"
            }
           }
@@ -881,7 +893,7 @@
            "type": "widget",
            "widget": "hxb/icon",
            "data": {
-            "icon": "clock",
+            "icon": "shield",
             "size": "l",
             "style": "circle",
             "color": "primary",
@@ -893,13 +905,55 @@
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
-            "text": "On time, every time",
+            "text": "Premium products",
             "tag": "h3",
             "align": "center"
            }
           },
           {
            "id": "w_071",
+           "type": "widget",
+           "widget": "hxb/text",
+           "data": {
+            "content": "<p>We use professional, cruelty-free products that are kind to hair and skin.</p>",
+            "align": "center"
+           }
+          }
+         ]
+        },
+        {
+         "id": "c_072",
+         "type": "container",
+         "props": {
+          "display": "flex",
+          "direction": "column",
+          "gap": "16px"
+         },
+         "children": [
+          {
+           "id": "w_073",
+           "type": "widget",
+           "widget": "hxb/icon",
+           "data": {
+            "icon": "clock",
+            "size": "l",
+            "style": "circle",
+            "color": "primary",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_074",
+           "type": "widget",
+           "widget": "hxb/heading",
+           "data": {
+            "text": "On time, every time",
+            "tag": "h3",
+            "align": "center"
+           }
+          },
+          {
+           "id": "w_075",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -929,7 +983,7 @@
    }
   },
   {
-   "id": "c_072",
+   "id": "c_076",
    "type": "container",
    "props": {
     "tag": "section",
@@ -941,7 +995,7 @@
    "name": "Reviews",
    "children": [
     {
-     "id": "c_073",
+     "id": "c_077",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -952,7 +1006,7 @@
      },
      "children": [
       {
-       "id": "c_074",
+       "id": "c_078",
        "type": "container",
        "props": {
         "display": "flex",
@@ -963,7 +1017,7 @@
        },
        "children": [
         {
-         "id": "w_075",
+         "id": "w_079",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -975,7 +1029,7 @@
          }
         },
         {
-         "id": "w_076",
+         "id": "w_080",
          "type": "widget",
          "widget": "hxb/heading",
          "data": {
@@ -987,7 +1041,7 @@
        ]
       },
       {
-       "id": "c_077",
+       "id": "c_081",
        "type": "container",
        "props": {
         "display": "grid",
@@ -996,7 +1050,7 @@
        },
        "children": [
         {
-         "id": "c_078",
+         "id": "c_082",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1010,7 +1064,7 @@
          },
          "children": [
           {
-           "id": "w_079",
+           "id": "w_083",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1022,7 +1076,7 @@
            }
           },
           {
-           "id": "w_080",
+           "id": "w_084",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1034,7 +1088,7 @@
          ]
         },
         {
-         "id": "c_081",
+         "id": "c_085",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1048,7 +1102,7 @@
          },
          "children": [
           {
-           "id": "w_082",
+           "id": "w_086",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1060,7 +1114,7 @@
            }
           },
           {
-           "id": "w_083",
+           "id": "w_087",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1072,7 +1126,7 @@
          ]
         },
         {
-         "id": "c_084",
+         "id": "c_088",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1086,7 +1140,7 @@
          },
          "children": [
           {
-           "id": "w_085",
+           "id": "w_089",
            "type": "widget",
            "widget": "hxb/rating",
            "data": {
@@ -1098,7 +1152,7 @@
            }
           },
           {
-           "id": "w_086",
+           "id": "w_090",
            "type": "widget",
            "widget": "hxb/quote",
            "data": {
@@ -1129,7 +1183,7 @@
    }
   },
   {
-   "id": "c_087",
+   "id": "c_091",
    "type": "container",
    "props": {
     "tag": "section",
@@ -1141,7 +1195,7 @@
    "name": "Visit",
    "children": [
     {
-     "id": "c_088",
+     "id": "c_092",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1152,7 +1206,7 @@
      },
      "children": [
       {
-       "id": "c_089",
+       "id": "c_093",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1163,7 +1217,7 @@
        },
        "children": [
         {
-         "id": "c_090",
+         "id": "c_094",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1174,7 +1228,7 @@
          },
          "children": [
           {
-           "id": "c_091",
+           "id": "c_095",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1184,7 +1238,7 @@
            },
            "children": [
             {
-             "id": "w_092",
+             "id": "w_096",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -1196,7 +1250,7 @@
              }
             },
             {
-             "id": "w_093",
+             "id": "w_097",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -1208,7 +1262,7 @@
            ]
           },
           {
-           "id": "w_094",
+           "id": "w_098",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -1217,7 +1271,7 @@
            }
           },
           {
-           "id": "w_095",
+           "id": "w_099",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -1240,7 +1294,7 @@
            }
           },
           {
-           "id": "c_096",
+           "id": "c_100",
            "type": "container",
            "props": {
             "display": "flex",
@@ -1251,7 +1305,7 @@
            },
            "children": [
             {
-             "id": "w_097",
+             "id": "w_101",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1263,7 +1317,7 @@
              "$if": "booking_url"
             },
             {
-             "id": "w_098",
+             "id": "w_102",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1275,7 +1329,7 @@
              "$unless": "booking_url"
             },
             {
-             "id": "w_099",
+             "id": "w_103",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -1288,7 +1342,7 @@
            ]
           },
           {
-           "id": "w_100",
+           "id": "w_104",
            "type": "widget",
            "widget": "hxb/video",
            "data": {
@@ -1310,7 +1364,7 @@
          }
         },
         {
-         "id": "c_101",
+         "id": "c_105",
          "type": "container",
          "props": {
           "display": "flex",
@@ -1321,7 +1375,7 @@
          },
          "children": [
           {
-           "id": "w_102",
+           "id": "w_106",
            "type": "widget",
            "widget": "hxb/map",
            "data": {
@@ -1361,7 +1415,7 @@
    }
   },
   {
-   "id": "c_103",
+   "id": "c_107",
    "type": "container",
    "props": {
     "tag": "footer",
@@ -1372,7 +1426,7 @@
    "name": "Footer",
    "children": [
     {
-     "id": "c_104",
+     "id": "c_108",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -1383,7 +1437,7 @@
      },
      "children": [
       {
-       "id": "c_105",
+       "id": "c_109",
        "type": "container",
        "props": {
         "display": "flex",
@@ -1392,7 +1446,7 @@
        },
        "children": [
         {
-         "id": "w_106",
+         "id": "w_110",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1405,7 +1459,7 @@
          "$unless": "logo"
         },
         {
-         "id": "c_107",
+         "id": "c_111",
          "type": "container",
          "props": {
           "width": "{{logo_width}}px",
@@ -1414,7 +1468,7 @@
          },
          "children": [
           {
-           "id": "w_108",
+           "id": "w_112",
            "type": "widget",
            "widget": "hxb/image",
            "data": {
@@ -1430,7 +1484,7 @@
          "$if": "logo"
         },
         {
-         "id": "w_109",
+         "id": "w_113",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -1442,7 +1496,7 @@
          }
         },
         {
-         "id": "w_110",
+         "id": "w_114",
          "type": "widget",
          "widget": "hxb/social",
          "data": {
@@ -1468,7 +1522,7 @@
          }
         },
         {
-         "id": "w_111",
+         "id": "w_115",
          "type": "widget",
          "widget": "hxb/rating",
          "data": {
@@ -1480,7 +1534,7 @@
          }
         },
         {
-         "id": "w_112",
+         "id": "w_116",
          "type": "widget",
          "widget": "hxb/divider",
          "data": {
@@ -1495,7 +1549,7 @@
          }
         },
         {
-         "id": "w_113",
+         "id": "w_117",
          "type": "widget",
          "widget": "hxb/text",
          "data": {

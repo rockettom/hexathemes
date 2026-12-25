@@ -34,7 +34,7 @@ final class Demo {
 			}
 			$term = get_term_by( 'slug', $slug, 'product_cat' );
 			if ( ! $term instanceof \WP_Term ) {
-				$made = wp_insert_term( $skin->t( (string) $c['name'] ), 'product_cat', array( 'slug' => $slug, 'description' => $skin->t( (string) ( $c['description'] ?? '' ) ) ) );
+				$made = wp_insert_term( $skin->content( (string) $c['name'] ), 'product_cat', array( 'slug' => $slug, 'description' => $skin->content( (string) ( $c['description'] ?? '' ) ) ) );
 				$term = is_wp_error( $made ) ? null : get_term( (int) $made['term_id'], 'product_cat' );
 			}
 			if ( ! $term instanceof \WP_Term ) {
@@ -42,7 +42,7 @@ final class Demo {
 			}
 			update_term_meta( $term->term_id, self::META, $skin->slug . '/' . $slug );
 			if ( ! empty( $c['image'] ) && ! absint( get_term_meta( $term->term_id, 'thumbnail_id', true ) ) ) {
-				$img = Samples::attachment( $skin, (string) $c['image'], $skin->t( (string) ( $c['alt'] ?? '' ) ) );
+				$img = Samples::attachment( $skin, (string) $c['image'], $skin->content( (string) ( $c['alt'] ?? '' ) ) );
 				if ( $img ) {
 					update_term_meta( $term->term_id, 'thumbnail_id', $img );
 				}
@@ -69,12 +69,12 @@ final class Demo {
 		}
 		$variable = 'variable' === ( $p['type'] ?? '' ) && ! empty( $p['options'] );
 		$prod     = $variable ? new \WC_Product_Variable() : new \WC_Product_Simple();
-		$prod->set_name( $skin->t( (string) $p['name'] ) );
+		$prod->set_name( $skin->content( (string) $p['name'] ) );
 		$prod->set_slug( $slug );
 		$prod->set_status( 'publish' );
 		$prod->set_catalog_visibility( 'visible' );
-		$prod->set_short_description( $skin->t( (string) ( $p['short'] ?? '' ) ) );
-		$prod->set_description( $skin->t( (string) ( $p['desc'] ?? '' ) ) );
+		$prod->set_short_description( $skin->content( (string) ( $p['short'] ?? '' ) ) );
+		$prod->set_description( $skin->content( (string) ( $p['desc'] ?? '' ) ) );
 		$prod->set_featured( ! empty( $p['featured'] ) );
 		$prod->set_sku( strtoupper( substr( $skin->slug, 0, 3 ) ) . '-' . strtoupper( substr( md5( $slug ), 0, 5 ) ) );
 		if ( ! $variable ) {
@@ -93,11 +93,11 @@ final class Demo {
 		}
 		$prod->set_category_ids( $cat_ids );
 		if ( ! empty( $p['image'] ) ) {
-			$prod->set_image_id( Samples::attachment( $skin, (string) $p['image'], $skin->t( (string) ( $p['alt'] ?? $p['name'] ) ) ) );
+			$prod->set_image_id( Samples::attachment( $skin, (string) $p['image'], $skin->content( (string) ( $p['alt'] ?? $p['name'] ) ) ) );
 		}
 		$gallery = array();
 		foreach ( (array) ( $p['gallery'] ?? array() ) as $g ) {
-			$id = Samples::attachment( $skin, (string) ( $g['file'] ?? '' ), $skin->t( (string) ( $g['alt'] ?? '' ) ) );
+			$id = Samples::attachment( $skin, (string) ( $g['file'] ?? '' ), $skin->content( (string) ( $g['alt'] ?? '' ) ) );
 			if ( $id ) {
 				$gallery[] = $id;
 			}
@@ -107,8 +107,8 @@ final class Demo {
 		$attrs = array();
 		if ( $variable ) {
 			$a = new \WC_Product_Attribute();
-			$a->set_name( $skin->t( (string) ( $p['option_name'] ?? 'Size' ) ) );
-			$a->set_options( array_map( static fn( $o ) => $skin->t( (string) $o ), (array) $p['options'] ) );
+			$a->set_name( $skin->content( (string) ( $p['option_name'] ?? 'Size' ) ) );
+			$a->set_options( array_map( static fn( $o ) => $skin->content( (string) $o ), (array) $p['options'] ) );
 			$a->set_position( 0 );
 			$a->set_visible( true );
 			$a->set_variation( true );
@@ -117,8 +117,8 @@ final class Demo {
 		$pos = 1;
 		foreach ( (array) ( $p['attributes'] ?? array() ) as $name => $value ) {
 			$a = new \WC_Product_Attribute();
-			$a->set_name( $skin->t( (string) $name ) );
-			$a->set_options( array( $skin->t( (string) $value ) ) );
+			$a->set_name( $skin->content( (string) $name ) );
+			$a->set_options( array( $skin->content( (string) $value ) ) );
 			$a->set_position( $pos++ );
 			$a->set_visible( true );
 			$a->set_variation( false );
@@ -131,11 +131,11 @@ final class Demo {
 		}
 		update_post_meta( $pid, self::META, $tag );
 		if ( $variable ) {
-			$name = $skin->t( (string) ( $p['option_name'] ?? 'Size' ) );
+			$name = $skin->content( (string) ( $p['option_name'] ?? 'Size' ) );
 			foreach ( array_values( (array) $p['options'] ) as $i => $opt ) {
 				$v = new \WC_Product_Variation();
 				$v->set_parent_id( $pid );
-				$v->set_attributes( array( sanitize_title( $name ) => $skin->t( (string) $opt ) ) );
+				$v->set_attributes( array( sanitize_title( $name ) => $skin->content( (string) $opt ) ) );
 				$v->set_regular_price( (string) ( $p['prices'][ $i ] ?? $p['prices'][0] ?? '10' ) );
 				$v->set_manage_stock( false );
 				$v->set_stock_status( 'instock' );
@@ -147,9 +147,9 @@ final class Demo {
 			wp_insert_comment(
 				array(
 					'comment_post_ID'      => $pid,
-					'comment_author'       => $skin->t( (string) ( $r['author'] ?? 'Customer' ) ),
+					'comment_author'       => $skin->content( (string) ( $r['author'] ?? 'Customer' ) ),
 					'comment_author_email' => 'sample@example.invalid',
-					'comment_content'      => $skin->t( (string) ( $r['text'] ?? '' ) ),
+					'comment_content'      => $skin->content( (string) ( $r['text'] ?? '' ) ),
 					'comment_type'         => 'review',
 					'comment_approved'     => 1,
 					'comment_meta'         => array( 'rating' => max( 1, min( 5, (int) ( $r['rating'] ?? 5 ) ) ), 'verified' => 1 ),

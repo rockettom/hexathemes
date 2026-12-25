@@ -512,3 +512,6 @@ samples.main(sys.argv[1] if len(sys.argv) > 1 else ".")
 # Skin studio settings from WordPress (tools/skins/overrides/<slug>.studio.json): last, over everything.
 import studio  # noqa: E402
 studio.apply(sys.argv[1] if len(sys.argv) > 1 else ".")
+
+# Sample texts in other languages (content.py): after everything that changes texts.
+import content  # noqa: E402,F401

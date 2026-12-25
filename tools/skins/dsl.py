@@ -93,10 +93,10 @@ def logo(align="left", invert=False):
     ]
 
 
-def burger(nav, label="Menu"):
-    """Phone menu: a <details> drop-down (no script needed), shown only on phones where nav_text() is hidden."""
+def burger(nav, label="Menu", cta="#contact"):
+    """Phone menu: a <details> drop-down (no script needed) with the links and, last, the header button."""
     links = "".join(f'<a href="#{a}">{b}</a>' for a, b in nav)
-    return T(f'<details class="hxt-burger"><summary>{label}</summary><nav>{links}</nav></details>', props={"hide_desktop": True, "hide_tablet": True})
+    return T(f'<details class="hxt-burger"><summary>{label}</summary><nav>{links}<a class="hxt-burger__cta" href="{cta}">{{{{cta_text}}}}</a></nav></details>')
 
 
 def nav_text(nav, align="left", sep=" &nbsp;&nbsp; ", **props):

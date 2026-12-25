@@ -36,7 +36,7 @@ final class Samples {
 				}
 				$list[] = array(
 					'file' => $file,
-					'alt'  => is_array( $item ) ? $skin->t( (string) ( $item['alt'] ?? '' ) ) : '',
+					'alt'  => is_array( $item ) ? $skin->content( (string) ( $item['alt'] ?? '' ) ) : '',
 				);
 			}
 			if ( $list ) {

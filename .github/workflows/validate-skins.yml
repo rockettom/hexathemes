@@ -3,7 +3,8 @@
 #      HexaBuilder Free from github.com/rockettom/hexabuilder) that every widget and icon exists
 #   2. the generated skins match the generator (tools/skins/skins.py), so nobody edits the JSON by hand
 #   3. PHP syntax of every file (PHP 8.3, the minimum of all HexaApp plugins)
-#   4. tools/build-zip.py builds the Free ZIP (version check and no PRO files in Free)
+#   4. every Free skin on a throw-away WordPress in a real browser (tests/skins.mjs)
+#   5. tools/build-zip.py builds the Free ZIP (version check and no PRO files in Free)
 name: Skin checks
 
 on:
@@ -11,6 +12,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -19,7 +21,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
 
@@ -33,6 +35,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
+          extensions: pdo_sqlite, gd, intl
           tools: none
 
       - name: Validate skins
@@ -51,6 +54,16 @@ jobs:
         run: |
           find . -name '*.php' -not -path './_hexabuilder/*' -not -path './freemius/*' -print0 \
             | xargs -0 -n1 -P4 php -l > /dev/null
+
+      # PRO skins need HexaBuilder PRO and a licence, so here they are only validated above.
+      - name: Every Free skin in a browser
+        run: |
+          slug=hexathemes; [ -d freemius ] && slug=hexathemes-pro
+          mkdir -p "$RUNNER_TEMP/plugin" && tar --exclude=./_hexabuilder --exclude=./.git -cf - . | tar -C "$RUNNER_TEMP/plugin" -xf -
+          _hexabuilder/tests/ci/make-site.sh "$RUNNER_TEMP/site" 8099 "$PWD/_hexabuilder=hexabuilder" contact-form-7 "$RUNNER_TEMP/plugin=$slug"
+          mkdir -p "$RUNNER_TEMP/e2e" && cp tests/skins.mjs "$RUNNER_TEMP/e2e/"
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/e2e" playwright-core
+          HEXA_CHROME="$(command -v google-chrome)" node "$RUNNER_TEMP/e2e/skins.mjs" http://127.0.0.1:8099
 
       - name: Build the ZIP (with package checks)
         run: |

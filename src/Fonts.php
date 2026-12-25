@@ -267,7 +267,12 @@ final class Fonts {
 			. $b . '[open] summary::before{background:linear-gradient(45deg,transparent 45%,currentColor 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,currentColor 45% 55%,transparent 55%)}'
 			. $b . ' nav{display:flex;flex-direction:column;margin-top:.75em;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}'
 			. $b . ' nav a{display:block;padding:.8em 0;text-decoration:none;color:inherit;font-weight:600;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}'
-			. $b . ' p{margin:0}';
+			. $b . ' p{margin:0}'
+			// One bar on phones: logo left, menu button right, the open menu drops over the page in the bar's colours.
+			. '.hxt-mbar{position:relative;z-index:60}.hxt-mbar :is(div,details,nav){background-color:inherit}.hxt-mbar details::details-content{background-color:inherit}'
+			. ':where(body.hxt-skin) .hxt-mbar .hxt-burger{width:auto}'
+			. ':where(body.hxt-skin) .hxt-mbar .hxt-burger nav{position:absolute;left:0;right:0;top:100%;margin:0;padding:0 18px 18px;box-shadow:0 18px 30px rgba(0,0,0,.18)}'
+			. ':where(body.hxt-skin) .hxt-mbar .hxt-burger nav a.hxt-burger__cta{margin-top:16px;padding:.85em 1em;border:0;border-radius:' . $t['form_radius'] . ';background:var(--hxt-accent,#2563eb);color:#fff;text-align:center;text-transform:' . $t['button_case'] . '}';
 	}
 
 	/**

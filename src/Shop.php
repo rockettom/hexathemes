@@ -19,7 +19,7 @@ final class Shop {
 
 	public static function skin( int $page_id ): ?Skin {
 		$meta = get_post_meta( $page_id, Screen::META, true );
-		return is_array( $meta ) && ! empty( $meta['slug'] ) ? Registry::get( (string) $meta['slug'] ) : null;
+		return is_array( $meta ) && ! empty( $meta['slug'] ) ? Registry::get( (string) $meta['slug'], (string) ( $meta['lang'] ?? '' ) ) : null;
 	}
 
 	public static function activate( int $page_id ): void {
@@ -70,7 +70,7 @@ final class Shop {
 				$menu,
 				0,
 				array(
-					'menu-item-title'     => $skin->t( (string) $item['label'] ),
+					'menu-item-title'     => $skin->content( (string) $item['label'] ),
 					'menu-item-url'       => $url,
 					'menu-item-status'    => 'publish',
 					'menu-item-type'      => 'custom',

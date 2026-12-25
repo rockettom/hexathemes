@@ -23,6 +23,7 @@ final class Plugin {
 		if ( Bridge::available() ) {
 			Screen::init();
 			Theme_Tile::init();
+			Start::init();
 		}
 	}
 
