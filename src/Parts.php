@@ -23,6 +23,7 @@ final class Parts {
 
 	public static function init(): void {
 		add_action( 'transition_post_status', array( self::class, 'on_status' ), 10, 3 );
+		add_action( 'before_delete_post', array( Addons::class, 'remove' ) ); // deleted for good without the trash.
 	}
 
 	/** The skin page was published: from now on its header, footer and shop templates dress the whole site. */

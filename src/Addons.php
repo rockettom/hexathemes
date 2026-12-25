@@ -103,7 +103,7 @@ final class Addons {
 		$others = get_posts(
 			array(
 				'post_type'      => 'page',
-				'post_status'    => array( 'publish', 'draft', 'private', 'pending', 'future' ),
+				'post_status'    => array( 'publish', 'draft', 'private', 'pending', 'future', 'trash' ),
 				'posts_per_page' => 50,
 				'fields'         => 'ids',
 				'post__not_in'   => array( $page_id ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- one page, admin only.
