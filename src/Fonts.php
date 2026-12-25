@@ -93,6 +93,11 @@ final class Fonts {
 	/** Find the skin that dresses a page (0 = not a page) and remember it for this request. */
 	private static function use_for( int $id ): bool {
 		self::$skin = $id ? self::skin_of( $id ) : null;
+		$home       = $id && ! self::$skin ? absint( get_post_meta( $id, Parts::HOME, true ) ) : 0;
+		if ( $home ) { // another page, or the header, of a skin.
+			$id         = $home;
+			self::$skin = self::skin_of( $id );
+		}
 		if ( ! self::$skin ) {
 			// A shop skin also dresses the site header, footer, product and shop pages around it.
 			$id         = Shop::page();
@@ -125,7 +130,7 @@ final class Fonts {
 	 * @param mixed $post   Edited post.
 	 */
 	public static function editor_config( $config, $post ) {
-		if ( ! is_array( $config ) || ! $post instanceof \WP_Post || ! self::use_for( 'page' === $post->post_type ? $post->ID : 0 ) ) {
+		if ( ! is_array( $config ) || ! $post instanceof \WP_Post || ! self::use_for( $post->ID ) ) {
 			return $config;
 		}
 		$css = self::skin_css();
@@ -210,7 +215,9 @@ final class Fonts {
 		}
 		// Accent on dark sections (stats numbers there): lightened to keep AA contrast.
 		$light = Builder::on_dark( (string) ( $values['color_accent'] ?? '' ), (string) ( $values['color_dark'] ?? '' ) );
-		return 'body.hxt-skin{' . $css . '--hxt-accent-light:' . $light . '}body.hxt-skin .hxb-stats.hxt-on-dark .hxb-stats__num{color:var(--hxt-accent-light)}';
+		return 'body.hxt-skin{' . $css . '--hxt-accent-light:' . $light . '}body.hxt-skin .hxb-stats.hxt-on-dark .hxb-stats__num{color:var(--hxt-accent-light)}'
+			// Numbers on a band in the accent colour take the band's text colour.
+			. 'body.hxt-skin .hxt-on-accent :is(.hxb-stats__num,.hxb-counter__num){color:inherit}body.hxt-skin .hxt-on-accent :is(.hxb-stats__label,.hxb-counter__label){opacity:1}';
 	}
 
 	/**
@@ -228,6 +235,8 @@ final class Fonts {
 			. $w . ' h1.hxb-heading{font-size:' . $t['h1'] . ';line-height:1.06}'
 			. $w . ' h2.hxb-heading{font-size:' . $t['h2'] . '}'
 			. $w . ' h3.hxb-heading{font-size:' . $t['h3'] . ';line-height:1.25}'
+			// Links in text take the colour of the section they are in: a theme with its own link colour made them unreadable on dark sections.
+			. $w . ' :is(.hxb-text,.hxb-ilist) a:not([class]){color:inherit}'
 			. $w . ' .hxt-nav{font-size:' . $t['nav'] . ';letter-spacing:.01em}'
 			. $w . ' .hxt-nav a{text-decoration:none}' . $w . ' .hxt-nav a:hover{text-decoration:underline;text-underline-offset:4px}'
 			. $w . ' .hxt-logo{font-size:' . $t['logo'] . ';font-weight:' . $t['heading_weight'] . ';text-transform:' . $t['heading_case'] . ';line-height:1.1}'

@@ -36,6 +36,7 @@ final class Pages {
 			}
 			if ( $id ) {
 				update_post_meta( $id, self::MARK, $skin->slug );
+				update_post_meta( $id, Parts::HOME, $home );
 				$out[ $def['slug'] ] = $id;
 			}
 		}
