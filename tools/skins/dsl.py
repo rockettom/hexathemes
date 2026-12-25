@@ -260,7 +260,7 @@ def intro(kicker, title, text=None, align="left"):
              H(title, "h2", align)]
     if text:
         items.append(T(f"<p>{text}</p>", align))
-    return stack(items, "10px", max_width="720px", **({"margin": "0 auto"} if align == "center" else {}))
+    return stack(items, "10px", max_width="720px", margin="0 auto" if align == "center" else "0 auto 0 0")
 
 
 def header(nav, cta_url="#contact", bg="#ffffff"):

@@ -274,6 +274,10 @@ final class Fonts {
 			. $b . ' .hxa-prices__section{font-size:' . $t['h3'] . ';font-weight:' . $t['heading_weight'] . ';letter-spacing:' . $t['heading_tracking'] . ';text-transform:' . $t['heading_case'] . ';line-height:1.25}'
 			. $b . ' .hxa-prices__name{margin:0;font-size:1.05em;letter-spacing:0;text-transform:none;line-height:1.4}'
 			. $b . ' .hxa-prices__label{white-space:normal}'
+			// The theme's space between blocks would show as a strip above the footer; a closed menu must not widen a phone page.
+			. $b . '{overflow-x:clip}' . $b . ' .hxa-site-footer{margin-block-start:0}'
+			// Titles of add-ons that are headings: the size of the skin's headings.
+			. $b . ' :is(h1.hxa-hl,h1.hxa-pf,h1.hxa-arch__title){font-size:' . $t['h1'] . '}'
 			// Long changing words must not make a phone page wider.
 			. $b . ' .hxa-hl{overflow-x:clip}'
 			. $b . ' .hxt-on-dark.hxa-hl{--hxa-hl-c:var(--hxt-accent-light)}' . $b . ' .hxt-on-dark.hxa-prices{--hxa-price-c:var(--hxt-accent-light)}'

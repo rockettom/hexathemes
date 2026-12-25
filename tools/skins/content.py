@@ -16,6 +16,8 @@ end_text placeholder button date badge rows note before_label after_label more l
 before words marked after name labels submit_label success consent_text options form_name old b_title b_text button more_label first_step next_label back_label
 email_label name_label when all caption_text ask yes no cond_field cond_value when_text
 """.split()) | {"name%d" % i for i in range(1, 9)}
+# Settings of single widgets under a key that holds text elsewhere.
+SETTINGS = {"hxa/events": ("when",), "hxa/post-field": ("button",)}
 NAMES = {"short_name", "company_name", "form_shortcode", "phone"}
 BREAK = re.compile(r"(<[^>]*>|\n| \| | (?=Sample review: ))")
 
@@ -24,20 +26,22 @@ def readable(t):
     return re.search(r"[A-Za-z]{2}", re.sub(r"\{\{[^}]*\}\}|&\w+;|<[^>]+>", "", t))
 
 
-def collect(node, out):
+def collect(node, out, widget=""):
     if isinstance(node, dict):
         if node.get("type") == "container" and node.get("name"):
             out[node["name"]] = 1  # shown in the Layers panel of the editor.
         for k, v in node.items():
             if not isinstance(v, str):
-                collect(v, out)
+                collect(v, out, node.get("widget", widget))
             elif k == "name" and node.get("type") == "container":
+                continue
+            elif k in SETTINGS.get(widget, ()):
                 continue
             elif k in TEXT and (readable(v) or re.fullmatch(r"\$\d+(\.\d+)?", v)):
                 out[v] = 1
     elif isinstance(node, list):
         for v in node:
-            collect(v, out)
+            collect(v, out, widget)
 
 
 def translate(text, words, missing):

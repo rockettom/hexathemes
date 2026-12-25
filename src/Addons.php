@@ -73,6 +73,7 @@ final class Addons {
 		if ( ! self::available() || ! class_exists( '\HexaAddOns\Admin\Options' ) ) {
 			return;
 		}
+		self::take_over( $page_id );
 		$known  = self::known( $page_id );
 		$values = Builder::values( array_merge( $skin->defaults(), $values ), $skin );
 		foreach ( Pages::ids( $page_id ) as $slug => $id ) {
@@ -95,6 +96,25 @@ final class Addons {
 			$known[ $slug ] = self::hash( get_option( self::PREFIX . $slug ) );
 		}
 		update_post_meta( $page_id, self::META, $known );
+	}
+
+	/** One skin dresses the site: untouched settings of the skin published before make room for this one's. */
+	private static function take_over( int $page_id ): void {
+		$others = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => array( 'publish', 'draft', 'private', 'pending', 'future' ),
+				'posts_per_page' => 50,
+				'fields'         => 'ids',
+				'post__not_in'   => array( $page_id ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- one page, admin only.
+				'meta_key'       => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- admin only, on publishing a skin.
+			)
+		);
+		foreach ( $others as $id ) {
+			if ( self::known( (int) $id ) ) {
+				self::remove( (int) $id );
+			}
+		}
 	}
 
 	/** The skin page goes to the trash: take back the settings that are still as the skin saved them. */

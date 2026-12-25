@@ -49,7 +49,14 @@ final class Parts {
 		Shop::activate( $post->ID );
 		foreach ( Pages::ids( $post->ID ) as $sub ) { // the menu links to them.
 			if ( 'draft' === get_post_status( $sub ) ) {
-				wp_publish_post( $sub );
+				// A draft may carry the address of a page the site already has ("contact"); wp_publish_post() would keep it.
+				wp_update_post(
+					array(
+						'ID'          => $sub,
+						'post_status' => 'publish',
+						'post_name'   => wp_unique_post_slug( (string) get_post_field( 'post_name', $sub ), $sub, 'publish', 'page', 0 ),
+					)
+				);
 			}
 		}
 		$known = get_post_meta( $post->ID, self::META, true );

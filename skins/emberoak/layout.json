@@ -620,7 +620,8 @@
             "display": "flex",
             "direction": "column",
             "gap": "10px",
-            "max_width": "720px"
+            "max_width": "720px",
+            "margin": "0 auto 0 0"
            },
            "children": [
             {
@@ -1480,7 +1481,8 @@
             "display": "flex",
             "direction": "column",
             "gap": "10px",
-            "max_width": "720px"
+            "max_width": "720px",
+            "margin": "0 auto 0 0"
            },
            "children": [
             {
