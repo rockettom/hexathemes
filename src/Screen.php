@@ -32,6 +32,7 @@ final class Screen {
 		add_action( 'admin_post_hexathemes_front', array( self::class, 'handle_front' ) );
 		add_filter( 'submenu_file', array( self::class, 'submenu_file' ) );
 		add_action( 'admin_post_hexathemes_demo_delete', array( self::class, 'handle_demo_delete' ) );
+		add_action( 'admin_post_hexathemes_entries_delete', array( self::class, 'handle_entries_delete' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
 
@@ -138,6 +139,12 @@ final class Screen {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'license' ) ) );
 			exit;
 		}
+		if ( ! empty( $_POST['hexathemes_addons'] ) && Addons::missing( $skin ) && ! isset( $_GET['addons_on'] ) ) {
+			// Their widgets register when a request starts, so the import goes on in a new one (307: the browser sends the same form again).
+			Addons::switch_on( $skin );
+			wp_safe_redirect( admin_url( 'admin-post.php?addons_on=1' ), 307 );
+			exit;
+		}
 		if ( '' !== Parts::problem( $skin ) ) {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'modules' ) ) );
 			exit;
@@ -170,8 +177,12 @@ final class Screen {
 			// Sample products first (the menu links to their categories), then the header, footer and shop templates.
 			if ( ! empty( $_POST['hexathemes_demo'] ) ) {
 				Demo::import( $skin );
+				Entries::import( $skin );
 			}
 			update_post_meta( (int) $id, Parts::WAIT, 1 ); // the site keeps its header, footer and shop pages until this page is published.
+		}
+		if ( $skin->extras() && ! empty( $_POST['hexathemes_extras'] ) ) {
+			update_post_meta( (int) $id, Addons::META, array() ); // saved for the site when the page is published.
 		}
 		self::save_page( (int) $id, $skin, $tree, $values );
 		self::refresh_links( $skin, $values, (int) $id, Parts::sync( $skin, $values, (int) $id ) );
@@ -214,6 +225,9 @@ final class Screen {
 			exit;
 		}
 		self::refresh_links( $skin, $values, $id, Parts::sync( $skin, $values, $id ) );
+		if ( Addons::known( $id ) ) {
+			Addons::apply( $skin, $values, $id );
+		}
 		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'saved' ) ) );
 		exit;
 	}
@@ -260,6 +274,17 @@ final class Screen {
 		exit;
 	}
 
+	/** Delete the sample posts, events and categories a skin added. */
+	public static function handle_entries_delete(): void {
+		if ( ! current_user_can( self::CAP ) || ! current_user_can( 'delete_others_posts' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexathemes' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'hexathemes_entries_delete' );
+		Entries::delete();
+		wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'entries_deleted' ) ) );
+		exit;
+	}
+
 	/** Delete an imported skin page: it goes to the trash (Pages > Trash can restore it). */
 	public static function handle_trash(): void {
 		$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
@@ -271,6 +296,7 @@ final class Screen {
 		if ( $ok ) {
 			Parts::trash( $id );
 			Pages::trash( $id );
+			Addons::remove( $id );
 		}
 		wp_safe_redirect( self::url( array( 'hexathemes_msg' => $ok ? 'trashed' : 'failed' ) ) );
 		exit;
@@ -417,6 +443,7 @@ final class Screen {
 			'modules'  => array( 'error', __( 'This skin needs HexaAddOns modules that are switched off. Open HexaAddOns > Modules and switch on "Header, footer & menu" and "WooCommerce".', 'hexathemes' ) ),
 			'front'    => array( 'success', __( 'This page is now the front page of the site.', 'hexathemes' ) ),
 			'demo_deleted' => array( 'success', __( 'The sample products and categories were deleted.', 'hexathemes' ) ),
+			'entries_deleted' => array( 'success', __( 'The sample entries were deleted. Save the skin settings once more to refresh the lists on its pages.', 'hexathemes' ) ),
 			'requires' => array( 'error', __( 'Install and activate the required plugins first.', 'hexathemes' ) ),
 			'failed'   => array( 'error', __( 'The skin could not be built.', 'hexathemes' ) ),
 			'nokskin'  => array( 'error', __( 'This skin is not available.', 'hexathemes' ) ),
@@ -503,6 +530,7 @@ final class Screen {
 			echo '<h3>' . esc_html( $skin->name() ) . ' <small>v' . esc_html( $skin->version() ) . '</small>' . ( 'pro' === $skin->tier() ? ' <span class="hxt-badge hxt-badge--pro">PRO</span>' : '' ) . '</h3>';
 			echo '<p>' . esc_html( $skin->description() ) . '</p>';
 			self::requirements( $skin );
+			self::addons( $skin );
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '">';
 			wp_nonce_field( 'hexathemes_import' );
@@ -513,11 +541,12 @@ final class Screen {
 				echo '</fieldset>';
 			}
 			if ( 'onepage' !== $skin->page_type() ) {
-				if ( Demo::has( $skin ) ) {
-					echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_demo" value="1" checked> ' . esc_html__( 'Add sample products and categories', 'hexathemes' ) . '</label></p>';
+				if ( Demo::has( $skin ) || Entries::has( $skin ) ) {
+					echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_demo" value="1" checked> ' . esc_html( 'shop' === $skin->page_type() ? __( 'Add sample products and categories', 'hexathemes' ) : __( 'Add sample entries (posts, events). They are published at once; one button deletes them again.', 'hexathemes' ) ) . '</label></p>';
 				}
 				echo '<p class="description">' . esc_html__( 'This skin also brings a header and footer for the whole site, its other pages and a menu. The site changes only when you publish the skin page; you can switch them off again under HexaAddOns > Templates, or by deleting the skin here.', 'hexathemes' ) . '</p>';
 			}
+			self::addon_options( $skin );
 			echo '<a class="button" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
 			echo '<button class="button button-primary" type="submit"' . ( $unmet || $locked ? ' disabled' : '' ) . '>' . esc_html__( 'Import as a new page', 'hexathemes' ) . '</button>';
 			if ( $locked ) {
@@ -572,6 +601,34 @@ final class Screen {
 			self::requirement_line( $req );
 		}
 		echo '</ul></details>';
+	}
+
+	/** Add-ons (HexaAddOns modules) the skin uses: one closed line with the list inside. */
+	private static function addons( Skin $skin ): void {
+		$list = Addons::of( $skin );
+		if ( ! $list ) {
+			return;
+		}
+		/* translators: 1: add-ons that are switched on, 2: all add-ons of the skin */
+		echo '<details class="hxt-reqbox"><summary>' . esc_html( sprintf( __( 'Add-ons: %1$d of %2$d on', 'hexathemes' ), count( array_filter( $list ) ), count( $list ) ) ) . '</summary><ul class="hxt-reqs">';
+		foreach ( $list as $slug => $on ) {
+			echo '<li class="hxt-req hxt-req--' . esc_attr( $on ? 'active' : 'inactive' ) . '">' . esc_html( Addons::title( $slug ) ) . ' <span class="hxt-badge">' . esc_html( $on ? __( 'On', 'hexathemes' ) : __( 'Off', 'hexathemes' ) ) . '</span></li>';
+		}
+		echo '</ul></details>';
+	}
+
+	/** Checkboxes of the import form about add-ons. */
+	private static function addon_options( Skin $skin ): void {
+		$off = count( Addons::missing( $skin ) );
+		if ( $off ) {
+			/* translators: %d: number of add-ons */
+			echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_addons" value="1" checked> ' . esc_html( sprintf( _n( 'Switch on the %d add-on the skin uses', 'Switch on the %d add-ons the skin uses', $off, 'hexathemes' ), $off ) ) . '</label></p>';
+		}
+		$extras = array_intersect_key( $skin->extras(), Addons::of( $skin ) );
+		if ( $extras ) {
+			/* translators: %s: list of add-ons */
+			echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_extras" value="1"' . checked( 'onepage' !== $skin->page_type() || 'page' !== get_option( 'show_on_front' ), true, false ) . '> ' . esc_html( sprintf( __( 'After publishing, also set up for the whole site: %s (add-ons you have set yourself stay as they are)', 'hexathemes' ), implode( ', ', array_map( array( Addons::class, 'title' ), array_keys( $extras ) ) ) ) ) . '</label></p>';
+		}
 	}
 
 	/** Pages made from skins, with their actions. */
@@ -730,6 +787,10 @@ final class Screen {
 			'footer'       => __( 'Footer (whole site)', 'hexathemes' ),
 			'shop_product' => __( 'Product page template', 'hexathemes' ),
 			'shop_archive' => __( 'Shop and category pages template', 'hexathemes' ),
+			'card'         => __( 'Card of an entry in the lists', 'hexathemes' ),
+			'post_single'  => __( 'Template of a single entry', 'hexathemes' ),
+			'post_archive' => __( 'Template of the lists of entries', 'hexathemes' ),
+			'not_found'    => __( '404 page', 'hexathemes' ),
 		);
 		foreach ( $names as $type => $label ) {
 			$id = in_array( $type, $have, true ) ? absint( $ids[ $type ] ?? 0 ) : 0;
@@ -745,6 +806,14 @@ final class Screen {
 		}
 		echo '</ul>';
 		$n = Demo::count();
+		$entries = Entries::count();
+		if ( $entries && current_user_can( 'delete_others_posts' ) ) {
+			/* translators: %d: number of sample entries */
+			echo '<p>' . esc_html( sprintf( _n( 'The site holds %d sample entry from a skin.', 'The site holds %d sample entries from a skin.', $entries, 'hexathemes' ), $entries ) ) . '</p>';
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="hexathemes_entries_delete">';
+			wp_nonce_field( 'hexathemes_entries_delete' );
+			echo '<button class="button" type="submit" onclick="return confirm(' . esc_attr( (string) wp_json_encode( __( 'Delete the sample posts, events and their categories? Your own entries stay.', 'hexathemes' ) ) ) . ');">' . esc_html__( 'Delete the sample entries', 'hexathemes' ) . '</button></form>';
+		}
 		if ( $n['products'] && current_user_can( 'delete_products' ) ) {
 			/* translators: %d: number of sample products */
 			echo '<p>' . esc_html( sprintf( _n( 'The shop holds %d sample product from a skin.', 'The shop holds %d sample products from a skin.', $n['products'], 'hexathemes' ), $n['products'] ) ) . '</p>';
@@ -781,7 +850,9 @@ final class Screen {
 	/** Warn when the skin's form is empty or points at a missing Contact Form 7 form, and list the site's forms. */
 	private static function form_hint( string $value ): void {
 		$forms = Forms::all();
-		if ( '' === trim( $value ) || Forms::is_broken( $value ) ) {
+		if ( '' === trim( $value ) && Bridge::has_widget( Forms::WIDGET ) ) {
+			echo '<p class="description">' . esc_html__( 'Empty: the page shows the form of HexaAddOns. Its fields and texts are edited in the builder, messages are under HexaBuilder > Form messages. Paste a shortcode to use another form.', 'hexathemes' ) . '</p>';
+		} elseif ( '' === trim( $value ) || Forms::is_broken( $value ) ) {
 			$link = Forms::cf7_active() ? ' <a href="' . esc_url( admin_url( 'admin.php?page=wpcf7-new' ) ) . '">' . esc_html__( 'Create a form', 'hexathemes' ) . '</a>' : '';
 			echo '<p class="hxt-warn">' . esc_html__( 'The page shows no contact form: no existing Contact Form 7 form is set here.', 'hexathemes' ) . $link . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		}

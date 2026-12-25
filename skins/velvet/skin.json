@@ -1,7 +1,7 @@
 {
  "slug": "velvet",
  "name": "Velvet - Beauty Salon",
- "version": "1.0.0",
+ "version": "1.1.0",
  "description": "One-page website for a beauty or hair salon: price list, gallery of your work, reviews, online booking link, social media and map.",
  "author": "HexaApp",
  "template": "canvas",
@@ -214,6 +214,38 @@
   "logo": "2.3rem",
   "nav": ".875rem"
  },
+ "extras": {
+  "scroll": {
+   "top": true,
+   "ring": true,
+   "bg": "{{color_accent}}",
+   "color": "#ffffff"
+  },
+  "cookies": {
+   "enabled": true,
+   "color_btn": "{{color_accent}}",
+   "color_text": "{{color_dark}}",
+   "layout": "left"
+  },
+  "chat": {
+   "enabled": true,
+   "phone": "{{phone}}",
+   "email": "{{email}}",
+   "color": "{{color_accent}}",
+   "position": "right"
+  },
+  "notice": {
+   "enabled": true,
+   "text": "First visit? You get 15% off any treatment.",
+   "button": "Book now",
+   "link": "#visit",
+   "bg": "{{color_dark}}",
+   "color": "#ffffff",
+   "btn_bg": "#ffffff",
+   "btn_text": "{{color_dark}}",
+   "close": true
+  }
+ },
  "translations": {
   "pl_PL": {
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
@@ -298,5 +330,15 @@
     "alt": "Make-up brushes"
    }
   ]
- }
+ },
+ "addons": [
+  "chat",
+  "cookies",
+  "forms",
+  "headline",
+  "marquee",
+  "notice",
+  "pricelist",
+  "scroll"
+ ]
 }

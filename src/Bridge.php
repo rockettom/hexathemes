@@ -58,6 +58,11 @@ final class Bridge {
 		return array_values( \HexaBuilder\Licensing\License_Guard::violations( $clean, null ) );
 	}
 
+	/** A widget is registered: its plugin is active and its module is switched on. */
+	public static function has_widget( string $id ): bool {
+		return class_exists( '\HexaBuilder\Widgets\Registry' ) && null !== \HexaBuilder\Widgets\Registry::get( $id );
+	}
+
 	/** @return array<string,mixed>|null */
 	public static function load( int $post_id ): ?array {
 		return \HexaBuilder\Builder\Storage::load( $post_id );

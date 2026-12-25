@@ -1,7 +1,7 @@
 {
  "slug": "torque",
  "name": "Torque - Car Repair & Service",
- "version": "1.0.0",
+ "version": "1.1.0",
  "description": "One-page website for a car repair shop or tyre service: price list, how it works, workshop photos, reviews, contact cards and map.",
  "author": "HexaApp",
  "template": "canvas",
@@ -208,6 +208,38 @@
   "logo": "1.9rem",
   "button": "1.0625rem"
  },
+ "extras": {
+  "scroll": {
+   "top": true,
+   "ring": true,
+   "bg": "{{color_accent}}",
+   "color": "#ffffff"
+  },
+  "cookies": {
+   "enabled": true,
+   "color_btn": "{{color_accent}}",
+   "color_text": "{{color_dark}}",
+   "layout": "left"
+  },
+  "chat": {
+   "enabled": true,
+   "phone": "{{phone}}",
+   "email": "{{email}}",
+   "color": "{{color_accent}}",
+   "position": "right"
+  },
+  "notice": {
+   "enabled": true,
+   "text": "Winter check: brakes, battery and tyres in one visit.",
+   "button": "Book a visit",
+   "link": "#contact",
+   "bg": "{{color_dark}}",
+   "color": "#ffffff",
+   "btn_bg": "#ffffff",
+   "btn_text": "{{color_dark}}",
+   "close": true
+  }
+ },
  "translations": {
   "pl_PL": {
    "\"Why us\" photo": "Zdjęcie w sekcji „Dlaczego my”",
@@ -297,5 +329,15 @@
     "alt": "Cylinder head of an engine"
    }
   ]
- }
+ },
+ "addons": [
+  "chat",
+  "cookies",
+  "forms",
+  "headline",
+  "marquee",
+  "notice",
+  "pricelist",
+  "scroll"
+ ]
 }

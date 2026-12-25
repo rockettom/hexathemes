@@ -250,7 +250,34 @@ final class Fonts {
 			. $w . ' .hxb-social--s .hxb-social__link{width:38px;height:38px}' . $w . ' .hxb-social--s svg{width:21px;height:21px}'
 			. $w . ' .hxb-social--l .hxb-social__link{width:58px;height:58px}' . $w . ' .hxb-social--l svg{width:31px;height:31px}'
 			. $w . ' .hxb-social--plain .hxb-social__link{width:auto;height:auto}'
-			. self::menu_css( $t ) . self::form_css( $t );
+			. self::menu_css( $t ) . self::form_css( $t ) . self::addon_css( $t );
+	}
+
+	/**
+	 * HexaAddOns widgets in the skin's style: forms like form_css(), headings of the skin in price lists and moving strips.
+	 *
+	 * @param array<string,string> $t Type scale.
+	 */
+	private static function addon_css( array $t ): string {
+		$b = 'body.hxt-skin';
+		$f = $b . ' .hxa-form';
+		$r = $t['form_radius'];
+		$i = $f . ' .hxa-form__field :is(input:not([type=checkbox],[type=radio]),select,textarea)';
+		return $f . '{--hxa-radius:' . $r . ';--hxa-border:' . $t['form_border'] . ';--hxa-accent:var(--hxt-accent,#2563eb);text-align:left}'
+			. $f . ' .hxa-form__field label{font-size:.9375rem;line-height:1.4}'
+			. $i . '{padding:.8em 1em;font-size:1rem;line-height:1.4;color:var(--hxt-dark,#1f2937);background:' . $t['form_fill'] . ';box-shadow:none}'
+			. $f . ' .hxa-form__field textarea{min-height:7.5em;resize:vertical}'
+			. $i . ':focus{outline:none;border-color:var(--hxt-accent,#2563eb);box-shadow:0 0 0 3px color-mix(in srgb,var(--hxt-accent,#2563eb) 22%,transparent)}'
+			. $f . ' .hxa-form__submit{padding:.85em 1.9em;font-size:' . $t['button'] . ';line-height:1.2;text-transform:' . $t['button_case'] . '}'
+			. $f . ' .hxa-form__submit:hover{filter:brightness(.92)}'
+			. $f . ' .hxa-form__submit:focus-visible{outline:3px solid color-mix(in srgb,var(--hxt-accent,#2563eb) 40%,transparent);outline-offset:2px}'
+			. $b . ' .hxa-prices__section{font-size:' . $t['h3'] . ';font-weight:' . $t['heading_weight'] . ';letter-spacing:' . $t['heading_tracking'] . ';text-transform:' . $t['heading_case'] . ';line-height:1.25}'
+			. $b . ' .hxa-prices__name{margin:0;font-size:1.05em;letter-spacing:0;text-transform:none;line-height:1.4}'
+			. $b . ' .hxa-prices__label{white-space:normal}'
+			// Long changing words must not make a phone page wider.
+			. $b . ' .hxa-hl{overflow-x:clip}'
+			. $b . ' .hxt-on-dark.hxa-hl{--hxa-hl-c:var(--hxt-accent-light)}' . $b . ' .hxt-on-dark.hxa-prices{--hxa-price-c:var(--hxt-accent-light)}'
+			. $b . ' .hxa-mq :is(a,p){color:inherit}';
 	}
 
 	/**

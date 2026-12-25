@@ -4,15 +4,16 @@ namespace HexaThemes;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The extra layouts of a shop skin (skin.json "parts"): the site's header and footer and the product and shop page
- * templates. They are HexaBuilder layouts stored by HexaAddOns PRO (Header & footer, Shop templates), built from
+ * The extra layouts of a shop or site skin (skin.json "parts"): the site's header and footer, the product and shop page
+ * templates, the card of posts in lists ({{card_id}}) and the templates of single posts, archives and the 404 page.
+ * They are HexaBuilder layouts stored by HexaAddOns PRO (Header & footer, Shop templates, Loop, Site templates), built from
  * parts/<name>.json with the same {{tokens}} and panel values as the skin's page, and refreshed whenever the page
  * is regenerated. Which of them belong to which skin page is kept in the page's meta (self::META).
  */
 final class Parts {
 
 	/** Part types and the HexaAddOns post types that hold them. */
-	public const TYPES = array( 'header', 'footer', 'shop_product', 'shop_archive' );
+	public const TYPES = array( 'card', 'header', 'footer', 'shop_product', 'shop_archive', 'post_single', 'post_archive', 'not_found' );
 
 	public const META = '_hexathemes_parts'; // on the skin page: type => post id, plus "menu" => nav menu id.
 	public const MARK = '_hexathemes_part';  // on a part post: slug of the skin that made it.
@@ -26,7 +27,17 @@ final class Parts {
 
 	/** The skin page was published: from now on its header, footer and shop templates dress the whole site. */
 	public static function on_status( $new, $old, $post ): void {
+		if ( 'trash' === $new && $post instanceof \WP_Post && metadata_exists( 'post', $post->ID, Addons::META ) ) {
+			Addons::remove( $post->ID ); // also from the list of pages, not only from the skin screen.
+			return;
+		}
 		if ( 'publish' !== $new || ! $post instanceof \WP_Post || ! get_post_meta( $post->ID, self::WAIT, true ) ) {
+			if ( 'publish' === $new && 'publish' !== $old && $post instanceof \WP_Post && 'page' === $post->post_type ) {
+				$skin = metadata_exists( 'post', $post->ID, Addons::META ) ? Shop::skin( $post->ID ) : null; // a one-page skin.
+				if ( $skin ) {
+					self::extras( $skin, $post->ID );
+				}
+			}
 			return;
 		}
 		delete_post_meta( $post->ID, self::WAIT );
@@ -34,6 +45,7 @@ final class Parts {
 		if ( ! $skin ) {
 			return;
 		}
+		self::extras( $skin, $post->ID );
 		Shop::activate( $post->ID );
 		foreach ( Pages::ids( $post->ID ) as $sub ) { // the menu links to them.
 			if ( 'draft' === get_post_status( $sub ) ) {
@@ -52,17 +64,33 @@ final class Parts {
 		}
 	}
 
+	/** Site-wide settings of add-ons, if the person asked for them on import. */
+	private static function extras( Skin $skin, int $page_id ): void {
+		if ( ! metadata_exists( 'post', $page_id, Addons::META ) ) {
+			return;
+		}
+		$meta = get_post_meta( $page_id, Screen::META, true );
+		Addons::apply( $skin, (array) ( is_array( $meta ) ? ( $meta['values'] ?? array() ) : array() ), $page_id );
+	}
+
 	private const CPT = array(
 		'header'       => 'hexa_site_part',
 		'footer'       => 'hexa_site_part',
 		'shop_product' => 'hexa_shop_template',
 		'shop_archive' => 'hexa_shop_template',
+		'card'         => 'hexa_card',
+		'post_single'  => 'hexa_site_template',
+		'post_archive' => 'hexa_site_template',
+		'not_found'    => 'hexa_site_template',
 	);
+
+	/** Parts a skin can do without: left out while their module (Loop, Site templates) is off. */
+	private const OPTIONAL = array( 'hexa_card', 'hexa_site_template' );
 
 	/** Why this skin's parts cannot be created here, or an empty string. */
 	public static function problem( Skin $skin ): string {
 		foreach ( $skin->parts() as $p ) {
-			if ( ! post_type_exists( self::CPT[ $p['type'] ] ) ) {
+			if ( ! post_type_exists( self::CPT[ $p['type'] ] ) && ! in_array( self::CPT[ $p['type'] ], self::OPTIONAL, true ) ) {
 				return 'hexa_site_part' === self::CPT[ $p['type'] ]
 					? __( 'Switch on the "Header, footer & menu" module in HexaAddOns > Modules first.', 'hexathemes' )
 					: __( 'Switch on the "WooCommerce" module in HexaAddOns > Modules first (WooCommerce must be active).', 'hexathemes' );
@@ -92,13 +120,13 @@ final class Parts {
 			$values[ 'page_' . str_replace( '-', '_', $slug ) ] = (string) get_permalink( $pid ); // {{page_<slug>}}: link to another page of the skin.
 		}
 		$values['page_home'] = home_url( '/' );
-		if ( ! $preview ) {
-			Pages::fill( $skin, $values, $pages );
-		}
+		$values              = array_merge( $values, Entries::tokens( $skin ) );
+		$values['card_id']   = '0';
 		$wait = ! $preview && get_post_meta( $page_id, self::WAIT, true );
 		$out  = array( 'menu' => $menu );
+		usort( $defs, static fn( $a, $b ) => ( 'card' === $b['type'] ) <=> ( 'card' === $a['type'] ) ); // the other parts need its id.
 		foreach ( $defs as $def ) {
-			if ( $preview && ! in_array( $def['type'], array( 'header', 'footer' ), true ) ) {
+			if ( ( $preview && ! in_array( $def['type'], array( 'header', 'footer', 'card' ), true ) ) || ! post_type_exists( self::CPT[ $def['type'] ] ) ) {
 				continue;
 			}
 			$tree = Builder::build_layout( $skin->part_layout( $def['file'] ), $skin, $values );
@@ -110,7 +138,7 @@ final class Parts {
 				$id = (int) wp_insert_post(
 					array(
 						'post_type'   => self::CPT[ $def['type'] ],
-						'post_status' => $wait && 'hexa_shop_template' === self::CPT[ $def['type'] ] ? 'draft' : 'publish',
+						'post_status' => $wait && in_array( self::CPT[ $def['type'] ], array( 'hexa_shop_template', 'hexa_site_template' ), true ) ? 'draft' : 'publish',
 						/* translators: 1: skin name, 2: part name (Header, Footer, ...) */
 						'post_title'  => sprintf( __( '%1$s: %2$s', 'hexathemes' ), $skin->name(), $def['name'] ) . ( $preview ? ' (preview)' : '' ),
 					)
@@ -122,12 +150,18 @@ final class Parts {
 			update_post_meta( $id, self::MARK, $skin->slug );
 			update_post_meta( $id, self::HOME, $page_id );
 			self::meta( $id, $def );
-			if ( $preview || $wait ) { // shown on the skin's own pages only, whatever header the site uses.
+			if ( ( $preview || $wait ) && 'hexa_site_part' === self::CPT[ $def['type'] ] ) { // shown on the skin's own pages only, whatever header the site uses.
 				update_post_meta( $id, '_hxa_part_where', 'ids' );
 				update_post_meta( $id, '_hxa_part_only', implode( ',', array_unique( array_merge( array( $page_id ), array_values( $pages ) ) ) ) );
 			}
 			Bridge::save( $id, $tree, 'default' );
 			$out[ $def['type'] ] = $id;
+			if ( 'card' === $def['type'] ) {
+				$values['card_id'] = (string) $id;
+			}
+		}
+		if ( ! $preview ) {
+			Pages::fill( $skin, $values, $pages );
 		}
 		update_post_meta( $page_id, self::META, $out );
 		return array_diff_key( $values, array_flip( array_keys( (array) $skin->defaults() ) ) ); // the extra tokens: menu_id, page_<slug>.
@@ -152,6 +186,19 @@ final class Parts {
 			case 'shop_archive':
 				update_post_meta( $id, '_hxa_shop_type', 'archive' );
 				update_post_meta( $id, '_hxa_shop_cats', '' );
+				break;
+			case 'card':
+				update_post_meta( $id, '_hxa_card_type', 'post' );
+				break;
+			case 'post_single':
+				update_post_meta( $id, '_hxa_tpl_for', 'one:post' );
+				break;
+			case 'post_archive':
+				update_post_meta( $id, '_hxa_tpl_for', 'tax:category' );
+				update_post_meta( $id, '_hxa_tpl_terms', '' );
+				break;
+			case 'not_found':
+				update_post_meta( $id, '_hxa_tpl_for', '404' );
 				break;
 		}
 	}

@@ -1,7 +1,7 @@
 {
  "slug": "emberoak",
  "name": "Ember & Oak - Restaurant & Cafe",
- "version": "1.0.0",
+ "version": "1.1.0",
  "description": "One-page website for a restaurant, bistro or cafe: menu with prices, story, gallery, guest reviews, opening hours and map.",
  "author": "HexaApp",
  "template": "canvas",
@@ -116,6 +116,13 @@
    "help": "Leave empty to hide the video."
   },
   {
+   "key": "pdf_url",
+   "type": "url",
+   "group": "content",
+   "label": "Menu as a PDF file",
+   "help": "Address of a PDF file from the media library. Leave empty to hide it."
+  },
+  {
    "key": "instagram_url",
    "type": "url",
    "group": "content",
@@ -204,11 +211,44 @@
   "heading_tracking": "-0.015em",
   "logo": "1.9rem"
  },
+ "extras": {
+  "scroll": {
+   "top": true,
+   "ring": true,
+   "bg": "{{color_accent}}",
+   "color": "#ffffff"
+  },
+  "cookies": {
+   "enabled": true,
+   "color_btn": "{{color_accent}}",
+   "color_text": "{{color_dark}}",
+   "layout": "left"
+  },
+  "chat": {
+   "enabled": true,
+   "phone": "{{phone}}",
+   "email": "{{email}}",
+   "color": "{{color_accent}}",
+   "position": "right"
+  },
+  "notice": {
+   "enabled": true,
+   "text": "New season, new menu: come and taste it.",
+   "button": "See the menu",
+   "link": "#menu",
+   "bg": "{{color_dark}}",
+   "color": "#ffffff",
+   "btn_bg": "#ffffff",
+   "btn_text": "{{color_dark}}",
+   "close": true
+  }
+ },
  "translations": {
   "pl_PL": {
    "\"Our story\" photo": "Zdjęcie w sekcji „Nasza historia”",
    "Accent colour (highlights, photo frames)": "Kolor akcentu (wyróżnienia, tła zdjęć)",
    "Address": "Adres",
+   "Address of a PDF file from the media library. Leave empty to hide it.": "Adres pliku PDF z biblioteki mediów. Zostaw puste, aby go ukryć.",
    "Also used for the Google map and the directions link.": "Używany też na mapie Google i w linku do wyznaczenia trasy.",
    "Brand": "Marka",
    "Brunch being served": "Podawanie brunchu",
@@ -238,6 +278,7 @@
    "Logo link": "Link logo",
    "Logo width": "Szerokość logo",
    "Main headline": "Główny nagłówek",
+   "Menu as a PDF file": "Menu w pliku PDF",
    "One-page website for a restaurant, bistro or cafe: menu with prices, story, gallery, guest reviews, opening hours and map.": "Jednostronicowa strona dla restauracji, bistro lub kawiarni: menu z cenami, historia lokalu, galeria, opinie gości, godziny otwarcia i mapa.",
    "Opening hours": "Godziny otwarcia",
    "Phone number": "Numer telefonu",
@@ -293,5 +334,16 @@
     "alt": "Fresh bread, tomatoes and olives"
    }
   ]
- }
+ },
+ "addons": [
+  "chat",
+  "cookies",
+  "forms",
+  "headline",
+  "marquee",
+  "notice",
+  "pdf",
+  "pricelist",
+  "scroll"
+ ]
 }

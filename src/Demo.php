@@ -168,7 +168,7 @@ final class Demo {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- admin-only counts.
 		return array(
 			'products'   => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = %s AND p.post_type = 'product' AND p.post_status <> 'trash'", self::META ) ),
-			'categories' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->termmeta} WHERE meta_key = %s", self::META ) ),
+			'categories' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->termmeta} tm JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = tm.term_id WHERE tm.meta_key = %s AND tt.taxonomy = 'product_cat'", self::META ) ),
 		);
 		// phpcs:enable
 	}
@@ -186,7 +186,9 @@ final class Demo {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- admin action.
 		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM {$wpdb->termmeta} WHERE meta_key = %s", self::META ) ) as $term ) {
-			wp_delete_term( (int) $term, 'product_cat' );
+			if ( get_term( (int) $term, 'product_cat' ) instanceof \WP_Term ) {
+				wp_delete_term( (int) $term, 'product_cat' );
+			}
 		}
 		return $n;
 	}

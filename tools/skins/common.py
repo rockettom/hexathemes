@@ -55,6 +55,7 @@ GROUPS = {
 
 CF7 = {
     "name": "Contact Form 7", "slug": "contact-form-7", "file": "contact-form-7/wp-contact-form-7.php", "required": True,
+    "unless": "hxa/contact-form",  # not needed while HexaAddOns provides the form.
 }
 
 PL = {
@@ -86,7 +87,8 @@ PL = {
     "Leave a link empty to hide that icon.": "Zostaw link pusty, aby ukryć tę ikonę.",
     "Replace with the link to your own profile. Leave a link empty to hide that icon.": "Wpisz link do własnego profilu. Zostaw link pusty, aby ukryć tę ikonę.",
     "Form shortcode": "Shortcode formularza",
-    "Create a form in Contact Form 7 and paste its shortcode here.": "Utwórz formularz w Contact Form 7 i wklej tutaj jego shortcode.",
+    "Leave empty for the built-in form (HexaAddOns). To use another one, e.g. from Contact Form 7, paste its shortcode here.": "Zostaw puste, aby użyć wbudowanego formularza (HexaAddOns). Aby użyć innego, np. z Contact Form 7, wklej tutaj jego shortcode.",
+    "Address of a PDF file from the media library. Leave empty to hide it.": "Adres pliku PDF z biblioteki mediów. Zostaw puste, aby go ukryć.",
 }
 
 
@@ -130,8 +132,25 @@ def social_fields(*nets):
     return out
 
 
+def pdf_field(label, key="pdf_url"):
+    return f(key, "url", "content", label, help_="Address of a PDF file from the media library. Leave empty to hide it.")
+
+
+def extras(notice=None, notice_btn="", notice_link="#contact", chat=True, **more):
+    """Settings of add-ons that work on the whole site (see Addons.php): the skin's colours and contact details."""
+    out = {"scroll": {"top": True, "ring": True, "bg": "{{color_accent}}", "color": "#ffffff"},
+           "cookies": {"enabled": True, "color_btn": "{{color_accent}}", "color_text": "{{color_dark}}", "layout": "left"}}
+    if chat:
+        out["chat"] = {"enabled": True, "phone": "{{phone}}", "email": "{{email}}", "color": "{{color_accent}}", "position": "right"}
+    if notice:
+        out["notice"] = {"enabled": True, "text": notice, "button": notice_btn, "link": notice_link, "bg": "{{color_dark}}", "color": "#ffffff",
+                         "btn_bg": "#ffffff", "btn_text": "{{color_dark}}", "close": True}
+    out.update(more)
+    return out
+
+
 def form_field(label="Form shortcode", default='[contact-form-7 id="1" title="Contact form"]'):
-    return f("form_shortcode", "textarea", "contact", label, default, "Create a form in Contact Form 7 and paste its shortcode here.")
+    return f("form_shortcode", "textarea", "contact", label, default, "Leave empty for the built-in form (HexaAddOns). To use another one, e.g. from Contact Form 7, paste its shortcode here.")
 
 
 # Font pair of every skin: ids from fonts/fonts.json (tools/fonts/build-fonts.py).
@@ -157,13 +176,13 @@ def font_field(slug, pl):
     return d
 
 
-def manifest(path, slug, name, description, fields, groups, pl, requires=None):
+def manifest(path, slug, name, description, fields, groups, pl, requires=None, extras=None):
     pl = dict(pl)
     if slug in FONT_PAIRS and not any(x["key"] == "font_mode" for x in fields):
         fields = list(fields) + [font_field(slug, pl)]
     used = {x["group"] for x in fields}
     m = {
-        "slug": slug, "name": name, "version": "1.0.0", "description": description, "author": "HexaApp",
+        "slug": slug, "name": name, "version": "1.1.0", "description": description, "author": "HexaApp",
         "template": "canvas", "requires": requires or [],
         "groups": [{"id": g, "label": GROUPS[g]} for g in groups if g in used],
         "fields": fields,
@@ -172,6 +191,8 @@ def manifest(path, slug, name, description, fields, groups, pl, requires=None):
         m["fonts"] = {"heading": FONT_PAIRS[slug][0], "body": FONT_PAIRS[slug][1]}
     if slug in TYPE:
         m["type"] = TYPE[slug]
+    if extras:
+        m["extras"] = extras
     tr = dict(PL)
     tr.update(pl)
     needed = {name, description} | {g["label"] for g in m["groups"]} | {x["label"] for x in fields} | {x["help"] for x in fields if "help" in x} | {r["reason"] for r in m["requires"]} | {o["label"] for x in fields for o in x.get("options", [])}
