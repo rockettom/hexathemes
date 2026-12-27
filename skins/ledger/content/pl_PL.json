@@ -12,7 +12,7 @@
  "<p><strong>How we work</strong></p>": "<p><strong>Jak pracujemy</strong></p>",
  "<p><strong>Our office</strong></p>": "<p><strong>Nasze biuro</strong></p>",
  "<p><strong>Phone:</strong> <a href=\"{{phone_href}}\">{{phone}}</a></p><p><strong>Email:</strong> <a href=\"mailto:{{email}}\">{{email}}</a></p><p><strong>Address:</strong> {{address}}</p><p><strong>Opening hours:</strong> {{hours}}</p>": "<p><strong>Telefon:</strong> <a href=\"{{phone_href}}\">{{phone}}</a></p><p><strong>E-mail:</strong> <a href=\"mailto:{{email}}\">{{email}}</a></p><p><strong>Adres:</strong> {{address}}</p><p><strong>Godziny otwarcia:</strong> {{hours}}</p>",
- "<p><strong>Questions</strong></p>": "<p><strong></strong></p>",
+ "<p><strong>Questions</strong></p>": "<p><strong>Pytania</strong></p>",
  "<p><strong>Services</strong></p>": "<p><strong>Usługi</strong></p>",
  "<p><strong>Why us</strong></p>": "<p><strong>Dlaczego my</strong></p>",
  "<p>A dedicated advisor and a monthly summary of your finances.</p>": "<p>Własny opiekun i comiesięczne podsumowanie finansów.</p>",
