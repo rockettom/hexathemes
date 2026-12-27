@@ -41,8 +41,8 @@ final class Screen {
 		// Right after HexaBuilder (58), before HexaAddOns.
 		add_menu_page( 'HexaThemes', 'HexaThemes', self::CAP, Bridge::PARENT_MENU, array( self::class, 'render' ), 'dashicons-art', 58.99998 );
 		add_submenu_page( Bridge::PARENT_MENU, __( 'Skins', 'hexathemes' ), __( 'Skins', 'hexathemes' ), self::CAP, self::PAGE, array( self::class, 'render' ) );
-		if ( Theme::page() ) { // the skin is the site's theme: its settings are where WordPress keeps the settings of themes.
-			add_theme_page( __( 'Skin settings', 'hexathemes' ), __( 'Skin settings', 'hexathemes' ), self::CAP, self::SETTINGS, array( self::class, 'render' ), 1 );
+		if ( Theme::page() || Own::active() ) { // the skin is the site's theme: its settings are where WordPress keeps the settings of themes.
+			add_theme_page( Own::active() ? __( 'Theme settings', 'hexathemes' ) : __( 'Skin settings', 'hexathemes' ), Own::active() ? __( 'Theme settings', 'hexathemes' ) : __( 'Skin settings', 'hexathemes' ), self::CAP, self::SETTINGS, array( self::class, 'render' ), 1 );
 			return;
 		}
 		add_submenu_page( Bridge::PARENT_MENU, __( 'Skin settings', 'hexathemes' ), __( 'Skin settings', 'hexathemes' ), self::CAP, self::SETTINGS, array( self::class, 'render' ) );
@@ -55,7 +55,7 @@ final class Screen {
 	}
 
 	public static function settings_url(): string {
-		return admin_url( ( Theme::page() ? 'themes.php' : 'admin.php' ) . '?page=' . self::SETTINGS );
+		return admin_url( ( Theme::page() || Own::active() ? 'themes.php' : 'admin.php' ) . '?page=' . self::SETTINGS );
 	}
 
 	/** Page of the skin in use: the front page, else the page of the skin that dresses the whole site, else the newest imported one. 0 = none. */
@@ -452,6 +452,13 @@ final class Screen {
 		$msg     = isset( $_GET['hexathemes_msg'] ) ? sanitize_key( wp_unslash( $_GET['hexathemes_msg'] ) ) : '';
 		$own     = isset( $_GET['page'] ) && self::SETTINGS === $_GET['page'];
 		// phpcs:enable
+		if ( $own && ! $post_id && Own::active() ) {
+			echo '<div class="wrap hexathemes"><h1>' . esc_html__( 'Theme settings', 'hexathemes' ) . '</h1>';
+			self::notice( $msg );
+			Own::render_panel();
+			echo '</div>';
+			return;
+		}
 		if ( $own && ! $post_id ) {
 			$post_id = self::active();
 		}
@@ -477,6 +484,9 @@ final class Screen {
 			'modules'  => array( 'error', __( 'This skin needs HexaAddOns modules that are switched off. Open HexaAddOns > Modules and switch on "Header, footer & menu" and "WooCommerce".', 'hexathemes' ) ),
 			'front'    => array( 'success', __( 'This page is now the front page of the site.', 'hexathemes' ) ),
 			'theme'    => array( 'success', __( 'The skin is now the theme of the site. You can delete the other themes on Appearance > Themes.', 'hexathemes' ) ),
+			'own'      => array( 'success', __( 'The site has its own theme now. You can delete the other themes on Appearance > Themes; its settings are here.', 'hexathemes' ) ),
+			'own_saved' => array( 'success', __( 'Saved. The pages were updated.', 'hexathemes' ) ),
+			'own_same' => array( 'error', __( 'Nothing was saved: two colours would become the same and could not be changed separately any more. Choose slightly different ones.', 'hexathemes' ) ),
 			'theme_failed' => array( 'error', __( 'The theme could not be saved in the themes folder. Check that WordPress may write files there.', 'hexathemes' ) ),
 			'demo_deleted' => array( 'success', __( 'The sample products and categories were deleted.', 'hexathemes' ) ),
 			'entries_deleted' => array( 'success', __( 'The sample entries were deleted. Save the skin settings once more to refresh the lists on its pages.', 'hexathemes' ) ),
@@ -542,6 +552,7 @@ final class Screen {
 	private static function render_gallery(): void {
 		$skins = Registry::all();
 		self::licence_line();
+		Own::render_offer();
 		self::render_instances();
 		echo '<h2>' . esc_html__( 'Available skins', 'hexathemes' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'A skin is a ready-made page. Import it, then change the logo, texts, contact details and colours here, or fine-tune it in the builder.', 'hexathemes' ) . '</p>';

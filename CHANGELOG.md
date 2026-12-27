@@ -5,6 +5,7 @@ Same list as in readme.txt, newest first.
 ## Unreleased
 * New: a skin can be the theme of the site: "Publish and use as the theme of the site" makes a real theme from it under Appearance > Themes, so all other themes can be deleted.
 * New: while a skin is the theme, its settings are under Appearance > Skin settings.
+* New: "Make a theme from this site" for a site built in HexaBuilder without a skin: the pages keep their look, and the logo, colours, e-mail addresses and texts shared by several pages get settings under Appearance > Theme settings.
 
 ## 0.15.0
 * New: skins use HexaAddOns when it is active: price lists, forms, moving strips, animated headlines, PDF files, audio, share buttons, chat, cookie banner and a notice bar. Without HexaAddOns every skin still works and shows simpler sections.
