@@ -284,7 +284,9 @@ final class Fonts {
 			// Long changing words must not make a phone page wider.
 			. $b . ' .hxa-hl{overflow-x:clip}'
 			. $b . ' .hxt-on-dark.hxa-hl{--hxa-hl-c:var(--hxt-accent-light)}' . $b . ' .hxt-on-dark.hxa-prices{--hxa-price-c:var(--hxt-accent-light)}'
-			. $b . ' .hxa-mq :is(a,p){color:inherit}';
+			. $b . ' .hxa-mq :is(a,p){color:inherit}'
+			// Big moving words: room for the tails of letters (y, g, j) that the strip would cut off.
+			. $b . ' .hxa-mq--t-xl .hxa-mq__text{line-height:1.45;padding-bottom:.1em}';
 	}
 
 	/**

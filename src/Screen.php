@@ -109,6 +109,14 @@ final class Screen {
 		return md5( (string) wp_json_encode( Bridge::load( $post_id ) ) );
 	}
 
+	/**
+	 * Language of the sample texts a skin puts on pages: English by default, on every site.
+	 * A site can opt in to its own language (for example get_locale()) with this filter.
+	 */
+	public static function content_locale(): string {
+		return (string) apply_filters( 'hexathemes_content_locale', '' );
+	}
+
 	private static function url( array $args = array() ): string {
 		if ( isset( $args['skin'] ) && Theme::page() === (int) $args['skin'] ) { // stay under Appearance.
 			unset( $args['skin'] );
@@ -138,7 +146,7 @@ final class Screen {
 		}
 		check_admin_referer( 'hexathemes_import' );
 		$slug = isset( $_POST['skin'] ) ? sanitize_key( wp_unslash( $_POST['skin'] ) ) : '';
-		$skin = Registry::get( $slug, get_locale() ); // the sample texts come in the language of the site.
+		$skin = Registry::get( $slug, self::content_locale() ); // sample texts are English unless a site opts in.
 		if ( ! $skin ) {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'nokskin' ) ) );
 			exit;

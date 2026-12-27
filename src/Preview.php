@@ -32,7 +32,7 @@ final class Preview {
 		}
 		check_admin_referer( 'hexathemes_preview' );
 		$slug = isset( $_GET['skin'] ) ? sanitize_key( wp_unslash( $_GET['skin'] ) ) : '';
-		$skin = Registry::get( $slug, get_locale() );
+		$skin = Registry::get( $slug, Screen::content_locale() );
 		$vals = $skin ? Forms::fill( $skin, Samples::fill( $skin, $skin->defaults() ), true ) : array();
 		$id   = $skin ? self::page_for( $skin ) : 0;
 		if ( $skin && $id && 'onepage' !== $skin->page_type() ) { // shop and site skins: own header, footer and menu on the preview page.

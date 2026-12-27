@@ -148,7 +148,7 @@ final class Parts {
 		$known = is_array( $known ) ? $known : array();
 		// A preview has no other pages yet: the menu and the page links all point to the preview page itself.
 		$pages = $preview ? array_fill_keys( array_column( $skin->pages(), 'slug' ), $page_id ) : Pages::ensure( $skin, $page_id );
-		$menu  = Shop::menu( $skin, $page_id, absint( $known['menu'] ?? 0 ), $pages );
+		$menu  = Shop::menu( $skin, $page_id, absint( $known['menu'] ?? 0 ), $pages, $preview );
 		$values['menu_id'] = (string) $menu;
 		foreach ( $pages as $slug => $pid ) {
 			$values[ 'page_' . str_replace( '-', '_', $slug ) ] = (string) get_permalink( $pid ); // {{page_<slug>}}: link to another page of the skin.

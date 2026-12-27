@@ -480,6 +480,7 @@
          "type": "container",
          "props": {
           "grow": 0,
+          "basis": "190px",
           "display": "flex",
           "align": "center"
          },

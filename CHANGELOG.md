@@ -2,6 +2,13 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.17.2
+* Change: the sample texts of a skin are always English, also on sites in another language (the panel and the names stay translated). A site can choose its own language with the hexathemes_content_locale filter.
+* Fix: in a preview all menu links of a multi-page skin pointed to one page, so every item looked like the current page.
+* Fix: Haven: the booking button was too narrow; Ledger: the contents list showed the step numbers; Torque: the numbers on the red band were red on red.
+* Fix: Velvet: the moving words were cut at the bottom; Markwell: stray caption and logos outside their tiles; Meridian: text touched the edges of three boxes; Fernpaw: the animated bubbles ended abruptly at the footer.
+* Change: the countdown in the Helix skin starts again when the time is up (needs HexaBuilder PRO 2.10.1).
+
 ## 0.17.1
 * New: pictures of all skins are 1200x900 and show the page on a computer and a phone, the name and the trade.
 * Change: using a skin as the theme of the site is now the main button; "only as the front page" is the second choice. When a skin is only the front page, Appearance > Themes says so and has the button that makes it the theme.
