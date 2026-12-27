@@ -26,7 +26,8 @@ final class Skin {
 	public static function from_dir( string $dir, bool $filtered = true ): ?Skin {
 		$dir  = untrailingslashit( $dir );
 		$file = $dir . '/skin.json';
-		if ( ! is_readable( $file ) || ! is_readable( $dir . '/layout.json' ) ) {
+		// Without its layout a skin is only a card in the gallery: the PRO build fetches the other files on import.
+		if ( ! is_readable( $file ) || ( ! is_readable( $dir . '/layout.json' ) && ! License::is_premium_build() ) ) {
 			return null;
 		}
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
@@ -50,6 +51,16 @@ final class Skin {
 		}
 		$skin->manifest = $data;
 		return $skin;
+	}
+
+	/** All files are here. False: only skin.json and the thumbnail, see Registry::ready(). */
+	public function complete(): bool {
+		return is_readable( $this->dir . '/layout.json' );
+	}
+
+	/** A file the manifest names is here, or comes with the rest of the skin. */
+	public function has_file( string $file ): bool {
+		return is_readable( $this->dir . '/' . $file ) || ! $this->complete();
 	}
 
 	/** Translate a manifest string with the skin's own "translations" map (keyed by locale, e.g. pl_PL, or language, e.g. pl). */
@@ -294,7 +305,7 @@ final class Skin {
 	public function layout(): ?array {
 		// The site's own saved version of the skin (saved in the private HexaStudio tool) wins over the packaged one.
 		$data = self::own_layout( $this->slug );
-		if ( null === $data ) {
+		if ( null === $data && $this->complete() ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file from the plugin package.
 			$data = json_decode( (string) file_get_contents( $this->dir . '/layout.json' ), true );
 			$data = is_array( $data ) ? $this->translated( $data ) : $data;
@@ -327,7 +338,7 @@ final class Skin {
 	public function parts(): array {
 		$out = array();
 		foreach ( (array) ( $this->manifest['parts'] ?? array() ) as $p ) {
-			if ( ! is_array( $p ) || ! in_array( $p['type'] ?? '', Parts::TYPES, true ) || 1 !== preg_match( '#^parts/[a-z0-9-]{1,40}\.json$#', (string) ( $p['file'] ?? '' ) ) || ! is_readable( $this->dir . '/' . $p['file'] ) ) {
+			if ( ! is_array( $p ) || ! in_array( $p['type'] ?? '', Parts::TYPES, true ) || 1 !== preg_match( '#^parts/[a-z0-9-]{1,40}\.json$#', (string) ( $p['file'] ?? '' ) ) || ! $this->has_file( (string) $p['file'] ) ) {
 				continue;
 			}
 			$out[ (string) $p['type'] ] = array(
@@ -349,7 +360,7 @@ final class Skin {
 	public function pages(): array {
 		$out = array();
 		foreach ( (array) ( $this->manifest['pages'] ?? array() ) as $p ) {
-			if ( ! is_array( $p ) || 1 !== preg_match( '#^[a-z0-9-]{1,40}$#', (string) ( $p['slug'] ?? '' ) ) || 1 !== preg_match( '#^pages/[a-z0-9-]{1,40}\.json$#', (string) ( $p['file'] ?? '' ) ) || ! is_readable( $this->dir . '/' . $p['file'] ) ) {
+			if ( ! is_array( $p ) || 1 !== preg_match( '#^[a-z0-9-]{1,40}$#', (string) ( $p['slug'] ?? '' ) ) || 1 !== preg_match( '#^pages/[a-z0-9-]{1,40}\.json$#', (string) ( $p['file'] ?? '' ) ) || ! $this->has_file( (string) $p['file'] ) ) {
 				continue;
 			}
 			$out[ (string) $p['slug'] ] = array(

@@ -31,7 +31,7 @@ final class Samples {
 			$list = array();
 			foreach ( (array) $items as $item ) {
 				$file = is_array( $item ) ? (string) ( $item['file'] ?? '' ) : (string) $item;
-				if ( 1 !== preg_match( '#^images/[a-z0-9-]{1,60}\.(webp|jpg|jpeg|png)$#', $file ) || ! is_readable( $skin->dir . '/' . $file ) ) {
+				if ( 1 !== preg_match( '#^images/[a-z0-9-]{1,60}\.(webp|jpg|jpeg|png)$#', $file ) || ! $skin->has_file( $file ) ) {
 					continue;
 				}
 				$list[] = array(

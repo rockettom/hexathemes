@@ -5,6 +5,8 @@ Usage: python3 tools/build-zip.py [output-folder]
 
 - PRO build (a freemius/ folder exists): hexathemes-pro-<version>.zip, top folder "hexathemes-pro".
 - Free build (no freemius/ folder):       hexathemes-<version>.zip, top folder "hexathemes".
+- Of the PRO skins only the cards (skin.json, thumbnail) go into the PRO build: the rest is downloaded from hexaapp.org,
+  see src/Licensing/Remote.php and tools/build-server-zip.py.
 - The PRO build leaves out uninstall.php (Freemius requires the after_uninstall hook instead).
 - The Free build leaves out languages/ (WordPress.org delivers translations) and every PRO file.
 Development files (tools, tests, git files, README.md) are left out.
@@ -15,7 +17,7 @@ import os, re, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(ROOT)
-SKIP_DIRS = {'tests', 'tools', 'node_modules', '.git', '.github', '.wordpress-org', 'hexastudio'}
+SKIP_DIRS = {'tests', 'tools', 'node_modules', '.git', '.github', '.wordpress-org', 'hexastudio', 'skinserver'}
 SKIP_FILES = {'.gitignore', '.gitattributes', 'README.md', '.DS_Store'}
 PRO_ONLY = re.compile(r'(^|/)(freemius/|skins-pro/|src/Licensing/)')
 
@@ -53,6 +55,8 @@ with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
             # Freemius refuses a PRO package with uninstall.php: there the after_uninstall hook does the cleanup.
             if rel == '.' and pro and f == 'uninstall.php':
                 continue
+            if rel.split(os.sep)[0] == 'skins-pro' and rel != 'skins-pro' and f not in ('skin.json', 'thumbnail.webp'):
+                continue
             p = os.path.join(d, f)
             z.write(p, os.path.join(top, os.path.relpath(p, ROOT)))
 
@@ -69,7 +73,8 @@ else:
         problems.append('src/Licensing missing')
     if f'{top}/uninstall.php' in names:
         problems.append('uninstall.php in a PRO package (Freemius: use after_uninstall)')
-problems += [n for n in names if re.search(r'(^|/)(tests|tools|node_modules|\.wordpress-org|\.github)/', n)]
+problems += [n for n in names if re.search(r'/skins-pro/.*(layout\.json|/(parts|pages|images|content)/)', n)]
+problems += [n for n in names if re.search(r'(^|/)(tests|tools|skinserver|hexastudio|node_modules|\.wordpress-org|\.github)/', n)]
 if problems:
     os.remove(target)
     sys.exit('Package check FAILED, ZIP deleted:\n  ' + '\n  '.join(problems[:20]))

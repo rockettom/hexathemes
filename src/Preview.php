@@ -23,7 +23,14 @@ final class Preview {
 	}
 
 	public static function url( Skin $skin ): string {
-		return wp_nonce_url( admin_url( 'admin-post.php?action=hexathemes_preview&skin=' . rawurlencode( $skin->slug ) ), 'hexathemes_preview' );
+		$url = wp_nonce_url( admin_url( 'admin-post.php?action=hexathemes_preview&skin=' . rawurlencode( $skin->slug ) ), 'hexathemes_preview' );
+		/**
+		 * Address behind the "Preview" button of a skin.
+		 *
+		 * @param string $url  Address.
+		 * @param Skin   $skin Skin.
+		 */
+		return (string) apply_filters( 'hexathemes_preview_url', $url, $skin );
 	}
 
 	public static function handle(): void {
@@ -32,7 +39,10 @@ final class Preview {
 		}
 		check_admin_referer( 'hexathemes_preview' );
 		$slug = isset( $_GET['skin'] ) ? sanitize_key( wp_unslash( $_GET['skin'] ) ) : '';
-		$skin = Registry::get( $slug, Screen::content_locale() );
+		$skin = Registry::ready( $slug, Screen::content_locale() );
+		if ( is_wp_error( $skin ) ) {
+			wp_die( esc_html( $skin->get_error_message() ), '', array( 'response' => 503, 'back_link' => true ) );
+		}
 		$vals = $skin ? Forms::fill( $skin, Samples::fill( $skin, $skin->defaults() ), true ) : array();
 		$id   = $skin ? self::page_for( $skin ) : 0;
 		if ( $skin && $id && 'onepage' !== $skin->page_type() ) { // shop and site skins: own header, footer and menu on the preview page.
