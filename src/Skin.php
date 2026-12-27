@@ -292,7 +292,7 @@ final class Skin {
 
 	/** @return array<string,mixed>|null */
 	public function layout(): ?array {
-		// The site's own saved version of the skin (Screen: "Save as the skin's version") wins over the packaged one.
+		// The site's own saved version of the skin (saved in the private HexaStudio tool) wins over the packaged one.
 		$data = self::own_layout( $this->slug );
 		if ( null === $data ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file from the plugin package.

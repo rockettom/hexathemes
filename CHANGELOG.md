@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.17.3
+* Change: the "Skin version" tab is gone from the skin settings. Saving a page as a skin's default version is now a tool for skin authors, outside the plugin.
+
 ## 0.17.2
 * Change: the sample texts of a skin are always English, also on sites in another language (the panel and the names stay translated). A site can choose its own language with the hexathemes_content_locale filter.
 * Fix: in a preview all menu links of a multi-page skin pointed to one page, so every item looked like the current page.

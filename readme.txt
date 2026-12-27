@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.17.2
+Stable tag: 0.17.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ HexaThemes itself sends no data to any external service. Two things in the skins
 Social media links in the skins (Facebook, Instagram and others) are plain links; nothing is loaded from those sites.
 
 == Changelog ==
+
+= 0.17.3 =
+* Change: the "Skin version" tab is gone from the skin settings. Saving a page as a skin's default version is now a tool for skin authors, outside the plugin.
 
 = 0.17.2 =
 * Change: the sample texts of a skin are always English, also on sites in another language (the panel and the names stay translated). A site can choose its own language with the hexathemes_content_locale filter.
