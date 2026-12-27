@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.18.0
+Stable tag: 0.18.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ HexaThemes itself sends no data to any external service. Two things in the skins
 Social media links in the skins (Facebook, Instagram and others) are plain links; nothing is loaded from those sites.
 
 == Changelog ==
+
+= 0.18.1 =
+* Fix: on a site used in another language, the menu, page titles, photo descriptions and sample entries of a skin were still translated. They are English now, like the rest of the skin's texts.
 
 = 0.18.0 =
 * Internal: the parts of a skin (card, layouts, photos) can be loaded separately; new hooks for developers: hexathemes_skin_files, hexathemes_preview_url, hexathemes_notices, hexathemes_gallery and hexathemes_skin_card. Nothing changes for the free skins, which stay in the plugin.

@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.18.1
+* Fix: on a site used in another language, the menu, page titles, photo descriptions and sample entries of a skin were still translated. They are English now, like the rest of the skin's texts.
+
 ## 0.18.0
 
 - Internal: the parts of a skin (card, layouts, photos) can be loaded separately; new hooks `hexathemes_skin_files`, `hexathemes_preview_url`, `hexathemes_notices`, `hexathemes_gallery`, `hexathemes_skin_card`. The free skins stay in the plugin.

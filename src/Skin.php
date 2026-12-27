@@ -103,10 +103,10 @@ final class Skin {
 		return $cache[ $key ];
 	}
 
-	/** Text that lands on the site (menu, page titles, sample products, photos): in the content language. */
+	/** Text that lands on the site (menu, page titles, sample products, photos): in the content language, English when none is chosen. */
 	public function content( string $text ): string {
 		if ( '' === $this->lang ) {
-			return $this->t( $text );
+			return $text; // never the language of the person in wp-admin.
 		}
 		$v = $this->content_map()[ $text ] ?? $text;
 		return is_string( $v ) ? $v : $text;

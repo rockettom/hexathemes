@@ -187,7 +187,7 @@ final class Screen {
 			array(
 				'post_type'   => 'page',
 				'post_status' => 'draft',
-				'post_title'  => $skin->name(),
+				'post_title'  => $skin->content( (string) $skin->manifest['name'] ),
 			),
 			true
 		) : 0;
@@ -699,7 +699,7 @@ final class Screen {
 		$values = array_merge( $skin->defaults(), $meta['values'] );
 		$edited = '' !== $meta['hash'] && self::tree_hash( $post_id ) !== $meta['hash'];
 		$title  = get_the_title( $post_id );
-		$own    = (string) get_post_field( 'post_title', $post_id, 'raw' ) !== $skin->name(); // compared raw: the shown title has typographic dashes.
+		$own    = (string) get_post_field( 'post_title', $post_id, 'raw' ) !== $skin->content( (string) $skin->manifest['name'] ); // compared raw: the shown title has typographic dashes.
 		echo '<h2>' . esc_html( $title ) . ( $own ? ' <small>' . esc_html( $skin->name() ) . '</small>' : '' ) . '</h2>';
 		echo '<div class="hxt-actions"><a class="button" href="' . esc_url( Bridge::editor_url( $post_id ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a> ';
 		echo '<a class="button" href="' . esc_url( (string) get_edit_post_link( $post_id ) ) . '">' . esc_html__( 'Page settings', 'hexathemes' ) . '</a> ';
