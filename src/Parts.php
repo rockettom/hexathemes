@@ -237,6 +237,37 @@ final class Parts {
 		}
 	}
 
+	/**
+	 * The tokens the parts and other pages of a skin page were built with (menu, links to the pages, entries, card),
+	 * as sync() sets them. Used to tell a value edited in the builder from one the skin made.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function tokens( Skin $skin, int $page_id ): array {
+		$known  = get_post_meta( $page_id, self::META, true );
+		$known  = is_array( $known ) ? $known : array();
+		$values = array( 'menu_id' => (string) absint( $known['menu'] ?? 0 ) );
+		foreach ( Pages::ids( $page_id ) as $slug => $pid ) {
+			$values[ 'page_' . str_replace( '-', '_', $slug ) ] = (string) get_permalink( $pid );
+		}
+		$values['page_home'] = home_url( '/' );
+		$values              = array_merge( $values, Entries::tokens( $skin ) );
+		$values['card_id']   = (string) absint( $known['card'] ?? 0 );
+		return $values;
+	}
+
+	/** @return array<string,int> Part type => post id of the parts of a skin page. */
+	public static function by_type( int $page_id ): array {
+		$known = get_post_meta( $page_id, self::META, true );
+		$out   = array();
+		foreach ( is_array( $known ) ? $known : array() as $type => $id ) {
+			if ( 'menu' !== $type && absint( $id ) && get_post( absint( $id ) ) && 'trash' !== get_post_status( absint( $id ) ) ) {
+				$out[ (string) $type ] = absint( $id );
+			}
+		}
+		return $out;
+	}
+
 	/** @return array<int,int> Post ids of the parts of a skin page. */
 	public static function ids( int $page_id ): array {
 		$known = get_post_meta( $page_id, self::META, true );

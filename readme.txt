@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.18.2
+Stable tag: 0.18.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,9 @@ Two things in the skins can connect to third parties, and only when a visitor or
 Social media links in the skins (Facebook, Instagram and others) are plain links; nothing is loaded from those sites.
 
 == Changelog ==
+
+= 0.18.3 =
+* Change: a skin's other pages, header, footer and templates can have a version saved on the site, like its page (for skin authoring tools). Links to the skin's pages and its menu are kept as the skin's own placeholders.
 
 = 0.18.2 =
 * New: the settings of every skin have their own Header and Footer tabs (logo, name and button; social links, address and opening hours), each with a button that opens the header or footer in the builder.
