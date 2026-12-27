@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.18.3
+* Change: a skin's other pages, header, footer and templates can have a version saved on the site, like its page (for skin authoring tools). Links to the skin's pages and its menu are kept as the skin's own placeholders.
+
 ## 0.18.2
 * New: the settings of every skin have their own Header and Footer tabs (logo, name and button; social links, address and opening hours), each with a button that opens the header or footer in the builder.
 
