@@ -31,7 +31,7 @@ final class Shop {
 	 *
 	 * @param int $known Menu of an earlier import.
 	 */
-	public static function menu( Skin $skin, int $page_id, int $known = 0, array $pages = array() ): int {
+	public static function menu( Skin $skin, int $page_id, int $known = 0, array $pages = array(), bool $preview = false ): int {
 		$items = (array) ( $skin->manifest['menu'] ?? array() );
 		if ( ! $items || ! function_exists( 'wp_create_nav_menu' ) ) {
 			return 0;
@@ -51,13 +51,13 @@ final class Shop {
 		foreach ( (array) wp_get_nav_menu_items( $menu ) as $old ) {
 			wp_delete_post( $old->ID, true );
 		}
-		self::add_items( $skin, $menu, $items, 0, $pages );
+		self::add_items( $skin, $menu, $items, 0, $pages, $preview );
 		return $menu;
 	}
 
 	/** @param array<int,mixed>    $items Menu entries: label, to, optional children.
 	 * @param array<string,int> $pages Page slug => post id. */
-	private static function add_items( Skin $skin, int $menu, array $items, int $parent, array $pages ): void {
+	private static function add_items( Skin $skin, int $menu, array $items, int $parent, array $pages, bool $preview = false ): void {
 		foreach ( $items as $item ) {
 			if ( ! is_array( $item ) || empty( $item['label'] ) ) {
 				continue;
@@ -65,6 +65,10 @@ final class Shop {
 			$url = self::url( (string) ( $item['to'] ?? '' ), $pages );
 			if ( '' === $url ) {
 				continue;
+			}
+			if ( $preview && str_starts_with( (string) ( $item['to'] ?? '' ), 'page:' ) ) {
+				// In a preview every page of the skin is the preview page: a fragment keeps the menu from marking all links as the current page.
+				$url .= '#' . sanitize_title( substr( (string) $item['to'], 5 ) );
 			}
 			$id = wp_update_nav_menu_item(
 				$menu,
@@ -78,7 +82,7 @@ final class Shop {
 				)
 			);
 			if ( ! is_wp_error( $id ) && ! empty( $item['children'] ) && is_array( $item['children'] ) ) {
-				self::add_items( $skin, $menu, $item['children'], (int) $id, $pages );
+				self::add_items( $skin, $menu, $item['children'], (int) $id, $pages, $preview );
 			}
 		}
 	}

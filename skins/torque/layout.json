@@ -549,7 +549,7 @@
    "type": "container",
    "props": {
     "tag": "section",
-    "bg_color": "{{color_accent}}",
+    "bg_color": "#0f1013",
     "text_color": "#ffffff",
     "padding": "56px 20px"
    },

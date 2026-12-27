@@ -427,7 +427,7 @@ def ledger():
         return card([Icon(icon, "m", "square"), H(title, "h3"), T(f"<p>{text}</p>")], border_width="1px", border_style="solid", border_color="#e2e8f0")
 
     def step(n, title, text):
-        return card([H(n, "h2", props={"text_color": "{{color_accent}}"}), H(title, "h3"), T(f"<p>{text}</p>")], light)
+        return card([T(f'<p style="font-size:2.2rem;font-weight:700;line-height:1;margin:0;color:{{{{color_accent}}}}">{n}</p>'), H(title, "h3"), T(f"<p>{text}</p>")], light)
 
     def faq(q, a):
         return stack([H(q, "h3"), T(f"<p>{a}</p>")], "8px")
