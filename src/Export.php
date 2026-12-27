@@ -22,12 +22,25 @@ final class Export {
 	 * @return array{layout:array<string,mixed>,warnings:string[]}|null
 	 */
 	public static function layout( Skin $skin, array $tree, array $values ): ?array {
-		$orig = $skin->layout();
-		if ( ! $orig ) {
+		return self::layout_of( $skin, $skin->layout(), $tree, $values );
+	}
+
+	/**
+	 * Same for any layout of a skin: its page, one of its other pages or one of its parts (Skin::part_layout()).
+	 * For the other pages and the parts, $values also hold the tokens they were built with (see Parts::tokens()).
+	 *
+	 * @param Skin                     $skin   Skin.
+	 * @param array<string,mixed>|null $orig   The skin's layout the post was built from.
+	 * @param array<string,mixed>      $tree   Current tree of the post from the builder.
+	 * @param array<string,string>     $values Values the post was built with.
+	 * @return array{layout:array<string,mixed>,warnings:string[]}|null
+	 */
+	public static function layout_of( Skin $skin, ?array $orig, array $tree, array $values ): ?array {
+		if ( ! $orig || ! isset( $orig['root'] ) || ! is_array( $orig['root'] ) ) {
 			return null;
 		}
-		// What the skin produced for this page, as the builder stored it: a value still equal to it was not edited.
-		$built    = Builder::build( $skin, $values );
+		// What the skin produced for this post, as the builder stored it: a value still equal to it was not edited.
+		$built    = Builder::build_layout( $orig, $skin, $values );
 		$expected = array();
 		self::index( $built ? (array) ( Bridge::sanitize( $built )['root'] ?? array() ) : array(), $expected );
 		$values   = Builder::values( array_merge( $skin->defaults(), $values ), $skin );

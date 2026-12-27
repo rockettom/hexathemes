@@ -1,11 +1,12 @@
-"""Skin studio files from WordPress (HexaThemes > Skin studio > Download changes) into the repository.
+"""Skin studio files from WordPress (HexaStudio > Skórki > Pobierz zmiany) into the repository.
 
     python3 tools/skins/studio.py import <hexathemes-studio-....json>   # split into tools/skins/overrides/
     python3 tools/skins/skins.py .                                      # regenerate (applies the overrides)
 
-overrides/<slug>.json         saved page layout ("Save as the skin's version"), used by dsl.write()
+overrides/<slug>.json         saved page layout (HexaStudio: default version of the skin), used by dsl.write()
 overrides/<slug>.studio.json  studio settings, applied by apply() after the skins are generated
                               (mirror of HexaStudio\\Patch::apply() / apply_layout() in PHP)
+overrides/<slug>/pages/*.json, overrides/<slug>/parts/*.json  saved other pages, header, footer, templates (apply())
 """
 import json, os, sys
 
@@ -88,6 +89,21 @@ def apply(repo):
         _dump(os.path.join(src, "skin.json"), m)
         _dump(os.path.join(src, "layout.json"), apply_layout(_load(os.path.join(src, "layout.json")), patch))
         print("studio", slug, m.get("tier", "free"))
+    # Saved versions of other pages and parts (overrides/<slug>/pages/<name>.json, overrides/<slug>/parts/<name>.json).
+    for slug in sorted(os.listdir(OVERRIDES)):
+        own = os.path.join(OVERRIDES, slug)
+        if not os.path.isdir(own):
+            continue
+        src = next((os.path.join(repo, d, slug) for d in ("skins", "skins-pro") if os.path.isdir(os.path.join(repo, d, slug))), None)
+        if not src:
+            continue  # a PRO skin in the Free repository
+        for sub in ("pages", "parts"):
+            for fn in sorted(os.listdir(os.path.join(own, sub))) if os.path.isdir(os.path.join(own, sub)) else []:
+                target = os.path.join(src, sub, fn)
+                assert os.path.exists(target), ("no such file in the skin", slug, sub, fn)
+                data = _load(os.path.join(own, sub, fn))
+                _dump(target, {"version": data.get("version", 2), "root": data["root"]})
+                print("override", slug, sub + "/" + fn)
 
 
 def import_file(path):
@@ -102,6 +118,12 @@ def import_file(path):
         if entry.get("layout"):
             _dump(os.path.join(OVERRIDES, slug + ".json"), {"version": entry["layout"].get("version", 2), "root": entry["layout"]["root"]})
             print("layout  ", slug)
+        for name, layout in (entry.get("files") or {}).items():
+            sub, _, fn = name.partition("/")
+            assert sub in ("pages", "parts") and fn.endswith(".json") and fn[:-5].replace("-", "").isalnum(), name
+            os.makedirs(os.path.join(OVERRIDES, slug, sub), exist_ok=True)
+            _dump(os.path.join(OVERRIDES, slug, sub, fn), {"version": layout.get("version", 2), "root": layout["root"]})
+            print("layout  ", slug, name)
 
 
 if __name__ == "__main__":

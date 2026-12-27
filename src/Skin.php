@@ -377,6 +377,11 @@ final class Skin {
 		if ( 1 !== preg_match( '#^(parts|pages)/[a-z0-9-]{1,40}\.json$#', $file ) || ! is_readable( $this->dir . '/' . $file ) ) {
 			return null;
 		}
+		// The site's own saved version of this part or page (saved in the private HexaStudio tool) wins over the packaged one.
+		$own = self::own_layout( $this->slug, $file );
+		if ( null !== $own ) {
+			return $own;
+		}
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
 		$data = json_decode( (string) file_get_contents( $this->dir . '/' . $file ), true );
 		return is_array( $data ) && isset( $data['root'] ) && is_array( $data['root'] ) ? $this->translated( $data ) : null;
@@ -409,7 +414,7 @@ final class Skin {
 		) : array( 'categories' => array(), 'products' => array() );
 	}
 
-	/** Option holding the site's own saved versions of skin layouts (slug => layout), not autoloaded. */
+	/** Option holding the site's own saved versions of skin layouts, not autoloaded: "<slug>" (the page) or "<slug>/<parts|pages>/<name>.json" => layout. */
 	public const OWN_LAYOUTS = 'hexathemes_layouts';
 
 	/** @return array<string,array<string,mixed>> */
@@ -418,31 +423,57 @@ final class Skin {
 		return is_array( $all ) ? $all : array();
 	}
 
+	/** Key of a saved layout: the skin's page ($file empty) or one of its part or page files; empty for a wrong file name. */
+	private static function own_key( string $slug, string $file ): string {
+		if ( '' === $file ) {
+			return sanitize_key( $slug );
+		}
+		return 1 === preg_match( '#^(parts|pages)/[a-z0-9-]{1,40}\.json$#', $file ) ? sanitize_key( $slug ) . '/' . $file : '';
+	}
+
 	/**
 	 * The site's own saved version of a skin's layout, or null when the site uses the one from the plugin.
 	 *
+	 * @param string $file Empty for the skin's page, or a part or page file of the skin (parts/header.json, pages/about.json).
 	 * @return array<string,mixed>|null
 	 */
-	public static function own_layout( string $slug ): ?array {
-		$layout = self::own_layouts()[ sanitize_key( $slug ) ] ?? null;
-		return is_array( $layout ) ? $layout : null;
+	public static function own_layout( string $slug, string $file = '' ): ?array {
+		$key    = self::own_key( $slug, $file );
+		$layout = '' !== $key ? ( self::own_layouts()[ $key ] ?? null ) : null;
+		return is_array( $layout ) && isset( $layout['root'] ) && is_array( $layout['root'] ) ? $layout : null;
 	}
 
 	/** @param array<string,mixed> $layout */
-	public static function save_own_layout( string $slug, array $layout ): bool {
-		$all                          = self::own_layouts();
-		$all[ sanitize_key( $slug ) ] = $layout;
-		return update_option( self::OWN_LAYOUTS, $all, false ) || self::own_layout( $slug ) === $layout;
+	public static function save_own_layout( string $slug, array $layout, string $file = '' ): bool {
+		$key = self::own_key( $slug, $file );
+		if ( '' === $key ) {
+			return false;
+		}
+		$all         = self::own_layouts();
+		$all[ $key ] = $layout;
+		return update_option( self::OWN_LAYOUTS, $all, false ) || self::own_layout( $slug, $file ) === $layout;
 	}
 
-	public static function delete_own_layout( string $slug ): void {
+	public static function delete_own_layout( string $slug, string $file = '' ): void {
 		$all = self::own_layouts();
-		unset( $all[ sanitize_key( $slug ) ] );
+		unset( $all[ self::own_key( $slug, $file ) ] );
 		if ( $all ) {
 			update_option( self::OWN_LAYOUTS, $all, false );
 		} else {
 			delete_option( self::OWN_LAYOUTS );
 		}
+	}
+
+	/** @return string[] Part and page files of a skin with a saved version on this site. */
+	public static function own_files( string $slug ): array {
+		$prefix = sanitize_key( $slug ) . '/';
+		$out    = array();
+		foreach ( array_keys( self::own_layouts() ) as $key ) {
+			if ( 0 === strpos( (string) $key, $prefix ) ) {
+				$out[] = substr( (string) $key, strlen( $prefix ) );
+			}
+		}
+		return $out;
 	}
 
 	public function has_own_layout(): bool {
