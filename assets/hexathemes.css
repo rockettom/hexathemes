@@ -17,6 +17,7 @@
 .hexathemes [hidden]{display:none!important}
 .hexathemes h2 small{margin-left:6px;font-weight:400;color:#646970}
 .hxt-badge--front{background:#dbeafe;color:#1e3a8a}
+.hxt-mine form{display:inline-block;margin-left:4px}
 .hxt-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
 .hxt-filters{display:inline-flex;flex-wrap:wrap;gap:4px;margin:12px 0 0;padding:3px;border-radius:8px;background:#dcdcde}
 .hxt-filters button{padding:7px 14px;border:0;border-radius:6px;background:transparent;color:#1d2327;font:inherit;font-weight:500;cursor:pointer}

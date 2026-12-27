@@ -478,7 +478,7 @@ final class Screen {
 
 	private static function notice( string $msg ): void {
 		$map = array(
-			'imported' => array( 'success', __( 'Skin imported as a draft page. Customize it below, then publish it from the page editor.', 'hexathemes' ) ),
+			'imported' => array( 'success', __( 'Skin imported as a draft page. Customize it below, then use it as the theme of the site.', 'hexathemes' ) ),
 			'saved'    => array( 'success', __( 'Skin updated.', 'hexathemes' ) ),
 			'license'  => array( 'error', __( 'This skin needs an active HexaThemes PRO licence.', 'hexathemes' ) ),
 			'modules'  => array( 'error', __( 'This skin needs HexaAddOns modules that are switched off. Open HexaAddOns > Modules and switch on "Header, footer & menu" and "WooCommerce".', 'hexathemes' ) ),
@@ -569,7 +569,7 @@ final class Screen {
 			echo '<div class="hxt-card hxt-card--skin" data-kinds="' . esc_attr( implode( ' ', self::kinds( $skin ) ) ) . '">';
 			echo '<a class="hxt-thumb" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener" title="' . esc_attr__( 'Open a full preview in a new tab', 'hexathemes' ) . '">';
 			if ( '' !== $thumb ) {
-				echo '<img src="' . esc_url( $thumb ) . '" alt="' . esc_attr( sprintf( /* translators: %s: skin name */ __( 'Preview of the skin %s', 'hexathemes' ), $skin->name() ) ) . '" loading="lazy" width="640" height="480">';
+				echo '<img src="' . esc_url( $thumb ) . '" alt="' . esc_attr( sprintf( /* translators: %s: skin name */ __( 'Preview of the skin %s', 'hexathemes' ), $skin->name() ) ) . '" loading="lazy" width="1200" height="900">';
 			} else {
 				echo '<span class="hxt-thumb__empty" style="background:linear-gradient(135deg,' . esc_attr( $skin->colour( 'color_dark', '#1d2327' ) ) . ',' . esc_attr( $skin->colour( 'color_accent', '#2271b1' ) ) . ')">' . esc_html( $skin->name() ) . '</span>';
 			}
@@ -708,6 +708,9 @@ final class Screen {
 				$confirm = sprintf( __( 'Move the page "%s" to the trash? You can restore it from Pages > Trash.', 'hexathemes' ), get_the_title( $p ) );
 				echo '<a class="hxt-delete" href="' . esc_url( $del ) . '" onclick="return confirm(' . esc_attr( (string) wp_json_encode( $confirm ) ) . ');">' . esc_html__( 'Delete', 'hexathemes' ) . '</a>';
 			}
+			if ( $skin ) {
+				self::theme_button( $p->ID, false );
+			}
 			echo '</td></tr>';
 		}
 		echo '</tbody></table>';
@@ -806,8 +809,8 @@ final class Screen {
 		echo '</section>';
 	}
 
-	/** "Set as the front page", or a note that it already is. */
-	private static function theme_button( int $post_id ): void {
+	/** The main step: the skin becomes the theme of the site. Or a note that it already is. */
+	public static function theme_button( int $post_id, bool $main = true ): void {
 		if ( Theme::page() === $post_id ) {
 			echo '<span class="hxt-badge hxt-badge--front">' . esc_html__( 'Active theme', 'hexathemes' ) . '</span>';
 			return;
@@ -817,21 +820,23 @@ final class Screen {
 		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="hexathemes_theme"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
 		wp_nonce_field( 'hexathemes_theme_' . $post_id );
-		echo '<button class="button button-primary" type="submit">' . esc_html__( 'Publish and use as the theme of the site', 'hexathemes' ) . '</button></form>';
+		$text = 'publish' === get_post_status( $post_id ) ? __( 'Use as the theme of the site', 'hexathemes' ) : __( 'Publish and use as the theme of the site', 'hexathemes' );
+		echo '<button class="button' . ( $main ? ' button-primary' : '' ) . '" type="submit">' . esc_html( $text ) . '</button></form>';
 	}
 
+	/** Only the front page, the theme stays: the second choice, or the main one where themes cannot be installed. */
 	private static function front_button( int $post_id ): void {
 		if ( 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $post_id ) {
 			echo '<span class="hxt-badge hxt-badge--front">' . esc_html__( 'Front page', 'hexathemes' ) . '</span>';
 			return;
 		}
-		if ( ! current_user_can( 'publish_pages' ) ) {
+		if ( ! current_user_can( 'publish_pages' ) || Theme::page() === $post_id ) {
 			return;
 		}
 		$draft = 'publish' !== get_post_status( $post_id );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="hexathemes_front"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
 		wp_nonce_field( 'hexathemes_front_' . $post_id );
-		echo '<button class="button button-primary" type="submit">' . esc_html( $draft ? __( 'Publish and set as the front page', 'hexathemes' ) : __( 'Set as the front page', 'hexathemes' ) ) . '</button></form>';
+		echo '<button class="button' . ( Theme::allowed() ? '' : ' button-primary' ) . '" type="submit">' . esc_html( $draft ? __( 'Publish only as the front page', 'hexathemes' ) : __( 'Set only as the front page', 'hexathemes' ) ) . '</button></form>';
 	}
 
 	/** Shop skin: where its header, footer and shop templates are, sample products. */

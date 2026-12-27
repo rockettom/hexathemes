@@ -4,81 +4,42 @@ namespace HexaThemes;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The skin in use on Appearance > Themes: a tile next to the active theme, with a button to the skin settings.
- * It is only a tile in the list; the site keeps running its real theme.
+ * Our themes on Appearance > Themes: the button of the active one leads to the skin settings. When a skin is only the front
+ * page and another theme runs the site, a notice says so and has the button that makes the skin the theme.
  */
 final class Theme_Tile {
 
 	public static function init(): void {
-		add_filter( 'wp_prepare_themes_for_js', array( self::class, 'add' ) );
-		add_action( 'admin_enqueue_scripts', array( self::class, 'style' ) );
+		add_filter( 'wp_prepare_themes_for_js', array( self::class, 'link' ) );
+		add_action( 'admin_notices', array( self::class, 'notice' ) );
 	}
 
 	/**
 	 * @param mixed $themes Themes prepared for the screen.
 	 * @return mixed
 	 */
-	public static function add( $themes ) {
-		if ( ! is_array( $themes ) || ! current_user_can( Screen::CAP ) ) {
-			return $themes;
+	public static function link( $themes ) {
+		$name = get_stylesheet();
+		if ( is_array( $themes ) && current_user_can( Screen::CAP ) && ( Theme::page() || Own::active() ) && isset( $themes[ $name ]['actions'] ) ) {
+			$themes[ $name ]['actions']['customize'] = Screen::settings_url();
 		}
-		if ( Theme::page() || Own::active() ) { // the skin is the active theme itself: only its button leads to our settings.
-			$name = get_stylesheet();
-			if ( isset( $themes[ $name ]['actions'] ) ) {
-				$themes[ $name ]['actions']['customize'] = Screen::settings_url();
-			}
-			return $themes;
-		}
-		$id   = Screen::active();
-		$skin = $id ? Shop::skin( $id ) : null;
-		if ( ! $skin ) {
-			return $themes;
-		}
-		$tile = array(
-			'id'           => 'hexathemes-skin',
-			'name'         => $skin->name(),
-			'screenshot'   => array_filter( array( $skin->thumbnail_url() ) ),
-			/* translators: %s: title of the page made from the skin */
-			'description'  => $skin->description() . ' ' . sprintf( __( 'Page made from this skin: %s.', 'hexathemes' ), get_the_title( $id ) ),
-			'author'       => 'HexaThemes',
-			'authorAndUri' => 'HexaThemes',
-			'version'      => $skin->version(),
-			'tags'         => '',
-			'parent'       => false,
-			'active'       => true,
-			'hasUpdate'    => false,
-			'hasPackage'   => false,
-			'update'       => false,
-			'actions'      => array(
-				'activate'  => null,
-				'customize' => Screen::settings_url(),
-				'delete'    => null,
-			),
-		);
-		$out = array();
-		foreach ( $themes as $key => $theme ) {
-			$out[ $key ] = $theme;
-			if ( ! empty( $theme['active'] ) ) {
-				// Other keys the screen expects (compatibility, auto-updates...) come from the real theme, without its update controls.
-				$out['hexathemes-skin']               = array_merge( $theme, $tile );
-				$out['hexathemes-skin']['autoupdate'] = array(
-					'enabled'   => false,
-					'supported' => false,
-					'forced'    => null,
-				);
-			}
-		}
-		return $out;
+		return $themes;
 	}
 
-	/** WordPress labels the first tiles "Active:"; ours says "Skin:". */
-	public static function style( $hook ): void {
-		if ( 'themes.php' !== $hook ) {
+	public static function notice(): void {
+		$screen = get_current_screen();
+		if ( ! $screen || 'themes' !== $screen->id || ! current_user_can( Screen::CAP ) || ! Theme::allowed() || Theme::page() || Own::active() ) {
 			return;
 		}
-		$label = (string) wp_json_encode( __( 'Skin:', 'hexathemes' ) . ' ', JSON_HEX_TAG | JSON_UNESCAPED_UNICODE );
-		wp_register_style( 'hexathemes-tile', false, array(), HEXATHEMES_VERSION );
-		wp_enqueue_style( 'hexathemes-tile' );
-		wp_add_inline_style( 'hexathemes-tile', '.theme[data-slug="hexathemes-skin"] .theme-name span{font-size:0}.theme[data-slug="hexathemes-skin"] .theme-name span::before{content:' . $label . ';font-size:15px;font-weight:600}' );
+		$front = 'page' === get_option( 'show_on_front' ) ? absint( get_option( 'page_on_front' ) ) : 0;
+		$skin  = $front ? Shop::skin( $front ) : null;
+		if ( ! $skin ) {
+			return;
+		}
+		/* translators: 1: skin name, 2: name of the active theme */
+		$text = sprintf( __( 'The skin %1$s is only the front page. The theme of the site is still %2$s, so it cannot be deleted.', 'hexathemes' ), $skin->name(), wp_get_theme()->get( 'Name' ) );
+		echo '<div class="notice notice-info"><p>' . esc_html( $text ) . '</p>';
+		Screen::theme_button( $front );
+		echo '<p></p></div>';
 	}
 }

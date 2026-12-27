@@ -2,7 +2,7 @@
 /**
  * Renders every skin (sample content) to a standalone HTML file for thumbnails.
  * Usage: php tools/skins/render-html.php <hexabuilder-plugin-folder> <output-folder>
- * Then screenshot each file at 1280x960 (e.g. headless Chrome) and save it as skins/<slug>/thumbnail.jpg, 640x480.
+ * Then screenshot each file at 1280x960 (e.g. headless Chrome) and compare it with skins/<slug>/thumbnail.webp (made by pictures.mjs).
  */
 /**
  * Standalone unit tests (no WordPress needed): php tests/run.php

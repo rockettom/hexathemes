@@ -6,8 +6,9 @@
 
 - `python3 tools/skins/skins.py .` regenerates the free skins (layout.json + skin.json) from `skins.py`.
   Edit the Python source, not the JSON.
-- Thumbnails are screenshots of the imported skin on a test site with HexaAddOns (1280x960, sample photos on), saved as
-  `skins/<slug>/thumbnail.webp` (640x480, quality ~72). Set up the site with `tests/ci/make-site.sh` of HexaBuilder.
+- Thumbnails (`thumbnail.webp`, 1200x900) are also the pictures under Appearance > Themes. `pictures.mjs` makes them on a
+  test site with HexaAddOns (`tests/ci/make-site.sh` of HexaBuilder): `node tools/skins/pictures.mjs <url> [skin,skin]`.
+  The trade shown on the picture is in `pictures.json`. Use a new site for each shop skin.
   `php tools/skins/render-html.php <hexabuilder-folder> <out>` renders a skin to plain HTML, without add-ons.
 - HexaAddOns widgets (`hxa/*`) come from the helpers in `addons.py`. Every one of them needs a fallback for sites without
   HexaAddOns, and every module used is listed in `"addons"` of skin.json. Site-wide settings of modules are in `"extras"`.
