@@ -350,10 +350,10 @@ final class Screen {
 			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'theme_failed' ) ) );
 			exit;
 		}
+		switch_theme( $name ); // before publishing, so that the page brings its header and footer as the theme of the site.
 		if ( 'publish' !== get_post_status( $id ) ) {
 			wp_publish_post( $id );
 		}
-		switch_theme( $name );
 		Theme::on_switch();
 		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'theme' ) ) );
 		exit;

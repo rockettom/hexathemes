@@ -89,6 +89,7 @@ for (const s of skins) {
     await page.goto(BASE + '/wp-admin/themes.php');
     if (await page.locator(`.theme.active[data-slug="hexa-${s.slug}"]`).count() !== 1) problems.push(`${s.slug} theme: not the active theme`);
     await checkFront(BASE + '/', `${s.slug} theme front`);
+    if (await page.evaluate(() => { const c = getComputedStyle(document.body); return parseFloat(c.paddingLeft) + parseFloat(c.paddingRight); }) > 0) problems.push(`${s.slug} theme: strips along the edges of the page`);
     if (await page.locator('.hxb-w').count() === 0) problems.push(`${s.slug} theme: the front page is not the skin page`);
     await checkFront(BASE + '/?p=1', `${s.slug} theme post`);
   } else problems.push(`${s.slug} theme: no button`);

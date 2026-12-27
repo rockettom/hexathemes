@@ -93,6 +93,7 @@ final class Theme {
 		if ( 'onepage' !== $skin->page_type() ) {
 			Shop::activate( $id );
 		}
+		Parts::only( $id );
 	}
 
 	/** Colours and fonts from the skin settings, over the ones in theme.json. */
@@ -182,7 +183,6 @@ final class Theme {
 			'styles'        => array(
 				'color'      => array( 'background' => 'var:preset|color|base', 'text' => 'var:preset|color|contrast' ),
 				'typography' => array_filter( array( 'fontFamily' => $skin->fonts() ? 'var:preset|font-family|body' : '', 'fontSize' => $type['body'], 'lineHeight' => '1.65' ) ),
-				'spacing'    => array( 'padding' => array( 'left' => '24px', 'right' => '24px' ) ),
 				'elements'   => array(
 					'heading' => $head,
 					'h1'      => array( 'typography' => array( 'fontSize' => $type['h2'] ) ),
@@ -206,15 +206,19 @@ final class Theme {
 		return array( 'text' => $text, 'copy' => $copy );
 	}
 
-	/** @return array<string,string> Templates for what the skin page does not cover: posts, other pages, lists, 404. */
+	/**
+	 * The side padding is in the templates, not in theme.json: on the skin's own pages it would show as a strip along the edges.
+	 *
+	 * @return array<string,string> Templates for what the skin page does not cover: posts, other pages, lists, 404.
+	 */
 	private static function templates(): array {
-		$main  = '<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"64px","bottom":"64px"},"margin":{"top":"0"}}},"layout":{"type":"constrained"}} -->' . "\n" . '<main class="wp-block-group" style="margin-top:0;padding-top:64px;padding-bottom:64px">';
+		$main  = '<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"64px","right":"24px","bottom":"64px","left":"24px"},"margin":{"top":"0"}}},"layout":{"type":"constrained"}} -->' . "\n" . '<main class="wp-block-group" style="margin-top:0;padding-top:64px;padding-right:24px;padding-bottom:64px;padding-left:24px">';
 		$wrap  = static fn( string $in ): string => '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' . "\n" . $main . $in . "</main>\n<!-- /wp:group -->\n" . '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' . "\n";
 		$loop  = '<!-- wp:query {"query":{"inherit":true}} --><div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"48px"}}} --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-title {"isLink":true} /--><!-- wp:post-date /--><!-- wp:post-excerpt /--><!-- /wp:post-template --><!-- wp:query-pagination --><!-- wp:query-pagination-previous /--><!-- wp:query-pagination-numbers /--><!-- wp:query-pagination-next /--><!-- /wp:query-pagination --><!-- wp:query-no-results --><!-- wp:search {"showLabel":false} /--><!-- /wp:query-no-results --></div><!-- /wp:query -->';
 		$title = '<!-- wp:post-title {"level":1} /-->';
 		return array(
-			'parts/header.html'      => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group" style="padding-top:20px;padding-bottom:20px"><!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between"}} --><div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex"}} --><div class="wp-block-group"><!-- wp:site-logo {"width":120} /--><!-- wp:site-title {"level":0} /--></div><!-- /wp:group --><!-- wp:navigation /--></div><!-- /wp:group --></div><!-- /wp:group -->' . "\n",
-			'parts/footer.html'      => '<!-- wp:group {"backgroundColor":"contrast","textColor":"base","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}},"spacing":{"padding":{"top":"32px","bottom":"32px"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group has-base-color has-contrast-background-color has-text-color has-background has-link-color" style="padding-top:32px;padding-bottom:32px"><!-- wp:site-title {"level":0} /--></div><!-- /wp:group -->' . "\n",
+			'parts/header.html'      => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"20px","right":"24px","bottom":"20px","left":"24px"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group" style="padding-top:20px;padding-right:24px;padding-bottom:20px;padding-left:24px"><!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between"}} --><div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex"}} --><div class="wp-block-group"><!-- wp:site-logo {"width":120} /--><!-- wp:site-title {"level":0} /--></div><!-- /wp:group --><!-- wp:navigation /--></div><!-- /wp:group --></div><!-- /wp:group -->' . "\n",
+			'parts/footer.html'      => '<!-- wp:group {"backgroundColor":"contrast","textColor":"base","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}},"spacing":{"padding":{"top":"32px","right":"24px","bottom":"32px","left":"24px"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group has-base-color has-contrast-background-color has-text-color has-background has-link-color" style="padding-top:32px;padding-right:24px;padding-bottom:32px;padding-left:24px"><!-- wp:site-title {"level":0} /--></div><!-- /wp:group -->' . "\n",
 			'templates/index.html'   => $wrap( $loop ),
 			'templates/archive.html' => $wrap( '<!-- wp:query-title {"type":"archive"} /-->' . $loop ),
 			'templates/search.html'  => $wrap( '<!-- wp:query-title {"type":"search"} /-->' . $loop ),
