@@ -41,14 +41,22 @@ final class Parts {
 			}
 			return;
 		}
-		delete_post_meta( $post->ID, self::WAIT );
-		$skin = Shop::skin( $post->ID );
+		if ( Theme::page() && Theme::page() !== $post->ID ) {
+			return; // another skin is the theme of the site: this one keeps waiting until it becomes the theme.
+		}
+		self::dress( $post->ID );
+	}
+
+	/** Give the whole site the header, footer, templates and subpages of a skin page that was waiting. */
+	private static function dress( int $page_id ): void {
+		$skin = Shop::skin( $page_id );
+		delete_post_meta( $page_id, self::WAIT );
 		if ( ! $skin ) {
 			return;
 		}
-		self::extras( $skin, $post->ID );
-		Shop::activate( $post->ID );
-		foreach ( Pages::ids( $post->ID ) as $sub ) { // the menu links to them.
+		self::extras( $skin, $page_id );
+		Shop::activate( $page_id );
+		foreach ( Pages::ids( $page_id ) as $sub ) { // the menu links to them.
 			if ( 'draft' === get_post_status( $sub ) ) {
 				// A draft may carry the address of a page the site already has ("contact"); wp_publish_post() would keep it.
 				wp_update_post(
@@ -60,7 +68,7 @@ final class Parts {
 				);
 			}
 		}
-		$known = get_post_meta( $post->ID, self::META, true );
+		$known = get_post_meta( $page_id, self::META, true );
 		foreach ( $skin->parts() as $def ) {
 			$id = absint( is_array( $known ) ? ( $known[ $def['type'] ] ?? 0 ) : 0 );
 			if ( ! $id || ! get_post( $id ) || 'trash' === get_post_status( $id ) ) {
@@ -69,6 +77,24 @@ final class Parts {
 			delete_post_meta( $id, '_hxa_part_only' );
 			self::meta( $id, $def );
 			wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) ); // also clears the list of headers and templates HexaAddOns keeps.
+		}
+	}
+
+	/** The skin became the theme of the site: only its own header, footer and templates stay on, those of other skins become drafts. */
+	public static function only( int $page_id ): void {
+		if ( get_post_meta( $page_id, self::WAIT, true ) ) {
+			self::dress( $page_id );
+		}
+		foreach ( get_posts( array( 'post_type' => array_values( array_unique( self::CPT ) ), 'post_status' => array( 'publish', 'draft' ), 'meta_key' => self::MARK, 'fields' => 'ids', 'numberposts' => -1 ) ) as $id ) { // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only when the theme changes.
+			$home = absint( get_post_meta( $id, self::HOME, true ) );
+			// Parts of previews and of waiting skins show on their own pages only, and cards nowhere by themselves.
+			if ( ! $home || 'hexa_card' === get_post_type( $id ) || metadata_exists( 'post', $home, Preview::META ) || get_post_meta( $home, self::WAIT, true ) ) {
+				continue;
+			}
+			$status = $home === $page_id ? 'publish' : 'draft';
+			if ( get_post_status( $id ) !== $status ) {
+				wp_update_post( array( 'ID' => $id, 'post_status' => $status ) );
+			}
 		}
 	}
 

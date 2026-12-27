@@ -79,6 +79,20 @@ for (const s of skins) {
     const n = await page.locator('.hxb-row').count();
     if (!n) problems.push(`${s.slug} editor: no nodes visible in the editor`);
   } catch (e) { problems.push(`${s.slug} editor: did not open (${e.message.slice(0, 80)})`); }
+  // The skin as the theme of the site: a real theme, its settings under Appearance, posts and the 404 page in its style.
+  cur = `${s.slug} theme`;
+  await page.goto(`${GAL}&skin=${id}`);
+  const use = page.locator('form:has(input[value=hexathemes_theme]) button');
+  if (await use.count()) {
+    await Promise.all([page.waitForNavigation({ timeout: 90000 }), use.click()]);
+    if (!/themes\.php\?page=hexathemes-settings&hexathemes_msg=theme$/.test(page.url())) problems.push(`${s.slug} theme: ended on ${page.url()}`);
+    await page.goto(BASE + '/wp-admin/themes.php');
+    if (await page.locator(`.theme.active[data-slug="hexa-${s.slug}"]`).count() !== 1) problems.push(`${s.slug} theme: not the active theme`);
+    await checkFront(BASE + '/', `${s.slug} theme front`);
+    if (await page.evaluate(() => { const c = getComputedStyle(document.body); return parseFloat(c.paddingLeft) + parseFloat(c.paddingRight); }) > 0) problems.push(`${s.slug} theme: strips along the edges of the page`);
+    if (await page.locator('.hxb-w').count() === 0) problems.push(`${s.slug} theme: the front page is not the skin page`);
+    await checkFront(BASE + '/?p=1', `${s.slug} theme post`);
+  } else problems.push(`${s.slug} theme: no button`);
   const p = problems.slice(before);
   out(`${p.length ? 'FAIL' : 'ok  '} ${s.slug} (page ${id}, ${links.length} links, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
   p.forEach(x => out('       ' + x));
