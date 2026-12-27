@@ -5,6 +5,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Finds the skins shipped with the plugin (skins/<slug>/) and any added through the hexathemes_skin_dirs filter.
+ * When a skin is in two folders, the first one with all its files counts.
  */
 final class Registry {
 
@@ -26,7 +27,7 @@ final class Registry {
 		$skins = array();
 		foreach ( $dirs as $dir ) {
 			$skin = is_string( $dir ) ? Skin::from_dir( $dir ) : null;
-			if ( $skin && ! isset( $skins[ $skin->slug ] ) ) {
+			if ( $skin && ( ! isset( $skins[ $skin->slug ] ) || ( $skin->complete() && ! $skins[ $skin->slug ]->complete() ) ) ) {
 				$skins[ $skin->slug ] = $skin;
 			}
 		}
@@ -38,5 +39,33 @@ final class Registry {
 	public static function get( string $slug, string $lang = '' ): ?Skin {
 		$skin = self::all()[ $slug ] ?? null;
 		return $skin && '' !== $lang ? $skin->in( $lang ) : $skin;
+	}
+
+	/**
+	 * A skin with all its files, for everything that reads its layouts and photos.
+	 *
+	 * @param string $lang  Language of the texts, see get().
+	 * @param bool   $fresh A new import: newer files are welcome. False: what is here will do.
+	 * @return Skin|\WP_Error|null Null: no such skin. WP_Error: its files could not be fetched; the code is a notice of Screen.
+	 */
+	public static function ready( string $slug, string $lang = '', bool $fresh = false ) {
+		$skin = self::get( $slug );
+		if ( ! $skin ) {
+			return null;
+		}
+		/**
+		 * Fetch the files of a skin that is not complete, or has newer files.
+		 *
+		 * @param true|\WP_Error $done  Result.
+		 * @param Skin           $skin  Skin.
+		 * @param bool           $fresh Look for newer files too.
+		 */
+		$done        = apply_filters( 'hexathemes_skin_files', true, $skin, $fresh );
+		self::$cache = null;
+		$skin        = self::get( $slug, $lang );
+		if ( $skin && $skin->complete() ) {
+			return $skin; // also when only the check for newer files failed.
+		}
+		return is_wp_error( $done ) ? $done : null;
 	}
 }

@@ -2,6 +2,10 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.18.0
+
+- Internal: the parts of a skin (card, layouts, photos) can be loaded separately; new hooks `hexathemes_skin_files`, `hexathemes_preview_url`, `hexathemes_notices`, `hexathemes_gallery`, `hexathemes_skin_card`. The free skins stay in the plugin.
+
 ## 0.17.3
 * Change: the "Skin version" tab is gone from the skin settings. Saving a page as a skin's default version is now a tool for skin authors, outside the plugin.
 

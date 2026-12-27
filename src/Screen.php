@@ -156,6 +156,11 @@ final class Screen {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'license' ) ) );
 			exit;
 		}
+		$skin = Registry::ready( $slug, self::content_locale(), true );
+		if ( ! $skin instanceof Skin ) {
+			wp_safe_redirect( self::url( array( 'hexathemes_msg' => is_wp_error( $skin ) ? $skin->get_error_code() : 'nokskin' ) ) );
+			exit;
+		}
 		if ( ! empty( $_POST['hexathemes_addons'] ) && Addons::missing( $skin ) && ! isset( $_GET['addons_on'] ) ) {
 			// Their widgets register when a request starts, so the import goes on in a new one (307: the browser sends the same form again).
 			Addons::switch_on( $skin );
@@ -221,6 +226,11 @@ final class Screen {
 		}
 		if ( ! License::allows( $skin ) ) {
 			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'license' ) ) );
+			exit;
+		}
+		$skin = Registry::ready( $meta['slug'], $meta['lang'] );
+		if ( ! $skin instanceof Skin ) {
+			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => is_wp_error( $skin ) ? $skin->get_error_code() : 'nokskin' ) ) );
 			exit;
 		}
 		// The page was changed in the builder after the skin generated it: ask before overwriting.
@@ -437,6 +447,12 @@ final class Screen {
 			'trashed'  => array( 'success', __( 'The page was moved to the trash. You can restore it from Pages > Trash.', 'hexathemes' ) ),
 			'edited'   => array( 'warning', __( 'This page was changed in the builder after the skin generated it. Tick the confirmation box to overwrite those changes.', 'hexathemes' ) ),
 		);
+		/**
+		 * Notices of the Skins screen: code => array( type, text ).
+		 *
+		 * @param array<string,array{0:string,1:string}> $map Notices.
+		 */
+		$map = (array) apply_filters( 'hexathemes_notices', $map );
 		if ( isset( $map[ $msg ] ) ) {
 			printf( '<div class="notice notice-%1$s"><p>%2$s</p></div>', esc_attr( $map[ $msg ][0] ), esc_html( $map[ $msg ][1] ) );
 		}
@@ -485,6 +501,7 @@ final class Screen {
 	}
 
 	private static function render_gallery(): void {
+		do_action( 'hexathemes_gallery' );
 		$skins = Registry::all();
 		self::licence_line();
 		Own::render_offer();
@@ -513,6 +530,7 @@ final class Screen {
 			echo '<p>' . esc_html( $skin->description() ) . '</p>';
 			self::requirements( $skin );
 			self::addons( $skin );
+			do_action( 'hexathemes_skin_card', $skin );
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			echo '<input type="hidden" name="action" value="hexathemes_import"><input type="hidden" name="skin" value="' . esc_attr( $skin->slug ) . '">';
 			wp_nonce_field( 'hexathemes_import' );
