@@ -164,11 +164,11 @@ def haven():
     bar = C([wrap([C([
         C([T("<p><strong>Check-in</strong><br>from 3 pm</p>")], {"grow": 1, "basis": "140px"}), C([T("<p><strong>Check-out</strong><br>by 11 am</p>")], {"grow": 1, "basis": "140px"}),
         C([T("<p><strong>Breakfast</strong><br>included</p>")], {"grow": 1, "basis": "140px"}), C([T("<p><strong>Pets</strong><br>welcome on request</p>")], {"grow": 1, "basis": "140px"}),
-        C([Btn("Book a room", "#book", "primary", "l")], {"grow": 0, "display": "flex", "align": "center"}),
+        C([Btn("Book a room", "#book", "primary", "l")], {"grow": 0, "display": "flex", "align": "center"}, mobile={"basis": "100%", "width": "100%"}),
     ], {"display": "flex", "direction": "row", "wrap": True, "gap": "24px", "align": "center"})], "0")],
         {"tag": "section", "bg_color": WHITE, "text_color": D, "padding": "22px 20px", "border_width": "1px", "border_style": "solid", "border_color": "#e7dfd2"}, name="Booking bar", mobile={"padding": "20px 18px"})
     slide_fb = sect("Hero", [H("{{hero_title}}", "h1"), T("<p>{{hero_text}}</p>"), Btn("Check availability", "#book")], {"bg_color": D, "text_color": WHITE, "padding": "96px 20px"}, gap="16px")
-    s1 = C([slider], {"tag": "section", "bg_color": "#f7f3ec"}, name="Hero", cond="hero_image")
+    s1 = C([C([slider], {"width": "100%", "basis": "100%", "grow": 1})], {"tag": "section", "display": "flex", "direction": "row", "wrap": True, "gap": "0", "align": "stretch", "bg_color": "#f7f3ec"}, name="Hero", cond="hero_image")
     s2 = dict(slide_fb, **{"$unless": "hero_image"})
     return [s1, s2, bar]
 
