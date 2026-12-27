@@ -24,6 +24,7 @@ delete_option( 'hexathemes_shop_page' );
 
 // Which skin page each theme was made for (the themes themselves are kept: one of them may be the active theme).
 delete_option( 'hexathemes_themes' );
+delete_option( 'hexathemes_own' );
 
 // The site's own saved versions of skin layouts ("Save as the skin's version").
 delete_option( 'hexathemes_layouts' );

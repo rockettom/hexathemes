@@ -2,6 +2,9 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.17.0
+* New: "Make a theme from this site" for a site built in HexaBuilder without a skin: the pages keep their look, and the logo, colours, e-mail addresses and texts shared by several pages get settings under Appearance > Theme settings.
+
 ## 0.16.0
 * New: every skin has its own first screen and its own look: a quote form on a photo, tabs for pets, a plan with hotspots, a bento grid of logos, a before and after kitchen, a coffee countdown and more. No two skins start the same way any more.
 * New: each of the nine Free skins also has one section made of widgets the others do not use: tabs, accordion, counters, progress bars, a carousel, image boxes and testimonials.

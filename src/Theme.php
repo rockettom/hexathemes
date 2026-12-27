@@ -19,6 +19,15 @@ final class Theme {
 
 	private const PREFIX = 'hexa-';
 
+	/** Line of style.css that marks our themes. */
+	private const MARK = 'HexaThemes skin: ';
+
+	/** The "templateParts" of theme.json. */
+	public const PARTS = array(
+		array( 'name' => 'header', 'title' => 'Header', 'area' => 'header' ),
+		array( 'name' => 'footer', 'title' => 'Footer', 'area' => 'footer' ),
+	);
+
 	public static function init(): void {
 		add_filter( 'wp_theme_json_data_theme', array( self::class, 'json' ) );
 		add_action( 'after_switch_theme', array( self::class, 'on_switch' ) );
@@ -41,41 +50,62 @@ final class Theme {
 		if ( ! $skin || ! self::allowed() ) {
 			return '';
 		}
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		global $wp_filesystem;
-		// Only when WordPress can write files itself: a form asking for FTP details has no place in this flow.
-		if ( 'direct' !== get_filesystem_method( array(), get_theme_root() ) || ! WP_Filesystem() ) {
-			return '';
-		}
 		$name = self::PREFIX . $skin->slug;
-		$dir  = trailingslashit( get_theme_root() ) . $name;
-		$css  = $dir . '/style.css';
-		// Never touch a folder that somebody else made.
-		if ( $wp_filesystem->exists( $dir ) && ! str_contains( (string) $wp_filesystem->get_contents( $css ), 'HexaThemes skin: ' . $skin->slug ) ) {
+		if ( ! self::write( $name, $skin->slug, self::files( $skin ) ) ) {
 			return '';
-		}
-		$files = self::files( $skin );
-		foreach ( self::folders( $dir, array_keys( $files['text'] + $files['copy'] ) ) as $folder ) {
-			if ( ! $wp_filesystem->is_dir( $folder ) && ! $wp_filesystem->mkdir( $folder, FS_CHMOD_DIR ) ) {
-				return '';
-			}
-		}
-		foreach ( $files['copy'] as $to => $from ) {
-			if ( ! $wp_filesystem->copy( $from, $dir . '/' . $to, true, FS_CHMOD_FILE ) ) {
-				return '';
-			}
-		}
-		foreach ( $files['text'] as $to => $text ) { // style.css is the last one: without it WordPress does not see a half-written theme.
-			if ( ! $wp_filesystem->put_contents( $dir . '/' . $to, $text, FS_CHMOD_FILE ) ) {
-				return '';
-			}
 		}
 		$all          = get_option( self::OPTION, array() );
 		$all          = is_array( $all ) ? $all : array();
 		$all[ $name ] = $page_id;
 		update_option( self::OPTION, $all );
+		return $name;
+	}
+
+	/**
+	 * Write a theme folder.
+	 *
+	 * @param string $name  Folder name.
+	 * @param string $mark  Mark in style.css (see header()) that tells our folders from others.
+	 * @param array{text:array<string,string>,copy:array<string,string>} $files Path in the theme => contents, or file to copy.
+	 */
+	public static function write( string $name, string $mark, array $files ): bool {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		global $wp_filesystem;
+		// Only when WordPress can write files itself: a form asking for FTP details has no place in this flow.
+		if ( 'direct' !== get_filesystem_method( array(), get_theme_root() ) || ! WP_Filesystem() ) {
+			return false;
+		}
+		$dir = trailingslashit( get_theme_root() ) . $name;
+		// Never touch a folder that somebody else made.
+		if ( $wp_filesystem->exists( $dir ) && ! str_contains( (string) $wp_filesystem->get_contents( $dir . '/style.css' ), self::MARK . $mark . "\n" ) ) {
+			return false;
+		}
+		foreach ( self::folders( $dir, array_keys( $files['text'] + $files['copy'] ) ) as $folder ) {
+			if ( ! $wp_filesystem->is_dir( $folder ) && ! $wp_filesystem->mkdir( $folder, FS_CHMOD_DIR ) ) {
+				return false;
+			}
+		}
+		foreach ( $files['copy'] as $to => $from ) {
+			if ( ! $wp_filesystem->copy( $from, $dir . '/' . $to, true, FS_CHMOD_FILE ) ) {
+				return false;
+			}
+		}
+		foreach ( $files['text'] as $to => $text ) { // style.css is the last one: without it WordPress does not see a half-written theme.
+			if ( ! $wp_filesystem->put_contents( $dir . '/' . $to, $text, FS_CHMOD_FILE ) ) {
+				return false;
+			}
+		}
 		wp_clean_themes_cache();
-		return wp_get_theme( $name )->exists() && ! wp_get_theme( $name )->errors() ? $name : '';
+		return wp_get_theme( $name )->exists() && ! wp_get_theme( $name )->errors();
+	}
+
+	/** The style.css of a theme: only the header WordPress reads. */
+	public static function header( string $name, string $description, string $version, string $domain, string $mark ): string {
+		$line = static fn( string $s ): string => trim( (string) preg_replace( '/\s+/', ' ', str_replace( '*/', '', $s ) ) );
+		// "Update URI: false": WordPress.org must never offer another theme of this name as an update.
+		return "/*\nTheme Name: " . $line( $name ) . "\nAuthor: HexaThemes\nDescription: " . $line( $description ) . "\nVersion: " . $line( $version )
+			. "\nRequires at least: 7.0\nRequires PHP: 8.3\nUpdate URI: false\nLicense: GPL-2.0-or-later\nLicense URI: https://www.gnu.org/licenses/gpl-2.0.html\nText Domain: "
+			. $domain . "\n" . self::MARK . $mark . "\n*/\n";
 	}
 
 	/** Our theme was activated, by us or on Appearance > Themes: its page is the front page again. */
@@ -191,34 +221,28 @@ final class Theme {
 					'button'  => array( 'color' => array( 'background' => 'var:preset|color|accent', 'text' => 'var:preset|color|base' ) ),
 				),
 			),
-			'templateParts' => array(
-				array( 'name' => 'header', 'title' => 'Header', 'area' => 'header' ),
-				array( 'name' => 'footer', 'title' => 'Footer', 'area' => 'footer' ),
-			),
+			'templateParts' => self::PARTS,
 		);
 		$text = self::templates();
 		$text['theme.json'] = (string) wp_json_encode( $json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "\n";
-		$line               = static fn( string $s ): string => trim( (string) preg_replace( '/\s+/', ' ', str_replace( '*/', '', $s ) ) );
-		// "Update URI: false": WordPress.org must never offer another theme of this name as an update.
-		$text['style.css'] = "/*\nTheme Name: " . $line( $skin->name() ) . "\nAuthor: HexaThemes\nDescription: " . $line( $skin->description() )
-			. "\nVersion: " . $line( $skin->version() ) . "\nRequires at least: 7.0\nRequires PHP: 8.3\nUpdate URI: false\nLicense: GPL-2.0-or-later\nLicense URI: https://www.gnu.org/licenses/gpl-2.0.html\nText Domain: "
-			. self::PREFIX . $skin->slug . "\nHexaThemes skin: " . $skin->slug . "\n*/\n";
+		$text['style.css']  = self::header( $skin->name(), $skin->description(), $skin->version(), self::PREFIX . $skin->slug, $skin->slug );
 		return array( 'text' => $text, 'copy' => $copy );
 	}
 
 	/**
 	 * The side padding is in the templates, not in theme.json: on the skin's own pages it would show as a strip along the edges.
 	 *
+	 * @param bool $dark The palette has the colours "base" and "contrast": the footer is dark.
 	 * @return array<string,string> Templates for what the skin page does not cover: posts, other pages, lists, 404.
 	 */
-	private static function templates(): array {
+	public static function templates( bool $dark = true ): array {
 		$main  = '<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"64px","right":"24px","bottom":"64px","left":"24px"},"margin":{"top":"0"}}},"layout":{"type":"constrained"}} -->' . "\n" . '<main class="wp-block-group" style="margin-top:0;padding-top:64px;padding-right:24px;padding-bottom:64px;padding-left:24px">';
 		$wrap  = static fn( string $in ): string => '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' . "\n" . $main . $in . "</main>\n<!-- /wp:group -->\n" . '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' . "\n";
 		$loop  = '<!-- wp:query {"query":{"inherit":true}} --><div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"48px"}}} --><!-- wp:post-featured-image {"isLink":true} /--><!-- wp:post-title {"isLink":true} /--><!-- wp:post-date /--><!-- wp:post-excerpt /--><!-- /wp:post-template --><!-- wp:query-pagination --><!-- wp:query-pagination-previous /--><!-- wp:query-pagination-numbers /--><!-- wp:query-pagination-next /--><!-- /wp:query-pagination --><!-- wp:query-no-results --><!-- wp:search {"showLabel":false} /--><!-- /wp:query-no-results --></div><!-- /wp:query -->';
 		$title = '<!-- wp:post-title {"level":1} /-->';
 		return array(
 			'parts/header.html'      => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"20px","right":"24px","bottom":"20px","left":"24px"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group" style="padding-top:20px;padding-right:24px;padding-bottom:20px;padding-left:24px"><!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between"}} --><div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex"}} --><div class="wp-block-group"><!-- wp:site-logo {"width":120} /--><!-- wp:site-title {"level":0} /--></div><!-- /wp:group --><!-- wp:navigation /--></div><!-- /wp:group --></div><!-- /wp:group -->' . "\n",
-			'parts/footer.html'      => '<!-- wp:group {"backgroundColor":"contrast","textColor":"base","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}},"spacing":{"padding":{"top":"32px","right":"24px","bottom":"32px","left":"24px"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group has-base-color has-contrast-background-color has-text-color has-background has-link-color" style="padding-top:32px;padding-right:24px;padding-bottom:32px;padding-left:24px"><!-- wp:site-title {"level":0} /--></div><!-- /wp:group -->' . "\n",
+			'parts/footer.html'      => ( $dark ? '<!-- wp:group {"backgroundColor":"contrast","textColor":"base","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}},' : '<!-- wp:group {"style":{' ) . '"spacing":{"padding":{"top":"32px","right":"24px","bottom":"32px","left":"24px"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group' . ( $dark ? ' has-base-color has-contrast-background-color has-text-color has-background has-link-color' : '' ) . '" style="padding-top:32px;padding-right:24px;padding-bottom:32px;padding-left:24px"><!-- wp:site-title {"level":0} /--></div><!-- /wp:group -->' . "\n",
 			'templates/index.html'   => $wrap( $loop ),
 			'templates/archive.html' => $wrap( '<!-- wp:query-title {"type":"archive"} /-->' . $loop ),
 			'templates/search.html'  => $wrap( '<!-- wp:query-title {"type":"search"} /-->' . $loop ),

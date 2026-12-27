@@ -68,6 +68,16 @@ final class Bridge {
 		return \HexaBuilder\Builder\Storage::load( $post_id );
 	}
 
+	/** The page is built in HexaBuilder. */
+	public static function enabled( int $post_id ): bool {
+		return \HexaBuilder\Builder\Storage::is_enabled( $post_id );
+	}
+
+	/** Template of a page built in HexaBuilder: default, wide or canvas. */
+	public static function template( int $post_id ): string {
+		return \HexaBuilder\Builder\Storage::template( $post_id );
+	}
+
 	public static function editor_url( int $post_id ): string {
 		return \HexaBuilder\Builder\Gutenberg_Bridge::editor_url( $post_id );
 	}

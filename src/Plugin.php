@@ -23,6 +23,7 @@ final class Plugin {
 		add_action( 'admin_notices', array( self::class, 'dependency_notice' ) );
 		if ( Bridge::available() ) {
 			Screen::init();
+			Own::init();
 			Theme_Tile::init();
 			Start::init();
 		}

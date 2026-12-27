@@ -22,7 +22,7 @@ final class Theme_Tile {
 		if ( ! is_array( $themes ) || ! current_user_can( Screen::CAP ) ) {
 			return $themes;
 		}
-		if ( Theme::page() ) { // the skin is the active theme itself: only its button leads to our settings.
+		if ( Theme::page() || Own::active() ) { // the skin is the active theme itself: only its button leads to our settings.
 			$name = get_stylesheet();
 			if ( isset( $themes[ $name ]['actions'] ) ) {
 				$themes[ $name ]['actions']['customize'] = Screen::settings_url();
