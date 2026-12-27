@@ -57,7 +57,7 @@ final class Start {
 			),
 			array(
 				'title'  => __( 'Publish', 'hexathemes' ),
-				'text'   => $live ? __( 'Your page is on the site.', 'hexathemes' ) : __( 'Check the page on a computer and a phone. "Publish and set as the front page" is above the form.', 'hexathemes' ),
+				'text'   => $live ? __( 'Your page is on the site.', 'hexathemes' ) : __( 'Check the page on a computer and a phone. "Publish and use as the theme of the site" is above the form.', 'hexathemes' ),
 				'done'   => $live,
 				'button' => $live ? __( 'View the page', 'hexathemes' ) : __( 'Go to publishing', 'hexathemes' ),
 				'url'    => $live ? (string) get_permalink( $page ) : ( $page ? Screen::settings_url() : '' ),

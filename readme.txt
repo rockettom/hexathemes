@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.17.0
+Stable tag: 0.17.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,15 +78,13 @@ HexaThemes itself sends no data to any external service. Two things in the skins
 
 Social media links in the skins (Facebook, Instagram and others) are plain links; nothing is loaded from those sites.
 
-== Upgrade Notice ==
-
-= 0.12.3 =
-Clear message instead of an empty page when a skin needs a PRO licence that is not active.
-
-= 0.12.2 =
-Small fixes for the WordPress.org release: safer database query, cleaner uninstall.
-
 == Changelog ==
+
+= 0.17.1 =
+* New: pictures of all skins are 1200x900 and show the page on a computer and a phone, the name and the trade.
+* Change: using a skin as the theme of the site is now the main button; "only as the front page" is the second choice. When a skin is only the front page, Appearance > Themes says so and has the button that makes it the theme.
+* Fix: the first screen of Verdant had an empty place next to its three categories.
+* Change: no more red "important upgrade notice" with old release notes on the list of plugins.
 
 = 0.17.0 =
 * New: "Make a theme from this site" for a site built in HexaBuilder without a skin: the pages keep their look, and the logo, colours, e-mail addresses and texts shared by several pages get settings under Appearance > Theme settings.

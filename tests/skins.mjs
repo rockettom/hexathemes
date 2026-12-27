@@ -82,6 +82,13 @@ for (const s of skins) {
   // The skin as the theme of the site: a real theme, its settings under Appearance, posts and the 404 page in its style.
   cur = `${s.slug} theme`;
   await page.goto(`${GAL}&skin=${id}`);
+  const front = page.locator('form:has(input[value=hexathemes_front]) button');
+  if (await page.locator('#menu-appearance a[href*="page=hexathemes-settings"]').count() === 0 && await front.count()) {
+    // Only the front page: Appearance > Themes says that another theme runs the site, and has the button.
+    await Promise.all([page.waitForNavigation(), front.click()]);
+    await page.goto(BASE + '/wp-admin/themes.php');
+    if (await page.locator('.notice form:has(input[value=hexathemes_theme])').count() !== 1) { problems.push(`${s.slug} theme: no notice on the list of themes`); await page.goto(`${GAL}&skin=${id}`); }
+  }
   const use = page.locator('form:has(input[value=hexathemes_theme]) button');
   if (await use.count()) {
     await Promise.all([page.waitForNavigation({ timeout: 90000 }), use.click()]);
