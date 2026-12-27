@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.16.0
+Stable tag: 0.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ Clear message instead of an empty page when a skin needs a PRO licence that is n
 Small fixes for the WordPress.org release: safer database query, cleaner uninstall.
 
 == Changelog ==
+
+= 0.17.0 =
+* New: "Make a theme from this site" for a site built in HexaBuilder without a skin: the pages keep their look, and the logo, colours, e-mail addresses and texts shared by several pages get settings under Appearance > Theme settings.
 
 = 0.16.0 =
 * New: every skin has its own first screen and its own look: a quote form on a photo, tabs for pets, a plan with hotspots, a bento grid of logos, a before and after kitchen, a coffee countdown and more. No two skins start the same way any more.
