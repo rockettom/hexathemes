@@ -30,6 +30,7 @@ final class Screen {
 		add_action( 'admin_post_hexathemes_version_reset', array( self::class, 'handle_version_reset' ) );
 		add_action( 'admin_post_hexathemes_trash', array( self::class, 'handle_trash' ) );
 		add_action( 'admin_post_hexathemes_front', array( self::class, 'handle_front' ) );
+		add_action( 'admin_post_hexathemes_theme', array( self::class, 'handle_theme' ) );
 		add_filter( 'submenu_file', array( self::class, 'submenu_file' ) );
 		add_action( 'admin_post_hexathemes_demo_delete', array( self::class, 'handle_demo_delete' ) );
 		add_action( 'admin_post_hexathemes_entries_delete', array( self::class, 'handle_entries_delete' ) );
@@ -40,6 +41,10 @@ final class Screen {
 		// Right after HexaBuilder (58), before HexaAddOns.
 		add_menu_page( 'HexaThemes', 'HexaThemes', self::CAP, Bridge::PARENT_MENU, array( self::class, 'render' ), 'dashicons-art', 58.99998 );
 		add_submenu_page( Bridge::PARENT_MENU, __( 'Skins', 'hexathemes' ), __( 'Skins', 'hexathemes' ), self::CAP, self::PAGE, array( self::class, 'render' ) );
+		if ( Theme::page() ) { // the skin is the site's theme: its settings are where WordPress keeps the settings of themes.
+			add_theme_page( __( 'Skin settings', 'hexathemes' ), __( 'Skin settings', 'hexathemes' ), self::CAP, self::SETTINGS, array( self::class, 'render' ), 1 );
+			return;
+		}
 		add_submenu_page( Bridge::PARENT_MENU, __( 'Skin settings', 'hexathemes' ), __( 'Skin settings', 'hexathemes' ), self::CAP, self::SETTINGS, array( self::class, 'render' ) );
 	}
 
@@ -50,11 +55,14 @@ final class Screen {
 	}
 
 	public static function settings_url(): string {
-		return admin_url( 'admin.php?page=' . self::SETTINGS );
+		return admin_url( ( Theme::page() ? 'themes.php' : 'admin.php' ) . '?page=' . self::SETTINGS );
 	}
 
 	/** Page of the skin in use: the front page, else the page of the skin that dresses the whole site, else the newest imported one. 0 = none. */
 	public static function active(): int {
+		if ( Theme::page() ) {
+			return Theme::page();
+		}
 		$front = 'page' === get_option( 'show_on_front' ) ? absint( get_option( 'page_on_front' ) ) : 0;
 		if ( $front && self::meta( $front ) && 'trash' !== get_post_status( $front ) ) {
 			return $front;
@@ -102,6 +110,10 @@ final class Screen {
 	}
 
 	private static function url( array $args = array() ): string {
+		if ( isset( $args['skin'] ) && Theme::page() === (int) $args['skin'] ) { // stay under Appearance.
+			unset( $args['skin'] );
+			return add_query_arg( $args, self::settings_url() );
+		}
 		return add_query_arg( array_merge( array( 'page' => self::PAGE ), $args ), admin_url( 'admin.php' ) );
 	}
 
@@ -325,6 +337,28 @@ final class Screen {
 		exit;
 	}
 
+	/** Make the skin the theme of the site: publish its page, write the theme and activate it. */
+	public static function handle_theme(): void {
+		$id = isset( $_POST['post'] ) ? absint( $_POST['post'] ) : 0;
+		if ( ! current_user_can( self::CAP ) || ! Theme::allowed() || ! $id || ! current_user_can( 'edit_post', $id ) || ! current_user_can( 'publish_pages' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'hexathemes' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'hexathemes_theme_' . $id );
+		// The files first: when they cannot be written, nothing on the site has changed yet.
+		$name = null !== self::meta( $id ) && 'trash' !== get_post_status( $id ) ? Theme::install( $id ) : '';
+		if ( '' === $name ) {
+			wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'theme_failed' ) ) );
+			exit;
+		}
+		switch_theme( $name ); // before publishing, so that the page brings its header and footer as the theme of the site.
+		if ( 'publish' !== get_post_status( $id ) ) {
+			wp_publish_post( $id );
+		}
+		Theme::on_switch();
+		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'theme' ) ) );
+		exit;
+	}
+
 	/** Save the page, as edited in the builder, as the skin's own version on this site. */
 	public static function handle_version_save(): void {
 		list( $id, $meta, $skin, $tree ) = self::version_target( 'hexathemes_version_save_' );
@@ -442,6 +476,8 @@ final class Screen {
 			'license'  => array( 'error', __( 'This skin needs an active HexaThemes PRO licence.', 'hexathemes' ) ),
 			'modules'  => array( 'error', __( 'This skin needs HexaAddOns modules that are switched off. Open HexaAddOns > Modules and switch on "Header, footer & menu" and "WooCommerce".', 'hexathemes' ) ),
 			'front'    => array( 'success', __( 'This page is now the front page of the site.', 'hexathemes' ) ),
+			'theme'    => array( 'success', __( 'The skin is now the theme of the site. You can delete the other themes on Appearance > Themes.', 'hexathemes' ) ),
+			'theme_failed' => array( 'error', __( 'The theme could not be saved in the themes folder. Check that WordPress may write files there.', 'hexathemes' ) ),
 			'demo_deleted' => array( 'success', __( 'The sample products and categories were deleted.', 'hexathemes' ) ),
 			'entries_deleted' => array( 'success', __( 'The sample entries were deleted. Save the skin settings once more to refresh the lists on its pages.', 'hexathemes' ) ),
 			'requires' => array( 'error', __( 'Install and activate the required plugins first.', 'hexathemes' ) ),
@@ -701,6 +737,7 @@ final class Screen {
 		echo '<div class="hxt-actions"><a class="button" href="' . esc_url( Bridge::editor_url( $post_id ) ) . '">' . esc_html__( 'Edit in builder', 'hexathemes' ) . '</a> ';
 		echo '<a class="button" href="' . esc_url( (string) get_edit_post_link( $post_id ) ) . '">' . esc_html__( 'Page settings', 'hexathemes' ) . '</a> ';
 		echo '<a class="button" href="' . esc_url( (string) get_preview_post_link( $post_id ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
+		self::theme_button( $post_id );
 		self::front_button( $post_id );
 		echo '</div>';
 
@@ -759,6 +796,19 @@ final class Screen {
 	}
 
 	/** "Set as the front page", or a note that it already is. */
+	private static function theme_button( int $post_id ): void {
+		if ( Theme::page() === $post_id ) {
+			echo '<span class="hxt-badge hxt-badge--front">' . esc_html__( 'Active theme', 'hexathemes' ) . '</span>';
+			return;
+		}
+		if ( ! Theme::allowed() || ! current_user_can( 'publish_pages' ) ) {
+			return;
+		}
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="hexathemes_theme"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
+		wp_nonce_field( 'hexathemes_theme_' . $post_id );
+		echo '<button class="button button-primary" type="submit">' . esc_html__( 'Publish and use as the theme of the site', 'hexathemes' ) . '</button></form>';
+	}
+
 	private static function front_button( int $post_id ): void {
 		if ( 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $post_id ) {
 			echo '<span class="hxt-badge hxt-badge--front">' . esc_html__( 'Front page', 'hexathemes' ) . '</span>';

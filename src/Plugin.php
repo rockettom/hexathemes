@@ -14,6 +14,7 @@ final class Plugin {
 			Preview::init(); // also on the front end: the bar on top of a skin preview.
 			Fonts::init();   // front end: the skin's bundled font pair.
 			add_filter( 'hexa_editor_config', array( Fonts::class, 'editor_config' ), 10, 2 ); // the same fonts and colours in the editor.
+			Theme::init();   // the skin as a real theme: its colours, its front page.
 			Forms::init();   // sample contact form shown in previews when the site has no CF7 form yet.
 		}
 		if ( ! is_admin() ) {

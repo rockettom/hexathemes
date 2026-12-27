@@ -92,6 +92,8 @@ Small fixes for the WordPress.org release: safer database query, cleaner uninsta
 * New: every skin has its own first screen and its own look: a quote form on a photo, tabs for pets, a plan with hotspots, a bento grid of logos, a before and after kitchen, a coffee countdown and more. No two skins start the same way any more.
 * New: each of the nine Free skins also has one section made of widgets the others do not use: tabs, accordion, counters, progress bars, a carousel, image boxes and testimonials.
 * Change: new thumbnails for all skins.
+* New: a skin can be the theme of the site: "Publish and use as the theme of the site" makes a real theme from it under Appearance > Themes, so all other themes can be deleted.
+* New: while a skin is the theme, its settings are under Appearance > Skin settings.
 
 = 0.15.0 =
 * New: five multi-page skins: Fernpaw (veterinary clinic), Lexford (law firm), Keystead (real estate), Markwell (logo designer) and Oakline (kitchen design).
