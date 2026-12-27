@@ -314,6 +314,8 @@ def write(path, root, start=1):
         print("override", slug)
         return
     root = json.loads(json.dumps(root))
+    import openings  # the first screen of every skin: one composition per skin (openings.py).
+    root = openings.replace(slug, root)
     counter = itertools.count(start)
 
     def renum(n):

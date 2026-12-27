@@ -60,7 +60,7 @@ def translate(text, words, missing):
 
 def run():
     words = {}
-    for name in ("content-pl-names.json", "content-pl.json", "content-pl-pro.json"):
+    for name in ("content-pl-names.json", "content-pl.json", "content-pl-openings.json", "content-pl-pro.json"):
         if os.path.isfile(os.path.join(HERE, name)):
             with open(os.path.join(HERE, name), encoding="utf-8") as fh:
                 words.update(json.load(fh))
