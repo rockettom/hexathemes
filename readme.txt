@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.18.1
+Stable tag: 0.18.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ HexaThemes is an add-on for the HexaBuilder page builder (the free or the PRO ed
 * Pages made from skins are normal HexaBuilder pages. You can fine-tune them in the builder at any time, and they keep working if you deactivate HexaThemes.
 * If you changed a page in the builder and then change its skin settings, HexaThemes asks before overwriting your changes and keeps a revision.
 
-HexaThemes does not contact any external server by itself. Skins, sample photos and fonts are bundled with the plugin. See "External services" below for the map that a few skins show.
+This is HexaThemes PRO. The free skins, all fonts and the list of PRO skins are in the plugin; the layouts and photos of a PRO skin are downloaded from hexaapp.org when you import it. See "External services" below for the map that a few skins show.
 
 Everything described here, and every skin listed below, is free and fully working. There are no locked features, trial periods or licence keys in this plugin. A separate HexaThemes PRO plugin with more skins (built on HexaBuilder PRO widgets) is available from [hexaapp.org](https://hexaapp.org/); it is never needed for the free skins.
 
@@ -71,7 +71,12 @@ Google Maps, found by the address from the skin panel. To protect your visitors'
 
 == External services ==
 
-HexaThemes itself sends no data to any external service. Two things in the skins can connect to third parties, and only when a visitor or an administrator acts:
+HexaThemes PRO connects to these services from wp-admin. Visitors of the site are not affected:
+
+* **hexaapp.org** (the author of the plugin). When an administrator opens the Skins screen, the plugin asks for the list of PRO skins (at most every 6 hours; no data about the site is added to what WordPress sends with every request: its version and the address of the site). When you import a PRO skin, or change or preview one whose files are not on the site yet, the plugin sends the licence key, the number and the unique id of the installation, to check the licence and to download the files. hexaapp.org passes them on to Freemius and does not store them. Terms: https://hexaapp.org/terms/ , privacy policy: https://hexaapp.org/privacy-policy/ .
+* **Freemius** (licences, payments and updates of the PRO plugin). Terms: https://freemius.com/terms/ , privacy policy: https://freemius.com/privacy/ .
+
+Two things in the skins can connect to third parties, and only when a visitor or an administrator acts:
 
 * **Google Maps** (some skins have a map section, shown by the HexaBuilder map widget). The map is not loaded with the page. Only when a visitor clicks "Show map" does their browser load the Google Maps embed for the address entered in the skin panel; Google then receives the visitor's IP address and browser data. The "Open in Google Maps" link only opens google.com/maps in a new tab. Google terms: https://policies.google.com/terms , privacy policy: https://policies.google.com/privacy .
 * **WordPress.org** (only in wp-admin). When a skin needs another plugin, such as Contact Form 7, the Install button uses the standard WordPress plugin installer, which downloads that plugin from WordPress.org. WordPress.org privacy policy: https://wordpress.org/about/privacy/ .
@@ -80,10 +85,15 @@ Social media links in the skins (Facebook, Instagram and others) are plain links
 
 == Changelog ==
 
+= 0.18.2 =
+* New: the settings of every skin have their own Header and Footer tabs (logo, name and button; social links, address and opening hours), each with a button that opens the header or footer in the builder.
+
 = 0.18.1 =
 * Fix: on a site used in another language, the menu, page titles, photo descriptions and sample entries of a skin were still translated. They are English now, like the rest of the skin's texts.
 
 = 0.18.0 =
+* New (PRO): the files of the PRO skins are downloaded from hexaapp.org when you import a skin, so the plugin is smaller and new skins appear in the list without an update. Needs an active licence. Pages already made from a skin stay as they are.
+* New (PRO): the Preview button of a skin that is not on the site yet opens its demo on hexaapp.org.
 * Internal: the parts of a skin (card, layouts, photos) can be loaded separately; new hooks for developers: hexathemes_skin_files, hexathemes_preview_url, hexathemes_notices, hexathemes_gallery and hexathemes_skin_card. Nothing changes for the free skins, which stay in the plugin.
 
 = 0.17.3 =
