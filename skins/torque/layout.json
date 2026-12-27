@@ -1482,29 +1482,9 @@
       {
        "id": "w_107",
        "type": "widget",
-       "widget": "hexa/accordion",
+       "widget": "hxb/html",
        "data": {
-        "items": [
-         {
-          "title": "Check-in",
-          "content": "<p>We listen, take the keys and write down what you have noticed. No charge to look.</p>"
-         },
-         {
-          "title": "Diagnosis",
-          "content": "<p>A technician finds the cause with a scanner and a road test. You get photos and a price.</p>"
-         },
-         {
-          "title": "Repair",
-          "content": "<p>Work starts only after you say yes. Original-quality parts and a written warranty.</p>"
-         },
-         {
-          "title": "Hand-over",
-          "content": "<p>We show you the old parts and explain what was done. Most repairs are ready the same day.</p>"
-         }
-        ],
-        "open_first": true,
-        "exclusive": true,
-        "faq_schema": false
+        "code": "<div style=\"display:grid;gap:0;max-width:760px;margin:0 auto\"><div style=\"display:grid;grid-template-columns:64px 1fr;gap:18px;padding:0 0 28px;border-left:3px solid var(--hxt-accent,#dc2626);margin-left:22px;padding-left:28px;position:relative\"><div style=\"font:700 2rem/1 var(--hxt-heading,inherit);color:var(--hxt-accent,#dc2626)\">01</div><div><strong style=\"font-size:1.2rem\">Check-in</strong><p style=\"margin:.3em 0 0;opacity:.85\">We listen, take the keys and write down what you have noticed. No charge to look.</p></div></div><div style=\"display:grid;grid-template-columns:64px 1fr;gap:18px;padding:0 0 28px;border-left:3px solid var(--hxt-accent,#dc2626);margin-left:22px;padding-left:28px;position:relative\"><div style=\"font:700 2rem/1 var(--hxt-heading,inherit);color:var(--hxt-accent,#dc2626)\">02</div><div><strong style=\"font-size:1.2rem\">Diagnosis</strong><p style=\"margin:.3em 0 0;opacity:.85\">A technician finds the cause with a scanner and a road test. You get photos and a price.</p></div></div><div style=\"display:grid;grid-template-columns:64px 1fr;gap:18px;padding:0 0 28px;border-left:3px solid var(--hxt-accent,#dc2626);margin-left:22px;padding-left:28px;position:relative\"><div style=\"font:700 2rem/1 var(--hxt-heading,inherit);color:var(--hxt-accent,#dc2626)\">03</div><div><strong style=\"font-size:1.2rem\">Repair</strong><p style=\"margin:.3em 0 0;opacity:.85\">Work starts only after you say yes. Original-quality parts and a written warranty.</p></div></div><div style=\"display:grid;grid-template-columns:64px 1fr;gap:18px;padding:0 0 28px;border-left:3px solid var(--hxt-accent,#dc2626);margin-left:22px;padding-left:28px;position:relative\"><div style=\"font:700 2rem/1 var(--hxt-heading,inherit);color:var(--hxt-accent,#dc2626)\">04</div><div><strong style=\"font-size:1.2rem\">Hand-over</strong><p style=\"margin:.3em 0 0;opacity:.85\">We show you the old parts and explain what was done. Most repairs are ready the same day.</p></div></div></div>"
        }
       }
      ]

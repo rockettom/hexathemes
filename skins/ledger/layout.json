@@ -1970,7 +1970,7 @@
    "type": "container",
    "props": {
     "tag": "section",
-    "bg_color": "#ffffff",
+    "bg_color": "#f3f1ea",
     "text_color": "{{color_dark}}",
     "padding": "88px 20px",
     "html_id": "faq"
@@ -2004,7 +2004,7 @@
          "type": "widget",
          "widget": "hxb/text",
          "data": {
-          "content": "<p><strong>FAQ</strong></p>",
+          "content": "<p><strong>Questions</strong></p>",
           "align": "center"
          },
          "props": {
@@ -2027,9 +2027,11 @@
        "id": "c_141",
        "type": "container",
        "props": {
-        "display": "grid",
-        "columns": 2,
-        "gap": "32px"
+        "display": "flex",
+        "direction": "row",
+        "wrap": true,
+        "align": "start",
+        "gap": "40px"
        },
        "children": [
         {
@@ -2038,138 +2040,84 @@
          "props": {
           "display": "flex",
           "direction": "column",
-          "gap": "8px"
+          "gap": "18px",
+          "grow": 1,
+          "basis": "220px"
          },
          "children": [
           {
            "id": "w_143",
            "type": "widget",
-           "widget": "hxb/heading",
+           "widget": "hxb/toc",
            "data": {
-            "text": "How much do your services cost?",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_144",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>Most small businesses pay a fixed monthly fee that depends on the number of documents and employees. You get the exact price after the free consultation.</p>",
-            "align": "left"
+            "title": "On this page",
+            "levels": "2",
+            "numbered": true,
+            "style": "plain"
            }
           }
-         ]
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
+          }
+         }
         },
         {
-         "id": "c_145",
+         "id": "c_144",
          "type": "container",
          "props": {
           "display": "flex",
           "direction": "column",
-          "gap": "8px"
+          "gap": "18px",
+          "grow": 1,
+          "basis": "520px"
          },
          "children": [
           {
-           "id": "w_146",
+           "id": "w_145",
            "type": "widget",
-           "widget": "hxb/heading",
+           "widget": "hexa/accordion",
            "data": {
-            "text": "Can I switch to you in the middle of the year?",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_147",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>Yes. We take over your documents and records at any time and contact your previous office for you.</p>",
-            "align": "left"
-           }
-          }
-         ]
-        },
-        {
-         "id": "c_148",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "8px"
-         },
-         "children": [
-          {
-           "id": "w_149",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Do I have to come to the office?",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_150",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>No. You can send documents online and meet your advisor by video call. We are also happy to see you in person.</p>",
-            "align": "left"
+            "items": [
+             {
+              "title": "How much do your services cost?",
+              "content": "<p>Fixed monthly fees, listed above. A written quote after a free 30-minute call.</p>"
+             },
+             {
+              "title": "Can I switch to you in the middle of the year?",
+              "content": "<p>Yes. We take over the books and file what is due, with no gap.</p>"
+             },
+             {
+              "title": "Do I have to come to the office?",
+              "content": "<p>No. Most clients send documents online and talk to us on the phone.</p>"
+             },
+             {
+              "title": "Do you work with sole traders?",
+              "content": "<p>Yes, from sole traders to companies with fifty staff.</p>"
+             }
+            ],
+            "open_first": true,
+            "exclusive": true,
+            "faq_schema": true
            }
           }
-         ]
-        },
-        {
-         "id": "c_151",
-         "type": "container",
-         "props": {
-          "display": "flex",
-          "direction": "column",
-          "gap": "8px"
-         },
-         "children": [
-          {
-           "id": "w_152",
-           "type": "widget",
-           "widget": "hxb/heading",
-           "data": {
-            "text": "Do you work with sole traders?",
-            "tag": "h3",
-            "align": "left"
-           }
-          },
-          {
-           "id": "w_153",
-           "type": "widget",
-           "widget": "hxb/text",
-           "data": {
-            "content": "<p>Yes, as well as partnerships, limited companies and foundations of every size.</p>",
-            "align": "left"
-           }
+         ],
+         "responsive": {
+          "mobile": {
+           "basis": "100%",
+           "grow": 0
           }
-         ]
+         }
         }
        ],
        "responsive": {
-        "tablet": {
-         "columns": 2
-        },
         "mobile": {
-         "columns": 1
+         "direction": "column",
+         "gap": "28px",
+         "align": "stretch"
         }
-       }
-      },
-      {
-       "id": "w_154",
-       "type": "widget",
-       "widget": "hxb/notice",
-       "data": {
-        "type": "info",
-        "title": "Not sure where to start?",
-        "text": "<p>Book a free 30-minute consultation. We will look at your situation and tell you honestly what you need, and what you do not.</p>"
        }
       }
      ]
@@ -2182,7 +2130,7 @@
    }
   },
   {
-   "id": "c_155",
+   "id": "c_146",
    "type": "container",
    "props": {
     "tag": "section",
@@ -2194,7 +2142,7 @@
    "name": "Contact",
    "children": [
     {
-     "id": "c_156",
+     "id": "c_147",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -2205,7 +2153,7 @@
      },
      "children": [
       {
-       "id": "c_157",
+       "id": "c_148",
        "type": "container",
        "props": {
         "display": "flex",
@@ -2216,7 +2164,7 @@
        },
        "children": [
         {
-         "id": "c_158",
+         "id": "c_149",
          "type": "container",
          "props": {
           "display": "flex",
@@ -2227,7 +2175,7 @@
          },
          "children": [
           {
-           "id": "c_159",
+           "id": "c_150",
            "type": "container",
            "props": {
             "display": "flex",
@@ -2238,7 +2186,7 @@
            },
            "children": [
             {
-             "id": "w_160",
+             "id": "w_151",
              "type": "widget",
              "widget": "hxb/text",
              "data": {
@@ -2250,7 +2198,7 @@
              }
             },
             {
-             "id": "w_161",
+             "id": "w_152",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -2262,7 +2210,7 @@
            ]
           },
           {
-           "id": "w_162",
+           "id": "w_153",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -2271,7 +2219,7 @@
            }
           },
           {
-           "id": "c_163",
+           "id": "c_154",
            "type": "container",
            "props": {
             "display": "flex",
@@ -2281,7 +2229,7 @@
            },
            "children": [
             {
-             "id": "w_164",
+             "id": "w_155",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -2292,7 +2240,7 @@
              }
             },
             {
-             "id": "w_165",
+             "id": "w_156",
              "type": "widget",
              "widget": "hxb/button",
              "data": {
@@ -2305,7 +2253,7 @@
            ]
           },
           {
-           "id": "w_166",
+           "id": "w_157",
            "type": "widget",
            "widget": "hxb/social",
            "data": {
@@ -2327,7 +2275,7 @@
            }
           },
           {
-           "id": "w_167",
+           "id": "w_158",
            "type": "widget",
            "widget": "hxb/map",
            "data": {
@@ -2350,7 +2298,7 @@
          }
         },
         {
-         "id": "c_168",
+         "id": "c_159",
          "type": "container",
          "props": {
           "grow": 1,
@@ -2358,7 +2306,7 @@
          },
          "children": [
           {
-           "id": "c_169",
+           "id": "c_160",
            "type": "container",
            "props": {
             "display": "flex",
@@ -2372,7 +2320,7 @@
            },
            "children": [
             {
-             "id": "w_170",
+             "id": "w_161",
              "type": "widget",
              "widget": "hxb/heading",
              "data": {
@@ -2382,7 +2330,7 @@
              }
             },
             {
-             "id": "w_171",
+             "id": "w_162",
              "type": "widget",
              "widget": "hxa/contact-form",
              "data": {
@@ -2448,7 +2396,7 @@
          "$has": "hxa/contact-form"
         },
         {
-         "id": "c_172",
+         "id": "c_163",
          "type": "container",
          "props": {
           "grow": 1,
@@ -2456,7 +2404,7 @@
          },
          "children": [
           {
-           "id": "w_173",
+           "id": "w_164",
            "type": "widget",
            "widget": "hxb/map",
            "data": {
@@ -2497,7 +2445,7 @@
    }
   },
   {
-   "id": "c_174",
+   "id": "c_165",
    "type": "container",
    "props": {
     "tag": "footer",
@@ -2508,7 +2456,7 @@
    "name": "Footer",
    "children": [
     {
-     "id": "c_175",
+     "id": "c_166",
      "type": "container",
      "props": {
       "max_width": "1140px",
@@ -2519,7 +2467,7 @@
      },
      "children": [
       {
-       "id": "c_176",
+       "id": "c_167",
        "type": "container",
        "props": {
         "display": "grid",
@@ -2528,7 +2476,7 @@
        },
        "children": [
         {
-         "id": "c_177",
+         "id": "c_168",
          "type": "container",
          "props": {
           "display": "flex",
@@ -2537,7 +2485,7 @@
          },
          "children": [
           {
-           "id": "w_178",
+           "id": "w_169",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -2550,7 +2498,7 @@
            "$unless": "logo"
           },
           {
-           "id": "c_179",
+           "id": "c_170",
            "type": "container",
            "props": {
             "width": "{{logo_width}}px",
@@ -2558,7 +2506,7 @@
            },
            "children": [
             {
-             "id": "w_180",
+             "id": "w_171",
              "type": "widget",
              "widget": "hxb/image",
              "data": {
@@ -2574,7 +2522,7 @@
            "$if": "logo"
           },
           {
-           "id": "w_181",
+           "id": "w_172",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -2585,7 +2533,7 @@
          ]
         },
         {
-         "id": "c_182",
+         "id": "c_173",
          "type": "container",
          "props": {
           "display": "flex",
@@ -2594,7 +2542,7 @@
          },
          "children": [
           {
-           "id": "w_183",
+           "id": "w_174",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -2604,7 +2552,7 @@
            }
           },
           {
-           "id": "w_184",
+           "id": "w_175",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -2615,7 +2563,7 @@
          ]
         },
         {
-         "id": "c_185",
+         "id": "c_176",
          "type": "container",
          "props": {
           "display": "flex",
@@ -2624,7 +2572,7 @@
          },
          "children": [
           {
-           "id": "w_186",
+           "id": "w_177",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -2634,7 +2582,7 @@
            }
           },
           {
-           "id": "w_187",
+           "id": "w_178",
            "type": "widget",
            "widget": "hxb/icon-list",
            "data": {
@@ -2673,7 +2621,7 @@
        }
       },
       {
-       "id": "w_188",
+       "id": "w_179",
        "type": "widget",
        "widget": "hxb/divider",
        "data": {
@@ -2689,7 +2637,7 @@
        }
       },
       {
-       "id": "w_189",
+       "id": "w_180",
        "type": "widget",
        "widget": "hxb/text",
        "data": {
@@ -2702,7 +2650,7 @@
        }
       },
       {
-       "id": "c_190",
+       "id": "c_181",
        "type": "container",
        "props": {
         "display": "flex",
@@ -2714,7 +2662,7 @@
        },
        "children": [
         {
-         "id": "w_191",
+         "id": "w_182",
          "type": "widget",
          "widget": "hxb/text",
          "data": {
@@ -2726,7 +2674,7 @@
          }
         },
         {
-         "id": "w_192",
+         "id": "w_183",
          "type": "widget",
          "widget": "hxb/text",
          "data": {

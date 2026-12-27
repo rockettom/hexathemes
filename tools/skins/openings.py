@@ -75,7 +75,8 @@ def emberoak():
             H("{{hero_title}}", "h1", "center", props={"max_width": "820px", "margin": "0 auto"}),
             T("<p>{{hero_text}}</p>", "center", props={"max_width": "620px", "margin": "0 auto"}),
             cta_row(Btn("See the menu", "#menu", "primary", "l"), Btn("Book a table: {{phone}}", "{{phone_href}}", "outline", "l"), justify="center"),
-            C([banner], {"margin": "24px 0 0"}),
+            W("hxb/spacer", {"size": "s"}),
+            C([banner], {"margin": "0"}),
         ], {"bg_color": D, "text_color": WHITE, "padding": "72px 20px 0"}, gap="22px", mobile={"padding": "48px 18px 0"})
     root = both(build)
     # the banner sits on the edge of the next band: the next band starts on a strip of dishes.
@@ -274,25 +275,35 @@ def sig_haven():
 
 def sig_ledger():
     return {"Key numbers": band("Key numbers", [Counter([("20", "+", "Years in practice"), ("450", "+", "Clients served"), ("100", "%", "Deadlines met"), ("3", "", "Licensed advisors")], "4")],
-                               "#ffffff", D, None, "56px 20px")}
+                               "#ffffff", D, None, "56px 20px"),
+            "FAQ": band("FAQ", [titled("Questions", "Frequently asked questions"), row([
+                col([W("hxb/toc", {"title": "On this page", "levels": "2", "numbered": True, "style": "plain"})], "220px"),
+                col([Accordion([("How much do your services cost?", "Fixed monthly fees, listed above. A written quote after a free 30-minute call."),
+                                ("Can I switch to you in the middle of the year?", "Yes. We take over the books and file what is due, with no gap."),
+                                ("Do I have to come to the office?", "No. Most clients send documents online and talk to us on the phone."),
+                                ("Do you work with sole traders?", "Yes, from sole traders to companies with fifty staff.")], True)], "520px")], "40px", "start")],
+                         "#f3f1ea", D, "faq")}
 
 
 def sig_lumen():
     return {"About": band("About", [row([
         col([Img("about_image", "The photographer at work", "large")], "360px"),
-        col([H("About me", "h2"), T("<p>I have photographed people and brands for twelve years. I like quiet light, honest faces and clients who know what they want.</p>"),
+        col([W("hxb/breadcrumbs", {"home": "Home", "current": True, "schema": False}), H("About me", "h2"), T("<p>I have photographed people and brands for twelve years. I like quiet light, honest faces and clients who know what they want.</p>"),
              Progress([("Portraits", "95"), ("Brand and product", "90"), ("Editorial", "80"), ("Retouching", "85")]),
              cta_row(Btn("{{cta_text}}", "#contact", "primary", "m"))], "420px", "18px")], "56px", "center")], "#111118", WHITE, "about")}
 
 
 def sig_torque():
-    return {"How it works": band("How it works", [titled("How it works", "What happens when you bring the car in"), Accordion([
-        ("Check-in", "We listen, take the keys and write down what you have noticed. No charge to look."),
-        ("Diagnosis", "A technician finds the cause with a scanner and a road test. You get photos and a price."),
-        ("Repair", "Work starts only after you say yes. Original-quality parts and a written warranty."),
-        ("Hand-over", "We show you the old parts and explain what was done. Most repairs are ready the same day.")])],
-        "#1a1b20", WHITE, "how"),
-        "Numbers": band("Numbers", [Counter([("12", "k", "Cars repaired"), ("4.9", "", "Average rating"), ("24", "h", "Typical turnaround"), ("12", " mo", "Warranty")], "4")], "{{color_accent}}", WHITE, None, "56px 20px")}
+    html = ('<div style="display:grid;gap:0;max-width:760px;margin:0 auto">' + "".join(
+        f'<div style="display:grid;grid-template-columns:64px 1fr;gap:18px;padding:0 0 28px;border-left:3px solid var(--hxt-accent,#dc2626);margin-left:22px;padding-left:28px;position:relative">'
+        f'<div style="font:700 2rem/1 var(--hxt-heading,inherit);color:var(--hxt-accent,#dc2626)">{n}</div><div><strong style="font-size:1.2rem">{t}</strong><p style="margin:.3em 0 0;opacity:.85">{x}</p></div></div>'
+        for n, t, x in (("01", "Check-in", "We listen, take the keys and write down what you have noticed. No charge to look."),
+                        ("02", "Diagnosis", "A technician finds the cause with a scanner and a road test. You get photos and a price."),
+                        ("03", "Repair", "Work starts only after you say yes. Original-quality parts and a written warranty."),
+                        ("04", "Hand-over", "We show you the old parts and explain what was done. Most repairs are ready the same day."))) + "</div>")
+    return {"How it works": band("How it works", [titled("How it works", "What happens when you bring the car in"), W("hxb/html", {"code": html})],
+                                 "#1a1b20", WHITE, "how"),
+            "Numbers": band("Numbers", [Counter([("12", "k", "Cars repaired"), ("4.9", "", "Average rating"), ("24", "h", "Typical turnaround"), ("12", " mo", "Warranty")], "4")], "{{color_accent}}", WHITE, None, "56px 20px")}
 
 
 def sig_velvet():
@@ -322,7 +333,7 @@ try:  # the PRO skins' openings exist only in hexathemes-pro.
     import openings_pro
     OPEN.update(openings_pro.OPEN)
 except ImportError:
-    pass
+    openings_pro = None
 
 
 def replace(slug, root):
@@ -331,10 +342,14 @@ def replace(slug, root):
         return root
     new = OPEN[slug]()
     swap = SIG[slug]() if slug in SIG else {}
+    if openings_pro and slug in openings_pro.SIG:
+        swap = openings_pro.SIG[slug]()
     out, done = [], False
     for n in root:
         if n.get("name") in swap:
-            out.append(swap.pop(n["name"]))
+            repl = swap.pop(n["name"])
+            if repl is not None:  # None drops the section
+                out.append(repl)
             continue
         if n.get("name") == "Hero":
             if not done:
