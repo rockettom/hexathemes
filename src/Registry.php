@@ -35,6 +35,11 @@ final class Registry {
 		return $skins;
 	}
 
+	/** Read the skin folders again. */
+	public static function flush(): void {
+		self::$cache = null;
+	}
+
 	/** @param string $lang Language of the texts the skin puts on pages (Skin::$lang). */
 	public static function get( string $slug, string $lang = '' ): ?Skin {
 		$skin = self::all()[ $slug ] ?? null;
@@ -60,9 +65,9 @@ final class Registry {
 		 * @param Skin           $skin  Skin.
 		 * @param bool           $fresh Look for newer files too.
 		 */
-		$done        = apply_filters( 'hexathemes_skin_files', true, $skin, $fresh );
-		self::$cache = null;
-		$skin        = self::get( $slug, $lang );
+		$done = apply_filters( 'hexathemes_skin_files', true, $skin, $fresh );
+		self::flush();
+		$skin = self::get( $slug, $lang );
 		if ( $skin && $skin->complete() ) {
 			return $skin; // also when only the check for newer files failed.
 		}
