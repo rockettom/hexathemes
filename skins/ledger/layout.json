@@ -259,12 +259,9 @@
    "type": "container",
    "props": {
     "tag": "section",
-    "bg_color": "{{color_dark}}",
-    "text_color": "#ffffff",
-    "padding": "104px 20px",
-    "bg_grad_from": "{{color_dark}}",
-    "bg_grad_to": "#1e3a8a",
-    "bg_grad_angle": 135
+    "bg_color": "#f3f1ea",
+    "text_color": "{{color_dark}}",
+    "padding": "80px 20px 72px"
    },
    "name": "Hero",
    "children": [
@@ -276,33 +273,46 @@
       "margin": "0 auto",
       "display": "flex",
       "direction": "column",
-      "gap": "32px"
+      "gap": "22px",
+      "width": "100%"
      },
      "children": [
       {
-       "id": "c_023",
+       "id": "w_023",
+       "type": "widget",
+       "widget": "hxb/text",
+       "data": {
+        "content": "<p><strong>BOOKKEEPING · TAX · PAYROLL</strong></p>",
+        "align": "left"
+       },
+       "props": {
+        "text_color": "{{color_accent}}"
+       }
+      },
+      {
+       "id": "c_024",
        "type": "container",
        "props": {
         "display": "flex",
         "direction": "row",
         "wrap": true,
-        "align": "center",
-        "gap": "48px"
+        "align": "start",
+        "gap": "64px"
        },
        "children": [
         {
-         "id": "c_024",
+         "id": "c_025",
          "type": "container",
          "props": {
           "display": "flex",
           "direction": "column",
-          "gap": "22px",
+          "gap": "18px",
           "grow": 1,
-          "basis": "520px"
+          "basis": "420px"
          },
          "children": [
           {
-           "id": "w_025",
+           "id": "w_026",
            "type": "widget",
            "widget": "hxb/heading",
            "data": {
@@ -312,7 +322,7 @@
            }
           },
           {
-           "id": "w_026",
+           "id": "w_027",
            "type": "widget",
            "widget": "hxb/text",
            "data": {
@@ -321,36 +331,15 @@
            }
           },
           {
-           "id": "w_027",
-           "type": "widget",
-           "widget": "hxa/headline",
-           "data": {
-            "mode": "rotate",
-            "before": "We take care of",
-            "words": "your books\nyour taxes\nyour payroll\nyour contracts",
-            "after": "",
-            "effect": "flip",
-            "pause": "2",
-            "repeat": "loop",
-            "color": "text",
-            "tag": "p",
-            "align": "left"
-           },
-           "props": {
-            "font_size": "1.35rem",
-            "text_color": "{{color_accent_light}}",
-            "css_class": "hxt-on-dark"
-           },
-           "$has": "hxa/headline"
-          },
-          {
            "id": "c_028",
            "type": "container",
            "props": {
             "display": "flex",
             "direction": "row",
             "wrap": true,
-            "gap": "12px"
+            "gap": "12px",
+            "justify": "start",
+            "align": "center"
            },
            "children": [
             {
@@ -358,10 +347,10 @@
              "type": "widget",
              "widget": "hxb/button",
              "data": {
-              "text": "Book a free consultation",
+              "text": "{{cta_text}}",
               "url": "#contact",
               "style": "primary",
-              "size": "m"
+              "size": "l"
              }
             },
             {
@@ -369,14 +358,10 @@
              "type": "widget",
              "widget": "hxb/button",
              "data": {
-              "text": "Call {{phone}}",
-              "url": "{{phone_href}}",
+              "text": "See all fees",
+              "url": "#fees",
               "style": "outline",
-              "size": "m"
-             },
-             "props": {
-              "text_color": "{{color_accent_light}}",
-              "border_color": "{{color_accent_light}}"
+              "size": "l"
              }
             }
            ]
@@ -397,7 +382,7 @@
           "direction": "column",
           "gap": "18px",
           "grow": 1,
-          "basis": "340px"
+          "basis": "420px"
          },
          "children": [
           {
@@ -409,54 +394,88 @@
             "gap": "12px",
             "bg_color": "#ffffff",
             "text_color": "{{color_dark}}",
-            "padding": "32px",
-            "radius": "14px",
-            "shadow": "sm"
+            "padding": "28px",
+            "radius": "4px",
+            "shadow": "sm",
+            "border_width": "1px",
+            "border_style": "solid",
+            "border_color": "#c8d0e0"
            },
            "children": [
             {
              "id": "w_033",
              "type": "widget",
-             "widget": "hxb/heading",
+             "widget": "hxb/text",
              "data": {
-              "text": "First consultation free",
-              "tag": "h2",
+              "content": "<p><strong>Fixed monthly fees</strong></p>",
               "align": "left"
-             },
-             "props": {
-              "font_size": "1.375rem"
              }
             },
             {
              "id": "w_034",
              "type": "widget",
-             "widget": "hxb/text",
+             "widget": "hxa/price-list",
              "data": {
-              "content": "<p>30 minutes with an advisor, in the office or online. No obligation.</p>",
-              "align": "left"
-             }
+              "items": [
+               {
+                "kind": "item",
+                "name": "Bookkeeping",
+                "price": "from $120",
+                "text": "Up to 50 transactions",
+                "labels": "",
+                "old": ""
+               },
+               {
+                "kind": "item",
+                "name": "Payroll",
+                "price": "from $9",
+                "text": "per employee",
+                "labels": "",
+                "old": ""
+               },
+               {
+                "kind": "item",
+                "name": "VAT returns",
+                "price": "$60",
+                "text": "per quarter",
+                "labels": "",
+                "old": ""
+               },
+               {
+                "kind": "item",
+                "name": "Annual accounts",
+                "price": "from $450",
+                "text": "Small company",
+                "labels": "popular",
+                "old": ""
+               },
+               {
+                "kind": "item",
+                "name": "Tax return",
+                "price": "from $180",
+                "text": "Sole trader",
+                "labels": "",
+                "old": ""
+               }
+              ],
+              "layout": "dots",
+              "columns": "1",
+              "tag": "h3",
+              "color": "primary",
+              "note": ""
+             },
+             "$has": "hxa/price-list"
             },
             {
              "id": "w_035",
              "type": "widget",
-             "widget": "hxb/icon-list",
+             "widget": "hxb/text",
              "data": {
-              "same_icon": false,
-              "icon": "check",
-              "items": [
-               {
-                "text": "Transparent monthly fees",
-                "icon": "check"
-               },
-               {
-                "text": "Professional liability insurance",
-                "icon": "shield"
-               },
-               {
-                "text": "Answers within one working day",
-                "icon": "clock"
-               }
-              ]
+              "content": "<p>Prices are examples. A written quote after a free 30-minute call.</p>",
+              "align": "left"
+             },
+             "props": {
+              "font_size": "0.9rem"
              }
             }
            ]
@@ -483,7 +502,7 @@
    ],
    "responsive": {
     "mobile": {
-     "padding": "56px 18px"
+     "padding": "48px 18px"
     }
    }
   },
@@ -492,9 +511,9 @@
    "type": "container",
    "props": {
     "tag": "section",
-    "bg_color": "#f8fafc",
+    "bg_color": "#ffffff",
     "text_color": "{{color_dark}}",
-    "padding": "44px 20px"
+    "padding": "56px 20px"
    },
    "name": "Key numbers",
    "children": [
@@ -512,27 +531,36 @@
       {
        "id": "w_038",
        "type": "widget",
-       "widget": "hxb/stats",
+       "widget": "hexa/counter",
        "data": {
-        "columns": "4",
         "items": [
          {
-          "number": "20+",
+          "number": "20",
+          "prefix": "",
+          "suffix": "+",
           "label": "Years in practice"
          },
          {
-          "number": "450+",
+          "number": "450",
+          "prefix": "",
+          "suffix": "+",
           "label": "Clients served"
          },
          {
-          "number": "100%",
+          "number": "100",
+          "prefix": "",
+          "suffix": "%",
           "label": "Deadlines met"
          },
          {
           "number": "3",
+          "prefix": "",
+          "suffix": "",
           "label": "Licensed advisors"
          }
-        ]
+        ],
+        "columns": "4",
+        "duration": "2"
        }
       }
      ]

@@ -4,7 +4,7 @@ Tags: page builder, templates, skins, starter sites, hexabuilder
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 0.15.0
+Stable tag: 0.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,7 +88,14 @@ Small fixes for the WordPress.org release: safer database query, cleaner uninsta
 
 == Changelog ==
 
+= 0.16.0 =
+* New: every skin has its own first screen and its own look: a quote form on a photo, tabs for pets, a plan with hotspots, a bento grid of logos, a before and after kitchen, a coffee countdown and more. No two skins start the same way any more.
+* New: each of the nine Free skins also has one section made of widgets the others do not use: tabs, accordion, counters, progress bars, a carousel, image boxes and testimonials.
+* Change: new thumbnails for all skins.
+
 = 0.15.0 =
+* New: five multi-page skins: Fernpaw (veterinary clinic), Lexford (law firm), Keystead (real estate), Markwell (logo designer) and Oakline (kitchen design).
+* New: all PRO skins use HexaAddOns PRO: 19-24 add-ons each, with templates of posts, 404 and archive pages, filters, search, multi-step forms, reviews, maps, events and sample posts.
 * New: skins use HexaAddOns when it is active: price lists, forms, moving strips, animated headlines, PDF files, audio, share buttons, chat, cookie banner and a notice bar. Without HexaAddOns every skin still works and shows simpler sections.
 * New: when a skin page is published, the add-on settings for the whole site (chat, cookie banner, notice bar) take the skin's colours and contact details. Settings you have changed yourself are never replaced.
 * Fix: subpages of two skins no longer share one address, so the menu always opens the right page.
@@ -104,6 +111,7 @@ Small fixes for the WordPress.org release: safer database query, cleaner uninsta
 = 0.13.1 =
 * Fix: Links in text on dark sections are readable with themes that set their own link colour (e.g. Ipsum).
 * Fix: Importing a multi-page or shop skin no longer changes the header, footer and shop pages of the site at once: that happens when you publish the skin page.
+* Fix: Foundry: the numbers on the orange band are visible.
 
 = 0.13.0 =
 * New: HexaThemes has its own menu in WordPress: Skins and Skin settings.
@@ -112,6 +120,10 @@ Small fixes for the WordPress.org release: safer database query, cleaner uninsta
 * New: skin settings are split into tabs and the save button is always in sight; the gallery has filters and shows your own skins first.
 * Fix: the editor shows the skin's fonts and button colours, the same as on the page.
 * New logo, banners and screenshots.
+* PRO: one "Licence" item in the HexaThemes menu, and the licence screens are in Polish on Polish sites.
+
+= 0.12.5 =
+* PRO: the Plugins screen shows the name "HexaThemes PRO".
 
 = 0.12.4 =
 * Saved skin versions ("Save as the skin's version") are kept in the database instead of files in the uploads folder.
