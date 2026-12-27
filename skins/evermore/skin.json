@@ -21,6 +21,14 @@
    "label": "Brand"
   },
   {
+   "id": "header",
+   "label": "Header"
+  },
+  {
+   "id": "footer",
+   "label": "Footer"
+  },
+  {
    "id": "hero",
    "label": "Hero section"
   },
@@ -41,14 +49,14 @@
   {
    "key": "logo",
    "type": "image",
-   "group": "brand",
+   "group": "header",
    "label": "Logo",
    "help": "Leave empty to show the company name as a text logo."
   },
   {
    "key": "logo_width",
    "type": "number",
-   "group": "brand",
+   "group": "header",
    "label": "Logo width",
    "default": "220",
    "help": "Width of the image logo in the header. The height follows the logo's proportions.",
@@ -59,14 +67,14 @@
   {
    "key": "logo_link",
    "type": "url",
-   "group": "brand",
+   "group": "header",
    "label": "Logo link",
    "help": "Where a click on the logo leads. Leave empty for the home page."
   },
   {
    "key": "short_name",
    "type": "text",
-   "group": "brand",
+   "group": "header",
    "label": "Text logo",
    "default": "Evermore"
   },
@@ -80,7 +88,7 @@
   {
    "key": "cta_text",
    "type": "text",
-   "group": "brand",
+   "group": "header",
    "label": "Header button text",
    "default": "Enquire"
   },
@@ -152,7 +160,7 @@
   {
    "key": "instagram_url",
    "type": "url",
-   "group": "content",
+   "group": "footer",
    "label": "Instagram profile URL",
    "default": "https://www.instagram.com/",
    "help": "Replace with the link to your own profile. Leave a link empty to hide that icon."
@@ -160,14 +168,14 @@
   {
    "key": "facebook_url",
    "type": "url",
-   "group": "content",
+   "group": "footer",
    "label": "Facebook page URL",
    "default": "https://www.facebook.com/"
   },
   {
    "key": "tiktok_url",
    "type": "url",
-   "group": "content",
+   "group": "footer",
    "label": "TikTok profile URL",
    "default": "https://www.tiktok.com/"
   },
@@ -188,7 +196,7 @@
   {
    "key": "address",
    "type": "text",
-   "group": "contact",
+   "group": "footer",
    "label": "Address",
    "default": "12 Garden Row, Your City",
    "help": "Also used for the Google map and the directions link."
@@ -196,7 +204,7 @@
   {
    "key": "hours",
    "type": "text",
-   "group": "contact",
+   "group": "footer",
    "label": "Opening hours",
    "default": "Mon-Fri 10:00-18:00"
   },
@@ -327,7 +335,9 @@
    "Wedding bouquet on a chair": "Bukiet ślubny na krześle",
    "Wedding rings": "Obrączki",
    "Where a click on the logo leads. Leave empty for the home page.": "Dokąd prowadzi kliknięcie w logo. Zostaw puste, aby prowadziło na stronę główną.",
-   "Width of the image logo in the header. The height follows the logo's proportions.": "Szerokość logo graficznego w nagłówku. Wysokość dopasuje się do proporcji logo."
+   "Width of the image logo in the header. The height follows the logo's proportions.": "Szerokość logo graficznego w nagłówku. Wysokość dopasuje się do proporcji logo.",
+   "Header": "Nagłówek",
+   "Footer": "Stopka"
   }
  },
  "samples": {

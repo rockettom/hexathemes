@@ -21,6 +21,14 @@
    "label": "Brand"
   },
   {
+   "id": "header",
+   "label": "Header"
+  },
+  {
+   "id": "footer",
+   "label": "Footer"
+  },
+  {
    "id": "hero",
    "label": "Hero section"
   },
@@ -41,14 +49,14 @@
   {
    "key": "logo",
    "type": "image",
-   "group": "brand",
+   "group": "header",
    "label": "Logo",
    "help": "Leave empty to show the company name as a text logo."
   },
   {
    "key": "logo_width",
    "type": "number",
-   "group": "brand",
+   "group": "header",
    "label": "Logo width",
    "default": "180",
    "help": "Width of the image logo in the header. The height follows the logo's proportions.",
@@ -59,14 +67,14 @@
   {
    "key": "logo_link",
    "type": "url",
-   "group": "brand",
+   "group": "header",
    "label": "Logo link",
    "help": "Where a click on the logo leads. Leave empty for the home page."
   },
   {
    "key": "short_name",
    "type": "text",
-   "group": "brand",
+   "group": "header",
    "label": "Text logo",
    "default": "ApexCraft"
   },
@@ -80,7 +88,7 @@
   {
    "key": "cta_text",
    "type": "text",
-   "group": "brand",
+   "group": "header",
    "label": "Header button text",
    "default": "Request a Free Quote"
   },
@@ -127,7 +135,7 @@
   {
    "key": "facebook_url",
    "type": "url",
-   "group": "content",
+   "group": "footer",
    "label": "Facebook page URL",
    "default": "https://www.facebook.com/",
    "help": "Replace with the link to your own profile. Leave a link empty to hide that icon."
@@ -135,7 +143,7 @@
   {
    "key": "instagram_url",
    "type": "url",
-   "group": "content",
+   "group": "footer",
    "label": "Instagram profile URL",
    "default": "https://www.instagram.com/"
   },
@@ -156,7 +164,7 @@
   {
    "key": "address",
    "type": "text",
-   "group": "contact",
+   "group": "footer",
    "label": "Address",
    "default": "123 Main Street, Your City",
    "help": "Also used for the Google map and the directions link."
@@ -164,7 +172,7 @@
   {
    "key": "hours",
    "type": "text",
-   "group": "contact",
+   "group": "footer",
    "label": "Opening hours",
    "default": "Mon-Sat, 7:00-19:00"
   },
@@ -298,7 +306,9 @@
    "Theme fonts": "Czcionki motywu",
    "Video (YouTube or Vimeo link)": "Film (link do YouTube lub Vimeo)",
    "Where a click on the logo leads. Leave empty for the home page.": "Dokąd prowadzi kliknięcie w logo. Zostaw puste, aby prowadziło na stronę główną.",
-   "Width of the image logo in the header. The height follows the logo's proportions.": "Szerokość logo graficznego w nagłówku. Wysokość dopasuje się do proporcji logo."
+   "Width of the image logo in the header. The height follows the logo's proportions.": "Szerokość logo graficznego w nagłówku. Wysokość dopasuje się do proporcji logo.",
+   "Header": "Nagłówek",
+   "Footer": "Stopka"
   }
  },
  "samples": {

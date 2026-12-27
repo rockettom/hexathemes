@@ -2,11 +2,16 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.18.2
+* New: the settings of every skin have their own Header and Footer tabs (logo, name and button; social links, address and opening hours), each with a button that opens the header or footer in the builder.
+
 ## 0.18.1
 * Fix: on a site used in another language, the menu, page titles, photo descriptions and sample entries of a skin were still translated. They are English now, like the rest of the skin's texts.
 
 ## 0.18.0
 
+- PRO: the files of the PRO skins are downloaded from hexaapp.org on import (`src/Licensing/Remote.php`, `skinserver/`); the package holds only their cards.
+- PRO: Preview of a skin that is not on the site yet opens its demo on hexaapp.org.
 - Internal: the parts of a skin (card, layouts, photos) can be loaded separately; new hooks `hexathemes_skin_files`, `hexathemes_preview_url`, `hexathemes_notices`, `hexathemes_gallery`, `hexathemes_skin_card`. The free skins stay in the plugin.
 
 ## 0.17.3

@@ -734,7 +734,9 @@ final class Screen {
 				}
 				echo '</td></tr>';
 			}
-			echo '</table></section>';
+			echo '</table>';
+			self::part_button( $post_id, $skin, (string) $group['id'] );
+			echo '</section>';
 		}
 		echo '<div class="hxt-save">';
 		if ( $edited ) {
@@ -758,6 +760,25 @@ final class Screen {
 			echo '<p>' . esc_html__( 'This skin is a single page and needs no other plugins.', 'hexathemes' ) . '</p>';
 		}
 		echo '</section>';
+	}
+
+	/**
+	 * Button under the Header and Footer settings: opens the header or footer in the builder.
+	 * A skin with parts (PRO) has them as templates of the whole site; the others have them in the page itself.
+	 */
+	private static function part_button( int $post_id, Skin $skin, string $group ): void {
+		if ( ! in_array( $group, array( 'header', 'footer' ), true ) ) {
+			return;
+		}
+		$parts = get_post_meta( $post_id, Parts::META, true );
+		$part  = is_array( $parts ) ? absint( $parts[ $group ] ?? 0 ) : 0;
+		if ( $part && get_post( $part ) ) {
+			$label = 'header' === $group ? __( 'Edit the header in the builder', 'hexathemes' ) : __( 'Edit the footer in the builder', 'hexathemes' );
+			echo '<p><a class="button" href="' . esc_url( Bridge::editor_url( $part ) ) . '">' . esc_html( $label ) . '</a> <span class="description">' . esc_html__( 'It is a template used on every page of the site.', 'hexathemes' ) . '</span></p>';
+			return;
+		}
+		$label = 'header' === $group ? __( 'Edit the page with the header in the builder', 'hexathemes' ) : __( 'Edit the page with the footer in the builder', 'hexathemes' );
+		echo '<p><a class="button" href="' . esc_url( Bridge::editor_url( $post_id ) ) . '">' . esc_html( $label ) . '</a> <span class="description">' . esc_html__( 'In this skin it is a section of the home page.', 'hexathemes' ) . '</span></p>';
 	}
 
 	/** The main step: the skin becomes the theme of the site. Or a note that it already is. */

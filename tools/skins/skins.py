@@ -561,5 +561,8 @@ studio.apply(sys.argv[1] if len(sys.argv) > 1 else ".")
 # The list of add-ons each skin uses (addons.py), read from the finished layouts.
 import addons  # noqa: E402,F401
 
+# Header and Footer tabs in the settings (panel.py).
+import panel  # noqa: E402,F401
+
 # Sample texts in other languages (content.py): after everything that changes texts.
 import content  # noqa: E402,F401
