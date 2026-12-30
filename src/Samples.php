@@ -161,7 +161,8 @@ final class Samples {
 				}
 			}
 		}
-		$previews = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", self::PREVIEW_META ) ) );
+		// Hidden preview drafts do not count as "using" a picture. A preview that was published (a public skin demo) does: its pictures stay.
+		$previews = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND p.post_status <> 'publish'", self::PREVIEW_META ) ) );
 		$out      = array();
 		foreach ( $all as $id ) {
 			if ( isset( $used[ $id ] ) ) {
