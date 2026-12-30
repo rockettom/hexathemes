@@ -104,6 +104,9 @@
 	} catch ( err ) {
 		wanted = '';
 	}
+	// The HexaApp menu opens a chosen part: "...&section=footer".
+	var section = new URLSearchParams( window.location.search ).get( 'section' );
+	wanted = section || wanted;
 	nav.hidden = false;
 	wrap.classList.add( 'hxt-tabbed' );
 	open( tabs.some( function ( t ) { return t.dataset.tab === wanted; } ) ? wanted : tabs[ 0 ].dataset.tab );

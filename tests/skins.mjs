@@ -79,11 +79,13 @@ for (const s of skins) {
     const n = await page.locator('.hxb-row').count();
     if (!n) problems.push(`${s.slug} editor: no nodes visible in the editor`);
   } catch (e) { problems.push(`${s.slug} editor: did not open (${e.message.slice(0, 80)})`); }
-  // The skin as the theme of the site: a real theme, its settings under Appearance, posts and the 404 page in its style.
+  // The skin as the theme of the site: a real theme, its settings, posts and the 404 page in its style.
   cur = `${s.slug} theme`;
+  await page.goto(BASE + '/wp-admin/themes.php');
+  const skinTheme = await page.locator('.theme.active[data-slug^="hexa-"]').count();
   await page.goto(`${GAL}&skin=${id}`);
   const front = page.locator('form:has(input[value=hexathemes_front]) button');
-  if (await page.locator('#menu-appearance a[href*="page=hexathemes-settings"]').count() === 0 && await front.count()) {
+  if (!skinTheme && await front.count()) {
     // Only the front page: Appearance > Themes says that another theme runs the site, and has the button.
     await Promise.all([page.waitForNavigation(), front.click()]);
     await page.goto(BASE + '/wp-admin/themes.php');
@@ -92,7 +94,7 @@ for (const s of skins) {
   const use = page.locator('form:has(input[value=hexathemes_theme]) button');
   if (await use.count()) {
     await Promise.all([page.waitForNavigation({ timeout: 90000 }), use.click()]);
-    if (!/themes\.php\?page=hexathemes-settings&hexathemes_msg=theme$/.test(page.url())) problems.push(`${s.slug} theme: ended on ${page.url()}`);
+    if (!/admin\.php\?page=hexathemes-settings&hexathemes_msg=theme$/.test(page.url())) problems.push(`${s.slug} theme: ended on ${page.url()}`);
     await page.goto(BASE + '/wp-admin/themes.php');
     if (await page.locator(`.theme.active[data-slug="hexa-${s.slug}"]`).count() !== 1) problems.push(`${s.slug} theme: not the active theme`);
     await checkFront(BASE + '/', `${s.slug} theme front`);

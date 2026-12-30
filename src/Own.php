@@ -71,7 +71,7 @@ final class Own {
 		if ( '' !== trim( $css ) ) {
 			wp_update_custom_css_post( $css, array( 'stylesheet' => $dir ) );
 		}
-		wp_safe_redirect( admin_url( 'themes.php?page=' . Screen::SETTINGS . '&hexathemes_msg=own' ) );
+		wp_safe_redirect( add_query_arg( 'hexathemes_msg', 'own', Screen::settings_url() ) );
 		exit;
 	}
 
@@ -301,7 +301,10 @@ final class Own {
 				}
 			}
 		}
-		wp_safe_redirect( admin_url( 'themes.php?page=' . Screen::SETTINGS . '&hexathemes_msg=' . $msg ) );
+		if ( App_Menu::shared() ) {
+			\HexaBuilder\Admin\Site_Screen::save_posted();
+		}
+		wp_safe_redirect( add_query_arg( 'hexathemes_msg', $msg, Screen::settings_url() ) );
 		exit;
 	}
 
@@ -344,7 +347,7 @@ final class Own {
 			return;
 		}
 		echo '<div class="hxt-card"><h2>' . esc_html__( 'Make a theme from this site', 'hexathemes' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Your front page was built in HexaBuilder without a skin. HexaThemes can make a theme of its own from this site: the pages stay as they are, and the logo, colours, contact details and shared texts get their settings under Appearance.', 'hexathemes' ) . '</p>';
+		echo '<p>' . esc_html__( 'Your front page was built in HexaBuilder without a skin. HexaThemes can make a theme of its own from this site: the pages stay as they are, and the logo, colours, contact details and shared texts get their settings here.', 'hexathemes' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="hexathemes_own">';
 		wp_nonce_field( 'hexathemes_own' );
 		echo '<p><label>' . esc_html__( 'Name of the theme', 'hexathemes' ) . ' <input type="text" name="hexathemes_name" maxlength="60" value="' . esc_attr( get_bloginfo( 'name', 'raw' ) ) . '"></label> ';
@@ -358,23 +361,46 @@ final class Own {
 		echo '<a class="button" href="' . esc_url( admin_url( 'site-editor.php?p=%2Fstyles' ) ) . '">' . esc_html__( 'Fonts and styles', 'hexathemes' ) . '</a> ';
 		echo '<a class="button" href="' . esc_url( home_url( '/' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'View the site', 'hexathemes' ) . '</a></div>';
 		echo '<p class="description">' . esc_html__( 'These values are read from your pages. A change here replaces the value on every page listed next to it.', 'hexathemes' ) . '</p>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="hxt-panel"><input type="hidden" name="action" value="hexathemes_own_save">';
+		$tabs = array(
+			'brand'   => array( __( 'Logo and colours', 'hexathemes' ), array( 'logo', 'color' ) ),
+			'contact' => array( __( 'Texts and contact', 'hexathemes' ), array( 'email', 'text' ) ),
+		);
+		echo '<nav class="hxt-tabs" hidden aria-label="' . esc_attr__( 'Theme settings', 'hexathemes' ) . '">';
+		foreach ( $tabs as $tab => $def ) {
+			echo '<button type="button" data-tab="' . esc_attr( $tab ) . '">' . esc_html( $def[0] ) . '</button>';
+		}
+		echo '</nav>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="hxt-form"><input type="hidden" name="action" value="hexathemes_own_save">';
 		wp_nonce_field( 'hexathemes_own_save' );
 		$heads = array(
 			'logo'  => __( 'Logo', 'hexathemes' ),
 			'color' => __( 'Colours', 'hexathemes' ),
-			'email' => __( 'Contact details', 'hexathemes' ),
+			'email' => __( 'E-mail addresses on the pages', 'hexathemes' ),
 			'text'  => __( 'Texts shared by several pages', 'hexathemes' ),
 		);
-		foreach ( $heads as $kind => $head ) {
-			if ( ! $list[ $kind ] ) {
-				continue;
+		foreach ( $tabs as $tab => $def ) {
+			echo '<section data-panel="' . esc_attr( $tab ) . '"><h3>' . esc_html( $def[0] ) . '</h3>';
+			if ( App_Menu::shared() && 'contact' === $tab ) {
+				echo '<table class="form-table" role="presentation">';
+				\HexaBuilder\Admin\Site_Screen::rows( 'contact' );
+				echo '</table>';
 			}
-			echo '<h3>' . esc_html( $head ) . '</h3><table class="form-table" role="presentation">';
-			foreach ( $list[ $kind ] as $i => $f ) {
-				self::field( $kind, $f, $i + 1 );
+			foreach ( $def[1] as $kind ) {
+				if ( ! $list[ $kind ] ) {
+					continue;
+				}
+				echo '<h4>' . esc_html( $heads[ $kind ] ) . '</h4><table class="form-table" role="presentation">';
+				foreach ( $list[ $kind ] as $i => $f ) {
+					self::field( $kind, $f, $i + 1 );
+				}
+				echo '</table>';
 			}
-			echo '</table>';
+			if ( App_Menu::shared() && 'brand' === $tab ) {
+				echo '<h4>' . esc_html__( 'New elements, documents and modules', 'hexathemes' ) . '</h4><table class="form-table" role="presentation">';
+				\HexaBuilder\Admin\Site_Screen::rows( 'brand' );
+				echo '</table>';
+			}
+			echo '</section>';
 		}
 		submit_button( __( 'Save and update the pages', 'hexathemes' ) );
 		echo '</form>';
@@ -404,7 +430,7 @@ final class Own {
 		echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( sprintf( $labels[ $kind ], $no ) ) . '</label></th><td>';
 		if ( 'logo' === $kind ) {
 			$img = (string) wp_get_attachment_image_url( absint( $value ), 'medium' );
-			echo '<div class="hxt-media><input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+			echo '<div class="hxt-media"><input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
 			echo '<img class="hxt-media__preview" alt="" src="' . esc_url( $img ) . '" style="max-width:160px;height:auto;background:#1d2327;padding:8px">';
 			echo ' <button type="button" class="button hxt-media__pick">' . esc_html__( 'Choose image', 'hexathemes' ) . '</button></div>';
 			echo '<p><label>' . esc_html__( 'Width', 'hexathemes' ) . ' <input type="number" min="17" max="800" name="hexathemes_own[width][' . esc_attr( $key ) . ']" value="' . esc_attr( (string) $f['width'] ) . '" class="small-text"> px</label></p>';

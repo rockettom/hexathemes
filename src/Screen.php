@@ -38,11 +38,8 @@ final class Screen {
 		// Right after HexaBuilder (58), before HexaAddOns.
 		add_menu_page( 'HexaThemes', 'HexaThemes', self::CAP, Bridge::PARENT_MENU, array( self::class, 'render' ), 'dashicons-art', 58.99998 );
 		add_submenu_page( Bridge::PARENT_MENU, __( 'Skins', 'hexathemes' ), __( 'Skins', 'hexathemes' ), self::CAP, self::PAGE, array( self::class, 'render' ) );
-		if ( Theme::page() || Own::active() ) { // the skin is the site's theme: its settings are where WordPress keeps the settings of themes.
-			add_theme_page( Own::active() ? __( 'Theme settings', 'hexathemes' ) : __( 'Skin settings', 'hexathemes' ), Own::active() ? __( 'Theme settings', 'hexathemes' ) : __( 'Skin settings', 'hexathemes' ), self::CAP, self::SETTINGS, array( self::class, 'render' ), 1 );
-			return;
-		}
-		add_submenu_page( Bridge::PARENT_MENU, __( 'Skin settings', 'hexathemes' ), __( 'Skin settings', 'hexathemes' ), self::CAP, self::SETTINGS, array( self::class, 'render' ) );
+		$title = Own::active() ? __( 'Theme settings', 'hexathemes' ) : __( 'Skin settings', 'hexathemes' );
+		add_submenu_page( Bridge::PARENT_MENU, $title, $title, self::CAP, self::SETTINGS, array( self::class, 'render' ) );
 	}
 
 	/** Highlight "Skin settings" also while the settings of a chosen skin page are open. */
@@ -52,7 +49,7 @@ final class Screen {
 	}
 
 	public static function settings_url(): string {
-		return admin_url( ( Theme::page() || Own::active() ? 'themes.php' : 'admin.php' ) . '?page=' . self::SETTINGS );
+		return admin_url( 'admin.php?page=' . self::SETTINGS );
 	}
 
 	/** Page of the skin in use: the front page, else the page of the skin that dresses the whole site, else the newest imported one. 0 = none. */
@@ -73,6 +70,9 @@ final class Screen {
 			return;
 		}
 		wp_enqueue_media();
+		if ( App_Menu::shared() ) { // colour fields of the shared part.
+			\HexaBuilder\Admin\Menu::enqueue();
+		}
 		wp_enqueue_style( 'hexathemes', HEXATHEMES_URL . 'assets/hexathemes.css', array(), HEXATHEMES_VERSION );
 		wp_enqueue_script( 'hexathemes', HEXATHEMES_URL . 'assets/hexathemes.js', array( 'jquery' ), HEXATHEMES_VERSION, true );
 		wp_localize_script(
@@ -115,7 +115,7 @@ final class Screen {
 	}
 
 	private static function url( array $args = array() ): string {
-		if ( isset( $args['skin'] ) && Theme::page() === (int) $args['skin'] ) { // stay under Appearance.
+		if ( isset( $args['skin'] ) && Theme::page() === (int) $args['skin'] ) {
 			unset( $args['skin'] );
 			return add_query_arg( $args, self::settings_url() );
 		}
@@ -171,7 +171,7 @@ final class Screen {
 			wp_safe_redirect( self::url( array( 'hexathemes_msg' => 'modules' ) ) );
 			exit;
 		}
-		$values = $skin->defaults();
+		$values = App_Menu::prefill( $skin->defaults() );
 		$images = isset( $_POST['hexathemes_images'] ) ? sanitize_key( wp_unslash( $_POST['hexathemes_images'] ) ) : 'sample';
 		if ( 'none' !== $images ) {
 			$values = Samples::fill( $skin, $values );
@@ -254,6 +254,10 @@ final class Screen {
 		self::refresh_links( $skin, $values, $id, Parts::sync( $skin, $values, $id ) );
 		if ( Addons::known( $id ) ) {
 			Addons::apply( $skin, $values, $id );
+		}
+		if ( App_Menu::shared() ) { // the fields a skin does not have: tax number, notifications, terms, ...
+			\HexaBuilder\Core\Site_Data::reset();
+			\HexaBuilder\Admin\Site_Screen::save_posted();
 		}
 		wp_safe_redirect( self::url( array( 'skin' => $id, 'hexathemes_msg' => 'saved' ) ) );
 		exit;
@@ -544,7 +548,7 @@ final class Screen {
 				if ( Demo::has( $skin ) || Entries::has( $skin ) ) {
 					echo '<p class="hxt-demo"><label><input type="checkbox" name="hexathemes_demo" value="1" checked> ' . esc_html( 'shop' === $skin->page_type() ? __( 'Add sample products, posts and events', 'hexathemes' ) : __( 'Add sample entries (posts, events). They are published at once; one button deletes them again.', 'hexathemes' ) ) . '</label></p>';
 				}
-				echo '<p class="description">' . esc_html__( 'This skin also brings a header and footer for the whole site, its other pages and a menu. The site changes only when you publish the skin page; you can switch them off again under HexaAddOns > Templates, or by deleting the skin here.', 'hexathemes' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'This skin also brings a header and footer for the whole site, its other pages and a menu. The site changes only when you publish the skin page; you can switch them off again under HexaApp > Templates, or by deleting the skin here.', 'hexathemes' ) . '</p>';
 			}
 			self::addon_options( $skin );
 			echo '<a class="button" href="' . esc_url( $preview ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'hexathemes' ) . '</a> ';
@@ -709,33 +713,38 @@ final class Screen {
 		echo '</div>';
 
 		$fields = $skin->fields();
-		$groups = array_filter( $skin->groups(), static fn( $g ) => in_array( $g['id'], array_column( $fields, 'group' ), true ) );
+		$tabs   = self::tabs( $skin );
+		$names  = self::tab_names();
+		$live   = App_Menu::shared() && App_Menu::live() === $post_id;
 		// Tabs work with JavaScript; without it every part is shown one under another.
 		echo '<nav class="hxt-tabs" hidden aria-label="' . esc_attr__( 'Skin settings', 'hexathemes' ) . '">';
-		foreach ( $groups as $group ) {
-			echo '<button type="button" data-tab="' . esc_attr( $group['id'] ) . '">' . esc_html( $group['label'] ) . '</button>';
+		foreach ( array_keys( $tabs ) as $tab ) {
+			echo '<button type="button" data-tab="' . esc_attr( $tab ) . '">' . esc_html( $names[ $tab ] ) . '</button>';
 		}
 		echo '<button type="button" data-tab="parts">' . esc_html__( 'Pages and plugins', 'hexathemes' ) . '</button></nav>';
 
 		echo '<form class="hxt-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="hexathemes_apply"><input type="hidden" name="post" value="' . esc_attr( (string) $post_id ) . '">';
 		wp_nonce_field( 'hexathemes_apply_' . $post_id );
-		foreach ( $groups as $group ) {
-			$in_group = array_filter( $fields, static fn( $f ) => $f['group'] === $group['id'] );
-			echo '<section data-panel="' . esc_attr( $group['id'] ) . '"><h3>' . esc_html( $group['label'] ) . '</h3><table class="form-table" role="presentation">';
-			foreach ( $in_group as $f ) {
-				echo '<tr><th scope="row"><label for="hexathemes-f-' . esc_attr( $f['key'] ) . '">' . esc_html( $f['label'] ) . '</label></th><td>';
-				self::field( $f, (string) ( $values[ $f['key'] ] ?? '' ) );
-				if ( Forms::FIELD === $f['key'] ) {
-					self::form_hint( (string) ( $values[ $f['key'] ] ?? '' ) );
+		foreach ( $tabs as $tab => $parts ) {
+			echo '<section data-panel="' . esc_attr( $tab ) . '"><h3>' . esc_html( $names[ $tab ] ) . '</h3>';
+			foreach ( $parts as $label => $keys ) {
+				echo '' !== $label ? '<h4>' . esc_html( $label ) . '</h4>' : '';
+				echo '<table class="form-table" role="presentation">';
+				foreach ( $keys as $key ) {
+					self::field_row( $fields[ $key ], (string) ( $values[ $key ] ?? '' ) );
 				}
-				if ( '' !== $f['help'] ) {
-					echo '<p class="description">' . esc_html( $f['help'] ) . '</p>';
+				if ( $live && '' === $label && 'contact' === $tab ) {
+					\HexaBuilder\Admin\Site_Screen::rows( 'contact', App_Menu::covered( $skin ) );
 				}
-				echo '</td></tr>';
+				echo '</table>';
 			}
-			echo '</table>';
-			self::part_button( $post_id, $skin, (string) $group['id'] );
+			if ( $live && 'brand' === $tab ) {
+				echo '<h4>' . esc_html__( 'Pages and elements outside the skin', 'hexathemes' ) . '</h4><table class="form-table" role="presentation">';
+				\HexaBuilder\Admin\Site_Screen::rows( 'brand', array( 'logo' ) );
+				echo '</table>';
+			}
+			self::part_button( $post_id, $skin, $tab );
 			echo '</section>';
 		}
 		echo '<div class="hxt-save">';
@@ -760,6 +769,58 @@ final class Screen {
 			echo '<p>' . esc_html__( 'This skin is a single page and needs no other plugins.', 'hexathemes' ) . '</p>';
 		}
 		echo '</section>';
+	}
+
+	/** @return array<string,string> */
+	private static function tab_names(): array {
+		return array(
+			'brand'   => __( 'Logo and colours', 'hexathemes' ),
+			'fonts'   => __( 'Fonts', 'hexathemes' ),
+			'header'  => __( 'Header', 'hexathemes' ),
+			'footer'  => __( 'Footer', 'hexathemes' ),
+			'contact' => __( 'Texts and contact', 'hexathemes' ),
+		);
+	}
+
+	/**
+	 * Fields of a skin arranged in the same five parts for every skin, as in the HexaApp menu.
+	 *
+	 * @return array<string,array<string,string[]>> tab => heading ('' = none) => keys of fields.
+	 */
+	private static function tabs( Skin $skin ): array {
+		$labels = array_column( $skin->groups(), 'label', 'id' );
+		$out    = array_fill_keys( array_keys( self::tab_names() ), array( '' => array() ) );
+		foreach ( $skin->fields() as $key => $f ) {
+			$key = (string) $key;
+			if ( str_starts_with( $key, 'logo' ) || str_starts_with( $key, 'color_' ) || 'short_name' === $key ) {
+				$out['brand'][''][] = $key;
+			} elseif ( str_starts_with( $key, 'font_' ) ) {
+				$out['fonts'][''][] = $key;
+			} elseif ( 'address' === $key || in_array( $f['group'], array( 'brand', 'contact' ), true ) ) {
+				$out['contact'][''][] = $key;
+			} elseif ( in_array( $f['group'], array( 'header', 'footer' ), true ) ) {
+				$out[ $f['group'] ][''][] = $key;
+			} else {
+				$out['contact'][ $labels[ $f['group'] ] ?? '' ][] = $key;
+			}
+		}
+		foreach ( array( 'fonts', 'brand' ) as $tab ) {
+			if ( ! $out[ $tab ][''] ) {
+				unset( $out[ $tab ] );
+			}
+		}
+		return $out;
+	}
+
+	/** @param array<string,mixed> $f Field definition. */
+	private static function field_row( array $f, string $value ): void {
+		echo '<tr><th scope="row"><label for="hexathemes-f-' . esc_attr( $f['key'] ) . '">' . esc_html( $f['label'] ) . '</label></th><td>';
+		self::field( $f, $value );
+		if ( Forms::FIELD === $f['key'] ) {
+			self::form_hint( $value );
+		}
+		echo '' !== $f['help'] ? '<p class="description">' . esc_html( $f['help'] ) . '</p>' : '';
+		echo '</td></tr>';
 	}
 
 	/**
@@ -866,7 +927,7 @@ final class Screen {
 	private static function form_hint( string $value ): void {
 		$forms = Forms::all();
 		if ( '' === trim( $value ) && Bridge::has_widget( Forms::WIDGET ) ) {
-			echo '<p class="description">' . esc_html__( 'Empty: the page shows the form of HexaAddOns. Its fields and texts are edited in the builder, messages are under HexaBuilder > Form messages. Paste a shortcode to use another form.', 'hexathemes' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Empty: the page shows the form of HexaAddOns. Its fields and texts are edited in the builder, messages are under HexaAddOns > Forms. Paste a shortcode to use another form.', 'hexathemes' ) . '</p>';
 		} elseif ( '' === trim( $value ) || Forms::is_broken( $value ) ) {
 			$link = Forms::cf7_active() ? ' <a href="' . esc_url( admin_url( 'admin.php?page=wpcf7-new' ) ) . '">' . esc_html__( 'Create a form', 'hexathemes' ) . '</a>' : '';
 			echo '<p class="hxt-warn">' . esc_html__( 'The page shows no contact form: no existing Contact Form 7 form is set here.', 'hexathemes' ) . $link . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
