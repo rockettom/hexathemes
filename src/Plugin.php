@@ -15,6 +15,7 @@ final class Plugin {
 			Fonts::init();   // front end: the skin's bundled font pair.
 			add_filter( 'hexa_editor_config', array( Fonts::class, 'editor_config' ), 10, 2 ); // the same fonts and colours in the editor.
 			Theme::init();   // the skin as a real theme: its colours, its front page.
+			App_Menu::init(); // the shared HexaApp menu and the data of the site.
 			Forms::init();   // sample contact form shown in previews when the site has no CF7 form yet.
 		}
 		if ( ! is_admin() ) {

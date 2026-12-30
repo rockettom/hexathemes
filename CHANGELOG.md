@@ -2,6 +2,11 @@
 
 Same list as in readme.txt, newest first.
 
+## 0.19.0
+* The settings of a skin moved to the HexaApp menu and have the same tabs for every skin: Logo and colours, Fonts, Header, Footer, Texts and contact. The old address under Appearance still works.
+* The logo, colours and contact details of the skin in use are also used by the modules of HexaAddOns. Empty fields of a newly imported skin are filled in with the data of the site.
+* Fix: the button that chooses the logo did not work in the settings of a theme made from your own site.
+
 ## 0.18.3
 * Change: a skin's other pages, header, footer and templates can have a version saved on the site, like its page (for skin authoring tools). Links to the skin's pages and its menu are kept as the skin's own placeholders.
 
